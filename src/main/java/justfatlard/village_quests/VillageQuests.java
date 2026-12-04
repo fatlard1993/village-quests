@@ -34,6 +34,7 @@ import justfatlard.village_quests.quest.MemorialQuest;
 import justfatlard.village_quests.quest.MisnomerQuest;
 import justfatlard.village_quests.quest.QuestChainSeeds;
 import justfatlard.village_quests.quest.QuestCompletionMailSystem;
+import justfatlard.village_quests.quest.LampPostQuest;
 import justfatlard.village_quests.quest.QuestExpirationMailSystem;
 import justfatlard.village_quests.quest.QuestRarityManager;
 import justfatlard.village_quests.quest.VillagerMemory;
@@ -969,6 +970,10 @@ public class VillageQuests implements ModInitializer {
          survivedNightCooldowns.clear();
          this.pendingHealthChecks.clear();
          raidVictoryCredits.clear();
+         interactionCooldowns.clear();
+         playerInteractionCooldowns.clear();
+         blockPlacementCooldowns.clear();
+         villageDefenseCredits.clear();
          MisnomerQuest.onServerStopping(server);
          ChestTheftWatch.onServerStopping();
          QuestRarityManager.onServerStopping();
@@ -995,6 +1000,9 @@ public class VillageQuests implements ModInitializer {
          QuestChainSeeds.clearAll();
          QuestImpactTracker.clear();
          MemorialQuest.clearMemorials();
+         // Letters waiting on the wall clock, kept in memory only: posted into the next world otherwise
+         QuestCompletionMailSystem.onServerStopping();
+         LampPostQuest.clearCache();
          VillageChestSkins.onServerStopping();
          VillagerVoice.clearAll();
          ReputationMailSystem.onServerStopping();

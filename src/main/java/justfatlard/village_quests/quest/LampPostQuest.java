@@ -119,6 +119,11 @@ public class LampPostQuest extends VillagerQuest {
 		// They stay lit. A village that has been looked after should look it.
 	}
 
+	/** Keyed by position and game time, both of which mean something else in the next world. */
+	public static void clearCache() {
+		OFFER_CACHE.clear();
+	}
+
 	private static int cachedCount(ServerLevel world, BlockPos centre) {
 		long key = centre.asLong();
 		long now = world.getGameTime();
