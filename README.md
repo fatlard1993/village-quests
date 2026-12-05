@@ -2,8 +2,6 @@
 
 A Minecraft Fabric mod. Villages are communities, not content hubs.
 
-**Mod ID:** `village-quests-justfatlard`. Note the suffix: an integration guarding on the bare `village-quests` silently never fires.
-
 ## What This Mod Does
 
 Villages become places where:
@@ -18,7 +16,7 @@ Villages become places where:
 - **Contextual Dialogue**: Villagers respond to time of day, weather, your reputation, and recent events. Dialogue is profession-aware, reputation-gated, and presence-sensitive. Right-click a villager to talk; sneak + right-click to go straight to vanilla trading.
 - **Reputation as Trust**: An 8-band reputation system (Shunned through Elder Friend) tracked per-village, per-player. Reputation is earned through presence, restraint, and behavior, not grinding. Never displayed as a number.
 - **One real conversation a day**: small talk with a given villager is offered once per day, because those replies carry reputation and re-opening the screen would let you earn standing by clicking. After that they still trade, still take a finished quest, still hand out a new one; only the chat that pays is spent.
-- **Three Commitments**: You can carry three quests, not thirty. Enough that a villager pointing you at their neighbour costs you nothing, few enough that you still have to choose. A quest nobody touches for half an hour goes quiet on its own, no reputation lost: letting a promise go cold is not the same as refusing it to someone's face. Quest types: fetch/gather, creation/repair, misnomer ethical tests, deep conversation, mystery/investigation, dialogue-based errands, time-sensitive, trouble with mobs, village development, and plot purchase.
+- **Three Commitments**: You can carry three quests, not thirty. Enough that a villager pointing you at their neighbour costs you nothing, few enough that you still have to choose. A quest still unfinished half an hour after you took it goes quiet on its own, real time whether or not you were logged in, no reputation lost: letting a promise go cold is not the same as refusing it to someone's face. Quest types: fetch/gather, creation/repair, misnomer ethical tests, deep conversation, mystery/investigation, dialogue-based errands, time-sensitive, trouble with mobs, village development, and plot purchase.
 - **Redirects belong to strangers**: A villager with nothing to offer will point you at someone who does, and that is how a newcomer meets the town. It is common when nobody knows you and almost gone once they do.
 - **Misnomer Quests**: Ethical tests where a villager asks you to do something harmful out of fear or anger. Refusal is the right choice, and the villager answers it to your face. So is delay: "I need to think about that" closes the screen with nothing decided, and they may ask again. Recognition comes days later, if at all.
 - **The village answers what it says**: When a villager opens with something that is between you (what you took, what you fixed, what they remember, the thing they asked last week), the buttons answer that, not the weather. Own a theft to someone's face and the rest of the village stops raising it; put something back in a village chest within a day and the next one to mention it says so. Deny it and the chorus keeps going.
@@ -29,6 +27,8 @@ Villages become places where:
 - **Puzzles the village keeps**: Some quests leave something standing, so a village ends up wearing what was learned in it. A stretch of ground that spawns things at night gets lit and stays lit, which teaches the rule nobody can see: mobs need a block light of exactly zero, which is why torches that look sufficient are not. A village with no flag gets one, made at a loom, and where it flies is wherever the player thought it should.
 - **Lamp posts, not torches**: A villager hands over six lanterns and six posts and asks for street lighting. The materials are the instruction: being given the parts says what shape the answer is, which "go and light the place" does not. Any fence or wall counts, by tag, so the prettier posts from other mods are just as correct.
 - **Once per village, not once per player**: The flag is checked for before it is asked for, so the moment somebody raises one the quest stops existing for everyone. A record is only a record if there is one of it.
+- **A cleric teaches brewing**: Once the village holds you at 40, a cleric will set you up for 20 emeralds: a brewing stand, 4 blaze powder, 6 nether wart and 3 bottles, and the one line nobody tells you, that the powder is the fire and not an ingredient. At 50 a cleric may take you on for five lessons, a day apart at least, each a potion you brew yourself (awkward, night vision, long fire resistance, splash healing, invisibility) and each handing back a fact the game never states.
+- **Small kindnesses**: A child in a village that holds you at 25 or more may press a flower or a cookie on you. Adults wait for 75, and the most trusted see you poisoned or starving and hand over milk or bread before they say anything else.
 - **Village Presence Tracking**: The mod tracks your time in villages, social behaviors, and overnight stays. Presence is the foundation of trust.
 - **Villager Gatherings**: Invisible events you are rarely invited to. Life happens without you.
 - **Lore and Ontological Friction**: Villagers occasionally sense that something about their world is off. Lore is fragmentary, contradictory, and never fully explained.
@@ -38,10 +38,6 @@ Villages become places where:
 - **Village chests are marked**: A chest counts as the village's because the village generated it, read from its loot table at chunk load and remembered from then on. A chest you place is yours, wherever you place it. The village's own are drawn with a villager's nose where the clasp would be, so the rule can be seen before it is broken; a plot you were granted stays plain for you and still warns a guest. Needs Pandorical on the client, which is what draws it. A chest looted before this existed cannot be recovered: its loot table is gone and nothing else tells it apart.
 - **Villager Names**: Every villager gets a persistent name.
 - **Advancements**: "Somebody's Errand", for finishing something a villager actually asked of you.
-
-### Mod Integration API
-
-External mods extend Village Quests through `justfatlard.village_quests.api`: `QuestRegistry` for profession-specific or universal quest generators, `DialogueRegistry` for custom dialogue options and response handlers, `LessonApi` for a trade a villager teaches over several lessons, and `VillageQuestsAPI` for reading a village's name, reading or changing a player's reputation there, and claiming a chest built after worldgen as the village's. Usage is on the Javadoc of each.
 
 ### Optional: `village-mail` Companion Mod
 
@@ -68,7 +64,7 @@ Clients are the optional half only in the sense that no Village Quests jar is ne
 
 ## Commands
 
-- **`/quest`**: Opens your quests as a book, one to a page. Same thing the "Quest Status" keybind opens, because a controller has no way to type a command. No quests? The book says so.
+- **`/quest`**: Opens your quests as a book, one to a page. Same thing the "Quests" button in Pandorical's action menu opens, because a controller has no way to type a command. No quests? The book says so.
 - **`/quest abandon`**: Begin abandoning the oldest quest you are carrying. The villager will remember.
 - **`/quest abandon confirm`**: Confirm the abandonment. There's no undo.
 
@@ -76,7 +72,7 @@ Any player can use these; none need op.
 
 ## Configuration
 
-The mod creates `config/village-quests.properties` on first run with commented defaults. 16 tunable values covering interaction cooldowns, quest rarity, gathering frequency, reputation decay, tick intervals, and mail limits. Delete the file to regenerate defaults. The ones that shape play are on the Village Quests page of the mod menu, for ops, and saved back to the file; the cooldowns, the decay rate and the tick intervals stay in the file. The two mail limits only show in the menu when village-mail is installed.
+The mod creates `config/village-quests.properties` on first run with commented defaults, covering interaction cooldowns, quest rarity, gathering frequency, reputation decay, tick intervals, and mail limits. Delete the file to regenerate defaults. The ones that shape play are on the Village Quests page of the mod menu, for ops, and saved back to the file; the cooldowns, the decay rate and the tick intervals stay in the file. The two mail limits only show in the menu when village-mail is installed.
 
 | Key | Default | Mod menu |
 |-----|---------|----------|
@@ -98,7 +94,7 @@ The mod creates `config/village-quests.properties` on first run with commented d
 
 ## Development
 
-Installing, building and adding to it are in [DEVELOPMENT.md](DEVELOPMENT.md).
+Installing, building, adding to it and extending it from another mod are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## License
 

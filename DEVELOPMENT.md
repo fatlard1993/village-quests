@@ -39,6 +39,12 @@ All dialogue is hardcoded in Java inside `DialogueContent.java` and individual q
 | `VillageQuestsConfig.java` | The 16 tunable values in `config/village-quests.properties` |
 | `VillageQuestsCommands.java` | `/quest` |
 
+## Mod Integration API
+
+**Mod ID:** `village-quests-justfatlard`. Note the suffix: an integration guarding on the bare `village-quests` silently never fires.
+
+External mods extend Village Quests through `justfatlard.village_quests.api`: `QuestRegistry` for profession-specific or universal quest generators, `DialogueRegistry` for custom dialogue options and response handlers, `LessonApi` for a trade a villager teaches over several lessons, and `VillageQuestsAPI` for reading a village's name, reading or changing a player's reputation there, and claiming a chest built after worldgen as the village's. Usage is on the Javadoc of each. `BrewingLessons` and `BrewingKitDialogue` are the in-tree examples: the cleric's brewing goes through `LessonApi` and `DialogueRegistry` exactly as an outside mod would.
+
 ## Installation
 
 Install server-side alongside its declared dependencies (see `fabric.mod.json`); connecting clients need only Pandorical. Version targets live in `gradle.properties` (Minecraft, loader, Fabric API) and `fabric.mod.json` (Java).
