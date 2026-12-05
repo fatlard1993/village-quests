@@ -4,6 +4,10 @@
 		"Standing in a village is earned by being there and behaving, and is never shown to you as a number."
 	],
 	"versions": {
+		"1.1.8": [
+			"A thank-you letter still waiting when the world closes is dropped instead of being posted into the next world opened, and lamp post counts and interaction cooldowns are forgotten with the world too.",
+			"A mod menu icon: a whole villager front on, holding out a paper, a yellow quest marker beside its head, on grass under sky."
+		],
 		"1.1.7": [
 			"A server that crashes while starting shuts down instead of hanging, and no longer saves empty quest state over the world's."
 		],
