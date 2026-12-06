@@ -4,6 +4,9 @@
 		"Standing in a village is earned by being there and behaving, and is never shown to you as a number."
 	],
 	"versions": {
+		"1.1.10": [
+			"Conversations on Pandorical's shared dialog screen."
+		],
 		"1.1.9": [
 			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
 		],
