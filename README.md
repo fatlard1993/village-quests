@@ -58,7 +58,7 @@ Without `village-mail`, these letters are not sent: no errors, no warnings. A mi
 
 ## Pandorical
 
-Village Quests runs server-side, and Pandorical is required: the server will not load this mod without it. Every villager dialogue interaction (conversation text, response options, quest presentation, work requests) is built and driven as a Pandorical screen.
+Village Quests runs server-side, and Pandorical is required: the server will not load this mod without it. Every villager dialogue interaction (conversation text, response options, quest presentation, work requests) is shown on Pandorical's dialog screen, the same one NPCs and copper golem programs ask on, so every conversation on the server looks and works alike.
 
 Clients are the optional half only in the sense that no Village Quests jar is needed on one. Pandorical itself is not optional: a player without it cannot talk to a villager through this mod at all. A plain right-click on a villager opens nothing for them; sneak + right-click still opens vanilla trading. `/quest` works either way, since the quest book is vanilla's own book reader.
 

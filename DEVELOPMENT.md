@@ -24,6 +24,7 @@ All dialogue is hardcoded in Java inside `DialogueContent.java` and individual q
 | `VillageQuests.java` | Entry point, event registration, tick scheduling |
 | `DialogueManager.java` | Dialogue flow, reputation-based response filtering, quest presentation, work requests |
 | `DialogueContent.java` | Every dialogue line, hardcoded in Java; no external data files |
+| `DialogueScreens.java` | A villager's line as Pandorical's shared dialog (`PandoricalApi.dialogs()`): title, item hint, pinned turn-in, responses coloured by what they do; the answer's index goes to `DialogueManager.handleResponse` |
 | `Openings.java` | The generated openers (held reactions, accusations, callbacks, oddities) and the replies that answer them; one opening per conversation |
 | `ReputationManager.java` | The 8 bands, percentage scaling, persistence. High trust is fragile; redemption stays open |
 | `VillageManager.java` | Village discovery via POI bed clusters, center tracking, caching |
