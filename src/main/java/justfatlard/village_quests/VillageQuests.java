@@ -20,7 +20,6 @@ import justfatlard.village_quests.manager.VillageBossBarManager;
 import justfatlard.village_quests.manager.VillageManager;
 import justfatlard.village_quests.manager.VillagerNameManager;
 import justfatlard.village_quests.manager.WorkRequestManager;
-import justfatlard.village_quests.network.VillageQuestsNetworking;
 import justfatlard.village_quests.presence.AbsenceEventGenerator;
 import justfatlard.village_quests.presence.FirstEncounterTracker;
 import justfatlard.village_quests.presence.PresenceTracker;
@@ -210,7 +209,6 @@ public class VillageQuests implements ModInitializer {
       bossBarManager = new VillageBossBarManager();
       plotManager = new PlotManager();
       workRequestManager = new WorkRequestManager();
-      VillageQuestsNetworking.registerServerPackets();
       VillageQuestsCommands.register();
       VillageQuestsCommands.listen();
       registerQuestButton();

@@ -582,7 +582,7 @@ public class DialogueManager {
          : refusalText;
       this.responseActionIds.put(player.getUUID(), new ArrayList<>(List.of("cancel")));
       this.responseIndexMappings.put(player.getUUID(), List.of(-1));
-      PandoricalApi.screens().open(player,
+      DialogueScreens.open(player,
          DialogueScreens.buildScreen(villager.getUUID(), villagerName, profName, displayText, "mood_refusal", reputationBand, List.of("*leave them be*"), List.of("cancel"))
       );
    }
@@ -605,7 +605,7 @@ public class DialogueManager {
       List<String> actionIds = new ArrayList<>(List.of("open_trade", "cancel"));
       this.responseActionIds.put(player.getUUID(), actionIds);
       this.responseIndexMappings.put(player.getUUID(), List.of(-1, -1));
-      PandoricalApi.screens().open(player,
+      DialogueScreens.open(player,
          DialogueScreens.buildScreen(villager.getUUID(), villagerName, profName, greetingText, "trade_only", reputationBand, List.of(tradeText, cancelText), actionIds)
       );
    }
@@ -634,7 +634,7 @@ public class DialogueManager {
                   DialogueScreens.ItemHint giftHint = DialogueScreens.ItemHint.give(giftItem, k.gift().getCount());
                   this.responseActionIds.put(player.getUUID(), new ArrayList<>(List.of("cancel")));
                   this.responseIndexMappings.put(player.getUUID(), List.of(-1));
-                  PandoricalApi.screens().open(player,
+                  DialogueScreens.open(player,
                      DialogueScreens.buildScreen(villager.getUUID(), villagerName, kindProfName, k.message(), "kindness_gift", reputationBand, List.of("Thank you."), List.of("cancel"), giftHint)
                   );
                } else {
@@ -669,7 +669,7 @@ public class DialogueManager {
                   Identifier profKey = BuiltInRegistries.VILLAGER_PROFESSION.getKey(profession);
                   String professionName = isChild ? "child" : (profKey != null ? profKey.getPath() : "none");
                   LOGGER.info("[VQ] Sending dialogue screen to {} for {}", player.getName().getString(), villagerName);
-                  PandoricalApi.screens().open(player,
+                  DialogueScreens.open(player,
                      DialogueScreens.buildScreen(villager.getUUID(), villagerName, professionName, dialogueText, opening.node().getId(), reputationBand,
                         responses.texts, responses.actionIds)
                   );
@@ -758,7 +758,7 @@ public class DialogueManager {
                String cancelText = this.getCancelText(player.level(), villager, rep);
                this.responseActionIds.put(player.getUUID(), new ArrayList<>(List.of("cancel")));
                this.responseIndexMappings.put(player.getUUID(), List.of(-1));
-               PandoricalApi.screens().open(player,
+               DialogueScreens.open(player,
                   DialogueScreens.buildScreen(villager.getUUID(), tName, profN,
                      "...Were you bringing something? Your hands are empty.",
                      "delivery_empty", repBand, List.of(cancelText), List.of("cancel"))
@@ -783,7 +783,7 @@ public class DialogueManager {
 
             Item carried = dialogueQuest.getCarriedItem();
             if (carried != null) {
-               PandoricalApi.screens().open(player,
+               DialogueScreens.open(player,
                   DialogueScreens.buildScreen(villager.getUUID(), tName, profN,
                      dialogueQuest.getDeliveryPrompt(), "delivery_offer", repBand,
                      List.of(cancelText), List.of(DELIVER_DIALOGUE_ITEM, "cancel"), null,
@@ -793,7 +793,7 @@ public class DialogueManager {
                // No item to draw, which only happens to a quest that started before
                // messages were things you hold. Still a button: the point is that
                // handing it over is a decision, not proximity.
-               PandoricalApi.screens().open(player,
+               DialogueScreens.open(player,
                   DialogueScreens.buildScreen(villager.getUUID(), tName, profN,
                      dialogueQuest.getDeliveryPrompt(), "delivery_offer", repBand,
                      List.of(dialogueQuest.getDeliveryLabel(), cancelText), List.of(DELIVER_DIALOGUE_ITEM, "cancel"))
@@ -897,13 +897,13 @@ public class DialogueManager {
                String turnInLabel = activeQuest instanceof DialogueQuest
                   ? submitText
                   : "Here - the " + (turnInCount > 1 ? turnInCount + " " : "") + turnInItemName + " you asked for.";
-               PandoricalApi.screens().open(player,
+               DialogueScreens.open(player,
                   DialogueScreens.buildScreen(villager.getUUID(), villagerName, profName, promptText,
                      "quest_submit", reputationBand, List.of(quitText, cancelText), actionIds, null,
                      DialogueScreens.TurnIn.of(needItemForPrompt, turnInCount, turnInLabel))
                );
             } else {
-               PandoricalApi.screens().open(player,
+               DialogueScreens.open(player,
                   DialogueScreens.buildScreen(villager.getUUID(), villagerName, profName, promptText, "quest_submit", reputationBand, List.of(submitText, quitText, cancelText), actionIds, submitHint)
                );
             }
@@ -992,7 +992,7 @@ public class DialogueManager {
             List<String> quitActionIds = new ArrayList<>(List.of("abandon_quest", "cancel"));
             this.responseActionIds.put(player.getUUID(), quitActionIds);
             this.responseIndexMappings.put(player.getUUID(), List.of(-1, -1));
-            PandoricalApi.screens().open(player,
+            DialogueScreens.open(player,
                DialogueScreens.buildScreen(villager.getUUID(), villagerName, profName, waitingText, "quest_waiting", reputationBand, List.of(quitText, cancelText), quitActionIds)
             );
             return true;
@@ -2151,7 +2151,7 @@ public class DialogueManager {
                String cancelText = this.getCancelText(world, villager, rep);
                this.responseActionIds.put(player.getUUID(), new ArrayList<>(List.of("cancel")));
                this.responseIndexMappings.put(player.getUUID(), List.of(-1));
-               PandoricalApi.screens().open(player,
+               DialogueScreens.open(player,
                   DialogueScreens.buildScreen(villager.getUUID(), targetName, profN,
                      dq.getDeliveryReaction(), "delivery_reaction", repBand, List.of(cancelText), List.of("cancel"))
                );
@@ -2221,7 +2221,7 @@ public class DialogueManager {
                List<String> warnActions = new ArrayList<>(List.of("abandon_work_confirmed", "cancel"));
                this.responseActionIds.put(player.getUUID(), warnActions);
                this.responseIndexMappings.put(player.getUUID(), List.of(-1, -1));
-               PandoricalApi.screens().open(player,
+               DialogueScreens.open(player,
                   DialogueScreens.buildScreen(villager.getUUID(), villagerName, profName, warnText, "abandon_confirm", reputationBand, warnResponses, warnActions)
                );
                this.customDialogueOptions.remove(player.getUUID());
@@ -2418,7 +2418,7 @@ public class DialogueManager {
                Village cVillage = VillageQuests.getVillageManager().findNearestVillage(player.level(), villager.blockPosition());
                int cRep = cVillage != null ? VillageQuests.getReputationManager().getReputation(player, cVillage) : 0;
                String[] customCloseExits = new String[]{"I see.", "Good to know.", "Huh.", "*nod*"};
-               PandoricalApi.screens().open(player, DialogueScreens.buildScreen(
+               DialogueScreens.open(player, DialogueScreens.buildScreen(
                   villager.getUUID(), vName, prof, result.getString(),
                   "custom_reply", VillageQuests.getReputationManager().getReputationLevel(cRep),
                   java.util.List.of(customCloseExits[ThreadLocalRandom.current().nextInt(customCloseExits.length)]),
@@ -2704,7 +2704,7 @@ public class DialogueManager {
          List<String> actionIds = new ArrayList<>(List.of("cancel"));
          this.responseActionIds.put(player.getUUID(), actionIds);
          this.responseIndexMappings.put(player.getUUID(), List.of(-1));
-         PandoricalApi.screens().open(player,
+         DialogueScreens.open(player,
             DialogueScreens.buildScreen(villager.getUUID(), villagerName, profName, declineText, "no_work_available", reputationBand, List.of(cancelText), actionIds)
          );
       } else {
@@ -2777,7 +2777,7 @@ public class DialogueManager {
 
             this.responseActionIds.put(player.getUUID(), noWorkActionIds);
             this.responseIndexMappings.put(player.getUUID(), noWorkIndices);
-            PandoricalApi.screens().open(player,
+            DialogueScreens.open(player,
                DialogueScreens.buildScreen(villager.getUUID(), villagerName, profName, noWorkText, "no_work_available", repBand, noWorkButtons, noWorkActionIds)
             );
          }
@@ -2829,7 +2829,7 @@ public class DialogueManager {
       this.responseActionIds.put(player.getUUID(), misnomerActionIds);
       this.responseIndexMappings.put(player.getUUID(), misnomerIndices);
       this.customDialogueOptions.remove(player.getUUID());
-      PandoricalApi.screens().open(player,
+      DialogueScreens.open(player,
          DialogueScreens.buildScreen(villager.getUUID(), villagerName, professionName, dialogueText, "misnomer_offer", reputationBand, responseTexts, misnomerActionIds)
       );
    }
@@ -2887,7 +2887,7 @@ public class DialogueManager {
       indexMapping.add(-1);
       this.responseIndexMappings.put(player.getUUID(), indexMapping);
       this.responseActionIds.put(player.getUUID(), actionIds);
-      PandoricalApi.screens().open(player,
+      DialogueScreens.open(player,
          DialogueScreens.buildScreen(villager.getUUID(), villagerName, professionName, dialogueText, "mystery_accusation", reputationBand, responseTexts, actionIds)
       );
    }
@@ -2959,7 +2959,7 @@ public class DialogueManager {
 
       this.responseActionIds.put(player.getUUID(), offerActionIds);
       this.responseIndexMappings.put(player.getUUID(), offerIndices);
-      PandoricalApi.screens().open(player,
+      DialogueScreens.open(player,
          DialogueScreens.buildScreen(villager.getUUID(), villagerName, professionName, dialogueText, "work_available_direct", reputationBand, responseTexts, offerActionIds, itemHint)
       );
    }
@@ -3007,7 +3007,7 @@ public class DialogueManager {
          this.responseActionIds.put(player.getUUID(), beatActionIds);
          this.responseIndexMappings.put(player.getUUID(), beatIndices);
          this.customDialogueOptions.remove(player.getUUID());
-         PandoricalApi.screens().open(player,
+         DialogueScreens.open(player,
             DialogueScreens.buildScreen(villager.getUUID(), villagerName, profName, dialogue.getText(), dialogueId, reputationBand, responseTexts, beatActionIds)
          );
       }
@@ -3052,7 +3052,7 @@ public class DialogueManager {
       this.responseActionIds.put(player.getUUID(), actions);
       this.responseIndexMappings.remove(player.getUUID());
       this.customDialogueOptions.remove(player.getUUID());
-      PandoricalApi.screens().open(player,
+      DialogueScreens.open(player,
          DialogueScreens.buildScreen(
             villager.getUUID(), vName, prof, reply.text.getString(), "custom_reply",
             VillageQuests.getReputationManager().getReputationLevel(rep), texts, actions
@@ -3144,7 +3144,7 @@ public class DialogueManager {
       this.responseActionIds.put(player.getUUID(), ownActionIds);
       this.responseIndexMappings.put(player.getUUID(), ownIndices);
       this.customDialogueOptions.remove(player.getUUID());
-      PandoricalApi.screens().open(player,
+      DialogueScreens.open(player,
          DialogueScreens.buildScreen(villager.getUUID(), villagerName, professionName, dialogueText, dialogue.getId(), reputationBand, responseTexts, ownActionIds)
       );
    }
