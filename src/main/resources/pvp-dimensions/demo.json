@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Elder", "disguise": "minecraft:villager" },
     "name": "Village Quests",
     "icon": "minecraft:bell",
     "about": [
