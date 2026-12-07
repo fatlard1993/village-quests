@@ -4,6 +4,9 @@
 		"Standing in a village is earned by being there and behaving, and is never shown to you as a number."
 	],
 	"versions": {
+		"1.1.12": [
+			"Needs Pandorical 15.45.0, for the shared dialog its conversations are held on."
+		],
 		"1.1.11": [
 			"The demo's guide is Elder as a villager, where npcd is installed."
 		],
