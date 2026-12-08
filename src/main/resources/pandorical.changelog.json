@@ -4,6 +4,9 @@
 		"Standing in a village is earned by being there and behaving, and is never shown to you as a number."
 	],
 	"versions": {
+		"1.1.13": [
+			"The short description says what villagers do: talk, remember and ask for help."
+		],
 		"1.1.12": [
 			"Needs Pandorical 15.45.0, for the shared dialog its conversations are held on."
 		],
