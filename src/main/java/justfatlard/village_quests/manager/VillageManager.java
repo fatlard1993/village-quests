@@ -702,7 +702,7 @@ public class VillageManager {
 
       StructureStart start = world.structureManager()
          .getStructureWithPieceAt(village.getCenter(), StructureTags.VILLAGE);
-      if (start == null || !start.isValid()) {
+      if (start == null) {
          return village.growRadiusTo(Village.MIN_RADIUS);
       }
 

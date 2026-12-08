@@ -386,7 +386,7 @@ public class HolidayQuest {
 
             for (int dy = -5; dy <= 2; dy++) {
                BlockPos pos = new BlockPos(center.getX() + x, surfaceY + dy, center.getZ() + z);
-               if (world.getFluidState(pos).is(Fluids.WATER)) {
+               if (world.getFluidState(pos).isSourceOfType(Fluids.WATER)) {
                   waterPositions.add(pos);
                }
             }
