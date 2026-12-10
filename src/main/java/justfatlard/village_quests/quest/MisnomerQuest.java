@@ -1365,8 +1365,12 @@ public class MisnomerQuest extends VillagerQuest {
             }
 
             BlockPos explosionPos = child != null ? child.blockPosition() : villageCenter.east(20);
+            // Heard and felt in the child's own world alone: the same coordinates in another
+            // dimension had an explosion nobody set off.
+            ServerLevel blastLevel = child != null && child.level() instanceof ServerLevel childLevel
+               ? childLevel : world.getServer().getLevel(world.dimension());
 
-            for (ServerLevel swx : world.getServer().getAllLevels()) {
+            for (ServerLevel swx : blastLevel != null ? java.util.List.of(blastLevel) : java.util.List.<ServerLevel>of()) {
                swx.playSound(
                   null,
                   explosionPos.getX() + 0.5,

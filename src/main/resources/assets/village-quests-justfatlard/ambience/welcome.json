@@ -6,5 +6,7 @@
   "pitch": [0.95, 1.1],
   "amount": "value(\"village-quests-justfatlard:welcome\") * daylight * 3",
   "muffled": true,
+  "from": "entity",
+  "at": "minecraft:villager",
   "subtitle": "Villagers glad to see you"
 }

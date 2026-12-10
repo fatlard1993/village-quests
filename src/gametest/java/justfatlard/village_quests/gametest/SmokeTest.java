@@ -24,6 +24,20 @@ public final class SmokeTest implements FabricClientGameTest {
 			// each has to load, keep its notes, and name only sounds the game has.
 			jingle(context, "quest_complete", 4);
 			jingle(context, "quest_ended", 3);
+			// A villager's glad cheer has to come from a villager the player can see, never from an
+			// empty spot around them: a villager's voice says a villager is there.
+			Object welcome = context.computeOnClient(client -> {
+				for (Object strand : (java.util.Collection<?>) call(strands(), null, "all")) {
+					if (call(strand.getClass(), strand, "id").equals(Identifier.fromNamespaceAndPath("village-quests-justfatlard", "welcome"))) return strand;
+				}
+				return null;
+			});
+			if (welcome == null) throw new AssertionError("the welcome cheer was not loaded as a strand");
+			String from = String.valueOf(call(welcome.getClass(), welcome, "from"));
+			Object at = call(welcome.getClass(), welcome, "at");
+			if (!from.equals("ENTITY") || !"minecraft:villager".equals(at)) {
+				throw new AssertionError("the welcome cheer sounds from " + from + " " + at + ", not from a villager");
+			}
 		});
 	}
 
