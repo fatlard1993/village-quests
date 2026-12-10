@@ -1,0 +1,17 @@
+{
+  "sound": "minecraft:block.note_block.harp",
+  "volume": 0.4,
+  "pitch": 1.0,
+  "treble": 0.6,
+  "layers": [
+    { "sound": "minecraft:block.note_block.harp", "volume": 1.0 },
+    { "sound": "minecraft:block.note_block.bell", "volume": 0.3, "pitch": 0.5 }
+  ],
+  "pattern": [
+    { "delay": 0, "volume": 0.8 },
+    { "delay": 3, "pitch": 1.26, "volume": 0.85 },
+    { "delay": 6, "pitch": 1.5, "volume": 0.9 },
+    { "delay": 10, "pitch": 2.0 }
+  ],
+  "subtitle": "Quest complete"
+}

@@ -246,6 +246,11 @@ public class ActiveQuestManager {
 
          recordQuestMemory(quest);
          boolean isExpired = quest instanceof TimeSensitiveQuest ts && ts.isExpired();
+         // A few soft notes for the one who finished it; a quest let go gracefully or run out of
+         // time is done too, but nothing to chime about.
+         if (!quest.isGracefulFailure() && !isExpired) {
+            justfatlard.village_quests.util.QuestJingle.play(player);
+         }
          if (!isExpired && reputationReward > 0) {
             ScheduledMessages.schedule(
                player, Component.empty(), 20, () -> VillageQuests.getReputationManager().modifyReputation(player, villageCenter, reputationReward)
