@@ -4,6 +4,11 @@
 		"Standing in a village is earned by being there and behaving, and is never shown to you as a number."
 	],
 	"versions": {
+		"1.1.15": [
+			"A village that distrusts a Pandorical player goes quiet around them, its birds and bell hushed, and one that holds them dear is heard glad of them, with richer ambience on.",
+			"Finishing a quest plays a few soft rising notes for the one who finished it, on Pandorical.",
+			"A quest let go or run out of time ends on a few quieter falling notes, so a loss doesn't sound like a win."
+		],
 		"1.1.14": [
 			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
 		],
