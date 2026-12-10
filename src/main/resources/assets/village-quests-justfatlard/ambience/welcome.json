@@ -1,0 +1,10 @@
+{
+  "family": "village",
+  "kind": "call",
+  "sound": "minecraft:entity.villager.celebrate",
+  "volume": 0.25,
+  "pitch": [0.95, 1.1],
+  "amount": "value(\"village-quests-justfatlard:welcome\") * daylight * 3",
+  "muffled": true,
+  "subtitle": "Villagers glad to see you"
+}

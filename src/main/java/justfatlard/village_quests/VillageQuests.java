@@ -705,6 +705,7 @@ public class VillageQuests implements ModInitializer {
    private void processPresenceTicks(MinecraftServer server) {
       for (ServerLevel world : server.getAllLevels()) {
          PresenceTracker.processPresenceTick(world);
+         for (ServerPlayer player : world.players()) justfatlard.village_quests.pandorical.VillageAmbience.tell(player);
       }
    }
 
@@ -920,6 +921,7 @@ public class VillageQuests implements ModInitializer {
          bossBarManager.onPlayerDisconnect(player);
          DialogueStateManager.cleanupPlayerDialogues(playerId);
          villageCenterCache.remove(playerId);
+         justfatlard.village_quests.pandorical.VillageAmbience.forget(playerId);
          dialogueManager.onPlayerDisconnect(playerId);
          MisnomerQuest.onPlayerDisconnect(playerId);
          QuestRarityManager.onPlayerDisconnect(playerId);
