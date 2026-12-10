@@ -13,28 +13,32 @@ import net.minecraft.resources.Identifier;
  * longer applies refuses the mod outright, a registration that throws takes the client down, and a
  * datapack that will not parse fails the world. Anything this mod can only be caught doing with a
  * player in hand belongs in the body of {@link Smoke#run}, which at the full level checks the
- * quest-complete jingle loads as a composed sound.
+ * jingles for a quest's end load as composed sounds.
  */
 public final class SmokeTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "village-quests-justfatlard", session -> {
-			// The jingle for a finished quest is composed on the client from note block sounds:
-			// it has to load, keep its rising notes, and name only sounds the game has.
-			// Pandorical's client classes are not on this test's compile path, so it is asked by name.
-			var jingle = Identifier.fromNamespaceAndPath("village-quests-justfatlard", "quest_complete");
-			Object composed = context.computeOnClient(client -> call(
-				strands(), null, "composed", jingle));
-			if (composed == null) throw new AssertionError("the quest-complete jingle was not loaded as a composed sound");
-			List<?> notes = (List<?>) call(composed.getClass(), composed, "pattern");
-			if (notes.size() != 4) throw new AssertionError("the quest-complete jingle lost its notes: " + notes);
-			for (Object named : (List<?>) call(composed.getClass(), composed, "sounds")) {
-				if (context.computeOnClient(client -> client.getSoundManager().getSoundEvent((Identifier) named)) == null) {
-					throw new AssertionError("the quest-complete jingle names " + named + ", which the game has no sound for");
-				}
-			}
+			// The jingles for a quest's end are composed on the client from note block sounds:
+			// each has to load, keep its notes, and name only sounds the game has.
+			jingle(context, "quest_complete", 4);
+			jingle(context, "quest_ended", 3);
 		});
+	}
+
+	private static void jingle(ClientGameTestContext context, String name, int notes) {
+		// Pandorical's client classes are not on this test's compile path, so it is asked by name.
+		var id = Identifier.fromNamespaceAndPath("village-quests-justfatlard", name);
+		Object composed = context.computeOnClient(client -> call(strands(), null, "composed", id));
+		if (composed == null) throw new AssertionError("the " + name + " jingle was not loaded as a composed sound");
+		List<?> pattern = (List<?>) call(composed.getClass(), composed, "pattern");
+		if (pattern.size() != notes) throw new AssertionError("the " + name + " jingle lost its notes: " + pattern);
+		for (Object named : (List<?>) call(composed.getClass(), composed, "sounds")) {
+			if (context.computeOnClient(client -> client.getSoundManager().getSoundEvent((Identifier) named)) == null) {
+				throw new AssertionError("the " + name + " jingle names " + named + ", which the game has no sound for");
+			}
+		}
 	}
 
 	private static Class<?> strands() {
