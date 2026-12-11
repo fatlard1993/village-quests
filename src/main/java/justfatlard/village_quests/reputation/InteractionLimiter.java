@@ -52,10 +52,6 @@ public class InteractionLimiter {
       DAILY_USED_OPTIONS.clear();
    }
 
-   public static void onPlayerDisconnect(UUID playerId) {
-      DAILY_USED_OPTIONS.remove(playerId);
-   }
-
    public static void onServerStopping() {
       DAILY_USED_OPTIONS.clear();
    }

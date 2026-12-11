@@ -929,7 +929,6 @@ public class VillageQuests implements ModInitializer {
          ServerLevel patt0$temp = player.level();
          PresenceTracker.onPlayerDisconnect(playerId, patt0$temp instanceof ServerLevel ? patt0$temp : server.overworld());
          BehaviorReputationTracker.onPlayerDisconnect(playerId);
-         InteractionLimiter.onPlayerDisconnect(playerId);
          DarkActionTracker.onPlayerDisconnect(playerId);
          ChestTheftWatch.onPlayerDisconnect(playerId);
          ActiveQuestManager.onPlayerDisconnect(playerId, server);
