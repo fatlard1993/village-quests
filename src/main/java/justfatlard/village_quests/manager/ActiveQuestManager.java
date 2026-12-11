@@ -170,6 +170,7 @@ public class ActiveQuestManager {
          if (quest.checkCompletion(player)) continue;
 
          mine.remove(quest);
+         quest.onDropped(player);
          // Said to your face next time, not announced. No blame in it.
          justfatlard.village_quests.util.VillagerVoice.queue(player, quest.getVillagerUuid(), quest.getRequesterName(),
             "I stopped expecting you on that thing I asked, by the way. No harm done.");
@@ -179,6 +180,7 @@ public class ActiveQuestManager {
    public static void abandonQuest(ServerPlayer player, VillagerQuest quest, Village villageCenter) {
       if (quest != null) {
          drop(player, quest);
+         quest.onDropped(player);
          if (quest instanceof MobEventQuest mobQuest) {
             ServerLevel var5 = player.level();
             if (var5 instanceof ServerLevel) {
@@ -278,7 +280,9 @@ public class ActiveQuestManager {
          }
 
          boolean hasPlot = checkPlayerHasPlot(player, villageCenter);
-         QuestCompletionMailSystem.scheduleThankYouLetter(player, quest, hasPlot);
+         if (quest.sendsThankYouLetter()) {
+            QuestCompletionMailSystem.scheduleThankYouLetter(player, quest, hasPlot);
+         }
          if (quest instanceof DeepQuest) {
             ThreadLocalRandom rng = ThreadLocalRandom.current();
             if (rng.nextFloat() < 0.4F) {
@@ -314,6 +318,7 @@ public class ActiveQuestManager {
             BehaviorReputationTracker.processQuestCompletion(player, quest.getQuestId(), false);
          }
 
+         quest.onDropped(player);
          justfatlard.village_quests.util.VillagerVoice.queue(player, quest.getVillagerUuid(), quest.getRequesterName(), "*watches you go*");
          if (quest instanceof MobEventQuest mobQuest) {
             ServerLevel var5 = player.level();
@@ -328,9 +333,42 @@ public class ActiveQuestManager {
             VillagerMemory.recordMemory(quest.getVillagerUuid(), VillagerMemory.MemoryType.TRUST_BETRAYED);
          }
 
-         RecentActionsMemory.recordAction(player, RecentActionsMemory.ActionType.QUEST_ABANDONED, villageCenter, quest.getRequesterName());
+         RecentActionsMemory.recordAction(player, RecentActionsMemory.ActionType.QUEST_ABANDONED,
+            villageCenter != null ? villageCenter : player.blockPosition(), quest.getRequesterName());
          DarkActionTracker.clearPlayerActions(player.getUUID());
          drop(player, quest);
+      }
+   }
+
+   /**
+    * Walk away from a quest because the player said so, from the book's command, its notice or a
+    * giver's own screen. It costs standing with the quest's own village when it knows one, a
+    * hand-written errand's giver's, and otherwise with the village the player is standing in.
+    */
+   public static void abandonByPlayer(ServerPlayer player, VillagerQuest quest) {
+      BlockPos center;
+      if (quest instanceof justfatlard.village_quests.quest.ErrandQuest errand) {
+         // Out of reach of any bell, an errand belongs to no village, and leaving it costs none.
+         center = errand.villageCenter();
+      } else {
+         Village village = VillageQuests.getCachedVillage(player);
+         center = village != null ? village.getCenter() : player.blockPosition();
+      }
+      abandonQuest(player, quest, center);
+   }
+
+   /**
+    * Take off every slate each quest that matches, unfinished, and tell {@code told} about each
+    * one, with its player when they are online and null when they are not.
+    */
+   public static void callOff(MinecraftServer server, java.util.function.Predicate<VillagerQuest> which,
+      java.util.function.BiConsumer<ServerPlayer, VillagerQuest> told) {
+      for (Entry<UUID, List<VillagerQuest>> entry : List.copyOf(activeQuests.entrySet())) {
+         for (VillagerQuest quest : List.copyOf(entry.getValue())) {
+            if (quest.isCompleted() || !which.test(quest)) continue;
+            drop(entry.getKey(), quest);
+            told.accept(server.getPlayerList().getPlayer(entry.getKey()), quest);
+         }
       }
    }
 

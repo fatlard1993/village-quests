@@ -55,6 +55,7 @@ Without `village-mail`, these letters are not sent: no errors, no warnings. A mi
 - **block-tip**: looking at a village's own chest says "The village's", and block-tip's card stays out of the way of the village name bar.
 - **village-builder**: builder villagers ask for 32 cobblestone toward the next building.
 - **herobrine**: some villagers have stories about him, told once they know you well enough.
+- **[npcd](https://github.com/fatlard1993/npcd)**: an op can give an NPC errands written by hand, to bring it something, carry something of its to another NPC, or pass another NPC a word, with its own lines and an optional reward. They are offered on the same dialog screen as a villager's work, carried among your three, and kept in the quest book. Finishing one the first time earns standing with the village whose bell is nearest the NPC that gave it, and nothing where there is no bell near. Each is offered once to each player unless the op marks it to be done again, so errands written in order tell a story. The commands are in npcd's readme.
 
 ## Pandorical
 

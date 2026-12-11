@@ -44,7 +44,7 @@ All dialogue is hardcoded in Java inside `DialogueContent.java` and individual q
 
 **Mod ID:** `village-quests-justfatlard`. Note the suffix: an integration guarding on the bare `village-quests` silently never fires.
 
-External mods extend Village Quests through `justfatlard.village_quests.api`: `QuestRegistry` for profession-specific or universal quest generators, `DialogueRegistry` for custom dialogue options and response handlers, `LessonApi` for a trade a villager teaches over several lessons, and `VillageQuestsAPI` for reading a village's name, reading or changing a player's reputation there, and claiming a chest built after worldgen as the village's. Usage is on the Javadoc of each. `BrewingLessons` and `BrewingKitDialogue` are the in-tree examples: the cleric's brewing goes through `LessonApi` and `DialogueRegistry` exactly as an outside mod would.
+External mods extend Village Quests through `justfatlard.village_quests.api`: `QuestRegistry` for profession-specific or universal quest generators, `DialogueRegistry` for custom dialogue options and response handlers, `LessonApi` for a trade a villager teaches over several lessons, `QuestGivers` for hand-written errands offered by anything that is not a villager (an NPC, a statue, any entity a player can click), with the conversation, the slate, standing and the end of it handled here, and `VillageQuestsAPI` for reading a village's name, reading or changing a player's reputation there, and claiming a chest built after worldgen as the village's. Usage is on the Javadoc of each. `BrewingLessons` and `BrewingKitDialogue` are the in-tree examples: the cleric's brewing goes through `LessonApi` and `DialogueRegistry` exactly as an outside mod would.
 
 ## Installation
 

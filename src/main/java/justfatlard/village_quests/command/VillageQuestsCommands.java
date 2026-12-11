@@ -2,8 +2,6 @@ package justfatlard.village_quests.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import justfatlard.village_quests.Village;
-import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.manager.ActiveQuestManager;
 import justfatlard.village_quests.quest.VillagerQuest;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -68,13 +66,11 @@ public class VillageQuestsCommands {
                                  );
                                  return 0;
                               } else {
-                                 Village village = VillageQuests.getCachedVillage(player);
                                  java.util.List<VillagerQuest> carrying = ActiveQuestManager.getActiveQuests(player);
             if (!carrying.isEmpty()) {
                // The oldest one, which is the one that has been waiting longest and
                // the one /quest abandon named in its warning.
-               ActiveQuestManager.abandonQuest(player, carrying.get(0),
-                  village != null ? village.getCenter() : player.blockPosition());
+               ActiveQuestManager.abandonByPlayer(player, carrying.get(0));
             }
                                  return 1;
                               }
@@ -99,9 +95,7 @@ public class VillageQuestsCommands {
          if (!ActiveQuestManager.hasActiveQuest(player)) return;
          java.util.List<VillagerQuest> carrying = ActiveQuestManager.getActiveQuests(player);
          if (carrying.isEmpty()) return;
-         Village village = VillageQuests.getCachedVillage(player);
-         ActiveQuestManager.abandonQuest(player, carrying.get(0),
-            village != null ? village.getCenter() : player.blockPosition());
+         ActiveQuestManager.abandonByPlayer(player, carrying.get(0));
       });
    }
 }

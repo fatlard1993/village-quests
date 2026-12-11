@@ -109,6 +109,15 @@ public abstract class VillagerQuest {
    public void onAccept(ServerPlayer player) {
    }
 
+   /** Taken off the player's slate unfinished, walked away from or let go cold. Undo what accepting handed over. */
+   public void onDropped(ServerPlayer player) {
+   }
+
+   /** Whether finishing it may bring a thank-you letter later, in the village's voice. */
+   public boolean sendsThankYouLetter() {
+      return true;
+   }
+
    public UUID getQuestId() {
       return this.questId;
    }
