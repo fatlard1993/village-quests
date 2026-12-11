@@ -25,6 +25,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * Player finds them within 12 blocks; quest completes.
  */
 public class TraderRouteQuest extends VillagerQuest {
+    /** Sends the player across the land around the village, which a ship's company has none of. */
+    @Override
+    public boolean needsLand() {
+        return true;
+    }
 
     private final String campDetail;
     private final String traderName;

@@ -31,6 +31,11 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * On complete, plants a "missing_trader" chain seed so TraderRouteQuest can bloom.
  */
 public class MissingTraderCampQuest extends VillagerQuest {
+    /** Sends the player across the land around the village, which a ship's company has none of. */
+    @Override
+    public boolean needsLand() {
+        return true;
+    }
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MissingTraderCampQuest.class);
     private static final int CAMP_DETECT_RADIUS = 24;

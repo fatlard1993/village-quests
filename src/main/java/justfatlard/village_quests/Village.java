@@ -29,6 +29,13 @@ public class Village {
    public static final int MIN_RADIUS = 64;
    public static final int MAX_RADIUS = 192;
    private int radius;
+   /**
+    * The ship this village is, when its bell hangs on one (see {@link justfatlard.village_quests.api.Vessels}).
+    * Not saved: asked again of the ship's mod each time the server meets the village, so a mod
+    * removed from the server leaves an ordinary village behind.
+    */
+   private justfatlard.village_quests.api.Vessels.@org.jspecify.annotations.Nullable Vessel vessel;
+   private boolean vesselAsked;
 
    public Village(UUID id, BlockPos center, String name) {
       this.id = id;
@@ -95,7 +102,25 @@ public class Village {
       return this.lastSeen;
    }
 
+   public justfatlard.village_quests.api.Vessels.@org.jspecify.annotations.Nullable Vessel getVessel() {
+      return this.vessel;
+   }
+
+   public boolean isVessel() {
+      return this.vessel != null;
+   }
+
+   public boolean vesselAsked() {
+      return this.vesselAsked;
+   }
+
+   public void setVessel(justfatlard.village_quests.api.Vessels.@org.jspecify.annotations.Nullable Vessel vessel) {
+      this.vessel = vessel;
+      this.vesselAsked = true;
+   }
+
    public void updateCenter(BlockPos newCenter) {
+      this.vesselAsked = false;
       this.center = newCenter;
    }
 

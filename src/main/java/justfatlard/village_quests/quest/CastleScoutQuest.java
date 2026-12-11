@@ -12,6 +12,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
 
 public class CastleScoutQuest extends VillagerQuest {
+    /** Sends the player across the land around the village, which a ship's company has none of. */
+    @Override
+    public boolean needsLand() {
+        return true;
+    }
     private static final int EXPLORE_DISTANCE = 300;
     private static final int STONE_BRICKS_THRESHOLD = 12;
     private static final int SCAN_RADIUS = 12;

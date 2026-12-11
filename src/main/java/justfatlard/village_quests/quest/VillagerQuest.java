@@ -14,6 +14,7 @@ import java.util.function.Supplier;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.api.QuestRegistry;
+import justfatlard.village_quests.api.Vessels;
 import justfatlard.village_quests.manager.PlotManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -37,6 +38,7 @@ import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.phys.AABB;
 
 public abstract class VillagerQuest {
+   private static final org.slf4j.Logger LOGGER = org.slf4j.LoggerFactory.getLogger(VillagerQuest.class);
    private static final Map<UUID, VillagerQuest.FailureHistory> FAILURE_HISTORY = new ConcurrentHashMap<>();
    private static final Map<UUID, List<VillagerQuest.QuestType>> RECENT_QUEST_TYPES = new ConcurrentHashMap<>();
    private static final int RECENT_QUEST_WINDOW = 5;
@@ -99,6 +101,17 @@ public abstract class VillagerQuest {
    }
 
    public abstract String getDescription();
+
+   /**
+    * Whether this work has to be done on the village's ground: built on it, lit, flagged, fenced,
+    * sold, or defended there. Not offered aboard a ship (see {@link justfatlard.village_quests.api.Vessels}).
+    */
+   public boolean needsLand() {
+      return switch (this.getType()) {
+         case CREATION, PLOT_PURCHASE, VILLAGE_DEVELOPMENT, MOB_EVENT -> true;
+         default -> false;
+      };
+   }
 
    public abstract String getObjective();
 
@@ -214,7 +227,43 @@ public abstract class VillagerQuest {
       return generateQuest(villager, villagerName, reputation, random, biome, null);
    }
 
+   /** How many times work is asked again aboard a ship before the crew says there's none. */
+   private static final int ABOARD_ATTEMPTS = 4;
+
    public static VillagerQuest generateQuest(Villager villager, String villagerName, int reputation, Random random, String biome, UUID playerId) {
+      Vessels.Vessel vessel = null;
+      if (villager.level() instanceof ServerLevel vesselWorld) {
+         Village village = VillageQuests.getVillageManager().findNearestVillage(vesselWorld, villager.blockPosition());
+         vessel = village != null ? village.getVessel() : null;
+      }
+
+      if (vessel == null) {
+         return generateAshore(villager, villagerName, reputation, random, biome, playerId);
+      }
+
+      QuestRegistry.QuestGenerator aboard = vessel.aboard();
+      if (aboard != null && random.nextBoolean()) {
+         try {
+            VillagerQuest own = aboard.generate(villager, villagerName, reputation, random);
+            if (own != null) {
+               return own;
+            }
+         } catch (Exception | LinkageError e) {
+            LOGGER.warn("Ship's work for {} threw; offering ordinary work: {}", villagerName, e.toString());
+         }
+      }
+
+      for (int attempt = 0; attempt < ABOARD_ATTEMPTS; attempt++) {
+         VillagerQuest quest = generateAshore(villager, villagerName, reputation, random, biome, playerId);
+         if (quest == null || !quest.needsLand()) {
+            return quest;
+         }
+      }
+
+      return null;
+   }
+
+   private static VillagerQuest generateAshore(Villager villager, String villagerName, int reputation, Random random, String biome, UUID playerId) {
       if (playerId != null && villager.level() instanceof ServerLevel seedWorld) {
          Village seedVillage = VillageQuests.getVillageManager().findNearestVillage(seedWorld, villager.blockPosition());
          if (seedVillage != null) {
@@ -849,7 +898,7 @@ public abstract class VillagerQuest {
       if (plots == null) return null;
 
       Village village = VillageQuests.getVillageManager().findNearestVillage(world, villager.blockPosition());
-      if (village == null || plots.ownsPlotInVillage(world, playerId, village)) return null;
+      if (village == null || village.isVessel() || plots.ownsPlotInVillage(world, playerId, village)) return null;
 
       java.util.List<justfatlard.village_quests.manager.PlotManager.Plot> free =
          plots.getAvailablePlots(world, village);

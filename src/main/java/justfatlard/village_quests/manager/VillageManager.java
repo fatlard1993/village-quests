@@ -16,6 +16,7 @@ import java.util.UUID;
 import java.util.Map.Entry;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
+import justfatlard.village_quests.api.Vessels;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.StructureTags;
@@ -623,7 +624,7 @@ public class VillageManager {
    }
 
    private Village resolveOrCreateVillage(ServerLevel world, BlockPos detectedCenter) {
-      Village existing = this.getVillageAtPosition(detectedCenter);
+      Village existing = this.villageForBell(world, detectedCenter);
       if (existing != null) {
          boolean moved = !existing.getCenter().equals(detectedCenter);
          if (moved) {
@@ -640,7 +641,8 @@ public class VillageManager {
             resized = this.sizeToBuildings(world, existing);
          }
 
-         if (moved || resized) {
+         boolean renamed = this.askVessel(world, existing);
+         if (moved || resized || renamed) {
             VillageManager.VillageData data = this.getVillageData(world);
             data.syncFromRegistry(this.villages.values());
             data.setDirty();
@@ -662,12 +664,34 @@ public class VillageManager {
          String biomeType = Village.classifyBiome(biomeIdForClassify);
          Village village = Village.discover(detectedCenter, name, biomeType);
          this.sizeToBuildings(world, village);
+         this.askVessel(world, village);
          village.setLastSeen(world.getGameTime());
          this.villages.put(village.getId(), village);
          data.syncFromRegistry(this.villages.values());
          data.setDirty();
          return village;
       }
+   }
+
+   /**
+    * Whether this village is a ship another mod sailed in, asked once its bell's chunk is loaded.
+    * A ship goes by its own name, and keeps it in the save so the name outlives an unloaded ship.
+    *
+    * @return true if the village's name changed and the caller should persist
+    */
+   private boolean askVessel(ServerLevel world, Village village) {
+      if (village.vesselAsked() || !world.isLoaded(village.getCenter())) {
+         return false;
+      }
+
+      Vessels.Vessel vessel = Vessels.at(world, village.getCenter());
+      village.setVessel(vessel);
+      if (vessel == null || vessel.name().equals(village.getName())) {
+         return false;
+      }
+
+      village.setName(vessel.name());
+      return true;
    }
 
    public Village getVillageById(UUID id) {
@@ -713,6 +737,32 @@ public class VillageManager {
          Math.max(center.getZ() - box.minZ(), box.maxZ() - center.getZ()));
 
       return village.growRadiusTo(reach);
+   }
+
+   /**
+    * The village a bell belongs to: the one centred on it, or else one near enough to have moved its
+    * bell here. A ship's bell never joins a village on land, nor a land bell a ship: a tradeship anchored
+    * off a coastal village would otherwise drag the village's centre onto its deck and its name with it.
+    */
+   private Village villageForBell(ServerLevel world, BlockPos bell) {
+      for (Village village : this.villages.values()) {
+         if (village.getCenter().equals(bell)) {
+            return village;
+         }
+      }
+
+      Boolean shipsBell = null;
+      for (Village village : this.villages.values()) {
+         if (!village.isNearby(bell)) continue;
+         if (shipsBell == null) {
+            shipsBell = world.isLoaded(bell) && Vessels.at(world, bell) != null;
+         }
+         if (shipsBell == village.isVessel()) {
+            return village;
+         }
+      }
+
+      return null;
    }
 
    public Village getVillageAtPosition(BlockPos center) {
