@@ -4,6 +4,9 @@
 		"Standing in a village is earned by being there and behaving, and is never shown to you as a number."
 	],
 	"versions": {
+		"1.1.16": [
+			"Villagers' glad cheers come from a villager you can see, never from an empty spot, and the dawn blast after giving a child TNT is heard only in the village's own world."
+		],
 		"1.1.15": [
 			"A village that distrusts a Pandorical player goes quiet around them, its birds and bell hushed, and one that holds them dear is heard glad of them, with richer ambience on.",
 			"Finishing a quest plays a few soft rising notes for the one who finished it, on Pandorical.",
