@@ -2,14 +2,16 @@
 	"schemaVersion": 1,
 	"id": "village-quests-gametest",
 	"version": "1.0.0",
-	"name": "Village Quests smoke test",
-	"description": "Loads the mod, joins a world, and fails if anything on the way threw.",
+	"name": "Village Quests tests",
+	"description": "Loads the mod and joins a world; at the full level, drives conversations, the quest slate and reputation.",
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.village_quests.gametest.SmokeTest",
-			"justfatlard.village_quests.gametest.ConversationsShow"
+			"justfatlard.village_quests.gametest.ConversationsShow",
+			"justfatlard.village_quests.gametest.QuestSlate",
+			"justfatlard.village_quests.gametest.Trust"
 		]
 	},
 	"depends": {
