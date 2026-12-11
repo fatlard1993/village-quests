@@ -7,6 +7,7 @@ import justfatlard.village_quests.util.VillageLootChests;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.npc.villager.Villager;
 
 public class VillageQuestsAPI {
    /**
@@ -33,6 +34,20 @@ public class VillageQuestsAPI {
             return null;
          }
       }
+   }
+
+   /**
+    * What the village calls this villager, naming it from the village's pool first if it has no
+    * name yet. Server thread.
+    */
+   public static String villagerName(Villager villager) {
+      VillageQuests.getNameManager().assignNameIfNeeded(villager);
+      return VillageQuests.getNameManager().getName(villager);
+   }
+
+   /** Give a villager a new name, shown over its head and used in every conversation and quest. */
+   public static void renameVillager(Villager villager, String name) {
+      VillageQuests.getNameManager().setName(villager, name);
    }
 
    public static int getPlayerReputation(ServerPlayer player, BlockPos villageCenter) {
