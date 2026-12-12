@@ -4,6 +4,12 @@
 		"Standing in a village is earned by being there and behaving, and is never shown to you as a number."
 	],
 	"versions": {
+		"1.2.0": [
+			"Characters that are not villagers, such as npcd's NPCs, can offer errands written by hand, carried, reminded of and handed in like a villager's.",
+			"A ship's bell makes a ship's company rather than a village, when the mod that built the ship says so: it goes by the ship's name, never merges with a village ashore, and its crew offers only work that can be done from a deck.",
+			"Other mods can read and change what a villager is called, through the same name the village gives it.",
+			"Leaving and rejoining no longer gives back the day's conversation with a villager, so standing can't be earned by reconnecting."
+		],
 		"1.1.16": [
 			"Villagers' glad cheers come from a villager you can see, never from an empty spot, and the dawn blast after giving a child TNT is heard only in the village's own world."
 		],
