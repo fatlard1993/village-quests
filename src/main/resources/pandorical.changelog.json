@@ -3,6 +3,7 @@
 		"Villagers with lives of their own: they talk, they remember, they ask for real help, and sometimes they ask for something you ought to refuse.",
 		"Standing in a village is earned by being there and behaving, and is never shown to you as a number."
 	],
+	"group": "Together",
 	"versions": {
 		"1.2.0": [
 			"Characters that are not villagers, such as npcd's NPCs, can offer errands written by hand, carried, reminded of and handed in like a villager's.",
