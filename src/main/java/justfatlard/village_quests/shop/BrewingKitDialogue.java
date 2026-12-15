@@ -44,7 +44,7 @@ public final class BrewingKitDialogue {
 	private static Component sell(net.minecraft.world.entity.npc.villager.Villager villager,
 			ServerPlayer player, String optionId) {
 		if (countEmeralds(player) < PRICE) {
-			return Component.literal("I can do better than teach you - I can set you up. A stand, and enough to start. "
+			return Component.literal("I can do better than teach you. I can set you up. A stand, and enough to start. "
 				+ PRICE + " emeralds.");
 		}
 
@@ -55,7 +55,7 @@ public final class BrewingKitDialogue {
 		give(player, new ItemStack(Items.GLASS_BOTTLE, 3));
 
 		// The one fact nothing in the game states, and the one everybody gets wrong.
-		return Component.literal("The powder is not an ingredient. It is the fire - it goes in the side and it burns while you work. "
+		return Component.literal("The powder is not an ingredient. It is the fire: it goes in the side and it burns while you work. "
 			+ "The wart goes in first, every time, and turns water into something that can become anything. "
 			+ "Everything after that is just deciding what.");
 	}

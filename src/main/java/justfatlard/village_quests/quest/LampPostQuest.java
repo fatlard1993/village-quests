@@ -88,7 +88,7 @@ public class LampPostQuest extends VillagerQuest {
 
 	@Override
 	public String getObjective() {
-		return "raise " + REQUIRED_POSTS + " lamp posts around the village - a lantern standing on top of a fence or a wall";
+		return "raise " + REQUIRED_POSTS + " lamp posts around the village: a lantern standing on top of a fence or a wall";
 	}
 
 	@Override

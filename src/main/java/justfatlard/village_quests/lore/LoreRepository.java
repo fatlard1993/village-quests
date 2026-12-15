@@ -107,7 +107,7 @@ public class LoreRepository {
       lore.add(
          new LoreFragment(LoreFragment.Topic.NETHERITE, "weaponsmith")
             .addLayer(0, "Netherite doesn't burn. Where it's from, everything's already burning. It's had practice.", false)
-            .addLayer(25, "Ancient debris isn't ore - it's the remnants of structures from before the Nether became the Nether.", false)
+            .addLayer(25, "Ancient debris isn't ore. It's the remnants of structures from before the Nether became the Nether.", false)
             .addLayer(75, "It only takes to gold. The ones down there want gold too. I don't think that's a coincidence.", false)
       );
       lore.add(
@@ -142,7 +142,7 @@ public class LoreRepository {
       List<LoreFragment> lore = new ArrayList<>();
       lore.add(
          new LoreFragment(LoreFragment.Topic.DESERT_TEMPLES, "mason")
-            .addLayer(0, "The TNT trap isn't to protect treasure - it's to prevent something from getting out.", false)
+            .addLayer(0, "The TNT trap isn't to protect treasure. It's to prevent something from getting out.", false)
             .addLayer(25, "The orange and blue terracotta patterns? They're not decorative. They're warnings in a lost language.", false)
       );
       lore.add(
@@ -157,7 +157,7 @@ public class LoreRepository {
       List<LoreFragment> lore = new ArrayList<>();
       lore.add(
          new LoreFragment(LoreFragment.Topic.PHANTOMS, "shepherd")
-            .addLayer(0, "Phantoms aren't real - they're hallucinations from lack of sleep. But hallucinations that can kill you.", false)
+            .addLayer(0, "Phantoms aren't real. They're hallucinations from lack of sleep. But hallucinations that can kill you.", false)
             .addLayer(25, "Three nights without a bed and something up there notices. Sleep, and it stops. That's all anyone knows.", false)
       );
       lore.add(
@@ -433,7 +433,7 @@ public class LoreRepository {
       );
       childLore.add(
          new LoreFragment(LoreFragment.Topic.CREEPERS, "child")
-            .addLayer(15, "They're scared! That's why they explode - they're SO scared!", false)
+            .addLayer(15, "They're scared! That's why they explode. They're SO scared!", false)
             .addLayer(35, "My dad says they used to be pigs. But something went wrong.", false)
       );
       childLore.add(

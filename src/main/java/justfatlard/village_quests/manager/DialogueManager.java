@@ -896,7 +896,7 @@ public class DialogueManager {
                // generic label made of it.
                String turnInLabel = activeQuest instanceof DialogueQuest
                   ? submitText
-                  : "Here - the " + (turnInCount > 1 ? turnInCount + " " : "") + turnInItemName + " you asked for.";
+                  : "Here, the " + (turnInCount > 1 ? turnInCount + " " : "") + turnInItemName + " you asked for.";
                DialogueScreens.open(player,
                   DialogueScreens.buildScreen(villager.getUUID(), villagerName, profName, promptText,
                      "quest_submit", reputationBand, List.of(quitText, cancelText), actionIds, null,

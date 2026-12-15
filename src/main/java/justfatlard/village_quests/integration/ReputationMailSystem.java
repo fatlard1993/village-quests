@@ -238,7 +238,7 @@ public class ReputationMailSystem {
                + (profession.equals("farmer") ? "harvest" : "work")
                + " is piling up. More than I expected.\n\nIf you need work, I have it.\n\n"
                + villagerName;
-            case 1 -> "Hello,\n\nBeen meaning to ask - are you still taking on jobs? I might have something.\n\n" + villagerName;
+            case 1 -> "Hello,\n\nBeen meaning to ask: are you still taking on jobs? I might have something.\n\n" + villagerName;
             default -> "Hope this finds you well.\n\nIf you're looking for something to do, stop by. Nothing urgent.\n\n" + villagerName;
          };
       } else {

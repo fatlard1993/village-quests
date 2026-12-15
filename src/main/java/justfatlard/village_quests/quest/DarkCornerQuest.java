@@ -73,7 +73,7 @@ public class DarkCornerQuest extends VillagerQuest {
 			return "find the dark ground near " + this.requesterName;
 		}
 		return "light the ground around " + this.corner.getX() + ", " + this.corner.getZ()
-			+ " - mobs need a light of exactly zero, so look at the ground and it will tell you which squares still are";
+			+ ": mobs need a light of exactly zero, so look at the ground and it will tell you which squares still are";
 	}
 
 	@Override

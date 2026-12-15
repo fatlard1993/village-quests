@@ -490,7 +490,7 @@ public class ContextualLoreManager {
          contrarianBeliefs.put(
             "mason",
             new String[]{
-               "Obsidian forms naturally when villagers cry. That's why it's near lava - tears of fear.",
+               "Obsidian forms naturally when villagers cry. That's why it's near lava. Tears of fear.",
                "Stone has memories. That's why ruins exist.",
                "Bricks are just domesticated rocks.",
                "Every building wants to fall down. We just convince them not to.",
