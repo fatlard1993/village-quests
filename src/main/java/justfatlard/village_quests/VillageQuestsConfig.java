@@ -256,9 +256,11 @@ public class VillageQuestsConfig {
 			.backedBy(player -> getReputationDecayThreshold(), (player, v) -> setReputationDecayThreshold(v));
 		// Mail is Village Mail's to deliver; without it these would be knobs on nothing.
 		group.number("mailPerPlayerPerDay", "Mail per player a day", 0, 20, 1, 2)
+			.describe("Letters one village sends one player; an invitation to a gathering still gets through")
 			.shownWith("village-mail")
 			.backedBy(player -> getMailPerPlayerPerDay(), (player, v) -> setMailPerPlayerPerDay(v));
 		group.number("mailBasePerVillage", "Mail per village a day", 0, 50, 1, 5)
+			.describe("Letters a village sends everyone together; one more for each player past two it writes to, up to 15")
 			.shownWith("village-mail")
 			.backedBy(player -> getMailBasePerVillage(), (player, v) -> setMailBasePerVillage(v));
 	}
