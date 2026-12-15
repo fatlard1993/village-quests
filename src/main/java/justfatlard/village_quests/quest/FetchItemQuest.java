@@ -94,7 +94,7 @@ public class FetchItemQuest extends VillagerQuest {
          .append(this.requiredAmount).append(" ").append(itemName);
 
       String where = justfatlard.village_quests.util.WhereToLook.forItem(this.requiredItem);
-      if (where != null) out.append(" - ").append(where);
+      if (where != null) out.append(": ").append(where);
 
       return out.toString();
    }
