@@ -97,7 +97,7 @@ The mod creates `config/village-quests.properties` on first run with commented d
 | `misnomer_chance` | 0.03 | Misnamed quests, percent (0-50) |
 | `deep_quest_chance` | 0.05 | Deep quests, percent (0-100) |
 | `deep_quest_cooldown_days` | 3 (real days) | Deep quest cooldown, days (0-30) |
-| `gathering_chance` | 0.15 | Gathering quests, percent (0-100) |
+| `gathering_chance` | 0.15 | Gatherings, percent (0-100) |
 | `gathering_min_days` | 3 | Gathering, fewest days (1-30) |
 | `gathering_max_days` | 7 | Gathering, most days (1-60) |
 | `reputation_decay_threshold` | 100 | Reputation decays above (0-1000) |

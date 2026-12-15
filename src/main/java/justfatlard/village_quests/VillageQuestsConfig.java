@@ -234,18 +234,25 @@ public class VillageQuestsConfig {
 	public static void menu() {
 		var group = justfatlard.pandorical.api.PandoricalApi.settings().serverGroup(VillageQuests.MOD_ID, "Village Quests");
 		group.number("misnomerChance", "Misnamed quests, percent", 0, 50, 1, 3)
+			.describe("How often a villager asks for something harmful, to see whether you refuse; half that from a child, twice from a nitwit")
 			.backedBy(player -> Math.round(getMisnomerChance() * 100), (player, v) -> setMisnomerChance(v / 100F));
 		group.number("deepQuestChance", "Deep quests, percent", 0, 100, 1, 5)
+			.describe("How often a villager's quest is a conversation instead, with no objective to meet")
 			.backedBy(player -> Math.round(getDeepQuestChance() * 100), (player, v) -> setDeepQuestChance(v / 100F));
 		group.number("deepQuestCooldownDays", "Deep quest cooldown, days", 0, 30, 1, 3)
+			.describe("Real days, not the game's, before the same villager has another")
 			.backedBy(player -> getDeepQuestCooldownDays(), (player, v) -> setDeepQuestCooldownDays(v));
-		group.number("gatheringChance", "Gathering quests, percent", 0, 100, 5, 15)
+		group.number("gatheringChance", "Gatherings, percent", 0, 100, 5, 15)
+			.describe("Once a village may hold a gathering, the chance it does at each look while a player is there")
 			.backedBy(player -> Math.round(getGatheringChance() * 100), (player, v) -> setGatheringChance(v / 100F));
 		group.number("gatheringMinDays", "Gathering, fewest days", 1, 30, 1, 3)
+			.describe("Game days after a village's gathering before it may hold another; the wait falls between this and the most")
 			.backedBy(player -> getGatheringMinDays(), (player, v) -> setGatheringMinDays(v));
 		group.number("gatheringMaxDays", "Gathering, most days", 1, 60, 1, 7)
+			.describe("Set at or below the fewest, every wait is the fewest")
 			.backedBy(player -> getGatheringMaxDays(), (player, v) -> setGatheringMaxDays(v));
 		group.number("reputationDecayThreshold", "Reputation decays above", 0, 1000, 25, 100)
+			.describe("Standing above this with a village slips back toward it a little each game day, unless kept up")
 			.backedBy(player -> getReputationDecayThreshold(), (player, v) -> setReputationDecayThreshold(v));
 		// Mail is Village Mail's to deliver; without it these would be knobs on nothing.
 		group.number("mailPerPlayerPerDay", "Mail per player a day", 0, 20, 1, 2)
