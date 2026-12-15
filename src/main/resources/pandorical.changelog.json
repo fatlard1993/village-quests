@@ -22,9 +22,6 @@
 		"1.1.14": [
 			"Runs on Minecraft 26.4."
 		],
-		"1.1.13": [
-			"The short description says what villagers do: talk, remember and ask for help."
-		],
 		"1.1.12": [
 			"Needs Pandorical 15.45.0, for the shared dialog its conversations are held on."
 		],
@@ -35,8 +32,7 @@
 			"Conversations on Pandorical's shared dialog screen."
 		],
 		"1.1.8": [
-			"A thank-you letter still waiting when the world closes is dropped instead of being posted into the next world opened, and lamp post counts and interaction cooldowns are forgotten with the world too.",
-			"A mod menu icon: a whole villager front on, holding out a paper, a yellow quest marker beside its head, on grass under sky."
+			"A thank-you letter still waiting when the world closes is dropped instead of being posted into the next world opened, and lamp post counts and interaction cooldowns are forgotten with the world too."
 		],
 		"1.1.7": [
 			"A server that crashes while starting shuts down instead of hanging, and no longer saves empty quest state over the world's."
