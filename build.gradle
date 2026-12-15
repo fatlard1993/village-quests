@@ -14,6 +14,10 @@ repositories {
 	mavenCentral()
 }
 
+test {
+	useJUnitPlatform()
+}
+
 loom {
 	mods {
 		"village-quests" {
@@ -35,6 +39,8 @@ loom {
 apply from: file("../pandorical/gametest.gradle")
 
 dependencies {
+	testImplementation "org.junit.jupiter:junit-jupiter:5.12.2"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 	// Optional: block-tip integration, compile-only and never bundled. Resolved by the version
 	// block-tip declares rather than a version written down here, because Gradle never clears
 	// build/libs: this said 1.0.0 long after block-tip had moved on, and kept compiling green

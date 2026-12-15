@@ -42,7 +42,6 @@ public class VillagerGatheringSystem {
    private static final long MIN_TICKS_BETWEEN_GATHERINGS = 72000L;
    private static final long MAX_TICKS_BETWEEN_GATHERINGS = 168000L;
    private static final long GATHERING_DURATION_TICKS = 12000L;
-   private static final float GATHERING_CHANCE = 0.15F;
    private static final double ATTENDANCE_RADIUS = 24.0;
    private static final Map<UUID, VillagerGatheringSystem.GatheringData> villageGatherings = new ConcurrentHashMap<>();
    private static final Map<UUID, Set<UUID>> recentAttendees = new ConcurrentHashMap<>();
@@ -298,7 +297,7 @@ public class VillagerGatheringSystem {
       state.setDirty();
    }
 
-   private static class GatheringData {
+   static class GatheringData {
       long lastGathering = 0L;
       long nextPossibleGathering;
       BlockPos currentGatheringLocation;
@@ -311,10 +310,13 @@ public class VillagerGatheringSystem {
       }
 
       void scheduleNext(long currentWorldTime) {
-         long minTicks = VillageQuestsConfig.getGatheringMinTicks();
-         long maxTicks = VillageQuestsConfig.getGatheringMaxTicks();
-         long delay = minTicks + ThreadLocalRandom.current().nextLong(maxTicks - minTicks);
-         this.nextPossibleGathering = currentWorldTime + delay;
+         this.nextPossibleGathering = currentWorldTime
+            + gap(VillageQuestsConfig.getGatheringMinTicks(), VillageQuestsConfig.getGatheringMaxTicks(), ThreadLocalRandom.current());
+      }
+
+      /** Between the fewest and the most, both included; set the same, or the most below the fewest, it is the fewest. */
+      static long gap(long fewest, long most, java.util.random.RandomGenerator random) {
+         return most > fewest ? random.nextLong(fewest, most + 1) : fewest;
       }
    }
 
