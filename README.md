@@ -1,5 +1,7 @@
 # Village Quests
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/village-quests"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Villagers with lives of their own: they talk, they remember, they ask for real help, and sometimes they ask for something you ought to refuse.
 
 **The player is a participant, not a hero.** A frightened villager begs you to burn down a house with mushrooms growing through its walls before it spreads to the others. Saying no to their face is the right answer, and the village may remember it days later.
