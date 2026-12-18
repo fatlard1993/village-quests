@@ -12,7 +12,8 @@
 			"justfatlard.village_quests.gametest.ConversationsShow",
 			"justfatlard.village_quests.gametest.QuestSlate",
 			"justfatlard.village_quests.gametest.Trust",
-			"justfatlard.village_quests.gametest.ErrandsFromAnyone"
+			"justfatlard.village_quests.gametest.ErrandsFromAnyone",
+			"justfatlard.village_quests.gametest.QuestReminders"
 		]
 	},
 	"depends": {

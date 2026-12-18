@@ -1,5 +1,6 @@
 package justfatlard.village_quests;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -639,6 +640,11 @@ public class VillageQuests implements ModInitializer {
             safeTick(() -> this.processSocialBehaviorTicks(server), "social");
          }
 
+         int reminderInterval = VillageQuestsConfig.getQuestReminderIntervalTicks();
+         if (reminderInterval > 0 && tick % reminderInterval == 0L) {
+            safeTick(() -> this.processQuestReminders(server, reminderInterval), "quest-reminders");
+         }
+
          safeTick(() -> this.processOvernightStays(server), "overnight");
          if (tick % 200L == 0L) {
             safeTick(() -> {
@@ -715,20 +721,31 @@ public class VillageQuests implements ModInitializer {
       }
    }
 
-   private void processQuestReminders(MinecraftServer server) {
+   /**
+    * One reminder a player, about one quest they are still carrying, the quests taken in turn.
+    * A quest taken on within the last interval is left alone: its objective was just on the
+    * action bar when it was accepted.
+    */
+   private void processQuestReminders(MinecraftServer server, int intervalTicks) {
+      long now = System.currentTimeMillis();
+      long freshMs = intervalTicks * 50L;
       for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+         if (justfatlard.pandorical.api.PandoricalApi.isHeld(player)) continue;
+         List<VillagerQuest> waiting = new ArrayList<>();
          for (VillagerQuest quest : ActiveQuestManager.getActiveQuests(player)) {
-         if (!quest.isCompleted()) {
-            String template = REMINDER_VARIANTS[this.reminderRotation % REMINDER_VARIANTS.length];
-            String text = template.replace("%s", quest.getRequesterName()).replace("%o", quest.getObjective().toLowerCase());
-            MessagePacer.queueMessage(
-               player,
-               Component.literal(text).withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-               MessagePacer.MessagePriority.ROUTINE,
-               true
-            );
+            if (!quest.isCompleted() && now - quest.getAcceptedAtMs() >= freshMs) waiting.add(quest);
          }
-         }
+         if (waiting.isEmpty()) continue;
+
+         VillagerQuest quest = waiting.get(this.reminderRotation % waiting.size());
+         String template = REMINDER_VARIANTS[(this.reminderRotation / waiting.size()) % REMINDER_VARIANTS.length];
+         MessagePacer.queueMessage(
+            player,
+            Component.literal(template.replace("%s", quest.getRequesterName()).replace("%o", quest.getObjective().toLowerCase()))
+               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
+            MessagePacer.MessagePriority.ROUTINE,
+            true
+         );
       }
 
       this.reminderRotation++;
