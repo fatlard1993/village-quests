@@ -148,7 +148,7 @@ public final class DialogueScreens {
             ItemHint itemHint,
             TurnIn turnIn) {
 
-        String titleText = villagerName + " (" + profName + ")";
+        String titleText = profName == null || "none".equals(profName) ? villagerName : villagerName + " (" + profName + ")";
 
         DialogApi.Hint hint = null;
         if (itemHint != null) {
