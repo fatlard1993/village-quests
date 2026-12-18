@@ -4,6 +4,8 @@
 
 Villagers with lives of their own: they talk, they remember, they ask for real help, and sometimes they ask for something you ought to refuse.
 
+![A conversation with Roger the farmer, who squints at the sky and asks if you are new here, with three answers to pick from](screenshots/conversation.jpg)
+
 **The player is a participant, not a hero.** A frightened villager begs you to burn down a house with mushrooms growing through its walls before it spreads to the others. Saying no to their face is the right answer, and the village may remember it days later.
 
 ## Features
