@@ -5,6 +5,11 @@
 	],
 	"group": "Together",
 	"versions": {
+		"1.2.3": [
+			"Villagers remind you on the action bar of a quest you are still carrying, one at a time, every quest_reminder_interval_ticks.",
+			"A villager with no job is titled by name alone when you talk to them, not by name and (none).",
+			"The readme shows the mod at work in pictures that each earn their place, cropped to their subject and no heavier than a readme needs."
+		],
 		"1.2.0": [
 			"Characters that are not villagers, such as npcd's NPCs, can offer errands written by hand, carried, reminded of and handed in like a villager's.",
 			"A ship's bell makes a ship's company rather than a village, when the mod that built the ship says so: it goes by the ship's name, never merges with a village ashore, and its crew offers only work that can be done from a deck.",
