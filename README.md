@@ -28,7 +28,7 @@ Any player can use these; none need op.
 ## Learn more
 
 - [Features](docs/features.md): everything villagers do, from deep quests and messages you carry to lamp posts, the cleric's brewing lessons, small kindnesses, plots and the village name bar.
-- [With other mods](docs/other-mods.md): the letters [Village Mail](https://github.com/fatlard1993/village-mail) delivers, and what Block Tip, Village Builder, Herobrine, Villager Tradeships and npcd add.
+- [With other mods](docs/other-mods.md): the letters [Village Mail](https://github.com/fatlard1993/village-mail) delivers, and what Block Tip, Village Builder, Herobrine, Villager Tradeships, npcd, Big Boats and Web Map add.
 - [Standing, in numbers](docs/standing.md): for operators, the standing at which each thing opens, and the bands.
 - [Configuration](docs/configuration.md): every key in `config/village-quests.properties`, its default, and where it shows in the mod menu.
 
