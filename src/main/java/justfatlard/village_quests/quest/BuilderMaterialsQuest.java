@@ -2,12 +2,18 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
+import justfatlard.village_quests.integration.VillageBuilderStock;
 import justfatlard.village_quests.util.InventoryHelper;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import justfatlard.village_quests.util.VillagerVoice;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public class BuilderMaterialsQuest extends VillagerQuest {
@@ -54,6 +60,12 @@ public class BuilderMaterialsQuest extends VillagerQuest {
     @Override
     public void onComplete(ServerPlayer player) {
         InventoryHelper.removeItem(player.getInventory(), Items.COBBLESTONE, COBBLESTONE_AMOUNT);
+        // The stone goes on the builder's stockpile for their village; what it can't hold comes back.
+        ServerLevel level = (ServerLevel) player.level();
+        Entity builder = level.getEntity(this.villagerUuid);
+        BlockPos at = builder != null ? builder.blockPosition() : player.blockPosition();
+        int kept = COBBLESTONE_AMOUNT - VillageBuilderStock.give(level, at, new ItemStack(Items.COBBLESTONE, COBBLESTONE_AMOUNT));
+        if (kept > 0) player.getInventory().placeItemBackInInventory(new ItemStack(Items.COBBLESTONE, kept), Prediction.SERVER_ONLY);
 
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = new String[]{
