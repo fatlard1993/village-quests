@@ -5,6 +5,9 @@
 	],
 	"group": "Together",
 	"versions": {
+		"1.2.4": [
+			"The 32 cobblestone a builder asks for goes on their village's stockpile for the next building, rather than vanishing."
+		],
 		"1.2.3": [
 			"Villagers remind you on the action bar of a quest you are still carrying, one at a time, every quest_reminder_interval_ticks.",
 			"A villager with no job is titled by name alone when you talk to them, not by name and (none)."
