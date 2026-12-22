@@ -775,6 +775,12 @@ public class VillageManager {
       return null;
    }
 
+   /** {@link #getVillageAtPosition} before anything else has had the saved villages read in. */
+   public Village getVillageAtPosition(ServerLevel world, BlockPos center) {
+      this.ensureRegistryLoaded(world);
+      return this.getVillageAtPosition(center);
+   }
+
    private void ensureRegistryLoaded(ServerLevel world) {
       if (this.villages.isEmpty()) {
          VillageManager.VillageData data = this.getVillageData(world);

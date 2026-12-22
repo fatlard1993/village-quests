@@ -2,6 +2,7 @@ package justfatlard.village_quests.api;
 
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
+import justfatlard.village_quests.presence.PresenceTracker;
 import justfatlard.village_quests.util.VillageChestSkins;
 import justfatlard.village_quests.util.VillageLootChests;
 import net.minecraft.core.BlockPos;
@@ -48,6 +49,18 @@ public class VillageQuestsAPI {
    /** Give a villager a new name, shown over its head and used in every conversation and quest. */
    public static void renameVillager(Villager villager, String name) {
       VillageQuests.getNameManager().setName(villager, name);
+   }
+
+   /**
+    * Whether a player has been to the overworld village at a place, or has any standing there.
+    * Always false from another dimension, where neither is recorded.
+    */
+   public static boolean knowsVillage(ServerPlayer player, BlockPos villageCenter) {
+      ServerLevel overworld = player.level().getServer().overworld();
+      Village village = VillageQuests.getVillageManager().getVillageAtPosition(overworld, villageCenter);
+      if (village == null || player.level() != overworld) return false;
+      return VillageQuests.getReputationManager().getReputation(player, village) != 0
+         || PresenceTracker.getLastVisitTime(player, village) > 0;
    }
 
    public static int getPlayerReputation(ServerPlayer player, BlockPos villageCenter) {
