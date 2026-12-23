@@ -7,9 +7,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
+import justfatlard.village_quests.manager.ActiveQuestManager;
 import justfatlard.village_quests.quest.VillagerQuest;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import org.jspecify.annotations.Nullable;
@@ -58,6 +60,16 @@ public class QuestRegistry {
     */
    public static void registerUniversalQuest(QuestRegistry.QuestGenerator generator) {
       UNIVERSAL_QUEST_GENERATORS.add(generator);
+   }
+
+   /**
+    * Put back a quest its mod saved across a restart ({@link VillagerQuest#keptByItsMod}), when its
+    * player is ready ({@code PandoricalApi.onPlayerReady}). It keeps the time it was promised
+    * ({@link VillagerQuest#setAcceptedAtMs}). False when it could not go back: the slate is full, or
+    * that villager is already waiting on something, which is also so when it never left.
+    */
+   public static boolean resume(ServerPlayer player, VillagerQuest quest) {
+      return ActiveQuestManager.resumeQuest(player, quest);
    }
 
    public static List<QuestRegistry.QuestGenerator> getProfessionGenerators(String professionName) {

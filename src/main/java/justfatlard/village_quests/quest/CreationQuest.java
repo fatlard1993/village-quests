@@ -26,10 +26,6 @@ public abstract class CreationQuest extends VillagerQuest {
       return RetryCreationQuestFactory.createRetryQuest(villagerName, villagerUuid, history, world, villagerPos);
    }
 
-   public String getProgressHint(ServerPlayer player) {
-      return null;
-   }
-
    public String getAnticipationLine() {
       return null;
    }

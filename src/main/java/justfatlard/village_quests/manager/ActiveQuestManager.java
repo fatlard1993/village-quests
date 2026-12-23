@@ -59,14 +59,6 @@ public class ActiveQuestManager {
     */
    private static final int MAX_ACTIVE = 3;
 
-   /**
-    * How long an untouched quest waits before the villager stops expecting you.
-    *
-    * <p>Real time, not play time: a promise made an hour ago has aged whether or
-    * not you were logged in to watch it age. Without this, three slots would
-    * simply be three quests you never finish.
-    */
-   private static final long DECAY_MS = 30L * 60L * 1000L;
    private static final Map<UUID, Boolean> alreadyHadItems = new ConcurrentHashMap<>();
    private static final String STORAGE_KEY = "village_quests_active";
    private static final SavedDataType<ActiveQuestManager.InterruptedQuestState> INTERRUPTED_STATE_TYPE = new SavedDataType<>(
@@ -157,6 +149,11 @@ public class ActiveQuestManager {
     * Retire quests nobody has touched in a while, so a full slate empties itself
     * rather than needing to be tidied by hand.
     *
+    * <p>Real time, not play time: a promise made an hour ago has aged whether or
+    * not you were logged in to watch it age. Without this, three slots would
+    * simply be three quests you never finish. How long is the quest's own say,
+    * {@link VillagerQuest#patienceMs}.
+    *
     * <p>No reputation is lost. Letting a promise go cold is not the same as
     * refusing it to someone's face, and the mod already charges for that.
     */
@@ -166,7 +163,7 @@ public class ActiveQuestManager {
 
       long now = System.currentTimeMillis();
       for (VillagerQuest quest : mine) {
-         if (now - quest.getAcceptedAtMs() < DECAY_MS) continue;
+         if (now - quest.getAcceptedAtMs() < quest.patienceMs()) continue;
          if (quest.checkCompletion(player)) continue;
 
          mine.remove(quest);
@@ -196,6 +193,16 @@ public class ActiveQuestManager {
 
    public static boolean hasActiveQuestFrom(ServerPlayer player, UUID villagerUuid) {
       return getQuestFrom(player, villagerUuid) != null;
+   }
+
+   /**
+    * Back on the slate after a restart, with nothing said: the player took it on before. False when
+    * the slate is full or the villager is already waiting on something from them.
+    */
+   public static boolean resumeQuest(ServerPlayer player, VillagerQuest quest) {
+      if (isFull(player) || getQuestFrom(player, quest.getVillagerUuid()) != null) return false;
+      questsOf(player.getUUID()).add(quest);
+      return true;
    }
 
    public static boolean acceptQuest(ServerPlayer player, VillagerQuest newQuest, Village villageCenter) {
@@ -479,13 +486,6 @@ public class ActiveQuestManager {
       return out;
    }
 
-   /**
-    * How long a player has to be gone before a quest counts as walked away from.
-    * A relaunch takes seconds; this is meant to catch someone who left, not
-    * someone who restarted their game.
-    */
-   private static final long ABSENCE_LAPSE_MS = 30L * 60L * 1000L;
-
    /** When each absent player logged out, for quests that are waiting on them. */
    private static final Map<UUID, Long> leftAt = new ConcurrentHashMap<>();
 
@@ -527,20 +527,19 @@ public class ActiveQuestManager {
       leftAt.put(playerId, System.currentTimeMillis());
    }
 
-   /** Lapse a kept quest only if the player was actually gone a while. */
+   /**
+    * Lapse each kept quest whose player was gone longer than its villager waits. A relaunch takes
+    * seconds; this is meant to catch someone who left, not someone who restarted their game.
+    */
    public static void onPlayerJoin(UUID playerId, MinecraftServer server) {
       Long left = leftAt.remove(playerId);
       if (left == null) return;
 
-      if (System.currentTimeMillis() - left < ABSENCE_LAPSE_MS) {
-         return;
-      }
-
-      List<VillagerQuest> lapsing = activeQuests.remove(playerId);
-      if (lapsing != null) {
-         for (VillagerQuest quest : lapsing) {
-            if (!quest.isCompleted()) recordLapsed(server, playerId, quest);
-         }
+      long gone = System.currentTimeMillis() - left;
+      for (VillagerQuest quest : List.copyOf(activeQuests.getOrDefault(playerId, List.of()))) {
+         if (gone < quest.patienceMs()) continue;
+         drop(playerId, quest);
+         if (!quest.isCompleted()) recordLapsed(server, playerId, quest);
       }
    }
 
@@ -605,7 +604,7 @@ public class ActiveQuestManager {
 
          for (Entry<UUID, List<VillagerQuest>> entry : activeQuests.entrySet()) {
             for (VillagerQuest quest : entry.getValue()) {
-            if (!quest.isCompleted()) {
+            if (!quest.isCompleted() && !quest.keptByItsMod()) {
                if (quest instanceof MobEventQuest mobQuest) {
                   mobQuest.cleanupMobs(world);
                }

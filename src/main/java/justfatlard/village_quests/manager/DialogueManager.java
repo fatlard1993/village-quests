@@ -954,6 +954,8 @@ public class DialogueManager {
                   "They're expecting you. Go talk to them."
                };
                waitingText = dialogueWaitLines[rng.nextInt(dialogueWaitLines.length)];
+            } else if (activeQuest.getProgressHint(player) instanceof String hint) {
+               waitingText = hint;
             } else {
                String[] waitingLines = new String[]{
                   "Got the stuff? No? Alright. I'll be here.",

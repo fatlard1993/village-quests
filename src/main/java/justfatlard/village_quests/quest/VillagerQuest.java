@@ -126,6 +126,28 @@ public abstract class VillagerQuest {
    public void onDropped(ServerPlayer player) {
    }
 
+   /**
+    * How long, in real time, the villager goes on expecting the player: untouched on their slate,
+    * or with them away. Longer for work that means a journey.
+    */
+   public long patienceMs() {
+      return 30L * 60L * 1000L;
+   }
+
+   /**
+    * Whether the mod that gave this quest saves it and puts it back with
+    * {@link QuestRegistry#resume} when its player next joins. No quest here outlives a restart, so
+    * any other is counted as lapsed when the server stops, and a letter says so.
+    */
+   public boolean keptByItsMod() {
+      return false;
+   }
+
+   /** What the villager says of work not done yet, or null for something said of any errand. */
+   public String getProgressHint(ServerPlayer player) {
+      return null;
+   }
+
    /** Whether finishing it may bring a thank-you letter later, in the village's voice. */
    public boolean sendsThankYouLetter() {
       return true;
@@ -172,6 +194,11 @@ public abstract class VillagerQuest {
 
    public void markAccepted() {
       this.acceptedAtMs = System.currentTimeMillis();
+   }
+
+   /** For a quest put back after a restart: promised when it was first promised. */
+   public void setAcceptedAtMs(long acceptedAtMs) {
+      this.acceptedAtMs = acceptedAtMs;
    }
 
    public long getAcceptedAtMs() {

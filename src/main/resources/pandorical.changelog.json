@@ -5,6 +5,10 @@
 	],
 	"group": "Together",
 	"versions": {
+		"1.3.0": [
+			"With Redstone Photography 1.2.0, a librarian may ask to see a photograph of a creature out in the world, and hands it back.",
+			"Work from another mod can be waited for longer than half an hour, and be kept when the server restarts."
+		],
 		"1.2.4": [
 			"The 32 cobblestone a builder asks for goes on their village's stockpile for the next building, rather than vanishing."
 		],
