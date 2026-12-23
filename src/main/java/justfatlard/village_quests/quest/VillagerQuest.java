@@ -330,7 +330,7 @@ public abstract class VillagerQuest {
       if (holidayQuest != null) {
          return holidayQuest;
       } else {
-         VillagerQuest externalQuest = QuestRegistry.tryGenerateQuest(villager, villagerName, reputation, random);
+         VillagerQuest externalQuest = QuestRegistry.tryGenerateQuest(villager, villagerName, reputation, random, playerId);
          if (externalQuest != null) {
             return externalQuest;
          } else {

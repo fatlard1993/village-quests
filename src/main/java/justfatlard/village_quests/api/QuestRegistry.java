@@ -6,11 +6,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.UUID;
 import justfatlard.village_quests.quest.VillagerQuest;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,6 +20,7 @@ public class QuestRegistry {
    private static final Logger LOGGER = LoggerFactory.getLogger(QuestRegistry.class);
    private static final Map<String, List<QuestRegistry.QuestGenerator>> PROFESSION_QUEST_GENERATORS = new HashMap<>();
    private static final List<QuestRegistry.QuestGenerator> UNIVERSAL_QUEST_GENERATORS = new ArrayList<>();
+   private static final Map<String, List<QuestRegistry.PlayerQuestGenerator>> PLAYER_QUEST_GENERATORS = new HashMap<>();
 
    /**
     * The share of work offers on which registered generators get a turn; the
@@ -37,6 +40,15 @@ public class QuestRegistry {
     */
    public static void registerProfessionQuest(String professionName, QuestRegistry.QuestGenerator generator) {
       PROFESSION_QUEST_GENERATORS.computeIfAbsent(professionName, k -> new ArrayList<>()).add(generator);
+   }
+
+   /**
+    * A generator that is told who is asking for work, for quests that depend on the player: what
+    * they have done already, or what they carry. Otherwise on the same terms as
+    * {@link #registerProfessionQuest}.
+    */
+   public static void registerProfessionQuestFor(String professionName, QuestRegistry.PlayerQuestGenerator generator) {
+      PLAYER_QUEST_GENERATORS.computeIfAbsent(professionName, k -> new ArrayList<>()).add(generator);
    }
 
    /**
@@ -60,7 +72,7 @@ public class QuestRegistry {
     * always null, except for a profession another mod added: the village has
     * no quests of its own for a builder or a mail carrier, so theirs are the job.
     */
-   public static VillagerQuest tryGenerateQuest(Villager villager, String villagerName, int reputation, Random random) {
+   public static VillagerQuest tryGenerateQuest(Villager villager, String villagerName, int reputation, Random random, @Nullable UUID playerId) {
       Identifier professionId = BuiltInRegistries.VILLAGER_PROFESSION.getKey((VillagerProfession)villager.getVillagerData().profession().value());
       boolean vanillaProfession = professionId == null || Identifier.DEFAULT_NAMESPACE.equals(professionId.getNamespace());
       if (vanillaProfession && random.nextFloat() >= TURN_SHARE) {
@@ -69,6 +81,12 @@ public class QuestRegistry {
 
       String professionName = professionId != null ? professionId.getPath() : "none";
       List<QuestRegistry.QuestGenerator> generators = getProfessionGenerators(professionName);
+      if (playerId != null) {
+         for (QuestRegistry.PlayerQuestGenerator generator : PLAYER_QUEST_GENERATORS.getOrDefault(professionName, List.of())) {
+            generators.add((who, name, standing, rng) -> generator.generate(who, name, standing, rng, playerId));
+         }
+      }
+
       Collections.shuffle(generators, random);
 
       for (QuestRegistry.QuestGenerator generator : generators) {
@@ -94,10 +112,16 @@ public class QuestRegistry {
    public static void clear() {
       PROFESSION_QUEST_GENERATORS.clear();
       UNIVERSAL_QUEST_GENERATORS.clear();
+      PLAYER_QUEST_GENERATORS.clear();
    }
 
    @FunctionalInterface
    public interface QuestGenerator {
       VillagerQuest generate(Villager var1, String var2, int var3, Random var4);
+   }
+
+   @FunctionalInterface
+   public interface PlayerQuestGenerator {
+      @Nullable VillagerQuest generate(Villager villager, String villagerName, int reputation, Random random, UUID playerId);
    }
 }
