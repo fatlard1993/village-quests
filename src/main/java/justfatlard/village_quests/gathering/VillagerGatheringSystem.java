@@ -1,6 +1,5 @@
 package justfatlard.village_quests.gathering;
 
-import net.minecraft.resources.Identifier;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.Dynamic;
 import java.util.ArrayList;
@@ -8,9 +7,9 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Set;
 import java.util.UUID;
-import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
@@ -23,112 +22,212 @@ import justfatlard.village_quests.reputation.ReputationEvent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.datafix.DataFixTypes;
-import net.minecraft.world.entity.ai.village.poi.PoiRecord;
-import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
+import net.minecraft.world.phys.AABB;
+import org.jspecify.annotations.Nullable;
 
+/**
+ * A village's afternoons together: settled on in the morning, held from noon to dusk.
+ *
+ * <p>All of it is told by the overworld's clock, which sleeping moves and which the villagers'
+ * own day is told by. Most go by with nobody asked, and those are only talked about after;
+ * villagers walk to one when a player was asked to it (ETHOS.md, "Gatherings as Absence").
+ */
 public class VillagerGatheringSystem {
-   private static final long MIN_TICKS_BETWEEN_GATHERINGS = 72000L;
-   private static final long MAX_TICKS_BETWEEN_GATHERINGS = 168000L;
-   private static final long GATHERING_DURATION_TICKS = 12000L;
+   static final long DAY = 24000L;
+   /** Settled on, and invitations out, before this hour of the day. */
+   static final long MORNING_ENDS = 2000L;
+   static final long STARTS = 6000L;
+   static final long ENDS = 12000L;
+   /** Time there, all told, that counts as having come. */
+   static final int CAME = 1200;
    private static final double ATTENDANCE_RADIUS = 24.0;
-   private static final Map<UUID, VillagerGatheringSystem.GatheringData> villageGatherings = new ConcurrentHashMap<>();
+   private static final long REMEMBERED_FOR = 48000L;
+   private static final Map<UUID, GatheringData> villageGatherings = new ConcurrentHashMap<>();
+   private static final Map<UUID, Crowd> crowds = new HashMap<>();
    private static final Map<UUID, Set<UUID>> recentAttendees = new ConcurrentHashMap<>();
    private static final Map<UUID, Set<UUID>> recentAbsentees = new ConcurrentHashMap<>();
    private static final Map<UUID, Long> lastGatheringEndTime = new ConcurrentHashMap<>();
-   private static final String SCHEDULE_STORAGE_KEY = "village_quests_gathering_schedules";
-   private static final SavedDataType<VillagerGatheringSystem.GatheringScheduleState> SCHEDULE_STATE_TYPE = new SavedDataType<>(
+   private static final SavedDataType<GatheringScheduleState> SCHEDULE_STATE_TYPE = new SavedDataType<>(
       Identifier.parse("village_quests_gathering_schedules"),
-      VillagerGatheringSystem.GatheringScheduleState::new,
-      VillagerGatheringSystem.GatheringScheduleState.CODEC,
+      GatheringScheduleState::new,
+      GatheringScheduleState.CODEC,
       DataFixTypes.LEVEL
    );
 
-   public static void checkForGathering(ServerLevel world, Village village) {
-      long worldTime = world.getGameTime();
-      UUID villageId = village.getId();
-      BlockPos villageCenter = village.getCenter();
-      VillagerGatheringSystem.GatheringData data = villageGatherings.computeIfAbsent(villageId, k -> new VillagerGatheringSystem.GatheringData(worldTime));
-      if (data.currentGatheringLocation != null) {
-         if (worldTime > data.gatheringEndTick) {
-            endGathering(world, villageId);
-         } else if (!data.invitationsSent && isEarlyMorning(world)) {
-            sendGatheringInvitations(world, villageCenter, data.currentGatheringLocation);
-            data.invitationsSent = true;
-         }
-      } else if (worldTime >= data.nextPossibleGathering) {
-         if (!(ThreadLocalRandom.current().nextFloat() > VillageQuestsConfig.getGatheringChance())) {
-            BlockPos gatheringSpot = selectGatheringLocation(world, villageCenter);
-            if (gatheringSpot != null) {
-               data.currentGatheringLocation = gatheringSpot;
-               data.gatheringEndTick = worldTime + 12000L;
-               data.invitationsSent = false;
-               data.lastGathering = worldTime;
+   /** Every {@link Crowd#EVERY} ticks. */
+   public static void tick(MinecraftServer server) {
+      for (ServerLevel world : server.getAllLevels()) {
+         if (isMorning(world)) {
+            Set<Village> near = new HashSet<>();
+            for (ServerPlayer player : world.players()) {
+               Village village = VillageQuests.getCachedVillage(player);
+               if (village != null) near.add(village);
             }
+            for (Village village : near) considerToday(world, village);
+         }
+      }
+
+      for (Entry<UUID, GatheringData> entry : villageGatherings.entrySet()) {
+         GatheringData data = entry.getValue();
+         if (data.spot == null) continue;
+         ServerLevel world = server.getLevel(data.dimension);
+         // Asked by place first, which is what reads the saved villages in after a restart.
+         if (world != null) VillageQuests.getVillageManager().getVillageAtPosition(world, data.spot);
+         Village village = VillageQuests.getVillageManager().getVillageById(entry.getKey());
+         if (world == null || village == null) {
+            forgetToday(entry.getKey(), data);
+         } else {
+            hold(world, village, data);
          }
       }
    }
 
-   private static BlockPos selectGatheringLocation(ServerLevel world, BlockPos villageCenter) {
+   /** Once a morning: whether this is a day for one. */
+   private static void considerToday(ServerLevel world, Village village) {
+      long now = world.getOverworldClockTime();
+      GatheringData data = villageGatherings.computeIfAbsent(village.getId(), k -> new GatheringData(now));
+      long today = Math.floorDiv(now, DAY);
+      if (data.spot != null || data.lookedOnDay == today) return;
+      data.lookedOnDay = today;
+      // Saved by another clock, or the clock turned back: never longer off than the longest wait.
+      if (data.nextPossibleGathering > now + Math.max(VillageQuestsConfig.getGatheringMinTicks(), VillageQuestsConfig.getGatheringMaxTicks())) {
+         data.scheduleNext(now);
+      }
+      if (now < data.nextPossibleGathering || ThreadLocalRandom.current().nextFloat() > VillageQuestsConfig.getGatheringChance()) return;
+
+      BlockPos spot = selectGatheringLocation(world, village);
+      if (spot == null) return;
+      data.settleOn(world.dimension(), spot, today);
+      sendGatheringInvitations(world, village, data);
+      saveGatheringSchedules(world.getServer());
+   }
+
+   private static void hold(ServerLevel world, Village village, GatheringData data) {
+      long into = world.getOverworldClockTime() - data.day * DAY;
+      if (into < 0L || into >= ENDS) {
+         end(world, village, data);
+      } else if (into >= STARTS) {
+         data.heldFor += Crowd.EVERY;
+         for (ServerPlayer player : world.players()) {
+            if (!player.isSpectator() && player.blockPosition().closerThan(data.spot, ATTENDANCE_RADIUS)) {
+               data.timeThere.merge(player.getUUID(), Crowd.EVERY, Integer::sum);
+            }
+         }
+         if (!data.invitedPlayers.isEmpty() && world.hasChunkAt(data.spot)) {
+            crowds.computeIfAbsent(village.getId(), k -> new Crowd(world, data.spot)).tick();
+         }
+      }
+   }
+
+   private static void end(ServerLevel world, Village village, GatheringData data) {
+      long now = world.getOverworldClockTime();
+      Set<UUID> attended = new HashSet<>();
+      data.timeThere.forEach((player, time) -> {
+         if (time >= CAME) attended.add(player);
+      });
+      // Slept or skipped through before anyone could have come: it was not missed, it did not happen.
+      if (data.heldFor >= CAME) {
+         Set<UUID> absent = new HashSet<>(data.invitedPlayers);
+         absent.removeAll(attended);
+         remember(village, attended, absent, now);
+         for (UUID id : attended) {
+            ServerPlayer player = world.getServer().getPlayerList().getPlayer(id);
+            if (player != null) VillageQuests.getReputationManager().applyReputationEvent(player, village, ReputationEvent.GATHERING_ATTENDED);
+         }
+      }
+      data.lastGathering = now;
+      data.scheduleNext(now);
+      forgetToday(village.getId(), data);
+   }
+
+   private static void remember(Village village, Set<UUID> attended, Set<UUID> absent, long now) {
+      recentAttendees.put(village.getId(), attended);
+      recentAbsentees.put(village.getId(), absent);
+      lastGatheringEndTime.put(village.getId(), now);
+   }
+
+   private static void forgetToday(UUID villageId, GatheringData data) {
+      Crowd crowd = crowds.remove(villageId);
+      if (crowd != null) crowd.dismiss();
+      data.clearToday();
+   }
+
+   /** The bell, or open ground near it that somebody in the village can walk to. Null when there is neither. */
+   private static @Nullable BlockPos selectGatheringLocation(ServerLevel world, Village village) {
+      BlockPos villageCenter = village.getCenter();
       List<BlockPos> candidates = new ArrayList<>();
       world.getPoiManager()
          .findAll(type -> type.is(PoiTypes.MEETING), p -> true, villageCenter, 48, Occupancy.ANY)
          .forEach(candidates::add);
 
-      for (int i = 0; i < 3; i++) {
-         int x = villageCenter.getX() + ThreadLocalRandom.current().nextInt(40) - 20;
-         int z = villageCenter.getZ() + ThreadLocalRandom.current().nextInt(40) - 20;
-         int y = world.getHeight(Types.MOTION_BLOCKING, x, z);
-         candidates.add(new BlockPos(x, y, z));
+      List<Villager> walkers = world.getEntities(EntityTypeTest.forClass(Villager.class), new AABB(villageCenter).inflate(48.0), v -> !v.isBaby());
+      for (int i = 0; i < 3 && !walkers.isEmpty(); i++) {
+         BlockPos open = openGround(world,
+            villageCenter.getX() + ThreadLocalRandom.current().nextInt(40) - 20,
+            villageCenter.getZ() + ThreadLocalRandom.current().nextInt(40) - 20);
+         if (open == null) continue;
+         Path path = walkers.get(ThreadLocalRandom.current().nextInt(walkers.size())).getNavigation().createPath(open, 1);
+         if (path != null && path.canReach()) candidates.add(open);
       }
 
       return candidates.isEmpty() ? null : candidates.get(ThreadLocalRandom.current().nextInt(candidates.size()));
    }
 
-   private static void sendGatheringInvitations(ServerLevel world, BlockPos villageCenter, BlockPos gatheringLocation) {
-      Village village = VillageQuests.getVillageManager().getVillageAtPosition(villageCenter);
-      VillagerGatheringSystem.GatheringData data = village != null ? villageGatherings.get(village.getId()) : null;
-      List<UUID> playersWithPlots = getPlayersWithPlotsAndMailboxes(world, villageCenter);
+   /** The ground in this column when it is dry, under the sky and level enough for a crowd, or null. */
+   public static @Nullable BlockPos openGround(ServerLevel world, int x, int z) {
+      if (!world.hasChunksAt(x - 2, z - 2, x + 2, z + 2)) return null;
+      BlockPos middle = new BlockPos(x, world.getHeight(Types.MOTION_BLOCKING, x, z), z);
+      int sound = 0;
+      for (int dx = -2; dx <= 2; dx++) {
+         for (int dz = -2; dz <= 2; dz++) {
+            if (Crowd.Footing.near(world, middle.offset(dx, 0, dz), 1) != null) sound++;
+         }
+      }
+      return Crowd.Footing.isSound(world, middle) && sound >= 20 ? middle : null;
+   }
 
-      for (UUID playerId : playersWithPlots) {
-         if (!(ThreadLocalRandom.current().nextFloat() > 0.8F)) {
-            if (data != null) {
-               data.invitedPlayers.add(playerId);
-            }
+   private static void sendGatheringInvitations(ServerLevel world, Village village, GatheringData data) {
+      String where = describeLocation(world, data.spot, village.getCenter());
 
-            String locationDescription = describeLocation(world, gatheringLocation, villageCenter);
-            String content = generateInvitation(locationDescription);
-            MailSystemIntegration.sendGatheringInvitation(world.getServer(), playerId, "The Village", content);
+      // "Today" is only true for somebody who is here to read it.
+      for (UUID owner : getPlotOwners(world, village)) {
+         if (world.getServer().getPlayerList().getPlayer(owner) != null
+            && ThreadLocalRandom.current().nextFloat() <= 0.8F
+            && MailSystemIntegration.sendGatheringInvitation(world.getServer(), owner, "The Village", generateInvitation(where))) {
+            data.invitedPlayers.add(owner);
          }
       }
 
       for (ServerPlayer player : world.players()) {
-         UUID playerIdx = player.getUUID();
-         if (!playersWithPlots.contains(playerIdx) && player.blockPosition().closerThan(villageCenter, 128.0)) {
-            Village v = VillageQuests.getVillageManager().getVillageAtPosition(villageCenter);
-            if (v != null && PresenceTracker.getBehavior(player, v).invitedToGatherings) {
-               if (data != null) {
-                  data.invitedPlayers.add(playerIdx);
-               }
-
-               String locationDesc = describeLocation(world, gatheringLocation, villageCenter);
-               player.sendSystemMessage(
-                  Component.literal("A villager catches your eye. \"We're gathering " + locationDesc + " today, if you're around.\"")
-                     .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-                  false
-               );
-            }
+         if (!data.invitedPlayers.contains(player.getUUID())
+            && player.blockPosition().closerThan(village.getCenter(), 128.0)
+            && PresenceTracker.getBehavior(player, village).invitedToGatherings) {
+            data.invitedPlayers.add(player.getUUID());
+            player.sendSystemMessage(
+               Component.literal("A villager catches your eye. \"We're gathering " + where + " today, if you're around.\"")
+                  .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
+               false
+            );
          }
       }
    }
@@ -151,118 +250,65 @@ public class VillagerGatheringSystem {
       };
    }
 
-   private static String describeLocation(ServerLevel world, BlockPos pos, BlockPos villageCenter) {
-      List<PoiRecord> nearbyPois = world.getPoiManager().getInRange(type -> true, pos, 5, Occupancy.ANY).toList();
-      if (!nearbyPois.isEmpty()) {
-         return "near the village center";
-      } else {
-         int dx = pos.getX() - villageCenter.getX();
-         int dz = pos.getZ() - villageCenter.getZ();
-         if (Math.abs(dx) < 10 && Math.abs(dz) < 10) {
-            return "in the center";
-         } else if (dx > 15) {
-            return "on the east side";
-         } else if (dx < -15) {
-            return "on the west side";
-         } else if (dz > 15) {
-            return "on the south side";
-         } else if (dz < -15) {
-            return "on the north side";
-         } else {
-            String[] landmarkDescriptions = new String[]{"behind the baker's", "near the old well", "where the path forks", "somewhere quiet"};
-            return landmarkDescriptions[ThreadLocalRandom.current().nextInt(landmarkDescriptions.length)];
-         }
-      }
+   /** Where it is, as somebody would say it, and true enough to find it by. */
+   static String describeLocation(ServerLevel world, BlockPos pos, BlockPos villageCenter) {
+      if (world.getPoiManager().exists(pos, type -> type.is(PoiTypes.MEETING))) return "by the bell";
+      int dx = pos.getX() - villageCenter.getX();
+      int dz = pos.getZ() - villageCenter.getZ();
+      if (Math.abs(dx) < 8 && Math.abs(dz) < 8) return "in the center";
+      if (Math.abs(dx) >= Math.abs(dz)) return dx > 0 ? "on the east side" : "on the west side";
+      return dz > 0 ? "on the south side" : "on the north side";
    }
 
-   private static void endGathering(ServerLevel world, UUID villageId) {
-      VillagerGatheringSystem.GatheringData data = villageGatherings.get(villageId);
-      if (data != null) {
-         BlockPos gatheringSpot = data.currentGatheringLocation;
-         Village village = VillageQuests.getVillageManager().getVillageById(villageId);
-         if (gatheringSpot != null && village != null) {
-            Set<UUID> attended = new HashSet<>();
-            Set<UUID> absent = new HashSet<>(data.invitedPlayers);
-
-            for (ServerPlayer player : world.players()) {
-               if (player.blockPosition().closerThan(gatheringSpot, 24.0)) {
-                  attended.add(player.getUUID());
-                  absent.remove(player.getUUID());
-                  VillageQuests.getReputationManager().applyReputationEvent(player, village, ReputationEvent.GATHERING_ATTENDED);
-               }
-            }
-
-            recentAttendees.put(villageId, attended);
-            recentAbsentees.put(villageId, absent);
-            lastGatheringEndTime.put(villageId, world.getGameTime());
-         }
-
-         data.currentGatheringLocation = null;
-         data.gatheringEndTick = 0L;
-         data.invitationsSent = false;
-         data.invitedPlayers.clear();
-         data.scheduleNext(world.getGameTime());
-      }
+   private static boolean isMorning(ServerLevel world) {
+      return Math.floorMod(world.getOverworldClockTime(), DAY) < MORNING_ENDS;
    }
 
-   private static boolean isEarlyMorning(ServerLevel world) {
-      long timeOfDay = world.getOverworldClockTime() % 24000L;
-      return timeOfDay >= 0L && timeOfDay < 2000L;
-   }
-
-   private static List<UUID> getPlayersWithPlotsAndMailboxes(ServerLevel world, BlockPos villageCenter) {
-      List<UUID> players = new ArrayList<>();
+   private static Set<UUID> getPlotOwners(ServerLevel world, Village village) {
+      Set<UUID> owners = new HashSet<>();
       PlotManager plotManager = VillageQuests.getPlotManager();
-      if (plotManager == null) {
-         return players;
-      } else {
-         for (PlotManager.Plot plot : plotManager.getVillagePlots(world, villageCenter)) {
-            if (plot.isOwned() && !players.contains(plot.getOwner())) {
-               players.add(plot.getOwner());
-            }
+      if (plotManager != null) {
+         for (PlotManager.Plot plot : plotManager.getVillagePlots(world, village)) {
+            if (plot.isOwned()) owners.add(plot.getOwner());
          }
-
-         return players;
       }
+      return owners;
    }
 
+   /** Today's in this village, still to come or on now: where, between which times of the overworld's clock, and who was asked. */
+   public record Today(BlockPos spot, long starts, long ends, Set<UUID> invited) {}
+
+   public static @Nullable Today today(Village village) {
+      GatheringData data = villageGatherings.get(village.getId());
+      return data == null || data.spot == null ? null
+         : new Today(data.spot, data.day * DAY + STARTS, data.day * DAY + ENDS, Set.copyOf(data.invitedPlayers));
+   }
+
+   /** Whether one is being held in this village now, asked to or not. */
    public static boolean isGatheringActive(ServerLevel world, Village village) {
-      VillagerGatheringSystem.GatheringData data = villageGatherings.get(village.getId());
-      return data != null && data.currentGatheringLocation != null && world.getGameTime() < data.gatheringEndTick;
-   }
-
-   public static BlockPos getGatheringLocation(ServerLevel world, Village village) {
-      VillagerGatheringSystem.GatheringData data = villageGatherings.get(village.getId());
-      return data != null && data.currentGatheringLocation != null && world.getGameTime() < data.gatheringEndTick ? data.currentGatheringLocation : null;
+      GatheringData data = villageGatherings.get(village.getId());
+      if (data == null || data.spot == null) return false;
+      long into = world.getOverworldClockTime() - data.day * DAY;
+      return into >= STARTS && into < ENDS;
    }
 
    public static boolean didPlayerAttendRecently(ServerLevel world, UUID villageId, UUID playerId) {
-      Long endTime = lastGatheringEndTime.get(villageId);
-      if (endTime != null && world.getGameTime() - endTime <= 48000L) {
-         Set<UUID> attendees = recentAttendees.get(villageId);
-         return attendees != null && attendees.contains(playerId);
-      } else {
-         return false;
-      }
+      return hadRecentGathering(world, villageId) && recentAttendees.getOrDefault(villageId, Set.of()).contains(playerId);
    }
 
    public static boolean didPlayerMissRecently(ServerLevel world, UUID villageId, UUID playerId) {
-      Long endTime = lastGatheringEndTime.get(villageId);
-      if (endTime != null && world.getGameTime() - endTime <= 48000L) {
-         Set<UUID> absent = recentAbsentees.get(villageId);
-         return absent != null && absent.contains(playerId);
-      } else {
-         return false;
-      }
+      return hadRecentGathering(world, villageId) && recentAbsentees.getOrDefault(villageId, Set.of()).contains(playerId);
    }
 
    public static boolean hadRecentGathering(ServerLevel world, UUID villageId) {
       Long endTime = lastGatheringEndTime.get(villageId);
-      return endTime != null && world.getGameTime() - endTime <= 48000L;
+      return endTime != null && Math.abs(world.getOverworldClockTime() - endTime) <= REMEMBERED_FOR;
    }
 
    public static void onServerStopping(MinecraftServer server) {
       saveGatheringSchedules(server);
+      crowds.values().forEach(Crowd::dismiss);
+      crowds.clear();
       villageGatherings.clear();
       recentAttendees.clear();
       recentAbsentees.clear();
@@ -271,46 +317,50 @@ public class VillagerGatheringSystem {
 
    public static void loadGatheringSchedules(MinecraftServer server) {
       ServerLevel world = server.overworld();
-      VillagerGatheringSystem.GatheringScheduleState state = (VillagerGatheringSystem.GatheringScheduleState)world.getDataStorage()
-         .computeIfAbsent(SCHEDULE_STATE_TYPE);
-
-      for (Entry<UUID, long[]> entry : state.schedules.entrySet()) {
-         long[] times = entry.getValue();
-         VillagerGatheringSystem.GatheringData data = new VillagerGatheringSystem.GatheringData(world.getGameTime());
-         data.lastGathering = times[0];
-         data.nextPossibleGathering = times[1];
-         villageGatherings.put(entry.getKey(), data);
-      }
+      GatheringScheduleState state = world.getDataStorage().computeIfAbsent(SCHEDULE_STATE_TYPE);
+      state.schedules.forEach((villageId, saved) -> villageGatherings.put(villageId, GatheringData.fromNbt(saved, world.getOverworldClockTime())));
    }
 
    private static void saveGatheringSchedules(MinecraftServer server) {
-      ServerLevel world = server.overworld();
-      VillagerGatheringSystem.GatheringScheduleState state = (VillagerGatheringSystem.GatheringScheduleState)world.getDataStorage()
-         .computeIfAbsent(SCHEDULE_STATE_TYPE);
+      GatheringScheduleState state = server.overworld().getDataStorage().computeIfAbsent(SCHEDULE_STATE_TYPE);
       state.schedules.clear();
-
-      for (Entry<UUID, VillagerGatheringSystem.GatheringData> entry : villageGatherings.entrySet()) {
-         VillagerGatheringSystem.GatheringData data = entry.getValue();
-         state.schedules.put(entry.getKey(), new long[]{data.lastGathering, data.nextPossibleGathering});
-      }
-
+      villageGatherings.forEach((villageId, data) -> state.schedules.put(villageId, data.toNbt()));
       state.setDirty();
    }
 
    static class GatheringData {
       long lastGathering = 0L;
       long nextPossibleGathering;
-      BlockPos currentGatheringLocation;
-      long gatheringEndTick;
-      boolean invitationsSent = false;
-      final Set<UUID> invitedPlayers = new HashSet<>();
+      long lookedOnDay = Long.MIN_VALUE;
 
-      GatheringData(long currentWorldTime) {
-         this.scheduleNext(currentWorldTime);
+      /** Today's: where, null when there is none; which day of the clock; who was asked, and how long each has been there. */
+      @Nullable BlockPos spot;
+      ResourceKey<Level> dimension = Level.OVERWORLD;
+      long day;
+      int heldFor;
+      final Set<UUID> invitedPlayers = new HashSet<>();
+      final Map<UUID, Integer> timeThere = new HashMap<>();
+
+      GatheringData(long now) {
+         this.scheduleNext(now);
       }
 
-      void scheduleNext(long currentWorldTime) {
-         this.nextPossibleGathering = currentWorldTime
+      void settleOn(ResourceKey<Level> dimension, BlockPos spot, long day) {
+         this.clearToday();
+         this.dimension = dimension;
+         this.spot = spot;
+         this.day = day;
+      }
+
+      void clearToday() {
+         this.spot = null;
+         this.heldFor = 0;
+         this.invitedPlayers.clear();
+         this.timeThere.clear();
+      }
+
+      void scheduleNext(long now) {
+         this.nextPossibleGathering = now
             + gap(VillageQuestsConfig.getGatheringMinTicks(), VillageQuestsConfig.getGatheringMaxTicks(), ThreadLocalRandom.current());
       }
 
@@ -318,11 +368,56 @@ public class VillagerGatheringSystem {
       static long gap(long fewest, long most, java.util.random.RandomGenerator random) {
          return most > fewest ? random.nextLong(fewest, most + 1) : fewest;
       }
+
+      CompoundTag toNbt() {
+         CompoundTag nbt = new CompoundTag();
+         nbt.putLong("LastGathering", this.lastGathering);
+         nbt.putLong("NextPossible", this.nextPossibleGathering);
+         if (this.lookedOnDay != Long.MIN_VALUE) nbt.putLong("LookedOnDay", this.lookedOnDay);
+         if (this.spot != null) {
+            nbt.putLong("Spot", this.spot.asLong());
+            nbt.putString("Dimension", this.dimension.identifier().toString());
+            nbt.putLong("Day", this.day);
+            nbt.putInt("HeldFor", this.heldFor);
+            Set<UUID> known = new HashSet<>(this.invitedPlayers);
+            known.addAll(this.timeThere.keySet());
+            ListTag players = new ListTag();
+            for (UUID id : known) {
+               CompoundTag player = new CompoundTag();
+               player.putString("Id", id.toString());
+               player.putBoolean("Invited", this.invitedPlayers.contains(id));
+               player.putInt("There", this.timeThere.getOrDefault(id, 0));
+               players.add(player);
+            }
+            nbt.put("Players", players);
+         }
+         return nbt;
+      }
+
+      static GatheringData fromNbt(CompoundTag nbt, long now) {
+         GatheringData data = new GatheringData(now);
+         data.lastGathering = nbt.getLongOr("LastGathering", 0L);
+         data.nextPossibleGathering = nbt.getLongOr("NextPossible", 0L);
+         data.lookedOnDay = nbt.getLongOr("LookedOnDay", Long.MIN_VALUE);
+         if (nbt.contains("Spot")) {
+            data.settleOn(ResourceKey.create(Registries.DIMENSION, Identifier.parse(nbt.getStringOr("Dimension", "minecraft:overworld"))),
+               BlockPos.of(nbt.getLongOr("Spot", 0L)), nbt.getLongOr("Day", 0L));
+            data.heldFor = nbt.getIntOr("HeldFor", 0);
+            ListTag players = nbt.getList("Players").orElse(new ListTag());
+            for (int i = 0; i < players.size(); i++) {
+               CompoundTag player = players.getCompound(i).orElse(new CompoundTag());
+               UUID id = UUID.fromString(player.getStringOr("Id", ""));
+               if (player.getBooleanOr("Invited", false)) data.invitedPlayers.add(id);
+               data.timeThere.put(id, player.getIntOr("There", 0));
+            }
+         }
+         return data;
+      }
    }
 
    private static class GatheringScheduleState extends SavedData {
-      final Map<UUID, long[]> schedules = new HashMap<>();
-      public static final Codec<VillagerGatheringSystem.GatheringScheduleState> CODEC = Codec.PASSTHROUGH.xmap(dynamic -> {
+      final Map<UUID, CompoundTag> schedules = new HashMap<>();
+      public static final Codec<GatheringScheduleState> CODEC = Codec.PASSTHROUGH.xmap(dynamic -> {
          CompoundTag nbt = (CompoundTag)dynamic.convert(NbtOps.INSTANCE).getValue();
          return fromNbt(nbt);
       }, state -> {
@@ -336,34 +431,23 @@ public class VillagerGatheringSystem {
 
       public CompoundTag writeNbt(CompoundTag nbt, Provider lookup) {
          ListTag list = new ListTag();
-
-         for (Entry<UUID, long[]> entry : this.schedules.entrySet()) {
-            CompoundTag entryNbt = new CompoundTag();
-            UUID villageId = entry.getKey();
-            long[] times = entry.getValue();
-            entryNbt.putLong("VillageMost", villageId.getMostSignificantBits());
-            entryNbt.putLong("VillageLeast", villageId.getLeastSignificantBits());
-            entryNbt.putLong("LastGathering", times[0]);
-            entryNbt.putLong("NextPossible", times[1]);
-            list.add(entryNbt);
-         }
-
+         this.schedules.forEach((villageId, saved) -> {
+            CompoundTag entry = saved.copy();
+            entry.putLong("VillageMost", villageId.getMostSignificantBits());
+            entry.putLong("VillageLeast", villageId.getLeastSignificantBits());
+            list.add(entry);
+         });
          nbt.put("Schedules", list);
          return nbt;
       }
 
-      public static VillagerGatheringSystem.GatheringScheduleState fromNbt(CompoundTag nbt) {
-         VillagerGatheringSystem.GatheringScheduleState state = new VillagerGatheringSystem.GatheringScheduleState();
+      public static GatheringScheduleState fromNbt(CompoundTag nbt) {
+         GatheringScheduleState state = new GatheringScheduleState();
          ListTag list = nbt.getList("Schedules").orElse(new ListTag());
-
          for (int i = 0; i < list.size(); i++) {
-            CompoundTag entryNbt = list.getCompound(i).orElse(new CompoundTag());
-            UUID villageId = new UUID(entryNbt.getLongOr("VillageMost", 0L), entryNbt.getLongOr("VillageLeast", 0L));
-            long lastGathering = entryNbt.getLongOr("LastGathering", 0L);
-            long nextPossible = entryNbt.getLongOr("NextPossible", 0L);
-            state.schedules.put(villageId, new long[]{lastGathering, nextPossible});
+            CompoundTag entry = list.getCompound(i).orElse(new CompoundTag());
+            state.schedules.put(new UUID(entry.getLongOr("VillageMost", 0L), entry.getLongOr("VillageLeast", 0L)), entry);
          }
-
          return state;
       }
    }

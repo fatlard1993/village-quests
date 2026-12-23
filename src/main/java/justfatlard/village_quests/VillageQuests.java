@@ -689,8 +689,11 @@ public class VillageQuests implements ModInitializer {
             safeTick(() -> this.processRaidDetection(server), "raid-detection");
          }
 
+         if (tick % 20L == 10L) {
+            safeTick(() -> VillagerGatheringSystem.tick(server), "gatherings");
+         }
+
          if (tick % 24000L == 1000L) {
-            safeTick(() -> this.processGatheringChecks(server), "gatherings");
             safeTick(() -> this.processSurvivedNight(server), "survived-night");
          }
 
@@ -864,17 +867,6 @@ public class VillageQuests implements ModInitializer {
    private void processReputationMail(MinecraftServer server) {
       for (ServerPlayer player : server.getPlayerList().getPlayers()) {
          ReputationMailSystem.checkForQuestMail(server, player);
-      }
-   }
-
-   private void processGatheringChecks(MinecraftServer server) {
-      for (ServerLevel world : server.getAllLevels()) {
-         for (ServerPlayer player : world.players()) {
-            Village village = getCachedVillage(player);
-            if (village != null) {
-               VillagerGatheringSystem.checkForGathering(world, village);
-            }
-         }
       }
    }
 

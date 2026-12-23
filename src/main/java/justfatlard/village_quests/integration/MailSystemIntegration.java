@@ -331,21 +331,10 @@ public class MailSystemIntegration {
       }
    }
 
-   public static void sendGatheringInvitation(MinecraftServer server, UUID playerId, String senderName, String content) {
+   /** Whether a letter went, which none does without village-mail. */
+   public static boolean sendGatheringInvitation(MinecraftServer server, UUID playerId, String senderName, String content) {
       UUID villageUuid = UUID.nameUUIDFromBytes("village-gathering".getBytes());
-      if (!isLoaded) {
-         ServerPlayer player = server.getPlayerList().getPlayer(playerId);
-         if (player != null) {
-            dropUndeliverable(player, senderName, content, "gathering invitation");
-         }
-      } else {
-         if (!buildAndSendMail(server, villageUuid, senderName, playerId, "VILLAGER", content, null)) {
-            ServerPlayer player = server.getPlayerList().getPlayer(playerId);
-            if (player != null) {
-               dropUndeliverable(player, senderName, content, "gathering invitation (reflection failure)");
-            }
-         }
-      }
+      return isLoaded && buildAndSendMail(server, villageUuid, senderName, playerId, "VILLAGER", content, null);
    }
 
    public static boolean isMailSystemAvailable() {

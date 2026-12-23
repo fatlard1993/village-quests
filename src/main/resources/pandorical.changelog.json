@@ -5,6 +5,11 @@
 	],
 	"group": "Together",
 	"versions": {
+		"1.4.0": [
+			"Asked to a village's gathering, you find the village there: villagers walk to it that afternoon, and home to their own beds after.",
+			"An invitation comes in the morning for that same afternoon, always to the bell or to open ground, never a roof, a treetop or a pond.",
+			"A gathering remembers how long you stayed. A minute there counts as coming, whether or not you see the end of it."
+		],
 		"1.3.0": [
 			"With Redstone Photography 1.2.0, a librarian may ask to see a photograph of a creature out in the world, and hands it back.",
 			"Work from another mod can be waited for longer than half an hour, and be kept when the server restarts."
