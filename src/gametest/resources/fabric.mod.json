@@ -18,7 +18,8 @@
 			"justfatlard.village_quests.gametest.Gatherings",
 			"justfatlard.village_quests.gametest.FullMoonNight",
 			"justfatlard.village_quests.gametest.LightsDown",
-			"justfatlard.village_quests.gametest.Showcase"
+			"justfatlard.village_quests.gametest.Showcase",
+			"justfatlard.village_quests.gametest.MoonlitBell"
 		]
 	},
 	"depends": {

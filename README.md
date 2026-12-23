@@ -15,7 +15,10 @@ Villagers with lives of their own: they talk, they remember, they ask for real h
 - **You can carry three quests, not thirty.** A quest still unfinished half an hour after you took it goes quiet on its own, no reputation lost; the few that send you travelling wait longer.
 - **Misnomer quests**: a villager asks you to do something harmful out of fear or anger. Refusal is the right choice. Recognition comes days later, if at all.
 - **What the village notices**: breaking beds, destroying job blocks, taking from a village's own chests, hitting villagers, and killing iron golems all affect reputation. Building beds, placing job blocks, crafting golems, and spending time in the village improve it.
+- **One night in eight they stay up**: under a full moon the bell goes at dusk and the village comes out to it, and is home in bed before midnight. Keep them company a while and somebody feeds you.
 - **Village chests are marked** with a villager's nose where the clasp would be. A chest you place is yours, wherever you place it.
+
+![Villagers standing about by the bell and the well at night, an iron golem among them and the full moon over the church](screenshots/full-moon.jpg)
 
 ## Commands
 
