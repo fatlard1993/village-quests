@@ -353,6 +353,12 @@ public abstract class VillagerQuest {
          }
       }
 
+      // Ahead of the holidays: one evening in eight, and gone in minutes.
+      VillagerQuest moonQuest = LightsDownQuest.tryGenerate(villager, villagerName);
+      if (moonQuest != null) {
+         return moonQuest;
+      }
+
       VillagerQuest holidayQuest = HolidayQuest.tryGenerate(villager, villagerName, reputation, random);
       if (holidayQuest != null) {
          return holidayQuest;

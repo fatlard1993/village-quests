@@ -75,6 +75,7 @@ public final class FullMoon {
 		final Set<UUID> came = new HashSet<>();
 		int rung;
 		boolean over;
+		boolean lightsSeenTo;
 
 		Evening(ServerLevel level, BlockPos bell, long night) {
 			this.bell = bell;
@@ -108,6 +109,7 @@ public final class FullMoon {
 			}
 			if (evening.night != night) each.remove();
 		}
+		PutOutLights.tick(level);
 	}
 
 	/** Asked of the sky and not worked out from the day, so a pack that changes the moon changes this with it. */
@@ -210,7 +212,11 @@ public final class FullMoon {
 
 	/** Whether this village is out by its bell now. */
 	public static boolean isOn(Village village) {
-		Evening evening = evenings.get(village.getId());
+		return isOn(village.getId());
+	}
+
+	static boolean isOn(UUID village) {
+		Evening evening = evenings.get(village);
 		return evening != null && !evening.over;
 	}
 
@@ -218,6 +224,17 @@ public final class FullMoon {
 	public static @Nullable BlockPos bell(Village village) {
 		Evening evening = evenings.get(village.getId());
 		return evening == null || evening.over ? null : evening.bell;
+	}
+
+	/** Somebody has taken on putting the lights out, which is asked once a night however it ends. */
+	public static void lightsSeenTo(Village village) {
+		Evening evening = evenings.get(village.getId());
+		if (evening != null) evening.lightsSeenTo = true;
+	}
+
+	public static boolean areLightsSeenTo(Village village) {
+		Evening evening = evenings.get(village.getId());
+		return evening != null && evening.lightsSeenTo;
 	}
 
 	/** Whether nothing hostile is to appear of itself here. */
@@ -237,6 +254,7 @@ public final class FullMoon {
 	public static void onServerStopping() {
 		evenings.values().forEach(evening -> evening.crowd.dismiss());
 		evenings.clear();
+		PutOutLights.onServerStopping();
 	}
 
 	/** Who has been fed and counted tonight, so that leaving and coming back is not a second supper. */
