@@ -13,6 +13,7 @@ The mod creates `config/village-quests.properties` on first run with commented d
 | `gathering_chance` | 0.15 | Gatherings, percent (0-100) |
 | `gathering_min_days` | 3 | Gathering, fewest days (1-30) |
 | `gathering_max_days` | 7 | Gathering, most days (1-60) |
+| `full_moon_nights` | true | Full moon nights (on or off) |
 | `reputation_decay_threshold` | 100 | Reputation decays above (0-1000) |
 | `reputation_decay_rate` | 0.01 | |
 | `quest_reminder_interval_ticks` | 1200; 0 turns reminders off | |

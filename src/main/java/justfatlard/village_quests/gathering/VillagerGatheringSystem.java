@@ -166,6 +166,19 @@ public class VillagerGatheringSystem {
       lastGatheringEndTime.put(village.getId(), now);
    }
 
+   /** Company kept some other way, remembered in the village as a gathering is. */
+   static void cameTo(Village village, Set<UUID> players, long now) {
+      Set<UUID> attended = new HashSet<>(players);
+      Set<UUID> absent = new HashSet<>();
+      Long last = lastGatheringEndTime.get(village.getId());
+      if (last != null && now >= last && now - last < DAY) {
+         attended.addAll(recentAttendees.getOrDefault(village.getId(), Set.of()));
+         absent.addAll(recentAbsentees.getOrDefault(village.getId(), Set.of()));
+         absent.removeAll(attended);
+      }
+      remember(village, attended, absent, now);
+   }
+
    private static void forgetToday(UUID villageId, GatheringData data) {
       Crowd crowd = crowds.remove(villageId);
       if (crowd != null) crowd.dismiss();

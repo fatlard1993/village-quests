@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import justfatlard.village_quests.command.VillageQuestsCommands;
+import justfatlard.village_quests.gathering.FullMoon;
 import justfatlard.village_quests.gathering.VillagerGatheringSystem;
 import justfatlard.village_quests.integration.ReputationMailSystem;
 import justfatlard.village_quests.lore.ContextualLoreManager;
@@ -691,6 +692,7 @@ public class VillageQuests implements ModInitializer {
 
          if (tick % 20L == 10L) {
             safeTick(() -> VillagerGatheringSystem.tick(server), "gatherings");
+            safeTick(() -> FullMoon.tick(server), "full moon");
          }
 
          if (tick % 24000L == 1000L) {
@@ -998,6 +1000,7 @@ public class VillageQuests implements ModInitializer {
          dialogueManager.onServerStopping();
          VillagerMemory.onServerStopping();
          VillagerGatheringSystem.onServerStopping(server);
+         FullMoon.onServerStopping();
          FirstEncounterTracker.onServerStopping();
          AbsenceEventGenerator.onServerStopping();
          ConversationMemory.onServerStopping();

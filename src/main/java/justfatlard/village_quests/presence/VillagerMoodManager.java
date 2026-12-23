@@ -4,6 +4,7 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
+import justfatlard.village_quests.gathering.FullMoon;
 import justfatlard.village_quests.gathering.VillagerGatheringSystem;
 import justfatlard.village_quests.quest.DarkActionTracker;
 import justfatlard.village_quests.quest.VillagerMemory;
@@ -16,6 +17,7 @@ import net.minecraft.world.entity.npc.villager.VillagerProfession;
 public class VillagerMoodManager {
    private static final String[] TIRED_PREFIXES = new String[]{"*yawns*", "Mm... early.", "Long day."};
    private static final String[] ANXIOUS_PREFIXES = new String[]{"*glances around nervously*", "Did you hear that?", "I don't like this weather."};
+   private static final String[] MOONLIT_PREFIXES = new String[]{"Nobody sleeps on this one.", "*nods up at the moon*", "You heard the bell, then.", "Bright enough to read by."};
    private static final String[] SOCIAL_PREFIXES = new String[]{"Nice day for company.", "Everyone's out today.", "Oh, hello.", "*lowers voice*"};
    private static final String[] WITHDRAWN_PREFIXES = new String[]{"...", "*steps back*", "I'd rather not."};
    private static final String[] BUSY_PREFIXES = new String[]{"I'm working.", "Make it quick.", "Can this wait?"};
@@ -43,6 +45,7 @@ public class VillagerMoodManager {
             }
 
             Village village = VillageQuests.getCachedVillage(player);
+            if (village != null && FullMoon.isOn(village)) return VillagerMoodManager.Mood.MOONLIT;
             return village != null && VillagerGatheringSystem.isGatheringActive(world, village)
                ? VillagerMoodManager.Mood.SOCIAL
                : VillagerMoodManager.Mood.CONTENT;
@@ -67,6 +70,7 @@ public class VillagerMoodManager {
             case TIRED -> TIRED_PREFIXES[rng.nextInt(TIRED_PREFIXES.length)];
             case ANXIOUS -> ANXIOUS_PREFIXES[rng.nextInt(ANXIOUS_PREFIXES.length)];
             case SOCIAL -> SOCIAL_PREFIXES[rng.nextInt(SOCIAL_PREFIXES.length)];
+            case MOONLIT -> MOONLIT_PREFIXES[rng.nextInt(MOONLIT_PREFIXES.length)];
             case WITHDRAWN -> WITHDRAWN_PREFIXES[rng.nextInt(WITHDRAWN_PREFIXES.length)];
             case BUSY -> BUSY_PREFIXES[rng.nextInt(BUSY_PREFIXES.length)];
          };
@@ -102,6 +106,8 @@ public class VillagerMoodManager {
       TIRED,
       ANXIOUS,
       SOCIAL,
+
+      MOONLIT,
       WITHDRAWN,
       BUSY;
    }

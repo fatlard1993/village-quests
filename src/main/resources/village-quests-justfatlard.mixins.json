@@ -12,6 +12,8 @@
     "SlotPutMixin",
     "PlayerChunkSenderMixin",
     "FireUseMixin",
+    "NaturalSpawnerMixin",
+    "PhantomSpawnerMixin",
     "ZombieDoorBreakMixin",
     "ZombieVillagerCureMixin"
   ],
