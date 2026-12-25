@@ -13,6 +13,7 @@ import justfatlard.village_quests.manager.ActiveQuestManager;
 import justfatlard.village_quests.quest.DeliverHayQuest;
 import justfatlard.village_quests.quest.DialogueQuest;
 import justfatlard.village_quests.quest.FetchItemQuest;
+import justfatlard.village_quests.quest.MisnomerQuest;
 import justfatlard.village_quests.quest.RedirectQuest;
 import justfatlard.village_quests.quest.VillagerQuest;
 import justfatlard.village_quests.reputation.InteractionLimiter;
@@ -30,7 +31,7 @@ import net.minecraft.world.item.Items;
 /**
  * Whoever a quest is for takes it when clicked, though they have talked enough for today and are
  * waiting on something of their own: a message, a neighbour's recommendation, and hay, which the
- * one who asked for it to be carried will not take.
+ * one who asked for it to be carried will not take. A misnamed quest can be handed over too.
  */
 public final class HandingOver implements FabricClientGameTest {
 
@@ -76,6 +77,13 @@ public final class HandingOver implements FabricClientGameTest {
 			check(ask(session, player -> player.getInventory().countItem(Items.HAY_BLOCK)) == 1, "the wrong amount of hay was taken");
 			session.onServer(server -> clear(session.player()));
 
+			MisnomerQuest dust = take(session, new MisnomerQuest("Asker", giver.getUUID(), MisnomerQuest.MisnomerType.SUBSTANCE,
+				"glowstone dust", new ItemStack(Items.GLOWSTONE_DUST, 4)));
+			session.onServer(server -> session.player().getInventory().add(new ItemStack(Items.GLOWSTONE_DUST, 4)));
+			click(session, giver);
+			answer(session, 0);
+			waitFor(session, () -> !carrying(session, dust), "a misnamed quest could not be handed over");
+
 			UUID cured = UUID.randomUUID();
 			DialogueQuest later = new DialogueQuest("Asker", giver.getUUID(), DialogueQuest.DialogueType.DELIVER_NEWS,
 				"Target", target.getUUID(), "news", "They should know.", 3);
@@ -87,7 +95,7 @@ public final class HandingOver implements FabricClientGameTest {
 				giver.discard();
 				target.discard();
 			});
-			System.out.println("[village-quests test] a message and hay were each taken by the one they were for");
+			System.out.println("[village-quests test] a message, hay and a misnamed quest were each taken by the one they were for");
 		});
 		System.out.println("[village-quests test] PASSED HandingOver");
 	}

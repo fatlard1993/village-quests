@@ -1036,6 +1036,7 @@ public class DialogueManager {
             String cancelText = this.getCancelText(player.level(), villager, reputation);
             List<String> waitingTexts = new ArrayList<>();
             List<String> waitingActionIds = new ArrayList<>();
+            if (activeQuest instanceof MisnomerQuest misnomer) addMisnomerHandovers(player, misnomer, waitingTexts, waitingActionIds);
             waitingTexts.addAll(List.of(quitText, cancelText));
             waitingActionIds.addAll(List.of("abandon_quest", "cancel"));
             this.responseActionIds.put(player.getUUID(), new ArrayList<>(waitingActionIds));
@@ -1048,6 +1049,22 @@ public class DialogueManager {
       } else {
          return false;
       }
+   }
+
+   /** What a misnamed quest can be ended with besides walking away: what was asked for, or something better. */
+   private static void addMisnomerHandovers(ServerPlayer player, MisnomerQuest misnomer, List<String> texts, List<String> actionIds) {
+      if (misnomer.canTeachSafely(player)) {
+         texts.add(withItem(misnomer.getTeachSafelyLabel(), misnomer.getSafetyItem()));
+         actionIds.add("teach_safely");
+      }
+      if (misnomer.canDeliverItem(player)) {
+         texts.add(withItem(misnomer.getDeliverItemLabel(), misnomer.getDeliveryItem()));
+         actionIds.add("deliver_misnomer_item");
+      }
+   }
+
+   private static String withItem(String label, Item item) {
+      return item == null ? label : label + " (" + item.getName(item.getDefaultInstance()).getString() + ")";
    }
 
    private boolean handleAbsenceEvents(ServerPlayer player, Villager villager, Village village, ServerLevel world, String villagerName) {
@@ -1942,30 +1959,6 @@ public class DialogueManager {
             responseTexts.add(inquiryLabels[mqRng.nextInt(inquiryLabels.length)]);
             originalIndices.add(-1);
             actionIds.add("mystery_inquiry");
-         }
-
-         if (activeQuest instanceof MisnomerQuest misnomer && misnomer.isItemDeliveryMisnomer() && misnomer.getVillagerUuid().equals(villager.getUUID())) {
-            if (misnomer.canTeachSafely(player)) {
-               String teachLabel = misnomer.getTeachSafelyLabel();
-               Item safetyItem = misnomer.getSafetyItem();
-               if (safetyItem != null) {
-                  teachLabel = teachLabel + " (" + safetyItem.getName(safetyItem.getDefaultInstance()).getString() + ")";
-               }
-               responseTexts.add(teachLabel);
-               originalIndices.add(-1);
-               actionIds.add("teach_safely");
-            }
-
-            if (misnomer.canDeliverItem(player)) {
-               String deliverLabel = misnomer.getDeliverItemLabel();
-               Item deliverItem = misnomer.getDeliveryItem();
-               if (deliverItem != null) {
-                  deliverLabel = deliverLabel + " (" + deliverItem.getName(deliverItem.getDefaultInstance()).getString() + ")";
-               }
-               responseTexts.add(deliverLabel);
-               originalIndices.add(-1);
-               actionIds.add("deliver_misnomer_item");
-            }
          }
 
          if (!isFirstEncounter && !hasActiveQuest) {
