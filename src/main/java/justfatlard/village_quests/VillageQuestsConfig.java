@@ -28,12 +28,11 @@ public class VillageQuestsConfig {
    private static ZoneId newYearZone = ZoneId.systemDefault();
    private static int reputationDecayThreshold = 100;
    private static float reputationDecayRate = 0.01F;
-   private static int questReminderIntervalTicks = 1200;
    private static int presenceTrackingIntervalTicks = 200;
    private static int bossBarUpdateIntervalTicks = 20;
    private static int mailPerPlayerPerDay = 2;
    private static int mailBasePerVillage = 5;
-   private static final String DEFAULT_CONFIG = "# Village Quests Configuration\n# Delete this file to regenerate with defaults.\n\n# ---- Interaction Cooldowns ----\n\n# Milliseconds between dialogue interactions with the same villager.\n# Prevents duplicate dialogue packets from rapid clicking.\ninteraction_cooldown_ms=500\n\n# Milliseconds before taking from the same chest triggers another reputation penalty.\nchest_penalty_cooldown_ms=60000\n\n# Milliseconds before placing the same type of block (bed, job block, emerald block)\n# grants another reputation bonus. Prevents place/break exploit loops.\nblock_placement_cooldown_ms=300000\n\n# ---- Quest Rarity ----\n\n# Base chance (0.0 to 1.0) for a misnomer quest to appear per interaction.\n# Doubled when the villager and player are alone.\nmisnomer_chance=0.03\n\n# Chance (0.0 to 1.0) for a deep quest to be offered when eligible.\ndeep_quest_chance=0.05\n\n# Minimum real-time days between deep quests for the same villager.\ndeep_quest_cooldown_days=3\n\n# ---- Gatherings ----\n\n# Chance (0.0 to 1.0) each morning, once one is due, of a gathering that afternoon.\ngathering_chance=0.15\n\n# Minimum Minecraft days between gatherings in the same village.\ngathering_min_days=3\n\n# Maximum Minecraft days between gatherings in the same village.\ngathering_max_days=7\n\n# Whether villages stay up by their bell on the night of a full moon.\nfull_moon_nights=true\n\n# Whether villages keep New Year's Eve on the real 31 December, and midnight is counted down.\nnew_year=true\n\n# Whose date and midnight that is, such as America/New_York. Blank is this machine's own time zone.\nnew_year_time_zone=\n\n# ---- Reputation ----\n\n# Reputation above this value decays each Minecraft day.\n# Keeps high trust impermanent without continued presence.\nreputation_decay_threshold=100\n\n# Fraction (0.0 to 1.0) of reputation above the threshold that decays per day.\n# At 200 reputation with 0.01 rate: loses 1 point per day.\nreputation_decay_rate=0.01\n\n# ---- Tick Intervals ----\n\n# Ticks between quest objective reminders on the action bar (20 ticks = 1 second). 0 turns them off.\nquest_reminder_interval_ticks=1200\n\n# Ticks between presence tracking checks.\npresence_tracking_interval_ticks=200\n\n# Ticks between boss bar updates.\nboss_bar_update_interval_ticks=20\n\n# ---- Mail ----\n\n# Maximum mail a single player can receive per Minecraft day per village.\nmail_per_player_per_day=2\n\n# Base village-wide mail cap per day (scales up with active players).\nmail_base_per_village=5\n";
+   private static final String DEFAULT_CONFIG = "# Village Quests Configuration\n# Delete this file to regenerate with defaults.\n\n# ---- Interaction Cooldowns ----\n\n# Milliseconds between dialogue interactions with the same villager.\n# Prevents duplicate dialogue packets from rapid clicking.\ninteraction_cooldown_ms=500\n\n# Milliseconds before taking from the same chest triggers another reputation penalty.\nchest_penalty_cooldown_ms=60000\n\n# Milliseconds before placing the same type of block (bed, job block, emerald block)\n# grants another reputation bonus. Prevents place/break exploit loops.\nblock_placement_cooldown_ms=300000\n\n# ---- Quest Rarity ----\n\n# Base chance (0.0 to 1.0) for a misnomer quest to appear per interaction.\n# Doubled when the villager and player are alone.\nmisnomer_chance=0.03\n\n# Chance (0.0 to 1.0) for a deep quest to be offered when eligible.\ndeep_quest_chance=0.05\n\n# Minimum real-time days between deep quests for the same villager.\ndeep_quest_cooldown_days=3\n\n# ---- Gatherings ----\n\n# Chance (0.0 to 1.0) each morning, once one is due, of a gathering that afternoon.\ngathering_chance=0.15\n\n# Minimum Minecraft days between gatherings in the same village.\ngathering_min_days=3\n\n# Maximum Minecraft days between gatherings in the same village.\ngathering_max_days=7\n\n# Whether villages stay up by their bell on the night of a full moon.\nfull_moon_nights=true\n\n# Whether villages keep New Year's Eve on the real 31 December, and midnight is counted down.\nnew_year=true\n\n# Whose date and midnight that is, such as America/New_York. Blank is this machine's own time zone.\nnew_year_time_zone=\n\n# ---- Reputation ----\n\n# Reputation above this value decays each Minecraft day.\n# Keeps high trust impermanent without continued presence.\nreputation_decay_threshold=100\n\n# Fraction (0.0 to 1.0) of reputation above the threshold that decays per day.\n# At 200 reputation with 0.01 rate: loses 1 point per day.\nreputation_decay_rate=0.01\n\n# ---- Tick Intervals ----\n\n# Ticks between presence tracking checks (20 ticks = 1 second).\npresence_tracking_interval_ticks=200\n\n# Ticks between boss bar updates.\nboss_bar_update_interval_ticks=20\n\n# ---- Mail ----\n\n# Maximum mail a single player can receive per Minecraft day per village.\nmail_per_player_per_day=2\n\n# Base village-wide mail cap per day (scales up with active players).\nmail_base_per_village=5\n";
 
    public static void load() {
       Path path = CONFIG_PATH;
@@ -64,7 +63,6 @@ public class VillageQuestsConfig {
          newYearZone = getZone(props, "new_year_time_zone");
          reputationDecayThreshold = getInt(props, "reputation_decay_threshold", reputationDecayThreshold);
          reputationDecayRate = getFloat(props, "reputation_decay_rate", reputationDecayRate);
-         questReminderIntervalTicks = getInt(props, "quest_reminder_interval_ticks", questReminderIntervalTicks);
          presenceTrackingIntervalTicks = getInt(props, "presence_tracking_interval_ticks", presenceTrackingIntervalTicks);
          bossBarUpdateIntervalTicks = getInt(props, "boss_bar_update_interval_ticks", bossBarUpdateIntervalTicks);
          mailPerPlayerPerDay = getInt(props, "mail_per_player_per_day", mailPerPlayerPerDay);
@@ -127,10 +125,6 @@ public class VillageQuestsConfig {
 
    public static float getReputationDecayRate() {
       return reputationDecayRate;
-   }
-
-   public static int getQuestReminderIntervalTicks() {
-      return questReminderIntervalTicks;
    }
 
    public static int getPresenceTrackingIntervalTicks() {
@@ -262,7 +256,6 @@ public class VillageQuestsConfig {
 	public static void setNewYear(boolean v) { newYear = v; store("new_year", String.valueOf(v)); }
 	public static void setReputationDecayThreshold(int v) { reputationDecayThreshold = v; store("reputation_decay_threshold", String.valueOf(v)); }
 	public static void setMailPerPlayerPerDay(int v) { mailPerPlayerPerDay = v; store("mail_per_player_per_day", String.valueOf(v)); }
-	public static void setQuestReminderIntervalTicks(int v) { questReminderIntervalTicks = v; store("quest_reminder_interval_ticks", String.valueOf(v)); }
 	public static void setMailBasePerVillage(int v) { mailBasePerVillage = v; store("mail_base_per_village", String.valueOf(v)); }
 
 	/** The file's knobs that shape play, in the mod menu for ops. The tick intervals stay in the file. */

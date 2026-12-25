@@ -137,13 +137,6 @@ public class VillageQuests implements ModInitializer {
    static final long MC_NIGHT_START_TICKS = 13000L;
    static final long MC_NIGHT_END_TICKS = 23000L;
    private static final Logger LOGGER = LoggerFactory.getLogger("VillageQuests");
-   private static final String[] REMINDER_VARIANTS = new String[]{
-      "You haven't forgotten about that, have you? %s",
-      "%s is probably still waiting on you.",
-      "Something about %o... %s mentioned it.",
-      "Wonder if %s still needs that help."
-   };
-   private int reminderRotation = 0;
    private static final int VILLAGE_HEALTH_REACH = 96;
    private static final int HEALTH_CHECKS_PER_TICK = 2;
    private final java.util.ArrayDeque<Village> pendingHealthChecks = new java.util.ArrayDeque<>();
@@ -643,11 +636,6 @@ public class VillageQuests implements ModInitializer {
             safeTick(() -> this.processSocialBehaviorTicks(server), "social");
          }
 
-         int reminderInterval = VillageQuestsConfig.getQuestReminderIntervalTicks();
-         if (reminderInterval > 0 && tick % reminderInterval == 0L) {
-            safeTick(() -> this.processQuestReminders(server, reminderInterval), "quest-reminders");
-         }
-
          safeTick(() -> this.processOvernightStays(server), "overnight");
          if (tick % 200L == 0L) {
             safeTick(() -> {
@@ -726,36 +714,6 @@ public class VillageQuests implements ModInitializer {
       for (ServerLevel world : server.getAllLevels()) {
          SocialBehaviorManager.processAllPlayers(world);
       }
-   }
-
-   /**
-    * One reminder a player, about one quest they are still carrying, the quests taken in turn.
-    * A quest taken on within the last interval is left alone: its objective was just on the
-    * action bar when it was accepted.
-    */
-   private void processQuestReminders(MinecraftServer server, int intervalTicks) {
-      long now = System.currentTimeMillis();
-      long freshMs = intervalTicks * 50L;
-      for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-         if (justfatlard.pandorical.api.PandoricalApi.isHeld(player)) continue;
-         List<VillagerQuest> waiting = new ArrayList<>();
-         for (VillagerQuest quest : ActiveQuestManager.getActiveQuests(player)) {
-            if (!quest.isCompleted() && now - quest.getAcceptedAtMs() >= freshMs) waiting.add(quest);
-         }
-         if (waiting.isEmpty()) continue;
-
-         VillagerQuest quest = waiting.get(this.reminderRotation % waiting.size());
-         String template = REMINDER_VARIANTS[(this.reminderRotation / waiting.size()) % REMINDER_VARIANTS.length];
-         MessagePacer.queueMessage(
-            player,
-            Component.literal(template.replace("%s", quest.getRequesterName()).replace("%o", quest.getObjective().toLowerCase()))
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            MessagePacer.MessagePriority.ROUTINE,
-            true
-         );
-      }
-
-      this.reminderRotation++;
    }
 
    private void processOvernightStays(MinecraftServer server) {

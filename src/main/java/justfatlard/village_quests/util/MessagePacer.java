@@ -17,15 +17,10 @@ public class MessagePacer {
    private static final Map<UUID, Long> LAST_NARRATIVE_TICK = new ConcurrentHashMap<>();
    private static final long WHISPER_QUIET_WINDOW = 60L;
    private static final long NARRATIVE_SPACING = 40L;
-   private static final long ROUTINE_SUPPRESSION = 100L;
 
    public static void queueMessage(ServerPlayer player, Component message, MessagePriority priority) {
-      queueMessage(player, message, priority, true);
-   }
-
-   public static void queueMessage(ServerPlayer player, Component message, MessagePriority priority, boolean actionBar) {
       if (player != null && message != null) {
-         MESSAGE_QUEUES.computeIfAbsent(player.getUUID(), k -> new ArrayDeque<>()).addLast(new QueuedMessage(message, priority, actionBar));
+         MESSAGE_QUEUES.computeIfAbsent(player.getUUID(), k -> new ArrayDeque<>()).addLast(new QueuedMessage(message, priority));
       }
    }
 
@@ -72,17 +67,6 @@ public class MessagePacer {
                   return;
                }
             }
-
-            long lastHighPriority = Math.max(lastWhisper, lastNarrative);
-            if (currentTick - lastHighPriority >= 100L) {
-               QueuedMessage routine = removeFirst(queue, MessagePriority.ROUTINE);
-               if (routine != null) {
-                  deliver(player, routine, currentTick);
-                  return;
-               }
-            }
-
-            dropStaleRoutineMessages(queue);
          }
       }
    }
@@ -102,7 +86,7 @@ public class MessagePacer {
    private static void deliver(ServerPlayer player, QueuedMessage msg, long currentTick) {
       UUID playerId = player.getUUID();
       if (msg.text() != null && !msg.text().getString().isEmpty()) {
-         player.sendSystemMessage(msg.text(), msg.actionBar());
+         player.sendSystemMessage(msg.text(), true);
       }
 
       switch (msg.priority()) {
@@ -111,16 +95,6 @@ public class MessagePacer {
             break;
          case NARRATIVE:
             LAST_NARRATIVE_TICK.put(playerId, currentTick);
-         case ROUTINE:
-      }
-   }
-
-   private static void dropStaleRoutineMessages(Deque<QueuedMessage> queue) {
-      boolean hasHighPriority = queue.stream().anyMatch(m -> m.priority() != MessagePriority.ROUTINE);
-      if (!hasHighPriority && queue.size() > 3) {
-         while (queue.size() > 3) {
-            queue.pollFirst();
-         }
       }
    }
 
@@ -138,10 +112,9 @@ public class MessagePacer {
 
    public static enum MessagePriority {
       WHISPER,
-      NARRATIVE,
-      ROUTINE;
+      NARRATIVE;
    }
 
-   public record QueuedMessage(Component text, MessagePriority priority, boolean actionBar) {
+   public record QueuedMessage(Component text, MessagePriority priority) {
    }
 }

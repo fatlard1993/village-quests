@@ -459,33 +459,6 @@ public class ActiveQuestManager {
       }
    }
 
-   public static Component getQuestReminder(ServerPlayer player) {
-      List<VillagerQuest> mine = getActiveQuests(player);
-      if (mine.isEmpty()) {
-         return Component.literal("Nothing pressing.")
-            .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC});
-      }
-
-      // The description is how the villager put it; the objective is what you are
-      // supposed to do about it, and it is the half that changes as you make
-      // progress. A reminder carrying only the first is a reminder of the mood.
-      net.minecraft.network.chat.MutableComponent out = Component.empty();
-      for (int i = 0; i < mine.size(); i++) {
-         VillagerQuest quest = mine.get(i);
-         if (i > 0) out.append(Component.literal("\n"));
-
-         out.append(Component.literal(quest.getDescription())
-            .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}));
-
-         String objective = quest.getObjective();
-         if (objective != null && !objective.isBlank()) {
-            out.append(Component.literal("\n"))
-               .append(Component.literal(objective).withStyle(ChatFormatting.YELLOW));
-         }
-      }
-      return out;
-   }
-
    /** When each absent player logged out, for quests that are waiting on them. */
    private static final Map<UUID, Long> leftAt = new ConcurrentHashMap<>();
 
