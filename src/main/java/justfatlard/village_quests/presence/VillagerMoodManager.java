@@ -4,7 +4,7 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
-import justfatlard.village_quests.gathering.FullMoon;
+import justfatlard.village_quests.gathering.NightOut;
 import justfatlard.village_quests.gathering.VillagerGatheringSystem;
 import justfatlard.village_quests.quest.DarkActionTracker;
 import justfatlard.village_quests.quest.VillagerMemory;
@@ -45,7 +45,7 @@ public class VillagerMoodManager {
             }
 
             Village village = VillageQuests.getCachedVillage(player);
-            if (village != null && FullMoon.isOn(village)) return VillagerMoodManager.Mood.MOONLIT;
+            if (village != null && NightOut.isOn(village)) return VillagerMoodManager.Mood.MOONLIT;
             return village != null && VillagerGatheringSystem.isGatheringActive(world, village)
                ? VillagerMoodManager.Mood.SOCIAL
                : VillagerMoodManager.Mood.CONTENT;

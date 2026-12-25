@@ -3,7 +3,7 @@ package justfatlard.village_quests.gametest;
 import justfatlard.pandorical.api.PandoricalApi;
 import justfatlard.pandorical.gametest.Pictures;
 import justfatlard.village_quests.VillageQuests;
-import justfatlard.village_quests.gathering.FullMoon;
+import justfatlard.village_quests.gathering.NightOut;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
@@ -45,7 +45,7 @@ public final class MoonlitBell implements FabricClientGameTest {
 			context.waitTicks(120);
 			server.runCommand("gamemode spectator @a");
 			server.runOnServer(s -> {
-				if (!FullMoon.isOn(VillageQuests.getVillageManager().findNearestVillage(s.overworld(), bell))) throw new AssertionError("the village is not out");
+				if (!NightOut.isOn(VillageQuests.getVillageManager().findNearestVillage(s.overworld(), bell))) throw new AssertionError("the village is not out");
 			});
 			for (int waited = 0; waited < 1200 && server.computeOnServer(s -> by(s, bell)) < 6; waited += 40) context.waitTicks(40);
 			context.waitTicks(200);

@@ -7,7 +7,7 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
-import justfatlard.village_quests.gathering.FullMoon;
+import justfatlard.village_quests.gathering.NightOut;
 import justfatlard.village_quests.gathering.PutOutLights;
 import justfatlard.village_quests.gathering.PutOutLights.Light;
 import justfatlard.village_quests.util.InventoryHelper;
@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
  */
 public class LightsDownQuest extends VillagerQuest {
 	/** Asked no later than this, which leaves a minute and a half to do it in before they go home. */
-	private static final long LAST_ASKED = FullMoon.HOME_TIME - 1800L;
+	private static final long LAST_ASKED = NightOut.HOME_TIME - 1800L;
 	private static final int FEWEST = 1;
 	/** A lamp post is four torches, and an ordinary square has a few of them. */
 	private static final int MOST = 24;
@@ -44,10 +44,10 @@ public class LightsDownQuest extends VillagerQuest {
 	public static @Nullable LightsDownQuest tryGenerate(Villager villager, String villagerName) {
 		if (villager.isBaby() || !(villager.level() instanceof ServerLevel level)) return null;
 		Village village = VillageQuests.getVillageManager().findNearestVillage(level, villager.blockPosition());
-		BlockPos bell = village == null ? null : FullMoon.bell(village);
+		BlockPos bell = village == null ? null : NightOut.bell(village);
 		if (bell == null || !bell.closerThan(villager.blockPosition(), BY_THE_BELL)) return null;
 		if (level.isRaining() || !level.canSeeSky(bell.above()) || Math.floorMod(level.getOverworldClockTime(), 24000L) > LAST_ASKED) return null;
-		if (FullMoon.areLightsSeenTo(village) || PutOutLights.isOwed(level, village)) return null;
+		if (NightOut.areLightsSeenTo(village) || PutOutLights.isOwed(level, village)) return null;
 		List<Light> lights = PutOutLights.by(level, bell);
 		return lights.size() < FEWEST || lights.size() > MOST ? null : new LightsDownQuest(villagerName, villager.getUUID(), village, lights);
 	}
@@ -85,7 +85,7 @@ public class LightsDownQuest extends VillagerQuest {
 	@Override
 	public void onAccept(ServerPlayer player) {
 		if (!PutOutLights.isOwed(player.level(), village)) PutOutLights.keepDown(player.level(), village, lights);
-		FullMoon.lightsSeenTo(village);
+		NightOut.lightsSeenTo(village);
 	}
 
 	private long burning(ServerPlayer player) {

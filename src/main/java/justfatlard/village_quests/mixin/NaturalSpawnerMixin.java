@@ -1,7 +1,7 @@
 package justfatlard.village_quests.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import justfatlard.village_quests.gathering.FullMoon;
+import justfatlard.village_quests.gathering.NightOut;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.random.WeightedList;
@@ -19,6 +19,6 @@ public abstract class NaturalSpawnerMixin {
 	@ModifyReturnValue(method = "mobsAt", at = @At("RETURN"))
 	private static WeightedList<SpawnerData> villageQuests$quietNight(WeightedList<SpawnerData> mobs, ServerLevel level,
 			StructureManager structures, ChunkGenerator generator, MobCategory category, BlockPos pos) {
-		return category == MobCategory.MONSTER && FullMoon.isQuiet(level, pos) ? WeightedList.of() : mobs;
+		return category == MobCategory.MONSTER && NightOut.isQuiet(level, pos) ? WeightedList.of() : mobs;
 	}
 }

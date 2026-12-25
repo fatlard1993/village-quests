@@ -7,7 +7,7 @@ import java.util.List;
 
 import justfatlard.pandorical.gametest.Smoke;
 import justfatlard.village_quests.VillageQuestsConfig;
-import justfatlard.village_quests.gathering.FullMoon;
+import justfatlard.village_quests.gathering.NightOut;
 import justfatlard.village_quests.gathering.VillagerGatheringSystem;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -69,7 +69,7 @@ public final class FullMoonNight implements FabricClientGameTest {
 	}
 
 	private static boolean isOn(Hamlet hamlet) {
-		return hamlet.ask(() -> FullMoon.isOn(hamlet.village));
+		return hamlet.ask(() -> NightOut.isOn(hamlet.village));
 	}
 
 	static void onlyWhenItIsFull(Hamlet hamlet) {
@@ -106,7 +106,7 @@ public final class FullMoonNight implements FabricClientGameTest {
 		check(carried(hamlet) == once, "fed twice in one night");
 		check(hamlet.near(hamlet.bell, 16) == hamlet.free().size(), "they did not stay by the bell");
 
-		hamlet.clock(day * DAY + FullMoon.HOME_TIME + 50);
+		hamlet.clock(day * DAY + NightOut.HOME_TIME + 50);
 		hamlet.untilAllInTheirOwnBeds("after the full moon");
 		check(!isOn(hamlet), "still on past bedtime");
 		check(hamlet.ask(() -> VillagerGatheringSystem.didPlayerAttendRecently(hamlet.session.player().level(), hamlet.village.getId(),
@@ -134,7 +134,7 @@ public final class FullMoonNight implements FabricClientGameTest {
 		});
 		hamlet.sendPlayer(hamlet.bell.offset(4, 0, 0));
 		hamlet.clock(day * DAY + 15000);
-		hamlet.until(200, "the night never began", () -> FullMoon.isOn(hamlet.village));
+		hamlet.until(200, "the night never began", () -> NightOut.isOn(hamlet.village));
 		int[] near = spawned(hamlet, 40);
 		check(near[0] == 0, near[0] + " monsters appeared forty blocks from the bell under the full moon");
 		check(near[1] == 0, near[1] + " phantoms appeared over the bell under the full moon");
@@ -188,7 +188,7 @@ public final class FullMoonNight implements FabricClientGameTest {
 			zombie[0].setNoAi(true);
 			server.overworld().addFreshEntity(zombie[0]);
 		});
-		hamlet.until(200, "they stayed out with a zombie among them", () -> !FullMoon.isOn(hamlet.village));
+		hamlet.until(200, "they stayed out with a zombie among them", () -> !NightOut.isOn(hamlet.village));
 		hamlet.session.onServer(server -> zombie[0].discard());
 		hamlet.untilAllInTheirOwnBeds("after a zombie broke the night up");
 		check(!isOn(hamlet), "they came out again the same night");
@@ -218,10 +218,10 @@ public final class FullMoonNight implements FabricClientGameTest {
 		check(!isOn(hamlet), "out with nobody near");
 
 		hamlet.sendPlayer(hamlet.bell.offset(4, 0, 0));
-		hamlet.until(400, "did not come out for somebody arriving late", () -> FullMoon.isOn(hamlet.village));
+		hamlet.until(400, "did not come out for somebody arriving late", () -> NightOut.isOn(hamlet.village));
 		withCobbleBand(hamlet);
 		hamlet.session.onServer(server -> server.overworld().setBlockAndUpdate(hamlet.bell, Blocks.AIR.defaultBlockState()));
-		hamlet.until(100, "carried on round a bell that is gone", () -> !FullMoon.isOn(hamlet.village));
+		hamlet.until(100, "carried on round a bell that is gone", () -> !NightOut.isOn(hamlet.village));
 		hamlet.untilAllInTheirOwnBeds("after the bell was taken");
 	}
 

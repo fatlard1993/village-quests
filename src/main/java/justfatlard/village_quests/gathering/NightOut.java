@@ -45,14 +45,14 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The one night in eight a village stays up: the bell at dusk, everybody out by it, and home to
- * bed before midnight.
+ * A night a village stays up, as it does under a full moon: the bell at dusk, everybody out by it,
+ * and home to bed before midnight.
  *
  * <p>Nothing hostile appears round the bell while it lasts, nor for as long after as it takes to
  * walk home. What walks in from further off still can, and a raid comes as it would; at the first
  * sight of either the evening is over for that night, and everybody goes in.
  */
-public final class FullMoon {
+public final class NightOut {
 	private static final long DAY = 24000L;
 	public static final long DUSK = 12000L;
 	/** Home from here, well before a siege is ever rolled for, at midnight. */
@@ -84,7 +84,7 @@ public final class FullMoon {
 		}
 	}
 
-	private FullMoon() {}
+	private NightOut() {}
 
 	/** Every {@link Crowd#EVERY} ticks. */
 	public static void tick(MinecraftServer server) {

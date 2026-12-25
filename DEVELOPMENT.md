@@ -37,7 +37,7 @@ All dialogue is hardcoded in Java inside `DialogueContent.java` and individual q
 | `VillagerPersonality.java` | Per-villager personality traits |
 | `FirstEncounterTracker.java` | First-time player guidance |
 | `VillagerGatheringSystem.java` | A village's afternoons together: settled on and invited to in the morning, held noon to dusk, attendance by time spent |
-| `FullMoon.java` | The one night in eight a village is out by its bell, and the quiet round it |
+| `NightOut.java` | A night a village is out by its bell instead of in bed, and the quiet round it |
 | `Crowd.java` | Villagers called to a spot and let go again, used by both |
 | `LightsDownQuest.java`, `PutOutLights.java` | The full moon's quest, and the lights hung back after |
 | `ScheduledMessages.java` | Delayed message delivery |

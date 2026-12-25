@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Random;
 
 import justfatlard.pandorical.gametest.Smoke;
-import justfatlard.village_quests.gathering.FullMoon;
+import justfatlard.village_quests.gathering.NightOut;
 import justfatlard.village_quests.manager.ActiveQuestManager;
 import justfatlard.village_quests.quest.LightsDownQuest;
 import justfatlard.village_quests.quest.VillagerQuest;
@@ -73,7 +73,7 @@ public final class LightsDown implements FabricClientGameTest {
 		hamlet.sendPlayer(hamlet.bell.offset(3, 0, 0));
 		hamlet.clock(time);
 		// Some may still be standing there from the evening before.
-		hamlet.until(200, "the evening never began", () -> FullMoon.isOn(hamlet.village));
+		hamlet.until(200, "the evening never began", () -> NightOut.isOn(hamlet.village));
 		hamlet.untilNear(hamlet.bell, "the village did not come out");
 	}
 
@@ -167,7 +167,7 @@ public final class LightsDown implements FabricClientGameTest {
 		hamlet.session.waitTicks(100);
 		check(standing(hamlet, lights) == 0, "the lights were hung back with the moon still up");
 		check(!asks(hamlet), "asked again the same night");
-		hamlet.clock(day * DAY + FullMoon.HOME_TIME + 50);
+		hamlet.clock(day * DAY + NightOut.HOME_TIME + 50);
 		hamlet.session.waitTicks(45);
 		check(standing(hamlet, lights) == lights.size(), "only " + standing(hamlet, lights) + " of the lights were hung back as they went home");
 	}

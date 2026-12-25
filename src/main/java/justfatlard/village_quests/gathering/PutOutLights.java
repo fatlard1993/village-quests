@@ -103,7 +103,7 @@ public final class PutOutLights extends SavedData {
 		PutOutLights all = of(level);
 		for (Iterator<Owed> each = all.owed.iterator(); each.hasNext(); ) {
 			Owed owed = each.next();
-			if (keptDown.contains(owed.village) && FullMoon.isOn(owed.village)) continue;
+			if (keptDown.contains(owed.village) && NightOut.isOn(owed.village)) continue;
 			keptDown.remove(owed.village);
 			ActiveQuestManager.callOff(level.getServer(),
 				quest -> quest instanceof LightsDownQuest lights && lights.village().equals(owed.village),
