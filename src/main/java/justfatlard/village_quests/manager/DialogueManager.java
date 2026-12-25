@@ -40,6 +40,7 @@ import justfatlard.village_quests.quest.MysteryQuest;
 import justfatlard.village_quests.quest.PlotPurchaseQuest;
 import justfatlard.village_quests.quest.QuestChainSeeds;
 import justfatlard.village_quests.quest.RedirectQuest;
+import justfatlard.village_quests.util.InventoryHelper;
 import justfatlard.village_quests.quest.VillagerMemory;
 import justfatlard.village_quests.quest.VillagerQuest;
 import justfatlard.village_quests.quest.WitnessedDeathTracker;
@@ -132,6 +133,7 @@ public class DialogueManager {
    private static final String[] WAITING_OPENERS = new String[]{"Hey. ", "Oh, you're back. ", "*looks up* "};
    private static final String SUBMIT_QUEST_ITEMS = "submit_quest_items";
    private static final String DELIVER_DIALOGUE_ITEM = "deliver_dialogue_item";
+   private static final String HAND_TO_RECIPIENT = "hand_to_recipient";
    private static final String MET_STORAGE_KEY = "village_quests_met_villagers";
    private static final SavedDataType<DialogueManager.MetVillagersState> MET_STATE_TYPE = new SavedDataType<>(
       Identifier.parse("village_quests_met_villagers"), DialogueManager.MetVillagersState::new, DialogueManager.MetVillagersState.CODEC, DataFixTypes.LEVEL
@@ -719,7 +721,9 @@ public class DialogueManager {
    }
 
    private boolean progressActiveQuest(ServerPlayer player, Villager villager) {
-      VillagerQuest activeQuest = ActiveQuestManager.getQuestInvolving(player, villager.getUUID());
+      if (this.offerDelivery(player, villager) || this.offerGoods(player, villager)) return true;
+
+      VillagerQuest activeQuest = ActiveQuestManager.getQuestFrom(player, villager.getUUID());
       if (activeQuest instanceof MysteryQuest mysteryQuest) {
          if (!mysteryQuest.getVillagerUuid().equals(villager.getUUID())) {
             if (mysteryQuest.getCluesInvestigated() < 3) {
@@ -743,11 +747,51 @@ public class DialogueManager {
                mysteryQuest.solveMystery();
             }
          }
-      } else if (activeQuest instanceof DialogueQuest dialogueQuest) {
-         if (!dialogueQuest.isMessageDelivered()
-            && dialogueQuest.getTargetVillagerUuid() != null
-            && dialogueQuest.getTargetVillagerUuid().equals(villager.getUUID())) {
+      }
+
+      return false;
+   }
+
+   private static DialogueQuest deliveryTo(ServerPlayer player, Villager villager) {
+      return ActiveQuestManager.getQuestTo(player, villager.getUUID(), DialogueQuest.class, quest -> quest.hasDeliveryItem(player));
+   }
+
+   private static VillagerQuest goodsTo(ServerPlayer player, Villager villager) {
+      return ActiveQuestManager.getQuestTo(player, villager.getUUID(), VillagerQuest.class, quest -> quest.canHandInTo(player, villager.getUUID()));
+   }
+
+   /** Goods one villager asked the player to bring to this one, taken here rather than by whoever asked. */
+   private boolean offerGoods(ServerPlayer player, Villager villager) {
+      VillagerQuest quest = goodsTo(player, villager);
+      if (quest == null || quest.getSubmissionItem() == null || !quest.canHandInTo(player, villager.getUUID())) return false;
+
+      Village village = VillageQuests.getVillageManager().findNearestVillage(player.level(), villager.blockPosition());
+      int reputation = VillageQuests.getReputationManager().getReputation(player, village);
+      Item goods = quest.getSubmissionItem();
+      int count = quest.getSubmissionAmount();
+      String label = "Here, " + (count > 1 ? count + " " : "") + goods.getName(goods.getDefaultInstance()).getString()
+         + " from " + quest.getRequesterName() + ".";
+      List<String> actionIds = List.of(HAND_TO_RECIPIENT, "cancel");
+      this.responseActionIds.put(player.getUUID(), new ArrayList<>(actionIds));
+      this.responseIndexMappings.put(player.getUUID(), List.of(-1, -1));
+      DialogueScreens.open(player,
+         DialogueScreens.buildScreen(villager.getUUID(), VillageQuests.getNameManager().getName(villager),
+            professionName((VillagerProfession)villager.getVillagerData().profession().value()),
+            "Is that for me? From " + quest.getRequesterName() + "?", "delivery_offer",
+            VillageQuests.getReputationManager().getReputationLevel(reputation),
+            List.of(this.getCancelText(player.level(), villager, reputation)), actionIds, null,
+            DialogueScreens.TurnIn.of(goods, count, label))
+      );
+      return true;
+   }
+
+   private boolean offerDelivery(ServerPlayer player, Villager villager) {
+      DialogueQuest dialogueQuest = deliveryTo(player, villager);
+      if (dialogueQuest != null) {
             if (!dialogueQuest.hasDeliveryItem(player)) {
+               // Nothing to hand over is no reason to keep them from their own business with the player.
+               if (ActiveQuestManager.getQuestFrom(player, villager.getUUID()) != null) return false;
+
                String tName = VillageQuests.getNameManager().getName(villager);
                String profN = villager.isBaby()
                   ? "child"
@@ -800,7 +844,6 @@ public class DialogueManager {
                );
             }
             return true;
-         }
       }
 
       return false;
@@ -815,7 +858,7 @@ public class DialogueManager {
          String reputationBand = VillageQuests.getReputationManager().getReputationLevel(reputation);
          VillagerProfession prof = (VillagerProfession)villager.getVillagerData().profession().value();
          String profName = villager.isBaby() ? "child" : professionName(prof);
-         boolean canComplete = activeQuest.checkCompletion(player);
+         boolean canComplete = activeQuest.canHandInTo(player, villager.getUUID());
          LoggerFactory.getLogger("VillageQuests")
             .debug(
                "[VQ] Quest from {}: type={}, canComplete={}, questClass={}",
@@ -991,11 +1034,14 @@ public class DialogueManager {
             }
 
             String cancelText = this.getCancelText(player.level(), villager, reputation);
-            List<String> quitActionIds = new ArrayList<>(List.of("abandon_quest", "cancel"));
-            this.responseActionIds.put(player.getUUID(), quitActionIds);
-            this.responseIndexMappings.put(player.getUUID(), List.of(-1, -1));
+            List<String> waitingTexts = new ArrayList<>();
+            List<String> waitingActionIds = new ArrayList<>();
+            waitingTexts.addAll(List.of(quitText, cancelText));
+            waitingActionIds.addAll(List.of("abandon_quest", "cancel"));
+            this.responseActionIds.put(player.getUUID(), new ArrayList<>(waitingActionIds));
+            this.responseIndexMappings.put(player.getUUID(), java.util.Collections.nCopies(waitingActionIds.size(), -1));
             DialogueScreens.open(player,
-               DialogueScreens.buildScreen(villager.getUUID(), villagerName, profName, waitingText, "quest_waiting", reputationBand, List.of(quitText, cancelText), quitActionIds)
+               DialogueScreens.buildScreen(villager.getUUID(), villagerName, profName, waitingText, "quest_waiting", reputationBand, waitingTexts, waitingActionIds)
             );
             return true;
          }
@@ -1216,8 +1262,7 @@ public class DialogueManager {
             }
          }
 
-         if (ActiveQuestManager.getQuestOfType(player, RedirectQuest.class) instanceof RedirectQuest redirectQuest
-            && redirectQuest.getTargetUuid().equals(villagerId)) {
+         if (ActiveQuestManager.getQuestTo(player, villagerId, RedirectQuest.class, quest -> true) instanceof RedirectQuest redirectQuest) {
             String referrerName = redirectQuest.getRequesterName();
             String[] referralAcknowledgments = new String[]{
                referrerName + " sent you? They never ask for help themselves.",
@@ -1695,8 +1740,7 @@ public class DialogueManager {
          return new DialogueManager.FilteredResponses(responseTexts, originalIndices, customOptionIds, actionIds).ordered();
       } else {
          boolean hasActiveQuest = ActiveQuestManager.hasActiveQuest(player);
-         VillagerQuest playerQuest = ActiveQuestManager.getQuestOfType(player, RedirectQuest.class);
-         boolean hasRedirectToThisVillager = playerQuest instanceof RedirectQuest rq && rq.getTargetUuid().equals(villager.getUUID());
+         boolean hasRedirectToThisVillager = ActiveQuestManager.getQuestTo(player, villager.getUUID(), RedirectQuest.class, quest -> true) != null;
          boolean canTradeHere = hasProfession && band.canTrade();
          boolean canAskForWork = !isFirstEncounter
             && !villager.isBaby()
@@ -1860,7 +1904,7 @@ public class DialogueManager {
             actionIds.add("open_trade");
          }
 
-         if (!isFirstEncounter && hasRedirectToThisVillager) {
+         if (hasRedirectToThisVillager) {
             // Answers the greeting instead of repeating it. This villager opens with
             // "X sent you? Good, I do need a hand" (see the referral acknowledgment
             // above), so a button saying "X sent me your way" has the player
@@ -2118,7 +2162,7 @@ public class DialogueManager {
          if ("work_inquiry".equals(actionId)) {
             InteractionLimiter.recordUsed(player.getUUID(), villager.getUUID(), "work");
             Village village = VillageQuests.getVillageManager().findNearestVillage(world, villager.blockPosition());
-            if (ActiveQuestManager.getQuestOfType(player, RedirectQuest.class) instanceof RedirectQuest rq && rq.getTargetUuid().equals(villager.getUUID())) {
+            if (ActiveQuestManager.getQuestTo(player, villager.getUUID(), RedirectQuest.class, quest -> true) instanceof RedirectQuest rq) {
                rq.markAskedTarget();
                ActiveQuestManager.completeQuest(player, rq, village, rq.getReputationShift());
             }
@@ -2130,18 +2174,15 @@ public class DialogueManager {
          }
 
          if (DELIVER_DIALOGUE_ITEM.equals(actionId)) {
-            VillagerQuest active = ActiveQuestManager.getQuestInvolving(player, villager.getUUID());
-            if (active instanceof DialogueQuest dq
-               && dq.getTargetVillagerUuid() != null
-               && dq.getTargetVillagerUuid().equals(villager.getUUID())
-               && dq.hasDeliveryItem(player)) {
+            DialogueQuest dq = deliveryTo(player, villager);
+            if (dq != null && dq.hasDeliveryItem(player)) {
 
                dq.consumeDeliveryItem(player);
                dq.deliverMessage();
                // The reply is a thing, so the walk back is carrying something too
                // and the quest ends with a second handover rather than a proximity
                // check nobody sees.
-               player.getInventory().add(dq.replyToken());
+               InventoryHelper.give(player, dq.replyToken());
 
                String targetName = VillageQuests.getNameManager().getName(villager);
                String profN = villager.isBaby()
@@ -2161,9 +2202,11 @@ public class DialogueManager {
             return;
          }
 
-         if ("submit_quest_items".equals(actionId)) {
-            VillagerQuest activeQuest = ActiveQuestManager.getQuestFrom(player, villager.getUUID());
-            if (activeQuest != null && activeQuest.checkCompletion(player)) {
+         if ("submit_quest_items".equals(actionId) || HAND_TO_RECIPIENT.equals(actionId)) {
+            VillagerQuest activeQuest = HAND_TO_RECIPIENT.equals(actionId)
+               ? goodsTo(player, villager)
+               : ActiveQuestManager.getQuestFrom(player, villager.getUUID());
+            if (activeQuest != null && activeQuest.canHandInTo(player, villager.getUUID())) {
                Village village = VillageQuests.getVillageManager().findNearestVillage(world, villager.blockPosition());
                Item submissionItem = activeQuest.getSubmissionItem();
                boolean foodHandover = submissionItem != null
@@ -4168,7 +4211,7 @@ public class DialogueManager {
          if (actionId == null) return 50;
          return switch (actionId) {
             // Finishing something you already committed to outranks starting anything
-            case "submit_quest_items", "deliver_dialogue_item", "deliver_misnomer_item",
+            case "submit_quest_items", "hand_to_recipient", "deliver_dialogue_item", "deliver_misnomer_item",
                  "teach_safely", "dialogue_response_quest" -> 0;
             // Answering what the villager just raised comes before asking them for
             // anything; it stays uncoloured because it is still conversation.

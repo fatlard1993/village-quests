@@ -17,16 +17,18 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 
-class DeliverHayQuest extends TimeSensitiveQuest {
+public class DeliverHayQuest extends TimeSensitiveQuest {
    private final BlockPos hayLocation;
    private final String recipientName;
+   private UUID recipientUuid;
    private final int hayAmount;
    private boolean haySpawned = false;
 
-   public DeliverHayQuest(String requesterName, UUID villagerUuid, BlockPos hayLocation, String recipientName, int hayAmount) {
+   public DeliverHayQuest(String requesterName, UUID villagerUuid, BlockPos hayLocation, String recipientName, UUID recipientUuid, int hayAmount) {
       super(VillagerQuest.QuestType.TIME_SENSITIVE, requesterName, villagerUuid, 10);
       this.hayLocation = hayLocation;
       this.recipientName = recipientName;
+      this.recipientUuid = recipientUuid;
       this.hayAmount = hayAmount;
    }
 
@@ -38,6 +40,41 @@ class DeliverHayQuest extends TimeSensitiveQuest {
    @Override
    public String getObjective() {
       return this.recipientName + " needs the hay before it rains, wet hay is useless";
+   }
+
+   @Override
+   public String getProgressHint(ServerPlayer player) {
+      return this.checkActualCompletion(player)
+         ? "That's the hay. It's " + this.recipientName + " who needs it, not me. Go on, before it rains."
+         : null;
+   }
+
+   @Override
+   public net.minecraft.world.item.Item getSubmissionItem() {
+      return Items.HAY_BLOCK;
+   }
+
+   @Override
+   public int getSubmissionAmount() {
+      return this.hayAmount;
+   }
+
+   @Override
+   public UUID sendsTo() {
+      return this.expired ? null : this.recipientUuid;
+   }
+
+   @Override
+   public void migrateVillager(UUID oldUuid, UUID newUuid) {
+      super.migrateVillager(oldUuid, newUuid);
+      if (oldUuid.equals(this.recipientUuid)) this.recipientUuid = newUuid;
+   }
+
+   /** The one it is for takes it; the one who asked only hears that the rain got there first. */
+   @Override
+   public boolean canHandInTo(ServerPlayer player, UUID villager) {
+      boolean over = this.checkCompletion(player);
+      return over && villager.equals(this.expired ? this.villagerUuid : this.recipientUuid);
    }
 
    @Override
@@ -69,7 +106,7 @@ class DeliverHayQuest extends TimeSensitiveQuest {
          }
       } else {
          InventoryHelper.removeItem(player.getInventory(), Items.HAY_BLOCK, this.hayAmount);
-         VillagerVoice.queue(player, this.villagerUuid, this.recipientName, this.recipientName + ": \"Got it. Just in time, too.\"");
+         VillagerVoice.queue(player, this.recipientUuid, this.recipientName, this.recipientName + ": \"Got it. Just in time, too.\"");
          ConversationMemory.recordTopic(player.getUUID(), this.villagerUuid, ConversationMemory.ConversationTopic.QUEST_GIVEN);
       }
 

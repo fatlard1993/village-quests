@@ -1,11 +1,17 @@
 package justfatlard.village_quests.util;
 
 import java.util.function.Predicate;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryHelper {
+   /** Into the player's hands, or at their feet when their pockets are full. */
+   public static void give(ServerPlayer player, ItemStack stack) {
+      if (!player.getInventory().add(stack)) player.spawnAtLocation(player.level(), stack);
+   }
+
    public static boolean hasMatch(Inventory inventory, Predicate<ItemStack> predicate) {
       for (int i = 0; i < inventory.getContainerSize(); i++) {
          ItemStack stack = inventory.getItem(i);

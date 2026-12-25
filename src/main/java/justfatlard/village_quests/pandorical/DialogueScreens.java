@@ -55,7 +55,7 @@ public final class DialogueScreens {
         if (actionId.startsWith("custom:")) return ACCENT_SPECIAL;
 
         return switch (actionId) {
-            case "submit_quest_items", "deliver_misnomer_item", "deliver_dialogue_item",
+            case "submit_quest_items", "hand_to_recipient", "deliver_misnomer_item", "deliver_dialogue_item",
                  "teach_safely", "dialogue_response_quest" -> ACCENT_FINISH;
             case "open_trade", "dialogue_response_trade" -> ACCENT_TRADE;
             case "work_inquiry", "dialogue_response_work" -> ACCENT_WORK;

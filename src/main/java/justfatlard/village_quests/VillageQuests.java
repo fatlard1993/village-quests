@@ -276,7 +276,8 @@ public class VillageQuests implements ModInitializer {
                               }
                            }
 
-                           boolean isSpam = BehaviorReputationTracker.checkDialogueSpam(serverPlayer, villager);
+                           boolean onBusiness = ActiveQuestManager.hasBusinessWith(serverPlayer, villager.getUUID());
+                           boolean isSpam = !onBusiness && BehaviorReputationTracker.checkDialogueSpam(serverPlayer, villager);
                            if (isSpam) {
                               LOGGER.debug("[VQ] Dialogue spam blocked for {} -> {}", serverPlayer.getName().getString(), nameManager.getName(villager));
                            }
@@ -286,8 +287,7 @@ public class VillageQuests implements ModInitializer {
                               int reputation = village != null ? reputationManager.getReputation(serverPlayer, village) : 0;
                               boolean villagerHasProfession = !villager.getVillagerData().profession().is(VillagerProfession.NONE)
                                  && !villager.getVillagerData().profession().is(VillagerProfession.NITWIT);
-                              boolean hasQuestFromThisVillager = ActiveQuestManager.hasActiveQuestFrom(serverPlayer, villager.getUUID());
-                              String reputationRefusal = hasQuestFromThisVillager ? null : InteractionLimiter.checkReputationRefusal(reputation);
+                              String reputationRefusal = onBusiness ? null : InteractionLimiter.checkReputationRefusal(reputation);
                               if (reputationRefusal != null) {
                                  if (villagerHasProfession) {
                                     dialogueManager.openTradeDirectly(serverPlayer, villager);
@@ -298,7 +298,7 @@ public class VillageQuests implements ModInitializer {
                                  return InteractionResult.SUCCESS;
                               }
 
-                              String exhaustedRefusal = hasQuestFromThisVillager
+                              String exhaustedRefusal = onBusiness
                                  ? null
                                  : InteractionLimiter.checkExhausted(serverPlayer.getUUID(), villager.getUUID());
                               if (exhaustedRefusal != null) {
@@ -313,7 +313,7 @@ public class VillageQuests implements ModInitializer {
 
                               ServerLevel sw = serverPlayer.level();
                               VillagerMoodManager.Mood mood = VillagerMoodManager.getMood(villager, sw, serverPlayer);
-                              String moodRefusal = hasQuestFromThisVillager ? null : VillagerMoodManager.shouldRefuseConversation(mood);
+                              String moodRefusal = onBusiness ? null : VillagerMoodManager.shouldRefuseConversation(mood);
                               if (moodRefusal != null) {
                                  if (villagerHasProfession) {
                                     dialogueManager.openTradeDirectly(serverPlayer, villager);

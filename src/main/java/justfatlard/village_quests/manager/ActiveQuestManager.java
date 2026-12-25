@@ -99,26 +99,29 @@ public class ActiveQuestManager {
    }
 
    /**
-    * The quest this villager has anything to do with: the one they asked for, or
-    * the one someone else asked you to bring to them.
+    * The quest of a given kind that sends the player to this villager, if any. One the player can
+    * finish here and now comes before one they have come without the goods for.
     *
-    * <p>A delivery has two villagers in it and the giver is not the one standing
-    * in front of you when it matters, so matching on the giver alone would make
-    * the target forget they were expecting anything.
+    * <p>Apart from {@link #getQuestFrom}, never instead of it: the same villager can be waiting on
+    * something of their own and on something from a neighbour.
     */
-   public static VillagerQuest getQuestInvolving(ServerPlayer player, UUID villagerUuid) {
-      if (villagerUuid == null) return null;
-
-      VillagerQuest own = getQuestFrom(player, villagerUuid);
-      if (own != null) return own;
-
+   public static <T extends VillagerQuest> T getQuestTo(
+      ServerPlayer player, UUID villagerUuid, Class<T> type, java.util.function.Predicate<T> ready
+   ) {
+      T unready = null;
       for (VillagerQuest quest : getActiveQuests(player)) {
-         if (quest instanceof justfatlard.village_quests.quest.DialogueQuest dq
-            && villagerUuid.equals(dq.getTargetVillagerUuid())) {
-            return quest;
-         }
+         if (!type.isInstance(quest) || !villagerUuid.equals(quest.sendsTo())) continue;
+         T sent = type.cast(quest);
+         if (ready.test(sent)) return sent;
+         if (unready == null) unready = sent;
       }
-      return null;
+      return unready;
+   }
+
+   /** Whether the player has come about a quest: one this villager asked for, or one that sends the player to them. */
+   public static boolean hasBusinessWith(ServerPlayer player, UUID villagerUuid) {
+      return getQuestFrom(player, villagerUuid) != null
+         || getQuestTo(player, villagerUuid, VillagerQuest.class, quest -> true) != null;
    }
 
    public static boolean hasActiveQuest(ServerPlayer player) {
@@ -191,10 +194,6 @@ public class ActiveQuestManager {
       }
    }
 
-   public static boolean hasActiveQuestFrom(ServerPlayer player, UUID villagerUuid) {
-      return getQuestFrom(player, villagerUuid) != null;
-   }
-
    /**
     * Back on the slate after a restart, with nothing said: the player took it on before. False when
     * the slate is full or the villager is already waiting on something from them.
@@ -225,7 +224,7 @@ public class ActiveQuestManager {
       newQuest.onAccept(player);
       VillagerQuest.recordQuestType(player.getUUID(), newQuest.getType());
       BehaviorReputationTracker.trackQuestAcceptance(player.getUUID(), newQuest.getQuestId());
-      if (newQuest.checkCompletion(player)) {
+      if (newQuest.canHandInTo(player, newQuest.getVillagerUuid())) {
          alreadyHadItems.put(player.getUUID(), true);
       }
 
@@ -408,6 +407,17 @@ public class ActiveQuestManager {
                   }
                }
 
+               if (!(quest instanceof DialogueQuest) && !(quest instanceof RedirectQuest) && villagerUuid.equals(quest.sendsTo())) {
+                  drop(playerId, quest);
+                  if (player != null) {
+                     player.sendSystemMessage(
+                        Component.literal("Word came back. " + villagerName + " didn't make it. " + quest.getRequesterName() + "'s errand is off.")
+                           .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
+                        false
+                     );
+                  }
+               }
+
                if (quest instanceof DialogueQuest dialogueQuest && villagerUuid.equals(dialogueQuest.getTargetVillagerUuid())) {
                   drop(playerId, quest);
                   if (player != null) {
@@ -452,9 +462,7 @@ public class ActiveQuestManager {
    public static void migrateVillagerUuid(UUID oldUuid, UUID newUuid) {
       for (List<VillagerQuest> mine : activeQuests.values()) {
          for (VillagerQuest quest : mine) {
-            if (oldUuid.equals(quest.getVillagerUuid())) {
-               quest.setVillagerUuid(newUuid);
-            }
+            quest.migrateVillager(oldUuid, newUuid);
          }
       }
    }

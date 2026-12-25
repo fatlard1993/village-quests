@@ -6,7 +6,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 public class RedirectQuest extends VillagerQuest {
    private final String targetName;
-   private final UUID targetUuid;
+   private UUID targetUuid;
    private final String targetTrade;
    private boolean askedTarget = false;
 
@@ -72,5 +72,16 @@ public class RedirectQuest extends VillagerQuest {
 
    public UUID getTargetUuid() {
       return this.targetUuid;
+   }
+
+   @Override
+   public UUID sendsTo() {
+      return this.targetUuid;
+   }
+
+   @Override
+   public void migrateVillager(UUID oldUuid, UUID newUuid) {
+      super.migrateVillager(oldUuid, newUuid);
+      if (oldUuid.equals(this.targetUuid)) this.targetUuid = newUuid;
    }
 }

@@ -20,7 +20,7 @@ import net.minecraft.world.item.Items;
 public class DialogueQuest extends VillagerQuest {
    private final DialogueQuest.DialogueType dialogueType;
    private final String targetVillagerName;
-   private final UUID targetVillagerUuid;
+   private UUID targetVillagerUuid;
    private String targetProfessionHint;
    private final String message;
    private final String reason;
@@ -153,7 +153,7 @@ public class DialogueQuest extends VillagerQuest {
       ensureDeliveryItem();
 
       if (!this.itemGiven) {
-         player.getInventory().add(this.deliveryItem.copy());
+         InventoryHelper.give(player, this.deliveryItem.copy());
          this.itemGiven = true;
       }
    }
@@ -482,6 +482,17 @@ public class DialogueQuest extends VillagerQuest {
 
    public UUID getTargetVillagerUuid() {
       return this.targetVillagerUuid;
+   }
+
+   @Override
+   public UUID sendsTo() {
+      return this.messageDelivered ? null : this.targetVillagerUuid;
+   }
+
+   @Override
+   public void migrateVillager(UUID oldUuid, UUID newUuid) {
+      super.migrateVillager(oldUuid, newUuid);
+      if (oldUuid.equals(this.targetVillagerUuid)) this.targetVillagerUuid = newUuid;
    }
 
    /** Where the target tends to be ("usually near the fields"), or null when their trade says nothing. */

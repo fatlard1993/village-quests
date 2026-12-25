@@ -173,6 +173,21 @@ public abstract class VillagerQuest {
       this.villagerUuid = newUuid;
    }
 
+   /** The villager, other than the one who asked, this quest is waiting for you to go and see. Null when there is none. */
+   public UUID sendsTo() {
+      return null;
+   }
+
+   /** Follow a villager whose UUID changed, whichever part they play in this. */
+   public void migrateVillager(UUID oldUuid, UUID newUuid) {
+      if (oldUuid.equals(this.villagerUuid)) this.setVillagerUuid(newUuid);
+   }
+
+   /** Whether this villager would take the finished quest off the player's hands now. */
+   public boolean canHandInTo(ServerPlayer player, UUID villager) {
+      return this.checkCompletion(player);
+   }
+
    public int getReputationShift() {
       return this.reputationShift;
    }
@@ -805,7 +820,7 @@ public abstract class VillagerQuest {
             String recipientName = VillageQuests.getNameManager().getName(target);
             BlockPos hayPos = villager.blockPosition().offset(random.nextInt(10) - 5, 0, random.nextInt(10) - 5);
             int hayAmount = 2 + random.nextInt(3);
-            DeliverHayQuest quest = new DeliverHayQuest(villagerName, villager.getUUID(), hayPos, recipientName, hayAmount);
+            DeliverHayQuest quest = new DeliverHayQuest(villagerName, villager.getUUID(), hayPos, recipientName, target.getUUID(), hayAmount);
             quest.spawnHay(world);
             return quest;
          }
