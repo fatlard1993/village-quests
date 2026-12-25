@@ -45,7 +45,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A night a village stays up, as it does under a full moon: the bell at dusk, everybody out by it,
+ * A night a village stays up, under a full moon or on {@link NewYear}'s Eve: the bell at dusk, everybody out by it,
  * and home to bed before midnight.
  *
  * <p>Nothing hostile appears round the bell while it lasts, nor for as long after as it takes to
@@ -71,16 +71,23 @@ public final class NightOut {
 		final BlockPos bell;
 		final long night;
 		final Crowd crowd;
+		/** New Year's Eve, whatever the moon is doing. */
+		final boolean newYear;
+		/** An op's own asking, which the date and the setting have no say in. */
+		final boolean asked;
 		final Map<UUID, Integer> timeThere = new HashMap<>();
 		final Set<UUID> came = new HashSet<>();
 		int rung;
+		int out;
 		boolean over;
 		boolean lightsSeenTo;
 
-		Evening(ServerLevel level, BlockPos bell, long night) {
+		Evening(ServerLevel level, BlockPos bell, long night, boolean newYear, boolean asked) {
 			this.bell = bell;
 			this.night = night;
 			this.crowd = new Crowd(level, bell);
+			this.newYear = newYear;
+			this.asked = asked;
 		}
 	}
 
@@ -92,19 +99,26 @@ public final class NightOut {
 		long now = level.getOverworldClockTime();
 		long night = Math.floorDiv(now, DAY);
 		long hour = Math.floorMod(now, DAY);
-		boolean staysUp = VillageQuestsConfig.isFullMoonNights() && hour >= DUSK && hour < HOME_TIME && isFull(level);
+		boolean dark = hour >= DUSK && hour < HOME_TIME;
+		boolean moonlit = VillageQuestsConfig.isFullMoonNights() && isFull(level);
 
-		if (staysUp) begin(level, night);
+		if (dark) {
+			// First, so that a full moon on New Year's Eve is one night out and not two.
+			begin(level, night, true);
+			if (moonlit) begin(level, night, false);
+		}
 
 		for (Iterator<Map.Entry<UUID, Evening>> each = evenings.entrySet().iterator(); each.hasNext(); ) {
 			Map.Entry<UUID, Evening> entry = each.next();
 			Evening evening = entry.getValue();
 			Village village = VillageQuests.getVillageManager().getVillageById(entry.getKey());
 			if (!evening.over) {
-				if (staysUp && evening.night == night && village != null && !isBrokenUp(level, evening)) {
+				// The date is not asked again: an evening begun on the 31st is seen out past midnight.
+				boolean wanted = evening.newYear ? evening.asked || VillageQuestsConfig.isNewYear() : moonlit;
+				if (dark && wanted && evening.night == night && village != null && !isBrokenUp(level, evening)) {
 					hold(level, village, evening);
 				} else {
-					end(level, village, evening);
+					end(level, village, evening, evening.night == night && hour >= HOME_TIME);
 				}
 			}
 			if (evening.night != night) each.remove();
@@ -124,17 +138,18 @@ public final class NightOut {
 			: null;
 	}
 
-	private static void begin(ServerLevel level, long night) {
+	private static void begin(ServerLevel level, long night, boolean newYear) {
 		for (ServerPlayer player : level.players()) {
 			if (player.isSpectator()) continue;
 			Village village = VillageQuests.getCachedVillage(player);
 			if (village == null) continue;
 			Evening already = evenings.get(village.getId());
 			if (already != null && already.night == night) continue;
+			if (newYear && !NewYear.isDue(level, village, player)) continue;
 			BlockPos bell = level.getPoiManager()
 				.findClosest(type -> type.is(PoiTypes.MEETING), village.getCenter(), 48, Occupancy.ANY).orElse(null);
 			if (bell == null || !bell.closerThan(player.blockPosition(), PLAYER_NEAR) || !level.isPositionEntityTicking(bell)) continue;
-			Evening evening = new Evening(level, bell, night);
+			Evening evening = new Evening(level, bell, night, newYear, NewYear.takeAsked(village));
 			evening.came.addAll(Kept.of(level).cameOn(village.getId(), night));
 			evenings.put(village.getId(), evening);
 		}
@@ -156,11 +171,13 @@ public final class NightOut {
 		}
 		evening.crowd.tick();
 		NightMusic.play(level, evening.bell);
+		if (evening.newYear) NewYear.hold(level, evening.bell, evening.crowd, evening.out);
+		evening.out += Crowd.EVERY;
 		for (ServerPlayer player : level.players()) {
 			if (player.isSpectator() || !player.isAlive() || evening.came.contains(player.getUUID())
 				|| !player.blockPosition().closerThan(evening.bell, AT_THE_BELL)) continue;
 			int there = evening.timeThere.merge(player.getUUID(), Crowd.EVERY, Integer::sum);
-			if (there >= VillagerGatheringSystem.CAME && offerFood(player, evening)) {
+			if (there >= VillagerGatheringSystem.CAME && offer(player, village, evening)) {
 				evening.came.add(player.getUUID());
 				Kept.of(level).came(village.getId(), evening.night, player.getUUID());
 				VillageQuests.getReputationManager().applyReputationEvent(player, village, ReputationEvent.GATHERING_ATTENDED);
@@ -185,27 +202,36 @@ public final class NightOut {
 		"counts who has eaten, gets to you, and frowns. \"Here.\""
 	};
 
-	private static boolean offerFood(ServerPlayer player, Evening evening) {
+	private static boolean offer(ServerPlayer player, Village village, Evening evening) {
 		Villager host = evening.crowd.members().stream()
 			.filter(villager -> !villager.isBaby() && evening.crowd.isHere(villager) && villager.distanceTo(player) < AT_THE_BELL)
 			.min(Comparator.comparingDouble(villager -> villager.distanceToSqr(player))).orElse(null);
 		if (host == null) return false;
 		ThreadLocalRandom random = ThreadLocalRandom.current();
-		ItemStack food = switch (random.nextInt(4)) {
+		ItemStack treat = evening.newYear ? NewYear.drink() : switch (random.nextInt(4)) {
 			case 0 -> new ItemStack(Items.PUMPKIN_PIE);
 			case 1 -> new ItemStack(Items.BAKED_POTATO, 2);
 			case 2 -> new ItemStack(Items.COOKIE, 3);
 			default -> new ItemStack(Items.MUSHROOM_STEW);
 		};
 		host.getLookControl().setLookAt(player);
-		player.sendSystemMessage(Component.literal(VillageQuests.getNameManager().getName(host) + " " + OFFERS[random.nextInt(OFFERS.length)])
+		player.sendSystemMessage(Component.literal(VillageQuests.getNameManager().getName(host) + " "
+			+ (evening.newYear ? NewYear.offer(player, village, host) : OFFERS[random.nextInt(OFFERS.length)]))
 			.withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
-		player.getInventory().placeItemBackInInventory(food, Prediction.SERVER_ONLY);
+		player.getInventory().placeItemBackInInventory(treat, Prediction.SERVER_ONLY);
 		return true;
 	}
 
-	private static void end(ServerLevel level, @Nullable Village village, Evening evening) {
+	private static void end(ServerLevel level, @Nullable Village village, Evening evening, boolean ranItsLength) {
 		evening.over = true;
+		if (evening.newYear) {
+			NewYear.takeInLanterns(level, evening.crowd);
+			if (ranItsLength) NewYear.volley(level, evening.bell, 5);
+			if (village != null) {
+				NewYear.had(level, village, evening.came);
+				if (ranItsLength) NewYear.had(level, village, NewYear.near(level, evening.bell).stream().map(ServerPlayer::getUUID).toList());
+			}
+		}
 		evening.crowd.dismiss();
 		if (village != null && !evening.came.isEmpty()) VillagerGatheringSystem.cameTo(village, evening.came, level.getOverworldClockTime());
 	}
@@ -218,6 +244,12 @@ public final class NightOut {
 	static boolean isOn(UUID village) {
 		Evening evening = evenings.get(village);
 		return evening != null && !evening.over;
+	}
+
+	/** Whether this village is out now, and for New Year's Eve. */
+	public static boolean isNewYear(Village village) {
+		Evening evening = evenings.get(village.getId());
+		return evening != null && !evening.over && evening.newYear;
 	}
 
 	/** Where this village is out tonight, or null when it is not. */
@@ -255,6 +287,7 @@ public final class NightOut {
 		evenings.values().forEach(evening -> evening.crowd.dismiss());
 		evenings.clear();
 		PutOutLights.onServerStopping();
+		NewYear.onServerStopping();
 	}
 
 	/** Who has been fed and counted tonight, so that leaving and coming back is not a second supper. */

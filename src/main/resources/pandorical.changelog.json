@@ -5,6 +5,12 @@
 	],
 	"group": "Together",
 	"versions": {
+		"1.5.0": [
+			"On the real 31 December villages come out to their bells at dusk, with lanterns, fireworks and hot cider, and a word about what you have been to them.",
+			"At real midnight on New Year's Eve everybody online gets a countdown and fireworks overhead, in the Nether, the End and a dream too. Deep underground you hear it from below.",
+			"In an arena or a lesson, midnight is one quiet line and nothing that gives you away.",
+			"Server owners can turn New Year's Eve off with new_year, choose whose midnight it is with new_year_time_zone, and try it beforehand with /quest newyear midnight and /quest newyear village."
+		],
 		"1.4.0": [
 			"Asked to a village's gathering, you find the village there: villagers walk to it that afternoon, and home to their own beds after.",
 			"An invitation comes in the morning for that same afternoon, always to the bell or to open ground, never a roof, a treetop or a pond.",

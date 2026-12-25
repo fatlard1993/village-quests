@@ -3,10 +3,13 @@ package justfatlard.village_quests.gametest;
 import static justfatlard.village_quests.gametest.Hamlet.DAY;
 import static justfatlard.village_quests.gametest.Hamlet.check;
 
+import java.time.Instant;
+import java.time.InstantSource;
 import java.util.List;
 
 import justfatlard.pandorical.gametest.Smoke;
 import justfatlard.village_quests.VillageQuestsConfig;
+import justfatlard.village_quests.gathering.NewYear;
 import justfatlard.village_quests.gathering.NightOut;
 import justfatlard.village_quests.gathering.VillagerGatheringSystem;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -57,14 +60,16 @@ public final class FullMoonNight implements FabricClientGameTest {
 		System.out.println("[village-quests test] PASSED FullMoonNight");
 	}
 
-	/** With no gatherings by day to mistake for it. */
+	/** With no gatherings by day to mistake for it, and on no real date in particular. */
 	static void undisturbed(Runnable body) {
 		float chance = VillageQuestsConfig.getGatheringChance();
 		try {
 			VillageQuestsConfig.setGatheringChance(0F);
+			NewYear.useClock(InstantSource.fixed(Instant.parse("2026-06-15T12:00:00Z")));
 			body.run();
 		} finally {
 			VillageQuestsConfig.setGatheringChance(chance);
+			NewYear.useClock(InstantSource.system());
 		}
 	}
 

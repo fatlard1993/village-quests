@@ -47,7 +47,7 @@ public class LightsDownQuest extends VillagerQuest {
 		BlockPos bell = village == null ? null : NightOut.bell(village);
 		if (bell == null || !bell.closerThan(villager.blockPosition(), BY_THE_BELL)) return null;
 		if (level.isRaining() || !level.canSeeSky(bell.above()) || Math.floorMod(level.getOverworldClockTime(), 24000L) > LAST_ASKED) return null;
-		if (NightOut.areLightsSeenTo(village) || PutOutLights.isOwed(level, village)) return null;
+		if (NightOut.isNewYear(village) || NightOut.areLightsSeenTo(village) || PutOutLights.isOwed(level, village)) return null;
 		List<Light> lights = PutOutLights.by(level, bell);
 		return lights.size() < FEWEST || lights.size() > MOST ? null : new LightsDownQuest(villagerName, villager.getUUID(), village, lights);
 	}

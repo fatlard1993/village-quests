@@ -16,9 +16,12 @@ Villagers with lives of their own: they talk, they remember, they ask for real h
 - **Misnomer quests**: a villager asks you to do something harmful out of fear or anger. Refusal is the right choice. Recognition comes days later, if at all.
 - **What the village notices**: breaking beds, destroying job blocks, taking from a village's own chests, hitting villagers, and killing iron golems all affect reputation. Building beds, placing job blocks, crafting golems, and spending time in the village improve it.
 - **One night in eight they stay up**: under a full moon the bell goes at dusk and the village comes out to it, and is home in bed before midnight. Keep them company a while and somebody feeds you.
+- **New Year's Eve, by the real calendar**: on 31 December villages come out at dusk with lanterns, fireworks and hot cider, and at real midnight everybody online gets a countdown and fireworks overhead, wherever they are.
 - **Village chests are marked** with a villager's nose where the clasp would be. A chest you place is yours, wherever you place it.
 
 ![Villagers standing about by the bell and the well at night, an iron golem among them and the full moon over the church](screenshots/full-moon.jpg)
+
+![A gold firework bursting over a village at night, with villagers out by the well](screenshots/new-year.jpg)
 
 ## Commands
 
@@ -26,7 +29,12 @@ Villagers with lives of their own: they talk, they remember, they ask for real h
 - **`/quest abandon`**: Begin abandoning the oldest quest you are carrying. The villager will remember.
 - **`/quest abandon confirm`**: Confirm the abandonment. There's no undo.
 
-Any player can use these; none need op.
+Any player can use these.
+
+For ops, to see New Year's Eve before the night:
+
+- **`/quest newyear midnight`**: The last ten seconds and the fireworks, now, for you alone.
+- **`/quest newyear village`**: The village you are in keeps New Year's Eve at its next dusk.
 
 ## Learn more
 

@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import justfatlard.village_quests.command.VillageQuestsCommands;
+import justfatlard.village_quests.gathering.Midnight;
 import justfatlard.village_quests.gathering.NightOut;
 import justfatlard.village_quests.gathering.VillagerGatheringSystem;
 import justfatlard.village_quests.integration.ReputationMailSystem;
@@ -633,6 +634,7 @@ public class VillageQuests implements ModInitializer {
          long tick = server.getTickCount();
          safeTick(() -> ScheduledMessages.tick(server), "scheduled-messages");
          safeTick(() -> MessagePacer.processMessageQueues(server), "message-pacer");
+         safeTick(() -> Midnight.tick(server), "midnight");
          if (tick % VillageQuestsConfig.getPresenceTrackingIntervalTicks() == 0L) {
             safeTick(() -> this.processPresenceTicks(server), "presence");
          }
@@ -692,7 +694,7 @@ public class VillageQuests implements ModInitializer {
 
          if (tick % 20L == 10L) {
             safeTick(() -> VillagerGatheringSystem.tick(server), "gatherings");
-            safeTick(() -> NightOut.tick(server), "full moon");
+            safeTick(() -> NightOut.tick(server), "night out");
          }
 
          if (tick % 24000L == 1000L) {
@@ -1001,6 +1003,7 @@ public class VillageQuests implements ModInitializer {
          VillagerMemory.onServerStopping();
          VillagerGatheringSystem.onServerStopping(server);
          NightOut.onServerStopping();
+         Midnight.onServerStopping();
          FirstEncounterTracker.onServerStopping();
          AbsenceEventGenerator.onServerStopping();
          ConversationMemory.onServerStopping();

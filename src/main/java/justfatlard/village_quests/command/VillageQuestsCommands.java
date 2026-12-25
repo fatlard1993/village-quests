@@ -2,12 +2,17 @@ package justfatlard.village_quests.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import justfatlard.village_quests.Village;
+import justfatlard.village_quests.VillageQuests;
+import justfatlard.village_quests.gathering.Midnight;
+import justfatlard.village_quests.gathering.NewYear;
 import justfatlard.village_quests.manager.ActiveQuestManager;
 import justfatlard.village_quests.quest.VillagerQuest;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import justfatlard.pandorical.api.NoticeApi;
 import justfatlard.pandorical.api.PandoricalApi;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -25,6 +30,7 @@ public class VillageQuestsCommands {
                justfatlard.village_quests.util.QuestBook.open(player);
                return 1;
             }))
+            .then(tryNewYear())
             .then(
                ((LiteralArgumentBuilder)Commands.literal("abandon")
                      .executes(
@@ -79,6 +85,25 @@ public class VillageQuestsCommands {
                   )
             )
       );
+   }
+
+   /** For an op to see New Year's Eve before the night: each half of it, on any date. */
+   private static LiteralArgumentBuilder<CommandSourceStack> tryNewYear() {
+      return Commands.literal("newyear").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+         .then(Commands.literal("midnight").executes(context -> {
+            Midnight.tryOut(context.getSource().getPlayerOrException());
+            return 1;
+         }))
+         .then(Commands.literal("village").executes(context -> {
+            Village village = VillageQuests.getCachedVillage(context.getSource().getPlayerOrException());
+            if (village == null) {
+               context.getSource().sendFailure(Component.literal("Stand in a village with a bell first."));
+               return 0;
+            }
+            NewYear.askFor(village);
+            context.getSource().sendSuccess(() -> Component.literal("This village keeps New Year's Eve at its next dusk. Stay near its bell."), false);
+            return 1;
+         }));
    }
 
    public static final String NOTICE_KIND = "village-quests:abandon";

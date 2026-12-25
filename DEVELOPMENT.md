@@ -38,10 +38,13 @@ All dialogue is hardcoded in Java inside `DialogueContent.java` and individual q
 | `FirstEncounterTracker.java` | First-time player guidance |
 | `VillagerGatheringSystem.java` | A village's afternoons together: settled on and invited to in the morning, held noon to dusk, attendance by time spent |
 | `NightOut.java` | A night a village is out by its bell instead of in bed, and the quiet round it |
+| `NewYear.java` | New Year's Eve in a village: whose evening is due, lanterns, volleys, cider. All real time is asked of its clock, which tests replace |
+| `Midnight.java`, `MidnightWatch.java` | The countdown and what each player gets where they are; the watch only ever sees one midnight pass |
+| `Fireworks.java` | Rockets told to clients in packets and never added to the world |
 | `Crowd.java` | Villagers called to a spot and let go again, used by both |
 | `LightsDownQuest.java`, `PutOutLights.java` | The full moon's quest, and the lights hung back after |
 | `ScheduledMessages.java` | Delayed message delivery |
-| `VillageQuestsConfig.java` | The 17 tunable values in `config/village-quests.properties` |
+| `VillageQuestsConfig.java` | The tunable values in `config/village-quests.properties` |
 | `VillageQuestsCommands.java` | `/quest` |
 
 ## Mod Integration API
