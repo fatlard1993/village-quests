@@ -967,16 +967,20 @@ public abstract class VillagerQuest {
       }
    }
 
+   private static final long DEED_EVERY_MS = 60 * 60 * 1000L;
+   private static final Map<UUID, Long> DEED_OFFERED = new java.util.concurrent.ConcurrentHashMap<>();
+
    /**
     * A deed, if this player has earned one and there is land spare.
     *
-    * <p>Only from a villager who has not already been asked, and only once: a
+    * <p>Once an hour at most, so the rest of the work still gets a turn. A
     * second plot in the same village is refused later anyway, and offering it
     * would be the village forgetting it already took you in.
     */
    private static VillagerQuest tryOfferPlot(Villager villager, String villagerName, int reputation,
          ServerLevel world, UUID playerId) {
       if (!PlotPurchaseQuest.canOfferPlot(reputation)) return null;
+      if (System.currentTimeMillis() - DEED_OFFERED.getOrDefault(playerId, 0L) < DEED_EVERY_MS) return null;
 
       justfatlard.village_quests.manager.PlotManager plots = VillageQuests.getPlotManager();
       if (plots == null) return null;
@@ -988,6 +992,7 @@ public abstract class VillagerQuest {
          plots.getAvailablePlots(world, village);
       if (free.isEmpty()) return null;
 
+      DEED_OFFERED.put(playerId, System.currentTimeMillis());
       return new PlotDeedQuest(villagerName, villager.getUUID(), free.get(0).getId(),
          village.getCenter(), village.getName() != null ? village.getName() : "the village");
    }
