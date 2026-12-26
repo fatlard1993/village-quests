@@ -36,6 +36,11 @@ public abstract class MobEventQuest extends TimeSensitiveQuest {
    /** What there is to do, before the time there is to do it in. */
    protected abstract String task();
 
+   /** A name is no help in finding a house, so where it is goes with it. */
+   protected String at() {
+      return "at x " + this.eventLocation.getX() + ", z " + this.eventLocation.getZ();
+   }
+
    protected int minutes() {
       return 10;
    }

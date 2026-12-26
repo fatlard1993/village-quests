@@ -50,7 +50,7 @@ class AnimalInHouseQuest extends MobEventQuest {
 
    @Override
    protected String task() {
-      return "a " + this.animalWord + " is where " + this.homeOwnerName + " lives and won't leave: get it at least 10 blocks away";
+      return "a " + this.animalWord + " is in " + this.homeOwnerName + "'s house, " + this.at() + ", and won't leave: get it at least 10 blocks away";
    }
 
    @Override

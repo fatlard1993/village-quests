@@ -42,7 +42,7 @@ class BuildingAttackQuest extends MobEventQuest {
 
    @Override
    protected String task() {
-      return (this.useWitches ? "witches are" : "vindicators with axes are") + " going after " + this.targetName + ": kill them, one or two in all";
+      return (this.useWitches ? "witches are" : "vindicators with axes are") + " outside " + this.targetName + "'s house, " + this.at() + ": kill them, one or two in all";
    }
 
    @Override
