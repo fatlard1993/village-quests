@@ -2,6 +2,7 @@ package justfatlard.village_quests.quest;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
@@ -11,6 +12,22 @@ import justfatlard.village_quests.integration.MailSystemIntegration;
 import justfatlard.village_quests.manager.DialogueManager;
 import justfatlard.village_quests.util.ScheduledActions;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket;
+import net.minecraft.network.chat.Component;
+import net.minecraft.core.Holder;
+import com.mojang.datafixers.util.Pair;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
@@ -28,6 +45,8 @@ public class MysteryQuest extends VillagerQuest {
    private final String backstory;
    private transient ServerLevel questWorld;
    private BlockPos villageCenter;
+   private UUID culpritUuid;
+   private UUID strayUuid;
    private boolean clueFound = false;
    private boolean mysteryConfronted = false;
    private boolean mysterySolved = false;
@@ -64,10 +83,10 @@ public class MysteryQuest extends VillagerQuest {
    };
 
    private static final String[][] VANDALISM_BACKSTORIES = new String[][]{
-      {"I woke up this morning to a mess.", "It's the third time this has happened."},
-      {"I was out at the gathering last night.", "Whoever did it knew I wouldn't be home."},
-      {"I went to look after the rain stopped.", "The rain didn't do that. Somebody did."},
-      {"It took me weeks to get it right.", "I want to know who did it and why."}
+      {"I woke up this morning to a horrible mess.", "It's the third time this has happened!"},
+      {"I was out last night, and I came home to a mess.", "Somebody must have known I was out."},
+      {"I've been sweeping up all morning.", "The wind didn't do that. Somebody did!"},
+      {"I'm so cross!", "I've mended it now, but I want to know who did it."}
    };
 
    private static final String[][] STRANGE_SOUNDS_BACKSTORIES = new String[][]{
@@ -78,12 +97,27 @@ public class MysteryQuest extends VillagerQuest {
    };
 
    private static final String[][] MISSING_VILLAGER_BACKSTORIES = new String[][]{
-      {"I'm worried about a neighbor.", "Nobody has heard from them."},
-      {"I went to borrow some tools and nobody was home.", "They never go away without telling me."},
-      {"I looked in next door and the bed hadn't been slept in.", "I don't know where they went."},
-      {"I baked bread for a neighbor and they never came for it.", "I still have it here."}
+      {"I'm worried about a friend of mine.", "They always used to come."},
+      {"I've got a friend who comes for dinner every week.", "I hope I haven't upset them."},
+      {"I think a friend of mine is cross with me.", "I don't know what I did!"},
+      {"I baked some bread for a friend, and they never came to get it.", "I've still got it here."}
    };
 
+   /** What can go missing, and what it is. */
+   private static final Map<String, EntityType<?>> ANIMALS = Map.of(
+      "camel", EntityTypes.CAMEL, "rabbit", EntityTypes.RABBIT, "dog", EntityTypes.WOLF, "fox", EntityTypes.FOX, "goat", EntityTypes.GOAT,
+      "sheep", EntityTypes.SHEEP, "frog", EntityTypes.FROG, "chicken", EntityTypes.CHICKEN, "parrot", EntityTypes.PARROT, "cat", EntityTypes.CAT);
+
+   private static final Map<String, Item> THINGS = Map.of(
+      "decorated pot", Items.DECORATED_POT, "golden hoe", Items.GOLDEN_HOE, "pair of leather boots", Items.LEATHER_BOOTS, "iron axe", Items.IRON_AXE,
+      "clock", Items.CLOCK, "bundle", Items.BUNDLE, "fishing rod", Items.FISHING_ROD, "bag of cocoa beans", Items.COCOA_BEANS,
+      "enchanted book", Items.ENCHANTED_BOOK, "bag of emeralds", Items.EMERALD);
+
+   /** Heard at night, from wherever whoever is making it is. */
+   private static final Map<String, Holder<SoundEvent>> NOISES = Map.of(
+      "humming", SoundEvents.NOTE_BLOCK_DIDGERIDOO, "knocking", SoundEvents.NOTE_BLOCK_BASEDRUM, "ringing", SoundEvents.NOTE_BLOCK_CHIME,
+      "drumming", SoundEvents.NOTE_BLOCK_SNARE, "whistling", SoundEvents.NOTE_BLOCK_FLUTE);
+   private static final double HEARD_WITHIN = 64.0;
 
    public MysteryQuest(
       String requesterName,
@@ -131,7 +165,7 @@ public class MysteryQuest extends VillagerQuest {
          case VANDALISM -> this.requesterName
             + ": \""
             + this.backstory
-            + " Somebody wrecked my "
+            + " Somebody broke my "
             + this.targetDescription
             + ". "
             + this.reason
@@ -139,9 +173,9 @@ public class MysteryQuest extends VillagerQuest {
          case STRANGE_SOUNDS -> this.requesterName
             + ": \""
             + this.backstory
-            + " There's "
+            + " There's a strange "
             + this.targetDescription
-            + " at night. "
+            + " noise at night. "
             + this.reason
             + " Would you find out what it is?\"";
          case MISSING_VILLAGER -> this.requesterName
@@ -149,9 +183,9 @@ public class MysteryQuest extends VillagerQuest {
             + this.backstory
             + " "
             + this.targetDescription
-            + " hasn't been seen for days. "
+            + " hasn't come to see me for days. "
             + this.reason
-            + " Would you ask around for me?\"";
+            + " Would you ask around and find out why?\"";
       };
    }
 
@@ -159,7 +193,7 @@ public class MysteryQuest extends VillagerQuest {
    public String getObjective() {
       if (this.cluesInvestigated < 3) {
          String about = this.mysteryType == MysteryQuest.MysteryType.MISSING_VILLAGER ? this.targetDescription
-            : this.mysteryType == MysteryQuest.MysteryType.STRANGE_SOUNDS ? "the " + this.targetDescription + " at night"
+            : this.mysteryType == MysteryQuest.MysteryType.STRANGE_SOUNDS ? "the " + this.targetDescription + " noise at night"
             : this.requesterName + "'s " + this.targetDescription;
          return "ask other villagers about " + about + ": " + this.cluesInvestigated + " of 3 asked";
       }
@@ -167,6 +201,84 @@ public class MysteryQuest extends VillagerQuest {
       return this.mysteryType == MysteryQuest.MysteryType.MISSING_VILLAGER || this.mysteryType == MysteryQuest.MysteryType.STRANGE_SOUNDS
          ? "go back and tell " + this.requesterName + " what you heard"
          : "go back and tell " + this.requesterName + " who you think did it";
+   }
+
+   /** What went missing is somewhere to be found: the animal beside whoever has it. */
+   @Override
+   public void onAccept(ServerPlayer player) {
+      if (this.mysteryType != MysteryQuest.MysteryType.MISSING_ANIMAL || this.culprit(player) == null) return;
+      Entity stray = ANIMALS.get(this.targetDescription).create(player.level(), EntitySpawnReason.MOB_SUMMONED);
+      if (!(stray instanceof Mob mob)) return;
+      BlockPos at = Spots.onGround(player.level(), this.culprit(player).blockPosition(), 1, 4);
+      mob.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0.0F, 0.0F);
+      mob.setCustomName(Component.literal(this.requesterName + "'s " + this.targetDescription));
+      mob.setPersistenceRequired();
+      player.level().addFreshEntity(mob);
+      this.strayUuid = mob.getUUID();
+   }
+
+   @Override
+   public boolean whileCarried(ServerPlayer player) {
+      if (this.questWorld == null) this.questWorld = player.level();
+      Villager culprit = this.culprit(player);
+      if (culprit == null) return false;
+      switch (this.mysteryType) {
+         case MISSING_ANIMAL -> {
+            if (this.strayUuid != null && player.level().getEntity(this.strayUuid) instanceof Mob stray && stray.distanceToSqr(culprit) > 36.0) {
+               stray.getNavigation().moveTo(culprit, 1.0);
+            }
+         }
+         case MISSING_ITEM -> this.showInHand(player, culprit, new ItemStack(THINGS.get(this.targetDescription)));
+         case STRANGE_SOUNDS -> this.makeNoise(player, culprit);
+         default -> {}
+      }
+      return false;
+   }
+
+   @Override
+   public void migrateVillager(UUID oldUuid, UUID newUuid) {
+      super.migrateVillager(oldUuid, newUuid);
+      if (oldUuid.equals(this.culpritUuid)) this.culpritUuid = newUuid;
+   }
+
+   public UUID getStrayUuid() {
+      return this.strayUuid;
+   }
+
+   private Villager culprit(ServerPlayer player) {
+      return this.culpritUuid != null && player.level().getEntity(this.culpritUuid) instanceof Villager culprit ? culprit : null;
+   }
+
+   /** Shown to the one looking for it and never really given: a villager would be saved holding it. */
+   private void showInHand(ServerPlayer player, Villager culprit, ItemStack held) {
+      if (!culprit.getMainHandItem().isEmpty()) return;
+      player.connection.send(new ClientboundSetEquipmentPacket(culprit.getId(), List.of(Pair.of(EquipmentSlot.MAINHAND, held))));
+   }
+
+   private void makeNoise(ServerPlayer player, Villager culprit) {
+      ServerLevel world = player.level();
+      long timeOfDay = world.getOverworldClockTime() % 24000L;
+      boolean betweenTunes = world.getGameTime() / 20L % 12L >= 5L;
+      if (timeOfDay < 13000L || timeOfDay > 23000L || betweenTunes || player.distanceToSqr(culprit) > HEARD_WITHIN * HEARD_WITHIN) return;
+      Holder<SoundEvent> noise = NOISES.get(this.targetDescription);
+      float pitch = (float) Math.pow(2.0, (world.getRandom().nextInt(13) - 6) / 12.0);
+      player.connection.send(new ClientboundSoundPacket(noise, SoundSource.NEUTRAL, culprit.getX(), culprit.getY(), culprit.getZ(), 4.0F, pitch, world.getRandom().nextLong()));
+   }
+
+   /** The animal goes home, and the thing is out of their hands. */
+   private void putBack(ServerPlayer player) {
+      Villager culprit = this.culprit(player);
+      if (culprit != null && this.mysteryType == MysteryQuest.MysteryType.MISSING_ITEM) this.showInHand(player, culprit, ItemStack.EMPTY);
+      if (this.strayUuid == null || !(player.level().getEntity(this.strayUuid) instanceof Mob stray)) return;
+      if (player.level().getEntity(this.villagerUuid) instanceof Villager owner) {
+         BlockPos home = Spots.onGround(player.level(), owner.blockPosition(), 1, 4);
+         stray.teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
+      }
+   }
+
+   @Override
+   public void onDropped(ServerPlayer player) {
+      this.putBack(player);
    }
 
    @Override
@@ -182,7 +294,7 @@ public class MysteryQuest extends VillagerQuest {
          case MISSING_ITEM -> {
             String[] resolutions = new String[]{
                this.culpritName + " had it. They borrowed it and forgot to tell me.",
-               "I found it at " + this.culpritName + "'s house. They were embarrassed and gave it straight back.",
+               this.culpritName + " was carrying it around! They were embarrassed, and gave it straight back.",
                this.culpritName + " picked it up because they thought nobody owned it. I have it back now.",
                this.culpritName + " says I lent it to them weeks ago. They're right. I forgot.",
                this.culpritName + " took it, but they've said sorry and brought it back."
@@ -191,10 +303,10 @@ public class MysteryQuest extends VillagerQuest {
          }
          case MISSING_ANIMAL -> {
             String[] resolutions = new String[]{
-               "It was at " + this.culpritName + "'s house. They had been feeding it.",
-               this.culpritName + " found it asleep behind their house and looked after it.",
+               "It was with " + this.culpritName + ". They had been feeding it.",
+               this.culpritName + " found it wandering about, and looked after it.",
                this.culpritName + " left my gate open by accident. We caught it together.",
-               "It got stuck in " + this.culpritName + "'s fence. It's home now, and it isn't hurt.",
+               "It followed " + this.culpritName + " home. It's back now, and it isn't hurt.",
                this.culpritName + "'s child had been playing with it. It's back home now."
             };
             yield resolutions[rng.nextInt(resolutions.length)];
@@ -210,20 +322,18 @@ public class MysteryQuest extends VillagerQuest {
          }
          case STRANGE_SOUNDS -> {
             String[] resolutions = new String[]{
-               "It was " + this.culpritName + ", working late. They didn't know anyone could hear.",
-               "It was the wind, coming through a gap in " + this.culpritName + "'s wall. We filled it in.",
-               this.culpritName + " keeps cats, and they fight at night. That was all it was.",
-               "There's a cave under " + this.culpritName + "'s house and the noise comes up from it.",
-               this.culpritName + " was practising a tune. I told them it isn't very good yet."
+               "It was " + this.culpritName + ", practising a tune! They didn't know anybody could hear.",
+               "It was only " + this.culpritName + " making music. I've asked them to do it in the daytime.",
+               this.culpritName + " has a new instrument, and they've been playing it every night. They aren't very good yet!"
             };
             yield resolutions[rng.nextInt(resolutions.length)];
          }
          case MISSING_VILLAGER -> {
             String[] resolutions = new String[]{
-               this.targetDescription + " was staying with " + this.culpritName + ". They wanted a few quiet days.",
-               this.targetDescription + " came home this morning. They had been helping " + this.culpritName + " and forgot to tell anyone.",
-               this.targetDescription + " got lost looking for wood. " + this.culpritName + " found them and brought them back.",
-               this.targetDescription + " was ill, and " + this.culpritName + " was looking after them. They're better now."
+               this.targetDescription + " has been helping " + this.culpritName + " in the evenings. They're coming for dinner tomorrow!",
+               this.targetDescription + " wasn't cross with me at all. They've been busy helping " + this.culpritName + ".",
+               this.culpritName + " was ill, and " + this.targetDescription + " has been looking after them. That was kind.",
+               this.targetDescription + " and " + this.culpritName + " were planning a surprise for me! I wasn't supposed to know."
             };
             yield resolutions[rng.nextInt(resolutions.length)];
          }
@@ -241,6 +351,7 @@ public class MysteryQuest extends VillagerQuest {
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, resolution);
       }
 
+      this.putBack(player);
       this.completed = true;
    }
 
@@ -431,6 +542,7 @@ public class MysteryQuest extends VillagerQuest {
       return generateMysteryQuest(villagerName, villagerUuid, villageCenter, reputation, random, null);
    }
 
+   /** Null in a village with nobody else in it to have done it. */
    public static MysteryQuest generateMysteryQuest(
       String villagerName, UUID villagerUuid, BlockPos villageCenter, int reputation, Random random, ServerLevel world
    ) {
@@ -459,12 +571,12 @@ public class MysteryQuest extends VillagerQuest {
             type = MysteryQuest.MysteryType.MISSING_ANIMAL;
 
             target = switch (biome) {
-               case "desert" -> random.nextBoolean() ? "best camel" : "prize rabbit";
-               case "taiga", "snowy" -> random.nextBoolean() ? "sled dog" : "favorite fox";
-               case "savanna" -> random.nextBoolean() ? "prize goat" : "best sheep";
-               case "swamp" -> random.nextBoolean() ? "favorite frog" : "prize chicken";
-               case "jungle" -> random.nextBoolean() ? "pet parrot" : "favorite ocelot";
-               default -> random.nextBoolean() ? "prize chicken" : "favorite sheep";
+               case "desert" -> random.nextBoolean() ? "camel" : "rabbit";
+               case "taiga", "snowy" -> random.nextBoolean() ? "dog" : "fox";
+               case "savanna" -> random.nextBoolean() ? "goat" : "sheep";
+               case "swamp" -> random.nextBoolean() ? "frog" : "chicken";
+               case "jungle" -> random.nextBoolean() ? "parrot" : "cat";
+               default -> random.nextBoolean() ? "chicken" : "sheep";
             };
             String[] variant = pickVariant(MISSING_ANIMAL_BACKSTORIES, random);
             backstory = variant[0];
@@ -475,10 +587,10 @@ public class MysteryQuest extends VillagerQuest {
 
             target = switch (biome) {
                case "desert" -> random.nextBoolean() ? "decorated pot" : "golden hoe";
-               case "taiga", "snowy" -> random.nextBoolean() ? "fur-lined boots" : "iron axe";
-               case "savanna" -> random.nextBoolean() ? "acacia carving" : "leather satchel";
-               case "swamp" -> random.nextBoolean() ? "fishing rod" : "potion bottles";
-               case "jungle" -> random.nextBoolean() ? "cocoa stash" : "enchanted book";
+               case "taiga", "snowy" -> random.nextBoolean() ? "pair of leather boots" : "iron axe";
+               case "savanna" -> random.nextBoolean() ? "clock" : "bundle";
+               case "swamp" -> random.nextBoolean() ? "fishing rod" : "clock";
+               case "jungle" -> random.nextBoolean() ? "bag of cocoa beans" : "enchanted book";
                default -> random.nextBoolean() ? "golden hoe" : "enchanted book";
             };
             String[] variant = pickVariant(MISSING_ITEM_BACKSTORIES, random);
@@ -495,10 +607,10 @@ public class MysteryQuest extends VillagerQuest {
             type = MysteryQuest.MysteryType.VANDALISM;
 
             target = switch (biome) {
-               case "desert" -> random.nextBoolean() ? "water cistern" : "shade canopy";
-               case "taiga", "snowy" -> random.nextBoolean() ? "woodpile" : "snow fence";
-               case "swamp" -> random.nextBoolean() ? "dock" : "drying rack";
-               default -> "garden";
+               case "desert" -> random.nextBoolean() ? "flower pot" : "fence";
+               case "taiga", "snowy" -> random.nextBoolean() ? "window" : "fence";
+               case "swamp" -> random.nextBoolean() ? "boat" : "fence";
+               default -> "flower pot";
             };
             String[] variant = pickVariant(VANDALISM_BACKSTORIES, random);
             backstory = variant[0];
@@ -508,11 +620,11 @@ public class MysteryQuest extends VillagerQuest {
             type = MysteryQuest.MysteryType.STRANGE_SOUNDS;
 
             target = switch (biome) {
-               case "desert" -> "low humming from the sand";
-               case "taiga", "snowy" -> "cracking under the ice";
-               case "swamp" -> "bubbling from the bog";
-               case "jungle" -> "drumming in the canopy";
-               default -> "eerie whistling";
+               case "desert" -> "humming";
+               case "taiga", "snowy" -> "knocking";
+               case "swamp" -> "ringing";
+               case "jungle" -> "drumming";
+               default -> "whistling";
             };
             String[] variant = pickVariant(STRANGE_SOUNDS_BACKSTORIES, random);
             backstory = variant[0];
@@ -520,7 +632,7 @@ public class MysteryQuest extends VillagerQuest {
             reward = 12;
          } else {
             type = MysteryQuest.MysteryType.MISSING_ITEM;
-            target = "emerald collection";
+            target = "bag of emeralds";
             String[] variant = pickVariant(MISSING_ITEM_MID_BACKSTORIES, random);
             backstory = variant[0];
             reason = variant[1];
@@ -529,14 +641,18 @@ public class MysteryQuest extends VillagerQuest {
       } else {
          type = MysteryQuest.MysteryType.MISSING_VILLAGER;
          target = culprit;
-         culprit = suspect == null ? SOMEBODY : nameOf(findNearbyVillager(world, villageCenter, random, villagerUuid, suspect.getUUID()));
+         suspect = suspect == null ? null : findNearbyVillager(world, villageCenter, random, villagerUuid, suspect.getUUID());
+         culprit = nameOf(suspect);
          String[] variant = pickVariant(MISSING_VILLAGER_BACKSTORIES, random);
          backstory = variant[0];
          reason = variant[1];
          reward = 20;
       }
 
+      if (world != null && suspect == null) return null;
+
       MysteryQuest quest = new MysteryQuest(villagerName, villagerUuid, type, target, hiddenLocation, culprit, reason, backstory, reward);
+      quest.culpritUuid = suspect == null ? null : suspect.getUUID();
       quest.setVillageContext(world, villageCenter);
       return quest;
    }
@@ -656,7 +772,7 @@ public class MysteryQuest extends VillagerQuest {
                      : "I saw " + culpritName + " near the house that day.";
                default:
                   yield alt
-                     ? "I think " + culpritName + " has it. I saw it at their house."
+                     ? "I think " + culpritName + " has it. Look at what they're holding!"
                      : culpritName + " told me they had found one. Ask about that.";
             }
          }
@@ -668,12 +784,12 @@ public class MysteryQuest extends VillagerQuest {
                      : "I haven't seen it. The fence looks fine, so somebody must have opened the gate.";
                case 2:
                   yield alt
-                     ? "I saw tracks going toward " + culpritName + "'s house."
+                     ? "I saw it following " + culpritName + " yesterday."
                      : culpritName + "'s child was playing by the pen yesterday.";
                default:
                   yield alt
-                     ? "I heard it at " + culpritName + "'s house this morning."
-                     : culpritName + " was asking me what they eat. I think it's there.";
+                     ? "It's with " + culpritName + ". Go and look!"
+                     : culpritName + " was asking me what they eat. I think it's with them.";
             }
          }
          case VANDALISM -> {
@@ -700,28 +816,28 @@ public class MysteryQuest extends VillagerQuest {
                      : "I sleep too well to hear anything. Ask somebody else.";
                case 2:
                   yield alt
-                     ? "It sounds like it comes from " + culpritName + "'s house."
-                     : "It's loudest near " + culpritName + "'s house.";
+                     ? "It sounds like it comes from where " + culpritName + " is."
+                     : "It's loudest near " + culpritName + ".";
                default:
                   yield alt
-                     ? "It stops when " + culpritName + " goes to bed. I've noticed that."
-                     : "I'm sure it's something at " + culpritName + "'s house.";
+                     ? "It follows " + culpritName + " about. I've noticed that."
+                     : "I'm sure it's " + culpritName + ".";
             }
          }
          case MISSING_VILLAGER -> {
             switch (clueNumber) {
                case 1:
                   yield alt
-                     ? "They told me they were tired and wanted a few days to rest."
-                     : "I saw them walking out of the village a few days ago.";
+                     ? "I saw them this morning. They looked busy!"
+                     : "They haven't said anything to me about it. Ask somebody else.";
                case 2:
                   yield alt
-                     ? "I saw them with " + culpritName + " the day before."
-                     : culpritName + " has been carrying extra food home.";
+                     ? "I saw them with " + culpritName + " yesterday."
+                     : "They've been going to see " + culpritName + " every evening.";
                default:
                   yield alt
-                     ? "I think they're fine, and I think " + culpritName + " knows where they are."
-                     : "They're safe. " + culpritName + " told me so.";
+                     ? "They aren't cross with anybody. They've been helping " + culpritName + "."
+                     : culpritName + " told me they've been helping out over there.";
             }
          }
       };

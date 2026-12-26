@@ -855,11 +855,11 @@ public class HolidayQuest {
             requesterName,
             villagerUuid,
             MysteryQuest.MysteryType.VANDALISM,
-            "carved pumpkins on the fenceposts",
+            "fence",
             villageCenter,
             "one of the children",
-            "There are more of them every morning.",
-            "I woke up and there were pumpkin faces on all the fences.",
+            "I've mended it, but I want to know who did it.",
+            "Somebody was throwing pumpkins about last night.",
             8
          );
       }
@@ -868,9 +868,9 @@ public class HolidayQuest {
       public void onComplete(ServerPlayer player) {
          ThreadLocalRandom rng = ThreadLocalRandom.current();
          String[] resolutions = new String[]{
-            "It was one of the children. They wanted to scare everybody, and it worked on me!",
-            "It was one of the children. They've been carving them every night after bedtime.",
-            "It was one of the children. I'm not angry. They look good!"
+            "It was one of the children. They wanted to scare everybody with a pumpkin, and they fell over my fence!",
+            "It was one of the children. They couldn't see where they were going with a pumpkin on their head!",
+            "It was one of the children, playing with pumpkins in the dark. I'm not cross."
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"" + resolutions[rng.nextInt(resolutions.length)] + "\"");
          this.completed = true;

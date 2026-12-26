@@ -698,7 +698,8 @@ public abstract class VillagerQuest {
          if (var32 < mysteryEnd) {
             Village village = VillageQuests.getVillageManager().findNearestVillage(world, villager.blockPosition());
             if (village != null && QuestRarityManager.canOfferQuestType(village, "mystery")) {
-               return MysteryQuest.generateMysteryQuest(villagerName, villager.getUUID(), village.getCenter(), reputation, random, world);
+               VillagerQuest mystery = MysteryQuest.generateMysteryQuest(villagerName, villager.getUUID(), village.getCenter(), reputation, random, world);
+               if (mystery != null) return mystery;
             }
          }
 
@@ -1098,7 +1099,8 @@ public abstract class VillagerQuest {
          if (interpersonalRoll < 0.571 && villager.level() instanceof ServerLevel worldx) {
             Village village = VillageQuests.getVillageManager().findNearestVillage(worldx, villager.blockPosition());
             if (village != null && QuestRarityManager.canOfferQuestType(village, "mystery")) {
-               return MysteryQuest.generateMysteryQuest(villagerName, villager.getUUID(), village.getCenter(), 5, random, worldx);
+               VillagerQuest mystery = MysteryQuest.generateMysteryQuest(villagerName, villager.getUUID(), village.getCenter(), 5, random, worldx);
+               if (mystery != null) return mystery;
             }
          }
 
@@ -1327,7 +1329,8 @@ public abstract class VillagerQuest {
       if (roll < mysteryEnd && villager.level() instanceof ServerLevel worldx) {
          Village village = VillageQuests.getVillageManager().findNearestVillage(worldx, villager.blockPosition());
          if (village != null && QuestRarityManager.canOfferQuestType(village, "mystery")) {
-            return MysteryQuest.generateMysteryQuest(villagerName, villager.getUUID(), village.getCenter(), 30, random, worldx);
+            VillagerQuest mystery = MysteryQuest.generateMysteryQuest(villagerName, villager.getUUID(), village.getCenter(), 30, random, worldx);
+            if (mystery != null) return mystery;
          }
       }
 
