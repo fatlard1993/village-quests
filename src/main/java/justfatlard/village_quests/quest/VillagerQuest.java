@@ -277,23 +277,6 @@ public abstract class VillagerQuest {
       return 1;
    }
 
-   public static String getRecurrenceDescription(int timesCompleted, String originalDescription) {
-      if (timesCompleted <= 0) {
-         return originalDescription;
-      } else {
-         ThreadLocalRandom rng = ThreadLocalRandom.current();
-         if (timesCompleted == 1) {
-            String[] prefixes = new String[]{"You know the drill. ", "Same as last time. ", "Back again? Good. "};
-            return prefixes[rng.nextInt(prefixes.length)] + originalDescription;
-         } else {
-            String[] trustLines = new String[]{
-               "*nods at you* The usual.", "You know what I need.", "*just looks at you*"
-            };
-            return trustLines[rng.nextInt(trustLines.length)];
-         }
-      }
-   }
-
    public static VillagerQuest generateQuest(Villager villager, String villagerName, int reputation, Random random) {
       String biome = "plains";
       if (villager.level() instanceof ServerLevel sw) {
@@ -869,18 +852,16 @@ public abstract class VillagerQuest {
             List<WanderingTrader> traders = world.getEntities(EntityTypeTest.forClass(WanderingTrader.class), new AABB(village.getCenter()).inflate(100.0), t -> true);
             if (!traders.isEmpty()) {
                String[] questions = new String[]{
-                  "if the road past the swamp is still passable. I sent someone that way last month",
-                  "if they've seen my brother, tall, quiet, walks with a limp",
-                  "if there's a village with a broken well to the east, my sister lives there",
-                  "what happened to the last trader who came through, the one with the grey llama",
-                  "if anyone out there is buying wool, we have more than we can store"
+                  "if the road to the next village is safe",
+                  "if they've seen my brother. He's tall, and he hardly ever talks",
+                  "if anybody out there is buying wool, because we have too much",
+                  "what the strangest thing they've ever sold is"
                };
                String[] responses = new String[]{
-                  "Swamp road's flooded. Has been for weeks. There's a longer path around, through the birch forest.",
-                  "*thinks for a long time* Tall and quiet? Maybe. East of here. Couldn't say for certain.",
-                  "The well village? Still standing. They fixed it with copper. Clever people.",
-                  "*goes quiet* The grey llama came back alone. That's all I know.",
-                  "Wool? The mountain village will take all you've got. Cold up there."
+                  "Safe enough by day. I wouldn't walk it at night, with all the monsters about.",
+                  "A tall man who hardly talks? I met one a few weeks ago. He looked well, and he said he'd write.",
+                  "Everybody has too much wool! Tell them to try selling carpets.",
+                  "A fish in a bucket. Somebody paid me five emeralds for it!"
                };
                int idx = random.nextInt(questions.length);
                return new AskTraderQuest(villagerName, villager.getUUID(), questions[idx], responses[idx], village.getCenter());
@@ -1107,143 +1088,143 @@ public abstract class VillagerQuest {
    private static Object[][] getPersonalRequests(String profession, String biome, Random random) {
       return switch (profession) {
          case "farmer" -> new Object[][]{
-            {Items.BONE_MEAL, 4, "The east field isn't growing. Bone meal might wake it up. Skeletons drop bones, you can grind those down."},
-            {Items.BUCKET, 1, "My bucket rusted through. Can't water anything without it."},
-            {Items.HONEY_BOTTLE, 1, "My wife's been coughing all week. Honey helps. There's bee nests in the flower forests, use a bottle under one."},
-            {Items.APPLE, 3, "The kids want apple pie. I don't have a tree."},
-            {Items.COOKIE, 4, "My daughter's birthday is tomorrow. I promised her cookies."},
-            {Items.PUMPKIN, 1, "Need a pumpkin for the stew. Ours got eaten by something."},
-            {Items.SWEET_BERRIES, 6, "The jam ran out. Berries would fix that."}
+            {Items.BONE_MEAL, 4, "My crops are growing slowly. Would you bring me 4 bone meal? You make it from skeleton bones."},
+            {Items.BUCKET, 1, "My bucket has rusted through, and I can't water my crops. Would you bring me a new one?"},
+            {Items.HONEY_BOTTLE, 1, "My wife has had a cough all week, and honey would help her. Would you bring me a honey bottle? Use an empty bottle on a bee nest that's full."},
+            {Items.APPLE, 3, "My children want an apple pie. Would you bring me 3 apples? They fall from oak trees."},
+            {Items.COOKIE, 4, "It's my daughter's birthday tomorrow, and I promised her cookies. Would you bring me 4?"},
+            {Items.PUMPKIN, 1, "I'm making pumpkin soup, and something ate my pumpkins. Would you bring me one?"},
+            {Items.SWEET_BERRIES, 6, "We've run out of jam. Would you bring me 6 sweet berries? They grow on bushes in the spruce forests."}
          };
          case "fisherman" -> new Object[][]{
-            {Items.STRING, 3, "Line snapped on me yesterday. Need string to fix the net."},
-            {Items.SALMON, 1, "My wife wants salmon. Not cod. Salmon. Don't ask."},
+            {Items.STRING, 3, "My fishing line snapped yesterday. Would you bring me 3 string to mend it?"},
+            {Items.SALMON, 1, "My wife wants salmon for dinner, and I keep catching cod. Would you bring her a salmon?"},
             {
                   Items.TROPICAL_FISH,
                   1,
-                  "My daughter saw one once and won't stop asking. I can't catch them. Warm water, way out past the coast. You'd need a bucket."
+                  "My daughter wants to see a tropical fish. Would you bring me one? They live in warm oceans."
             },
-            {Items.PUFFERFISH, 1, "The cleric wants one for something. I'm not asking what."},
-            {Items.LEAD, 1, "Need a lead for the boat. Current keeps pulling it downstream."},
-            {Items.COD, 3, "The smoker's empty and people are complaining."}
+            {Items.PUFFERFISH, 1, "I promised somebody a pufferfish, and I can't catch one. Would you bring me one? They live in warm oceans."},
+            {Items.LEAD, 1, "My boat keeps floating away. Would you bring me a lead to tie it up with?"},
+            {Items.COD, 3, "I've had nothing on my line all day. Would you bring me 3 cod?"}
          };
          case "butcher" -> new Object[][]{
-            {Items.SWEET_BERRIES, 8, "Trying a new glaze. Berries, if you've got them."},
-            {Items.HONEY_BOTTLE, 1, "Honey-smoked pork. Trust me. Just bring me a bottle. Bee nests in the flower woods, bottle under the hive."},
-            {Items.COAL, 4, "Smoker's running low. Coal keeps the temperature even."},
-            {Items.RABBIT, 2, "Someone ordered rabbit stew. I'm a butcher, not a hunter."},
-            {Items.MUSHROOM_STEW, 1, "The wife's sick. Could you bring mushroom stew? I'm no cook."},
-            {Items.COOKED_BEEF, 2, "I burned the last batch. Don't tell anyone. Just bring me two cooked pieces."}
+            {Items.SWEET_BERRIES, 8, "I'm trying a new recipe for ham. Would you bring me 8 sweet berries? They grow on bushes in the spruce forests."},
+            {Items.HONEY_BOTTLE, 1, "I want to make honey ham. Would you bring me a honey bottle? Use an empty bottle on a bee nest that's full."},
+            {Items.COAL, 4, "My smoker has nearly gone out. Would you bring me 4 coal?"},
+            {Items.RABBIT, 2, "Somebody has asked me for rabbit stew, and I can't catch rabbits. Would you bring me 2 raw rabbit?"},
+            {Items.MUSHROOM_STEW, 1, "My wife is ill, and I can't cook soup. Would you bring me a mushroom stew for her?"},
+            {Items.COOKED_BEEF, 2, "I burned the steaks somebody ordered! Would you bring me 2 cooked beef, and not tell anybody?"}
          };
          case "librarian" -> new Object[][]{
-            {Items.INK_SAC, 3, "I'm almost out of ink. Can't write without it."},
-            {Items.BOOK, 1, "I need a blank book. I've got something to write down before I forget."},
-            {Items.LANTERN, 1, "Torchlight flickers too much for reading. A lantern would be steady."},
-            {Items.PAPER, 3, "I'm cataloging the village records. Need more paper."},
-            {Items.FEATHER, 1, "My quill broke. Good feather's hard to find."},
+            {Items.INK_SAC, 3, "I've nearly run out of ink. Would you bring me 3 ink sacs? They come from squid."},
+            {Items.BOOK, 1, "I want to write a story, and I have nothing to write it in. Would you bring me a book?"},
+            {Items.LANTERN, 1, "My torch flickers too much to read by. Would you bring me a lantern?"},
+            {Items.PAPER, 3, "I'm making a list of everything in the village. Would you bring me 3 paper?"},
+            {Items.FEATHER, 1, "My quill has broken. Would you bring me a feather for a new one?"},
             {
                   Items.GLOW_INK_SAC,
                   1,
-                  "Glow ink. For the maps. The cartographer won't share theirs. Those glowing squid deep underground, that's where it comes from."
+                  "I want to write a sign that people can read at night. Would you bring me a glow ink sac? They come from the glowing squid deep underground."
             },
-            {Items.CHISELED_BOOKSHELF, 1, "The reading room is bare. A chiseled bookshelf would give it some character."}
+            {Items.CHISELED_BOOKSHELF, 1, "My books are in a pile on the floor. Would you bring me a chiseled bookshelf?"}
          };
          case "cleric" -> new Object[][]{
-            {Items.NETHER_WART, 2, "I'm running low on wart. Don't ask what it's for. It only grows in that other place. The hot one. Near the dark brick."},
-            {Items.GLASS_BOTTLE, 3, "Broke three bottles this week. Clumsy hands."},
-            {Items.SPIDER_EYE, 1, "I need a spider eye. Yes, it's disgusting. Yes, I need it. They come out after dark, the big ones, outside the walls."},
+            {Items.NETHER_WART, 2, "I'm out of nether wart, and I can't brew without it. Would you bring me 2? It grows in fortresses in the Nether."},
+            {Items.GLASS_BOTTLE, 3, "I've dropped 3 bottles this week. Would you bring me 3 glass bottles?"},
+            {Items.SPIDER_EYE, 1, "I need a spider eye for a potion. Would you bring me one? You get them from killing spiders at night."},
             {
                   Items.GLISTERING_MELON_SLICE,
                   1,
-                  "Someone's hurt. Glistering melon for a healing potion. Gold nuggets around a melon slice, you know how to make one? Quickly."
+                  "Somebody is hurt, and I need a glistering melon slice for a healing potion. Would you bring me one? You make it from a melon slice and gold nuggets."
             },
-            {Items.REDSTONE, 4, "The brewing stand's acting up. Redstone might fix the timing."},
-            {Items.BLAZE_POWDER, 1, "I need blaze powder. I know it's hard to get. Those fire things in the dark brick fortress. That's why I'm asking."},
-            {Items.CANDLE, 4, "The chapel walls are bare. Some candles on the ledges might help people feel... something."}
+            {Items.REDSTONE, 4, "I want my potions to last longer, and redstone does that. Would you bring me 4 redstone dust?"},
+            {Items.BLAZE_POWDER, 1, "My brewing stand needs blaze powder. Would you bring me one? Blazes drop the rods, in fortresses in the Nether."},
+            {Items.CANDLE, 4, "I'd like some candles for the evenings. Would you bring me 4?"}
          };
          case "weaponsmith" -> new Object[][]{
-            {Items.COAL, 6, "Forge is cold. Need coal before I can do anything."},
-            {Items.IRON_INGOT, 2, "Two ingots. I've got a repair that can't wait."},
-            {Items.FLINT, 4, "Need flint for arrowheads. The fletcher's useless without them."},
-            {Items.LAVA_BUCKET, 1, "My forge fuel ran out. Lava bucket would get me through the week. Underground, or past the portal. Just don't spill it."},
-            {Items.LEATHER, 2, "Sword grips wear out. Leather for re-wrapping."}
+            {Items.COAL, 6, "My forge has gone cold. Would you bring me 6 coal?"},
+            {Items.IRON_INGOT, 2, "I have a sword to mend today. Would you bring me 2 iron ingots?"},
+            {Items.FLINT, 4, "I'm making arrowheads. Would you bring me 4 flint? You find it when you dig gravel."},
+            {Items.LAVA_BUCKET, 1, "My forge has run out of fuel, and lava burns for ages. Would you bring me a lava bucket? Please don't spill it!"},
+            {Items.LEATHER, 2, "I'm putting new grips on my swords. Would you bring me 2 leather?"}
          };
          case "armorer" -> new Object[][]{
-            {Items.IRON_INGOT, 2, "Patching armor. Two ingots and I can finish the set."},
-            {Items.LEATHER, 3, "Under-armor padding. Leather. Not glamorous but it saves lives."},
-            {Items.IRON_NUGGET, 8, "Iron nuggets for chain links. Night watch's vest needs patching."},
-            {Items.COAL, 4, "Blast furnace eats coal. Four should last me the day."}
+            {Items.IRON_INGOT, 2, "I'm nearly finished with a suit of armor. Would you bring me 2 iron ingots?"},
+            {Items.LEATHER, 3, "Armor needs padding inside it. Would you bring me 3 leather?"},
+            {Items.IRON_NUGGET, 8, "I'm making chainmail, and it takes a lot of little links. Would you bring me 8 iron nuggets?"},
+            {Items.COAL, 4, "My blast furnace has nearly gone out. Would you bring me 4 coal?"}
          };
          case "toolsmith" -> new Object[][]{
-            {Items.IRON_INGOT, 2, "Pickaxe head cracked. Two ingots and I can reforge it."},
-            {Items.FLINT, 2, "Flint edges. Old technique but it works for lighter tools."},
-            {Items.DIAMOND, 1, "I've got a commission. One diamond. I'll make it count. Deep down. Below the deepslate. You know the kind of deep I mean."}
+            {Items.IRON_INGOT, 2, "I've broken my best pickaxe. Would you bring me 2 iron ingots, so I can make a new one?"},
+            {Items.FLINT, 2, "I'm making flint and steel. Would you bring me 2 flint? You find it when you dig gravel."},
+            {Items.DIAMOND, 1, "Somebody has ordered a diamond shovel from me. Would you bring me a diamond? They're deep underground."}
          };
          case "fletcher" -> new Object[][]{
-            {Items.FEATHER, 4, "The chickens are molting too slow. I need feathers now."},
-            {Items.FLINT, 3, "Arrowheads. Flint. Three should keep the tower guards happy."},
-            {Items.STRING, 2, "Bowstring snapped. Twice this week. I need backup string."},
-            {Items.BAMBOO, 4, "Bamboo makes good arrow shafts. Light and straight. Grows in the warm jungles, if you can find one."}
+            {Items.FEATHER, 4, "I've run out of feathers for my arrows. Would you bring me 4?"},
+            {Items.FLINT, 3, "I'm making arrowheads. Would you bring me 3 flint? You find it when you dig gravel."},
+            {Items.STRING, 2, "My bowstring snapped twice this week. Would you bring me 2 string?"},
+            {Items.BAMBOO, 4, "Bamboo makes good arrow shafts. Would you bring me 4? It grows in the jungle."}
          };
          case "leatherworker" -> new Object[][]{
-            {Items.LEATHER, 3, "Three hides. I've got an order for boots and I'm short."},
-            {Items.RABBIT_HIDE, 4, "Rabbit hide. Softer than cow leather. For a baby blanket."},
+            {Items.LEATHER, 3, "I have some boots to finish, and I'm short of leather. Would you bring me 3?"},
+            {Items.RABBIT_HIDE, 4, "I'm making a blanket for a baby, and rabbit hide is the softest. Would you bring me 4?"},
             {
                   Items.HONEYCOMB,
                   2,
-                  "Beeswax. For waterproofing the boots. Trust me, it works. Shears on a bee nest, but light a fire underneath first or they get angry."
+                  "I rub wax into boots to keep the water out. Would you bring me 2 honeycomb? Use shears on a full bee nest, with a campfire under it so you don't get stung."
             },
-            {Items.DYE.pick(DyeColor.RED), 2, "Red dye. Someone wants red boots. I don't judge."},
-            {Items.DYE.pick(DyeColor.BROWN), 2, "Brown dye for the saddle. The horse doesn't care but the owner does."}
+            {Items.DYE.pick(DyeColor.RED), 2, "Somebody wants bright red boots. Would you bring me 2 red dye? You can make it from poppies."},
+            {Items.DYE.pick(DyeColor.BROWN), 2, "I'm making a brown saddle. Would you bring me 2 brown dye? You make it from cocoa beans."}
          };
          case "shepherd" -> new Object[][]{
-            {Items.WHEAT, 4, "Feed's running low. Four wheat and the sheep are happy."},
-            {Items.SHEARS, 1, "My shears broke. I'm not pulling wool by hand."},
-            {Items.DYE.pick(DyeColor.RED), 1, "Someone wants a red sheep. I've stopped asking why."},
-            {Items.LEAD, 1, "Lost a lead in the field. Can't herd without one."},
-            {Items.HAY_BLOCK, 1, "Hay for the winter pen. One bale goes a long way."},
-            {Items.ITEM_FRAME, 1, "The kids get bored in the wool shed. A frame with something in it might distract them from bothering me."}
+            {Items.WHEAT, 4, "My sheep are hungry. Would you bring me 4 wheat?"},
+            {Items.SHEARS, 1, "My shears have broken. Would you bring me a new pair?"},
+            {Items.DYE.pick(DyeColor.RED), 1, "Somebody wants a red sheep! Would you bring me a red dye? You can make it from a poppy."},
+            {Items.LEAD, 1, "I lost my lead in a field. Would you bring me a new one?"},
+            {Items.HAY_BLOCK, 1, "I need bedding for my sheep. Would you bring me a hay bale?"},
+            {Items.ITEM_FRAME, 1, "My children painted a picture of a sheep. Would you bring me an item frame, so I can hang it up?"}
          };
          case "cartographer" -> new Object[][]{
-            {Items.PAPER, 3, "Three sheets of paper. I've got a map to finish."},
-            {Items.COMPASS, 1, "My compass is broken. Can't survey without it."},
-            {Items.INK_SAC, 2, "Ink for the coastline details. Almost done with this one."},
-            {Items.GLASS_PANE, 2, "Frame for the finished map. Glass keeps it flat."}
+            {Items.PAPER, 3, "I'm in the middle of a map. Would you bring me 3 paper to finish it?"},
+            {Items.COMPASS, 1, "My compass has broken, and I keep getting lost. Would you bring me a new one?"},
+            {Items.INK_SAC, 2, "I'm drawing the sea on my map, and I've run out of ink. Would you bring me 2 ink sacs? They come from squid."},
+            {Items.GLASS_PANE, 2, "I want to put glass over my best map. Would you bring me 2 glass panes?"}
          };
          case "mason" -> new Object[][]{
-            {Items.CLAY_BALL, 6, "Clay for mortar. Six balls and I can seal the cracks."},
-            {Items.BRICK, 4, "Bricks for the chimney repair. Four should do it."},
-            {Items.QUARTZ, 2, "Quartz for the elder's hearth. Decorative. But they asked nice. You find it past the portal, in the pale stone."},
-            {Items.ITEM_FRAME, 1, "I build walls all day. Nice to put something on one for once."}
+            {Items.CLAY_BALL, 6, "I have some cracks to fill in. Would you bring me 6 clay balls? You dig clay up under rivers."},
+            {Items.BRICK, 4, "My chimney is falling down. Would you bring me 4 bricks?"},
+            {Items.QUARTZ, 2, "I'm making a fireplace, and I'd like some quartz in it. Would you bring me 2 nether quartz? You mine it in the Nether."},
+            {Items.ITEM_FRAME, 1, "I build walls all day, and I've got nothing to put on my own. Would you bring me an item frame?"}
          };
          case "nitwit" -> new Object[][]{
-            {Items.DANDELION, 1, "I want a flower. Nobody ever brings me flowers."},
-            {Items.CAKE, 1, "I heard cake exists. I've never had cake. Can you get me cake?"},
+            {Items.DANDELION, 1, "I'd like a flower. Nobody ever brings me flowers! Would you bring me a dandelion?"},
+            {Items.CAKE, 1, "I've never had cake. Is it nice? Would you bring me one?"},
             {
                   Items.MUSIC_DISC_CAT,
                   1,
-                  "I heard there's discs with music on them. Music! From a disc! Someone said the creepy things drop them when a skeleton gets them. Strange world."
+                  "I heard you can get music on a disc! Would you bring me one? Creepers drop them if a skeleton shoots them."
             },
-            {Items.SUNFLOWER, 1, "Sunflowers follow the sun. I want to watch one do it."}
+            {Items.SUNFLOWER, 1, "I heard sunflowers always look the same way. Would you bring me one, so I can check?"}
          };
          default -> new Object[][]{
-            {Items.BREAD, 2, "Haven't eaten since yesterday. Bread would help."},
-            {Items.COAL, 3, "Furnace is out. Coal to get it going again."},
-            {Items.APPLE, 2, "Could use something fresh. Apples, if you find any."}
+            {Items.BREAD, 2, "I haven't eaten since yesterday. Would you bring me 2 bread?"},
+            {Items.COAL, 3, "My furnace has gone out. Would you bring me 3 coal?"},
+            {Items.APPLE, 2, "I'd love something fresh to eat. Would you bring me 2 apples?"}
          };
       };
    }
 
    private static Object[] getPrettyingRequest(String profession, String biome, Random random) {
       Object[][] pool = new Object[][]{
-         {Items.LANTERN, 1, "Could you hang a lantern by my door? It's too dark to find my key at night.", Blocks.LANTERN},
-         {Items.POPPY, 2, "I want flowers outside my window. Something colorful.", Blocks.POPPY},
-         {Items.STONE_SLAB, 4, "The path to the well is bare dirt. A few slabs would make it nicer.", Blocks.STONE_SLAB},
-         {Items.OAK_STAIRS, 2, "The village square needs a bench. Just a couple stairs would do.", Blocks.OAK_STAIRS},
-         {Items.ITEM_FRAME, 1, "I'd like a frame for the wall. Something to put things in besides stone."},
-         {Items.OAK_FENCE, 3, "The fence by the road is missing a section. Makes us look abandoned.", Blocks.OAK_FENCE},
-         {Items.GLOW_ITEM_FRAME, 1, "The town hall needs something on the walls. A glowing frame would make it feel important."},
-         {Items.ITEM_FRAME, 1, "There's a blank wall by the well everyone stares at. A frame with a map in it would give them something better to look at."}
+         {Items.LANTERN, 1, "It's so dark by my door that I can't find my key at night. Would you bring me a lantern to put there?", Blocks.LANTERN},
+         {Items.POPPY, 2, "I'd like some flowers by my house. Would you bring me 2 poppies?", Blocks.POPPY},
+         {Items.STONE_SLAB, 4, "The ground outside my house is all mud. Would you bring me 4 stone slabs to walk on?", Blocks.STONE_SLAB},
+         {Items.OAK_STAIRS, 2, "I'd like a bench to sit on. Would you bring me 2 oak stairs to make one?", Blocks.OAK_STAIRS},
+         {Items.ITEM_FRAME, 1, "I have a blank wall I'd like to put something on. Would you bring me an item frame?"},
+         {Items.OAK_FENCE, 3, "There's a gap in my fence. Would you bring me 3 oak fences?", Blocks.OAK_FENCE},
+         {Items.GLOW_ITEM_FRAME, 1, "I'd like something on my wall that shines at night. Would you bring me a glow item frame?"},
+         {Items.ITEM_FRAME, 1, "I want to hang a picture up where everybody can see it. Would you bring me an item frame?"}
       };
       return pool[random.nextInt(pool.length)];
    }
@@ -1379,11 +1360,11 @@ public abstract class VillagerQuest {
       if (professionName.equals("cleric")) {
          if (random.nextFloat() < 0.25F) {
             String[][] brewVariants = new String[][]{
-               {"I need nether wart. Don't ask what for. Just bring it. It grows in the hot place, near the dark brick.", "nether_wart"},
-               {"Spider eyes. I know they're unpleasant. But I need them for something. After dark, outside the walls. The big ones carry them.", "spider_eye"},
-               {"Blaze powder. I've been working on something. It's important. The fire things in the dark brick fortress, past the portal.", "blaze_powder"},
+               {"I need nether wart for my potions. Would you bring me {n}? It grows in fortresses in the Nether.", "nether_wart"},
+               {"I need spider eyes for my potions. Would you bring me {n}? You get them from killing spiders at night.", "spider_eye"},
+               {"I need blaze powder for my potions. Would you bring me {n}? Blazes drop the rods, in fortresses in the Nether.", "blaze_powder"},
                {
-                     "Ghast tears. If you can get them. I need to finish what I started. The big white things that cry and spit fire. Past the portal.",
+                     "I need ghast tears for my potions. Would you bring me {n}? Ghasts are the big white things that fly about in the Nether and spit fire.",
                      "ghast_tear"
                }
             };
@@ -1402,9 +1383,9 @@ public abstract class VillagerQuest {
             );
          } else {
             if (ctx.isThundering) {
-               flavor = "The tall ones come closer in a storm. I need what they carry. For a ward, if you must know.";
+               flavor = "I need ender pearls. Would you bring me {n}? You get them from killing endermen.";
             } else if (ctx.phase == VillagerQuest.WorldContext.TimePhase.NIGHT) {
-               flavor = "They come out after dark, the tall ones. I need what they carry. Don't look them in the eye, and don't ask me what I want it for.";
+               flavor = "I need ender pearls, and endermen come out after dark. Would you bring me {n}? Don't look an enderman in the eye unless you want a fight!";
             }
 
             return new ProfessionFetchQuest(
@@ -1413,9 +1394,9 @@ public abstract class VillagerQuest {
          }
       } else if (professionName.equals("toolsmith")) {
          if (ctx.isThundering) {
-            flavor = "Lightning cracked my best anvil. I need diamonds to forge a new one.";
+            flavor = "My best tools have worn out. Would you bring me diamonds to make new ones? I need {n}.";
          } else if (ctx.phase == VillagerQuest.WorldContext.TimePhase.EARLY_MORNING) {
-            flavor = "Morning's the best time to work the forge. Bring diamonds.";
+            flavor = "I want to make diamond tools today. Would you bring me the diamonds? I need {n}.";
          }
 
          return new ProfessionFetchQuest(
@@ -1437,78 +1418,78 @@ public abstract class VillagerQuest {
    private static Object[][] getHarderPersonalRequests(String profession, VillagerQuest.WorldContext ctx) {
       return switch (profession) {
          case "farmer" -> new Object[][]{
-            {Items.HAY_BLOCK, 8, "Winter's coming and the barn's half empty. I need hay. A lot of it."},
+            {Items.HAY_BLOCK, 8, "Winter's coming, and I don't have enough hay for the animals. Would you bring me 8 hay bales?"},
             {
                   Items.BONE_MEAL,
                   16,
-                  "The whole south field is dead. I need bone meal, enough for every row. Bones from the dead things at night. Grind them up."
+                  "My whole field has stopped growing. Would you bring me 16 bone meal? You make it from skeleton bones."
             },
-            {Items.COMPOSTER, 4, "The composters rotted through. Four new ones and I can start the cycle again."}
+            {Items.COMPOSTER, 4, "My composters have rotted. Would you bring me 4 new ones?"}
          };
          case "fisherman" -> new Object[][]{
-            {Items.OAK_BOAT, 2, "Both boats are leaking. I need replacements before the season turns."},
-            {Items.LEAD, 3, "Three leads. For the nets. The river's been taking everything."},
-            {Items.BARREL, 4, "Need barrels for salting the catch. Four should last the month."}
+            {Items.OAK_BOAT, 2, "Both my boats are leaking. Would you bring me 2 new oak boats?"},
+            {Items.LEAD, 3, "My boats keep floating away. Would you bring me 3 leads to tie them up with?"},
+            {Items.BARREL, 4, "I have nowhere to keep all my fish. Would you bring me 4 barrels?"}
          };
          case "butcher" -> new Object[][]{
-            {Items.COAL, 12, "The smoker eats coal like nothing. I need a real stockpile."},
-            {Items.HAY_BLOCK, 6, "Feed for the stock. Six bales. Before they start looking thin."},
-            {Items.CAMPFIRE, 2, "The smoking pits collapsed. Two campfires and I'm back in business."}
+            {Items.COAL, 12, "My smoker burns coal all day long. Would you bring me 12 coal, so I don't run out?"},
+            {Items.HAY_BLOCK, 6, "My animals are getting thin. Would you bring me 6 hay bales to feed them?"},
+            {Items.CAMPFIRE, 2, "I want to cook outside. Would you bring me 2 campfires?"}
          };
          case "librarian" -> new Object[][]{
-            {Items.BOOKSHELF, 4, "I'm expanding the library. Four bookshelves. The knowledge deserves better than a pile."},
-            {Items.LANTERN, 6, "The reading room is too dark. Six lanterns. My eyes aren't what they were."},
-            {Items.PAPER, 16, "The archive needs copying before it crumbles. Sixteen sheets at least."}
+            {Items.BOOKSHELF, 4, "I have more books than shelves. Would you bring me 4 bookshelves?"},
+            {Items.LANTERN, 6, "It's too dark in here to read. Would you bring me 6 lanterns?"},
+            {Items.PAPER, 16, "My oldest books are falling apart, and I want to copy them out. Would you bring me 16 paper?"}
          };
          case "armorer" -> new Object[][]{
-            {Items.IRON_INGOT, 8, "Full refit for the night watch. Eight ingots minimum."},
-            {Items.IRON_INGOT, 8, "Iron for the gate mechanism. Eight ingots. The old parts are rusted through."},
-            {Items.ANVIL, 1, "My anvil finally cracked. One new one. Can't do anything without it."}
+            {Items.IRON_INGOT, 8, "I've been asked for a whole suit of armor. Would you bring me 8 iron ingots?"},
+            {Items.IRON_INGOT, 8, "I'm making shields for everybody. Would you bring me 8 iron ingots?"},
+            {Items.ANVIL, 1, "My anvil has broken, and I can't work without one. Would you bring me a new anvil?"}
          };
          case "weaponsmith" -> new Object[][]{
-            {Items.IRON_INGOT, 6, "Six ingots. The guard needs new blades before the next moon."},
+            {Items.IRON_INGOT, 6, "I want to make 3 new swords. Would you bring me 6 iron ingots?"},
             {
                   Items.OBSIDIAN,
                   4,
-                  "Obsidian edges. Old technique. Four blocks and I can outfit the watch. Water on lava makes the stuff. Diamond pick to break it."
+                  "I want to try making an obsidian knife. Would you bring me 4 obsidian? It forms where water runs over lava, and you need a diamond pickaxe to mine it."
             },
-            {Items.COAL, 10, "The forge has been cold for three days. Ten coal to get it roaring."}
+            {Items.COAL, 10, "My forge has been cold for three days. Would you bring me 10 coal?"}
          };
          case "shepherd" -> new Object[][]{
-            {Items.OAK_FENCE, 16, "The whole east pen needs rebuilding. Sixteen fence sections."},
-            {Items.HAY_BLOCK, 6, "Six bales. The flock is growing and the feed isn't keeping up."},
-            {Items.SHEARS, 2, "Two pairs of shears. One for me, one for the apprentice."}
+            {Items.OAK_FENCE, 16, "I'm building a bigger pen for my sheep. Would you bring me 16 oak fences?"},
+            {Items.HAY_BLOCK, 6, "I have more sheep than ever, and they eat a lot. Would you bring me 6 hay bales?"},
+            {Items.SHEARS, 2, "I want to teach my child to shear sheep. Would you bring me 2 pairs of shears, one for each of us?"}
          };
          case "mason" -> new Object[][]{
-            {Items.STONE, 32, "The wall's coming down on the north side. Thirty-two stone. At least."},
-            {Items.BRICK, 16, "Sixteen bricks. The chimney project's been waiting long enough."},
-            {Items.CLAY_BALL, 16, "Clay for the new well lining. Sixteen balls should seal it."}
+            {Items.STONE, 32, "I have a wall to rebuild. Would you bring me 32 stone? If you smelt cobblestone in a furnace, you get stone."},
+            {Items.BRICK, 16, "I'm building a chimney. Would you bring me 16 bricks?"},
+            {Items.CLAY_BALL, 16, "I'm making pots and I've run out of clay. Would you bring me 16 clay balls? You dig clay up under rivers."}
          };
          case "fletcher" -> new Object[][]{
-            {Items.FEATHER, 16, "Sixteen feathers. The guard's been through their quiver twice this week."},
-            {Items.FLINT, 8, "Eight flint. Arrowheads for the stockpile. We're running dangerously low."},
-            {Items.BAMBOO, 16, "Bamboo shafts. Sixteen. Light arrows for the scouts. The warm forests with the tall trees, bamboo grows thick there."}
+            {Items.FEATHER, 16, "I have a big order of arrows to make. Would you bring me 16 feathers?"},
+            {Items.FLINT, 8, "I'm nearly out of arrowheads. Would you bring me 8 flint? You find it when you dig gravel."},
+            {Items.BAMBOO, 16, "I want to make some light arrows. Would you bring me 16 bamboo? It grows in the jungle."}
          };
          case "cartographer" -> new Object[][]{
-            {Items.PAPER, 12, "Twelve sheets. I'm mapping the whole eastern ridge."},
-            {Items.GLASS_PANE, 8, "Glass panes for the map frames. Eight. The elder wants them displayed."},
-            {Items.COMPASS, 2, "Two compasses. One for me, one for the scouting party."}
+            {Items.PAPER, 12, "I'm drawing a big map of everything around here. Would you bring me 12 paper?"},
+            {Items.GLASS_PANE, 8, "I want to put glass over all my maps. Would you bring me 8 glass panes?"},
+            {Items.COMPASS, 2, "I need a compass, and my child wants one too. Would you bring me 2?"}
          };
          case "leatherworker" -> new Object[][]{
-            {Items.LEATHER, 8, "Eight hides. Big order from the next village. Boots for everyone."},
-            {Items.RABBIT_HIDE, 8, "Rabbit hide. Eight. Winter gloves for the children."},
-            {Items.HONEYCOMB, 4, "Four honeycombs. Waterproofing the whole batch of boots. Shears on a hive, campfire underneath. You know the trick."}
+            {Items.LEATHER, 8, "Somebody has ordered boots for their whole family! Would you bring me 8 leather?"},
+            {Items.RABBIT_HIDE, 8, "I'm making winter gloves for the children. Would you bring me 8 rabbit hide?"},
+            {Items.HONEYCOMB, 4, "I rub wax into boots to keep the water out. Would you bring me 4 honeycomb? Use shears on a full bee nest, with a campfire under it so you don't get stung."}
          };
          default -> {
             Object[][] communityPool = new Object[][]{
-               {Items.OAK_LOG, 16, "The bridge supports are rotting. We need oak logs before someone falls through."},
-               {Items.GLASS, 12, "We're running low on glass for windows. Twelve panes and every house has light."},
-               {Items.TORCH, 16, "The torches on the main road keep going out. Sixteen. Enough to light the whole path."},
-               {Items.COBBLESTONE, 24, "The road's falling apart. Cobblestone. Enough to patch the worst of it."},
-               {Items.IRON_INGOT, 6, "The well mechanism needs new parts. Six iron ingots should cover it."},
-               {Items.LANTERN, 8, "Lanterns for the village center. Eight. The kids play there after dark."},
-               {Items.OAK_PLANKS, 16, "Planks for the market stalls. Sixteen. They're held together with hope right now."},
-               {Items.BREAD, 12, "The stores are low. Twelve loaves. Enough to feed everyone for a few days."}
+               {Items.OAK_LOG, 16, "My roof is rotting, and I want to mend it before it falls in. Would you bring me 16 oak logs?"},
+               {Items.GLASS, 12, "I want bigger windows. Would you bring me 12 glass blocks?"},
+               {Items.TORCH, 16, "It's dark outside at night. Would you bring me 16 torches, so I can light the path?"},
+               {Items.COBBLESTONE, 24, "The path is full of holes. Would you bring me 24 cobblestone to fill them in?"},
+               {Items.IRON_INGOT, 6, "My door hinges and tools have all rusted. Would you bring me 6 iron ingots?"},
+               {Items.LANTERN, 8, "The children like to play outside in the evening. Would you bring me 8 lanterns, so they can see?"},
+               {Items.OAK_PLANKS, 16, "My floor is full of holes. Would you bring me 16 oak planks?"},
+               {Items.BREAD, 12, "We're running out of food. Would you bring me 12 bread to share out?"}
             };
             yield communityPool;
          }
@@ -1520,18 +1501,18 @@ public abstract class VillagerQuest {
       if (rng.nextDouble() >= 0.2) {
          return null;
       } else if (ctx.isThundering) {
-         String[] stormPrefixes = new String[]{"Harder to find in this weather, but", "Storm's no excuse..."};
+         String[] stormPrefixes = new String[]{"Sorry to ask in a storm like this.", "I hope this storm stops soon."};
          return stormPrefixes[rng.nextInt(stormPrefixes.length)];
       } else if (ctx.isRaining) {
-         String[] rainPrefixes = new String[]{"The rain won't wait...", "Harder to find in this weather, but"};
+         String[] rainPrefixes = new String[]{"Sorry to ask while it's raining.", "You must be soaked!"};
          return rainPrefixes[rng.nextInt(rainPrefixes.length)];
       } else if (!ctx.isRaining && ctx.timeOfDay >= 6000L && ctx.timeOfDay < 8000L) {
-         return "Hot day for errands. But";
+         return "Good day to you!";
       } else if (ctx.timeOfDay >= 12000L) {
-         String[] nightPrefixes = new String[]{"I know it's late. But", "Can't sleep anyway. Might as well ask..."};
+         String[] nightPrefixes = new String[]{"I know it's late.", "I can't sleep."};
          return nightPrefixes[rng.nextInt(nightPrefixes.length)];
       } else {
-         return ctx.timeOfDay < 2000L ? "Early, I know. But" : null;
+         return ctx.timeOfDay < 2000L ? "You're up early!" : null;
       }
    }
 
@@ -1540,7 +1521,7 @@ public abstract class VillagerQuest {
       if (prefix == null) {
          return flavor;
       } else {
-         return flavor == null ? prefix : prefix + " " + flavor;
+         return flavor == null ? null : prefix + " " + flavor;
       }
    }
 

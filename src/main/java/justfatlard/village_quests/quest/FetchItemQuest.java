@@ -68,19 +68,17 @@ public class FetchItemQuest extends VillagerQuest {
          return this.requesterName + ": \"" + this.ask + "\"";
       }
 
-      String itemName = this.requiredItem.getName(this.requiredItem.getDefaultInstance()).getString().toLowerCase();
       if (this.weatherFlavor != null) {
-         return this.requesterName + ": \"" + this.weatherFlavor + " I could use some " + itemName + " if you come across any.\"";
-      } else {
-         String[] asks = new String[]{
-            "I could use some " + itemName + ". Think you could manage?",
-            "I'm short on " + itemName + ". Would set things right.",
-            "If you find " + itemName + " out there, it would go a long way.",
-            "I need " + itemName + ". Nothing fancy about it.",
-            "Any chance you could get me some " + itemName + "?"
-         };
-         return this.requesterName + ": \"" + asks[ThreadLocalRandom.current().nextInt(asks.length)] + "\"";
+         return this.requesterName + ": \"" + this.weatherFlavor.replace("{n}", Integer.toString(this.requiredAmount)) + "\"";
       }
+
+      String wanted = this.requiredAmount + " " + this.requiredItem.getName(this.requiredItem.getDefaultInstance()).getString().toLowerCase();
+      String[] asks = new String[]{
+         "Would you bring me " + wanted + "?",
+         "I've run out, and I need " + wanted + ". Would you bring me some?",
+         "Could you get me " + wanted + "? It would be a big help."
+      };
+      return this.requesterName + ": \"" + asks[ThreadLocalRandom.current().nextInt(asks.length)] + "\"";
    }
 
    @Override
@@ -158,16 +156,19 @@ public class FetchItemQuest extends VillagerQuest {
       }
 
       String[] responses = new String[]{
-         "That's done then. This helps.",
-         "Good. One less thing to worry about.",
-         "*takes it without looking up* Thanks.",
-         "I was starting to think I'd have to go myself.",
-         "Hm. That'll do. Better than what I had.",
-         "Set it down over there. I'll sort it later.",
-         "*nods* The work continues."
-      };
+            "Thank you! That's just what I needed.",
+            "That was quick. Thank you!",
+            "Thank you. I'd have had to go myself.",
+            "Perfect. Thank you for your help."
+         };
       String response = responses[ThreadLocalRandom.current().nextInt(responses.length)];
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, response);
+      this.plantFollowUps(player);
+      this.completed = true;
+   }
+
+   /** What this errand may lead to, days from now. */
+   protected void plantFollowUps(ServerPlayer player) {
       if (player.level() instanceof ServerLevel chainWorld) {
          if (this.placeOnCompleteBlock == Blocks.OAK_FENCE) {
             QuestChainSeeds.plantFenceSavedAnimals(player, this.placeNearVillagerUuid, this.requesterName, chainWorld);
@@ -184,8 +185,6 @@ public class FetchItemQuest extends VillagerQuest {
             QuestChainSeeds.plantToolsForChild(player, this.villagerUuid, this.requesterName, chainWorld);
          }
       }
-
-      this.completed = true;
    }
 
    protected UUID getFetchVillagerUuid() {

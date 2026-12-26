@@ -52,9 +52,10 @@ class ProfessionFetchQuest extends FetchItemQuest {
                && this.requiredItem != Items.GHAST_TEAR) {
                super.onComplete(player);
             } else {
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"Good. I can finish now. Don't ask what it is.\"");
+               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"Thank you! Now I can finish my potion.\"");
                this.takeAsked(player);
                this.completed = true;
+               this.plantFollowUps(player);
             }
             break;
          case "fisherman":
@@ -91,31 +92,34 @@ class ProfessionFetchQuest extends FetchItemQuest {
          long timex = time.getOverworldClockTime() % 24000L;
          if (timex < 6000L) {
             String[] early = new String[]{
-               "Early too. Good. I can get to this before the heat.",
-               "Before the heat, too. Good timing.",
-               "Morning delivery. The field's already better for it."
-            };
+            "You're early! Thank you.",
+            "That was quick. I can get to work this morning.",
+            "Thank you. That's my morning sorted."
+         };
             line = this.requesterName + ": " + early[ThreadLocalRandom.current().nextInt(early.length)];
          } else if (timex > 12000L) {
             String[] late = new String[]{
-               "Could've used this earlier. But it's here now.", "Sun's down. Still. Better late than not at all.", "Long day waiting. At least it's done."
-            };
+            "Thank you for coming so late.",
+            "I thought you'd come tomorrow! Thank you.",
+            "Thank you. I'll use it first thing in the morning."
+         };
             line = this.requesterName + ": " + late[ThreadLocalRandom.current().nextInt(late.length)];
          } else {
             String[] mid = new String[]{
-               "Right when I needed it. The soil's ready.",
-               "Good. One less thing between me and the harvest.",
-               "Set it by the fence. I'll get to it before dark."
-            };
+            "Thank you! I can use this straight away.",
+            "That's just what I needed.",
+            "Thank you. I'll get to work."
+         };
             line = this.requesterName + ": " + mid[ThreadLocalRandom.current().nextInt(mid.length)];
          }
       } else {
-         line = this.requesterName + ": Good. One less thing between me and the harvest.";
+         line = this.requesterName + ": Thank you! I can use this straight away.";
       }
 
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, line);
       this.takeAsked(player);
       this.completed = true;
+      this.plantFollowUps(player);
    }
 
    private void completeFisherman(ServerPlayer player) {
@@ -123,9 +127,9 @@ class ProfessionFetchQuest extends FetchItemQuest {
       boolean raining = Skies.isRaining(world, player.blockPosition());
       if (raining) {
          String[] rainLines = new String[]{
-            "Fresh catch in the rain. That's dedication.",
-            "Wet through and you still brought it. I won't forget that.",
-            "The fish are better in the rain. So are the people who bring them."
+            "You came out in the rain for this? Thank you!",
+            "You're soaked! Thank you for bringing it.",
+            "The fishing's good in the rain. Thank you for this."
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": " + rainLines[ThreadLocalRandom.current().nextInt(rainLines.length)]);
          ServerLevel village = player.level();
@@ -137,39 +141,43 @@ class ProfessionFetchQuest extends FetchItemQuest {
          }
       } else {
          String[] dryLines = new String[]{
-            "Smells right. That'll sell.", "*looks over the catch* Good weight. Not bad.", "The nets were empty this morning. This helps."
+            "Thank you! That looks good.",
+            "I hadn't caught a thing all morning. Thank you!",
+            "That's a big help. Thank you."
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": " + dryLines[ThreadLocalRandom.current().nextInt(dryLines.length)]);
       }
 
       this.takeAsked(player);
       this.completed = true;
+      this.plantFollowUps(player);
    }
 
    private void completeLibrarian(ServerPlayer player) {
       String[] lines = new String[]{
-         "*sets it on the stack without looking up* Good. I can finish the index now.",
-         "I've been waiting for this. There's a passage I need to cross-reference.",
-         "*already reading* Hm? Oh. Yes. Set it down. Anywhere."
-      };
+            "Thank you! I can get on with my work now.",
+            "I've been waiting for this. Thank you!",
+            "Thank you. Put it down anywhere you can find a space."
+         };
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": " + lines[ThreadLocalRandom.current().nextInt(lines.length)]);
       if (ThreadLocalRandom.current().nextDouble() < 0.4) {
          String loreText = this.pickRandomLibrarianLore();
          if (loreText != null) {
-            VillagerVoice.queueBeats(player, this.villagerUuid, this.requesterName, java.util.List.of("Since you asked.", loreText));
+            VillagerVoice.queueBeats(player, this.villagerUuid, this.requesterName, java.util.List.of("Here's something I read about.", loreText));
          }
       }
 
       this.takeAsked(player);
       this.completed = true;
+      this.plantFollowUps(player);
    }
 
    private void completeSmith(ServerPlayer player) {
       String[] lines = new String[]{
-         "*holds it a moment* Good quality. I can work with this.",
-         "The forge has been cold for three days waiting on this. Not anymore.",
-         "About time. I've got orders backed up."
-      };
+            "Thank you. This is good quality.",
+            "Now I can light the forge again. Thank you!",
+            "Just in time! I have a lot of orders."
+         };
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": " + lines[ThreadLocalRandom.current().nextInt(lines.length)]);
       ItemStack mainHand = player.getMainHandItem();
       if (!mainHand.isEmpty() && mainHand.isDamageableItem()) {
@@ -178,12 +186,13 @@ class ProfessionFetchQuest extends FetchItemQuest {
          float durabilityPercent = (float)remaining / maxDamage;
          if (durabilityPercent < 0.25F) {
             String toolName = mainHand.getHoverName().getString().toLowerCase();
-            VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": Your " + toolName + " has seen better days. Bring it by sometime.");
+            VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": Your " + toolName + " is nearly broken. You should repair it soon.");
          }
       }
 
       this.takeAsked(player);
       this.completed = true;
+      this.plantFollowUps(player);
    }
 
    private String pickRandomLibrarianLore() {

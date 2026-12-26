@@ -2,7 +2,6 @@ package justfatlard.village_quests.quest;
 
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.manager.ConversationMemory;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -74,34 +73,24 @@ class AskTraderQuest extends TimeSensitiveQuest {
 
    @Override
    public String getProgressHint(ServerPlayer player) {
-      return "Did you ask yet? They won't stay long. They never do.";
+      return "Have you asked the trader yet? They never stay for long.";
    }
 
    @Override
    public void onComplete(ServerPlayer player) {
       if (this.expired) {
-         String[] expiryMsgs = new String[]{
-            this.requesterName + " is looking at the road. The trader's gone.",
-            this.requesterName + ": \"I keep thinking I see them. But no.\"",
-            "The spot where the trader stood is just empty ground now."
-         };
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, expiryMsgs[ThreadLocalRandom.current().nextInt(expiryMsgs.length)]);
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "The trader has gone. I'll ask the next one who comes through.");
          ConversationMemory.recordTopic(player.getUUID(), this.villagerUuid, ConversationMemory.ConversationTopic.QUEST_GIVEN);
       } else {
          String completion;
          if (this.question.contains("brother")) {
-            completion = this.requesterName + ": \"Maybe. *stares at the road* Maybe is better than nothing.\"";
-         } else if (this.question.contains("grey llama")) {
-            completion = this.requesterName + ": \"Alone. *exhales* I was afraid of that.\"";
-         } else if (this.question.contains("sister")) {
-            completion = this.requesterName + ": \"Copper. She always was resourceful. Thank you.\"";
+            completion = this.requesterName + ": \"That sounds like my brother! I'm so glad he's well. Thank you.\"";
+         } else if (this.question.contains("wool")) {
+            completion = this.requesterName + ": \"Carpets! Why didn't I think of that? Thank you.\"";
+         } else if (this.question.contains("strangest")) {
+            completion = this.requesterName + ": \"Five emeralds, for a fish? I have the wrong job! Thank you for asking.\"";
          } else {
-            String[] defaults = new String[]{
-               this.requesterName + ": \"Right. Good to know.\"",
-               this.requesterName + ": \"Hm. That settles it, then.\"",
-               this.requesterName + ": \"Not what I hoped. But it's an answer.\""
-            };
-            completion = defaults[ThreadLocalRandom.current().nextInt(defaults.length)];
+            completion = this.requesterName + ": \"By day, then. That's good to know. Thank you.\"";
          }
 
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, completion);
