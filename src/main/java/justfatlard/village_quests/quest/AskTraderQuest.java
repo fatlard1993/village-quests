@@ -20,6 +20,7 @@ class AskTraderQuest extends TimeSensitiveQuest {
    private final String traderResponse;
    private final BlockPos villageCenter;
    private UUID traderId;
+   private boolean asked = false;
 
    public AskTraderQuest(String requesterName, UUID villagerUuid, String question, String traderResponse, BlockPos villageCenter) {
       super(VillagerQuest.QuestType.TIME_SENSITIVE, requesterName, villagerUuid, 5);
@@ -30,17 +31,21 @@ class AskTraderQuest extends TimeSensitiveQuest {
 
    @Override
    public String getDescription() {
-      return this.requesterName + ": \"The wandering trader is here! Can you ask them '" + this.question + "' before they leave?\"";
+      return this.requesterName + ": \"The wandering trader is here! Would you ask them something for me, before they leave? Ask them " + this.question + ".\"";
    }
 
    @Override
    public String getObjective() {
-      return "the trader's here. " + this.requesterName + " wants to know " + this.question;
+      return this.asked
+         ? "The trader answered. Go back and tell " + this.requesterName
+         : "Go up to the wandering trader near the village and use them to ask " + this.requesterName + "'s question";
    }
 
    @Override
    protected boolean hasExpired(ServerLevel world) {
-      if (this.traderId == null) {
+      if (this.asked) {
+         return false;
+      } else if (this.traderId == null) {
          List<WanderingTrader> traders = world.getEntities(EntityTypeTest.forClass(WanderingTrader.class), new AABB(this.villageCenter).inflate(100.0), t -> true);
          if (traders.isEmpty()) {
             return true;
@@ -55,14 +60,21 @@ class AskTraderQuest extends TimeSensitiveQuest {
    }
 
    @Override
+   public boolean onUsed(ServerPlayer player, Entity entity) {
+      if (this.asked || !(entity instanceof WanderingTrader) || !entity.blockPosition().closerThan(this.villageCenter, 128.0)) return false;
+      this.asked = true;
+      player.sendSystemMessage(Component.literal("Wandering Trader: \"" + this.traderResponse + "\"").withStyle(ChatFormatting.AQUA), false);
+      return true;
+   }
+
+   @Override
    protected boolean checkActualCompletion(ServerPlayer player) {
-      if (this.traderId == null) {
-         return false;
-      } else {
-         ServerLevel world = player.level();
-         Entity trader = world.getEntity(this.traderId);
-         return trader != null && trader.isAlive() ? player.distanceToSqr(trader) < 25.0 : false;
-      }
+      return this.asked;
+   }
+
+   @Override
+   public String getProgressHint(ServerPlayer player) {
+      return "Did you ask yet? They won't stay long. They never do.";
    }
 
    @Override
@@ -76,7 +88,6 @@ class AskTraderQuest extends TimeSensitiveQuest {
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, expiryMsgs[ThreadLocalRandom.current().nextInt(expiryMsgs.length)]);
          ConversationMemory.recordTopic(player.getUUID(), this.villagerUuid, ConversationMemory.ConversationTopic.QUEST_GIVEN);
       } else {
-         player.sendSystemMessage(Component.literal("Wandering Trader: \"" + this.traderResponse + "\"").withStyle(ChatFormatting.AQUA), true);
          String completion;
          if (this.question.contains("brother")) {
             completion = this.requesterName + ": \"Maybe. *stares at the road* Maybe is better than nothing.\"";

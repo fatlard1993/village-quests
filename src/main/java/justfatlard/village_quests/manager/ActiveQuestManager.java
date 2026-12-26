@@ -217,6 +217,7 @@ public class ActiveQuestManager {
       }
 
       newQuest.markAccepted();
+      newQuest.markAcceptedIn(player.level().dimension());
       questsOf(player.getUUID()).add(newQuest);
       if (newQuest instanceof justfatlard.village_quests.quest.TimeSensitiveQuest ts) {
          ts.initAtAcceptance(player.level().getServer().getTickCount());
@@ -228,8 +229,36 @@ public class ActiveQuestManager {
          alreadyHadItems.put(player.getUUID(), true);
       }
 
-      player.sendSystemMessage(Component.literal(newQuest.getObjective()).withStyle(ChatFormatting.YELLOW), true);
+      showObjective(player, newQuest);
       return true;
+   }
+
+   private static void showObjective(ServerPlayer player, VillagerQuest quest) {
+      player.sendSystemMessage(Component.literal(quest.getObjective()).withStyle(ChatFormatting.YELLOW), true);
+   }
+
+   /** Let each quest carried in this dimension see its player, for work done away from whoever asked. */
+   public static void watchCarried(ServerPlayer player) {
+      tellEach(player, quest -> quest.whileCarried(player));
+   }
+
+   public static void onPlaced(ServerPlayer player, BlockPos pos, net.minecraft.world.level.block.state.BlockState placed) {
+      tellEach(player, quest -> quest.onPlaced(player, pos, placed));
+   }
+
+   /** Whether using this entity was about a quest, and nothing else should come of it. */
+   public static boolean onUsed(ServerPlayer player, net.minecraft.world.entity.Entity entity) {
+      return tellEach(player, quest -> quest.onUsed(player, entity));
+   }
+
+   private static boolean tellEach(ServerPlayer player, java.util.function.Predicate<VillagerQuest> progresses) {
+      boolean any = false;
+      for (VillagerQuest quest : getActiveQuests(player)) {
+         if (quest.isCompleted() || !quest.isWorkedIn(player.level().dimension()) || !progresses.test(quest)) continue;
+         showObjective(player, quest);
+         any = true;
+      }
+      return any;
    }
 
    public static void completeQuest(ServerPlayer player, VillagerQuest quest, Village villageCenter, int reputationReward) {

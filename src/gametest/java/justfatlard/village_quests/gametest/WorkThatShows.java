@@ -1,9 +1,7 @@
 package justfatlard.village_quests.gametest;
 
-import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import justfatlard.pandorical.gametest.Smoke;
 import justfatlard.village_quests.manager.ActiveQuestManager;
 import justfatlard.village_quests.quest.VillagerQuest;
@@ -49,8 +47,8 @@ public final class WorkThatShows implements FabricClientGameTest {
 				shows(player, wrong, "VillageDevelopmentQuest", 2, WorkThatShows::bed, bell, 0);
 				shows(player, wrong, "SignalFireQuest", 1, (level, pos) -> level.setBlockAndUpdate(pos.above(7), Blocks.SOUL_CAMPFIRE.defaultBlockState()), bell, "Farhill");
 
-				VillagerQuest low = quest("SignalFireQuest", bell, "Farhill");
-				take(player, low);
+				VillagerQuest low = Quests.make("SignalFireQuest", bell, "Farhill");
+				Quests.take(player, low);
 				player.level().setBlockAndUpdate(bell.offset(5, 0, 5), Blocks.SOUL_CAMPFIRE.defaultBlockState());
 				if (low.checkCompletion(player)) wrong.add("a signal fire on the ground was taken for one up high");
 				ActiveQuestManager.abandonByPlayer(player, low);
@@ -59,7 +57,7 @@ public final class WorkThatShows implements FabricClientGameTest {
 				golem(player, 100F);
 				for (Object[] args : List.of(new Object[]{"HealGolemQuest", hurt.getUUID()}, new Object[]{"RetryHealGolemQuest", hurt.getUUID(), 1})) {
 					hurt.setHealth(40F);
-					VillagerQuest mend = quest((String) args[0], java.util.Arrays.copyOfRange(args, 1, args.length));
+					VillagerQuest mend = Quests.make((String) args[0], java.util.Arrays.copyOfRange(args, 1, args.length));
 					if (mend.checkCompletion(player)) wrong.add(args[0] + ": a healthy golem passed for the hurt one");
 					hurt.setHealth(90F);
 					if (!mend.checkCompletion(player)) wrong.add(args[0] + ": the mended golem was not noticed");
@@ -78,8 +76,8 @@ public final class WorkThatShows implements FabricClientGameTest {
 		for (int i = 0; i < needed * 2; i++) spots.add(bell.offset(7 + 2 * (i % 6), 0, 7 + 4 * (i / 6)));
 		for (int i = 0; i < needed; i++) put.at(level, spots.get(i));
 
-		VillagerQuest quest = quest(name, args);
-		take(player, quest);
+		VillagerQuest quest = Quests.make(name, args);
+		Quests.take(player, quest);
 		if (quest.checkCompletion(player)) wrong.add(name + ": done before anything was put up");
 		for (int i = needed; i < 2 * needed - 1; i++) put.at(level, spots.get(i));
 		if (quest.checkCompletion(player)) wrong.add(name + ": done one short of " + needed);
@@ -89,22 +87,6 @@ public final class WorkThatShows implements FabricClientGameTest {
 		ActiveQuestManager.abandonByPlayer(player, quest);
 		for (BlockPos pos : BlockPos.betweenClosed(bell.offset(5, 0, 5), bell.offset(20, 9, 30))) {
 			level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-		}
-	}
-
-	private static void take(ServerPlayer player, VillagerQuest quest) {
-		if (!ActiveQuestManager.acceptQuest(player, quest, null)) throw new AssertionError(quest + " was not taken on");
-	}
-
-	private static VillagerQuest quest(String name, Object... args) {
-		try {
-			Constructor<?> made = Class.forName("justfatlard.village_quests.quest." + name).getDeclaredConstructors()[0];
-			made.setAccessible(true);
-			List<Object> all = new ArrayList<>(List.of("Asker", UUID.randomUUID()));
-			all.addAll(List.of(args));
-			return (VillagerQuest) made.newInstance(all.toArray());
-		} catch (ReflectiveOperationException e) {
-			throw new AssertionError("cannot make a " + name, e);
 		}
 	}
 

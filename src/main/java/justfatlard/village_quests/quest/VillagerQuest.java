@@ -1,5 +1,10 @@
 package justfatlard.village_quests.quest;
 
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -120,6 +125,26 @@ public abstract class VillagerQuest {
    public void onAccept(ServerPlayer player) {
    }
 
+   /**
+    * Asked about once a second while the player carries this, wherever they are in the dimension they
+    * took it on in. For work done away from the villager who asked, which {@link #checkCompletion}
+    * never sees: it is asked only in conversation. True when something has just been done, and the
+    * player is shown the objective as it now reads.
+    */
+   public boolean whileCarried(ServerPlayer player) {
+      return false;
+   }
+
+   /** The player put a block down. True as for {@link #whileCarried}. */
+   public boolean onPlaced(ServerPlayer player, BlockPos pos, BlockState placed) {
+      return false;
+   }
+
+   /** The player used this entity. True when it was about this, and nothing else should come of it. */
+   public boolean onUsed(ServerPlayer player, Entity entity) {
+      return false;
+   }
+
    /** Taken off the player's slate unfinished, walked away from or let go cold. Undo what accepting handed over. */
    public void onDropped(ServerPlayer player) {
    }
@@ -139,6 +164,12 @@ public abstract class VillagerQuest {
     */
    public boolean keptByItsMod() {
       return false;
+   }
+
+   /** What was found in one world is not in the next. */
+   public static void forgetPlaces() {
+      CastleScoutQuest.forget();
+      SulfurSpringQuest.forget();
    }
 
    /** What the villager says of work not done yet, or null for something said of any errand. */
@@ -200,6 +231,16 @@ public abstract class VillagerQuest {
 
    /** When this promise was made, in real time, for the slate to age it out. */
    private long acceptedAtMs = System.currentTimeMillis();
+
+   private ResourceKey<Level> acceptedIn;
+
+   public void markAcceptedIn(ResourceKey<Level> dimension) {
+      this.acceptedIn = dimension;
+   }
+
+   public boolean isWorkedIn(ResourceKey<Level> dimension) {
+      return this.acceptedIn == null || this.acceptedIn.equals(dimension);
+   }
 
    public void markAccepted() {
       this.acceptedAtMs = System.currentTimeMillis();
@@ -463,8 +504,9 @@ public abstract class VillagerQuest {
          if (random.nextFloat() >= 0.25f) return null;
          if (sw == null) return null;
          Village village = VillageQuests.getVillageManager().findNearestVillage(sw, villager.blockPosition());
-         BlockPos center = village != null ? village.getCenter() : villager.blockPosition();
-         return new CastleScoutQuest(villagerName, villager.getUUID(), center);
+         if (village == null) return null;
+         BlockPos castle = CastleScoutQuest.nearest(sw, village);
+         return castle != null ? new CastleScoutQuest(villagerName, villager.getUUID(), village.getCenter(), castle) : null;
       });
 
       // MissingTraderCampQuest: universal, rep >= -10, 20% chance
@@ -475,7 +517,8 @@ public abstract class VillagerQuest {
          Village village = VillageQuests.getVillageManager().findNearestVillage(sw, villager.blockPosition());
          if (village == null) return null;
          if (justfatlard.village_quests.quest.QuestChainSeeds.hasCompletedMissingTrader(village.getId())) return null;
-         return new MissingTraderCampQuest(villagerName, villager.getUUID(), village.getCenter());
+         BlockPos camp = FarPlace.pick(sw, village.getCenter(), Direction.Plane.HORIZONTAL.stream().toList(), 250, 380);
+         return camp != null ? new MissingTraderCampQuest(villagerName, villager.getUUID(), village.getCenter(), camp) : null;
       });
 
       // DappledForestHarvestQuest: universal (and farmer), any rep, 25% chance
@@ -539,7 +582,8 @@ public abstract class VillagerQuest {
          if (sw == null) return null;
          Village village = VillageQuests.getVillageManager().findNearestVillage(sw, villager.blockPosition());
          if (village == null) return null;
-         return new SulfurSpringQuest(villagerName, villager.getUUID(), village.getCenter());
+         BlockPos spring = SulfurSpringQuest.nearest(sw, village);
+         return spring != null ? new SulfurSpringQuest(villagerName, villager.getUUID(), village.getCenter(), spring) : null;
       });
 
       // SulfurCubeCaptureQuest: universal, rep >= 0, 20% chance

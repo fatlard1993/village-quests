@@ -1,5 +1,10 @@
 package justfatlard.village_quests.quest;
 
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.core.Vec3i;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
@@ -16,15 +21,13 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 /**
  * Phase 1 of the missing Wandering Trader chain.
- * Spawns a camp structure in a cardinal direction from the village (250-380 blocks out).
- * Player travels to the camp, finds it, and returns a compass.
+ * The camp stands 250-380 blocks out, pitched once the player is near enough for its ground to be loaded.
+ * Player travels to the camp, finds the compass left in its barrel, and comes back with it.
  * On complete, plants a "missing_trader" chain seed so TraderRouteQuest can bloom.
  */
 public class MissingTraderCampQuest extends VillagerQuest {
@@ -42,16 +45,16 @@ public class MissingTraderCampQuest extends VillagerQuest {
         "Koris", "Tam", "Rue", "Silas", "Orvyn", "Cael", "Vesper", "Thane"
     };
 
-    private final BlockPos villageCenter;
+    private final BlockPos campColumn;
+    private final Bearing bearing;
     private final String traderName;
     private BlockPos campPos;
-    private boolean campSpawned = false;
     private boolean foundCamp = false;
-    private String directionHint = "north";
 
-    public MissingTraderCampQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter) {
+    public MissingTraderCampQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, BlockPos campColumn) {
         super(VillagerQuest.QuestType.MYSTERY, requesterName, villagerUuid, 12);
-        this.villageCenter = villageCenter;
+        this.campColumn = campColumn;
+        this.bearing = Bearing.from(villageCenter, campColumn);
         this.traderName = TRADER_NAMES[ThreadLocalRandom.current().nextInt(TRADER_NAMES.length)];
     }
 
@@ -60,26 +63,22 @@ public class MissingTraderCampQuest extends VillagerQuest {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] lines = {
             requesterName + ": \"The merchant. " + traderName + ", they call them, hasn't come. Three weeks now."
-                + " They always arrive with their llamas and those strange saplings. Always from the east."
+                + " They always arrive with their llamas and those strange saplings. Always from the " + this.bearing.way() + "."
                 + " I'm worried something happened on the trail.\"",
             requesterName + ": \"There's a Wandering Trader I rely on. " + traderName + ". Patchwork cloak, two llamas, never the same route twice."
                 + " Should have been here by now. Traders carry invisibility potions in case they need to bolt."
                 + " If they ran, something scared them badly. Could you look into it?\"",
             requesterName + ": \"Wandering traders don't just stop coming. " + traderName + " would always send word if delayed."
-                + " Nothing. Their llamas leave tracks that are easy to follow. Would you go look?\""
+                + " Nothing. They camp to the " + this.bearing.way() + " before they come in. Would you go look?\""
         };
         return lines[rng.nextInt(lines.length)];
     }
 
     @Override
     public String getObjective() {
-        if (!campSpawned) {
-            return "Find the trader's camp, look " + directionHint + " of the village, 200-400 blocks out";
-        } else if (!foundCamp) {
-            return "Search for the camp (look for a campfire and bedrolls) to the " + directionHint;
-        } else {
-            return "The camp is empty: bring back what you find";
-        }
+        return this.foundCamp
+            ? "The camp is empty. Take the compass from the barrel back to " + requesterName
+            : "Find " + traderName + "'s camp, " + this.bearing + " of the village. Look for a campfire";
     }
 
     @Override
@@ -93,73 +92,65 @@ public class MissingTraderCampQuest extends VillagerQuest {
     }
 
     @Override
-    public boolean checkCompletion(ServerPlayer player) {
-        if (!campSpawned) {
-            spawnCamp(player);
-        }
-
-        if (!foundCamp && campPos != null) {
-            if (player.blockPosition().distSqr(campPos) <= (long) CAMP_DETECT_RADIUS * CAMP_DETECT_RADIUS) {
-                foundCamp = true;
-            }
-        }
-
-        if (foundCamp) {
-            return InventoryHelper.countItem(player.getInventory(), Items.COMPASS) >= 1;
-        }
-
-        return false;
+    public boolean whileCarried(ServerPlayer player) {
+        if (this.foundCamp) return false;
+        if (this.campPos == null) this.pitchCamp(player.level());
+        if (this.campPos == null || !Bearing.within(player.blockPosition(), this.campPos, CAMP_DETECT_RADIUS)) return false;
+        this.foundCamp = true;
+        return true;
     }
 
-    private void spawnCamp(ServerPlayer player) {
-        ThreadLocalRandom rng = ThreadLocalRandom.current();
+    @Override
+    public boolean checkCompletion(ServerPlayer player) {
+        return this.foundCamp && InventoryHelper.countItem(player.getInventory(), Items.COMPASS) >= 1;
+    }
 
-        // Pick a random cardinal direction
-        int dirIndex = rng.nextInt(4);
-        String[] directions = {"north", "south", "east", "west"};
-        directionHint = directions[dirIndex];
+    @Override
+    public String getProgressHint(ServerPlayer player) {
+        return this.foundCamp
+            ? "Empty? They'd never go without leaving their compass. Look in the barrel."
+            : "No sign yet? They always camp " + this.bearing + " of here.";
+    }
 
-        // Pick a distance 250-380 blocks
-        int distance = 250 + rng.nextInt(131);
+    private void pitchCamp(ServerLevel world) {
+        BlockPos ground = FarPlace.ground(world, this.campColumn);
+        if (ground == null) return;
+        this.campPos = ground;
 
-        int dx = 0;
-        int dz = 0;
-        switch (directionHint) {
-            case "north" -> dz = -distance;
-            case "south" -> dz = distance;
-            case "east" -> dx = distance;
-            case "west" -> dx = -distance;
+        Identifier templateId = Identifier.fromNamespaceAndPath("minecraft", "abandoned_camp/camp/forest/campsite_forest_1");
+        Vec3i size = Vec3i.ZERO;
+        Optional<StructureTemplate> template = world.getStructureTemplateManager().get(templateId);
+        if (template.isPresent()) {
+            template.get().placeInWorld(world, ground, ground, new StructurePlaceSettings(), world.getRandom(), 2);
+            size = template.get().getSize();
+        } else {
+            LOGGER.warn("[VQ] No camp structure to place at {}, leaving only a barrel", ground);
         }
 
-        ServerLevel world = player.level();
-        int targetX = villageCenter.getX() + dx;
-        int targetZ = villageCenter.getZ() + dz;
-        int surfaceY = world.getHeight(Heightmap.Types.WORLD_SURFACE, targetX, targetZ);
-        campPos = new BlockPos(targetX, surfaceY, targetZ);
-
-        // Try to place structure template
-        StructureTemplateManager templateManager = world.getStructureTemplateManager();
-        Identifier templateId = Identifier.fromNamespaceAndPath("minecraft", "abandoned_camp/camp/forest/campsite_forest_1");
-        Optional<StructureTemplate> templateOpt = templateManager.get(templateId);
-        if (templateOpt.isPresent()) {
-            try {
-                StructurePlaceSettings placeSettings = new StructurePlaceSettings();
-                StructureTemplate template = templateOpt.get();
-                template.placeInWorld(world, campPos, campPos, placeSettings, world.getRandom(), 2);
-            } catch (Exception e) {
-                LOGGER.error("[VQ] Failed to place camp structure at {}: {}", campPos, e.getMessage());
-                // Quest still works; the player gets directed to the location
+        for (BlockPos pos : BlockPos.betweenClosed(ground, ground.offset(size))) {
+            if (world.getBlockEntity(pos) instanceof BarrelBlockEntity barrel) {
+                leaveCompassIn(barrel);
+                return;
             }
         }
+        world.setBlockAndUpdate(ground, Blocks.BARREL.defaultBlockState());
+        if (world.getBlockEntity(ground) instanceof BarrelBlockEntity barrel) leaveCompassIn(barrel);
+    }
 
-        campSpawned = true;
-        VillagerVoice.queue(player, villagerUuid, requesterName, "Last I saw " + traderName + ", they were heading " + directionHint + ".");
+    private void leaveCompassIn(BarrelBlockEntity barrel) {
+        ItemStack compass = new ItemStack(Items.COMPASS);
+        compass.set(DataComponents.CUSTOM_NAME, Component.literal(traderName + "'s Compass"));
+        barrel.unpackLootTable(null);
+        for (int slot = 0; slot < barrel.getContainerSize(); slot++) {
+            if (!barrel.getItem(slot).isEmpty()) continue;
+            barrel.setItem(slot, compass);
+            return;
+        }
+        barrel.setItem(0, compass);
     }
 
     @Override
     public void onComplete(ServerPlayer player) {
-        InventoryHelper.removeItem(player.getInventory(), Items.COMPASS, 1);
-
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = {
             requesterName + ": \"*looks at the compass* The hay was burned. That's how traders signal a forced retreat."
@@ -173,9 +164,6 @@ public class MissingTraderCampQuest extends VillagerQuest {
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
 
         VillagerVoice.queue(player, this.villagerUuid, requesterName, requesterName + ": \"Keep the compass. You found it, it's yours now.\"");
-
-        // Give the compass back
-        player.addItem(new ItemStack(Items.COMPASS));
 
         // Plant the chain seed: detail stores "x,y,z|traderName" for TraderRouteQuest
         Village village = VillageQuests.getCachedVillage(player);

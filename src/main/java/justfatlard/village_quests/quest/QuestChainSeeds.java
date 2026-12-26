@@ -228,7 +228,10 @@ public class QuestChainSeeds {
             case "fence_saved_animals" -> generateFenceSavedAnimalsQuest(seed, villager, villagerName, world, village);
             case "planted_on_grave" -> generatePlantedOnGraveQuest(seed, villager, villagerName, world, village);
             case "tools_for_child" -> generateToolsForChildQuest(seed, villager, villagerName, world, village);
-            case "missing_trader" -> new TraderRouteQuest(seed.villagerName(), villager.getUUID(), seed.detail());
+            case "missing_trader" -> {
+               removeSeed(village.getId(), "missing_trader", seed.playerUuid());
+               yield TraderRouteQuest.from(seed.detail(), villagerName, villager.getUUID(), world, village.getCenter());
+            }
             default -> null;
          };
       }

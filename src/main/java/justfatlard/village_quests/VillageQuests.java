@@ -238,6 +238,10 @@ public class VillageQuests implements ModInitializer {
       UseEntityCallback.EVENT
          .register(
             (UseEntityCallback)(player, world, hand, entity, hitResult) -> {
+               if (player instanceof ServerPlayer using && hand == InteractionHand.MAIN_HAND && !(entity instanceof Villager)
+                  && ActiveQuestManager.onUsed(using, entity)) {
+                  return InteractionResult.SUCCESS;
+               }
                if (!world.isClientSide() && entity instanceof Villager villager) {
                   if (!(player instanceof ServerPlayer serverPlayer)) {
                      return InteractionResult.PASS;
@@ -627,6 +631,9 @@ public class VillageQuests implements ModInitializer {
          }
 
          safeTick(() -> this.processOvernightStays(server), "overnight");
+         if (tick % 20L == 5L) {
+            safeTick(() -> server.getPlayerList().getPlayers().forEach(ActiveQuestManager::watchCarried), "carried-quests");
+         }
          if (tick % 200L == 0L) {
             safeTick(() -> {
                for (ServerPlayer online : server.getPlayerList().getPlayers()) {
@@ -944,6 +951,7 @@ public class VillageQuests implements ModInitializer {
          WitnessedDeathTracker.onServerStopping();
          ApprenticeQuest.onServerStopping();
          QuestChainSeeds.clearAll();
+         VillagerQuest.forgetPlaces();
          QuestImpactTracker.clear();
          MemorialQuest.clearMemorials();
          // Letters waiting on the wall clock, kept in memory only: posted into the next world otherwise

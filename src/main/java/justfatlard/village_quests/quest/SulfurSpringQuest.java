@@ -1,53 +1,59 @@
 package justfatlard.village_quests.quest;
 
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+import com.mojang.datafixers.util.Pair;
+import net.minecraft.world.level.biome.Biomes;
+import justfatlard.village_quests.Village;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/**
- * Mystery quest for Sulfur Springs, the 26.2 surface feature that generates
- * above sulfur caves. They bubble, smell wrong, and cause nausea from the gas.
- *
- * Player must travel 150+ blocks from the village center, then stand within
- * 20 blocks of any SULFUR or POTENT_SULFUR block (scanned at and around surface Y).
- *
- * Universal, rep >= -5, 18% chance.
- */
+/** Finding the nearest ground over the sulfur caves, where the yellow springs come up. */
 public class SulfurSpringQuest extends VillagerQuest {
 
-    private static final double TRAVEL_DISTANCE_SQ = 150.0 * 150.0;
     private static final int SPRING_SCAN_RADIUS = 20;
-    private static final int SPRING_DETECT_RADIUS_SQ = 20 * 20;
+    private static final int FURTHEST = 640;
+    private static final Map<UUID, Optional<BlockPos>> NEAREST = new ConcurrentHashMap<>();
 
-    private final BlockPos villageCenter;
-    private boolean exploredFar = false;
+    private final Bearing bearing;
     private boolean foundSpring = false;
 
-    public SulfurSpringQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter) {
+    public SulfurSpringQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, BlockPos spring) {
         super(VillagerQuest.QuestType.MYSTERY, requesterName, villagerUuid, 10);
-        this.villageCenter = villageCenter;
+        this.bearing = Bearing.from(villageCenter, spring);
+    }
+
+    /** The nearest sulfur caves to this village, or null when there are none in reach. Searched for once a village. */
+    static BlockPos nearest(ServerLevel world, Village village) {
+        return NEAREST.computeIfAbsent(village.getId(), id -> Optional.ofNullable(
+            world.findClosestBiome3d(biome -> biome.is(Biomes.SULFUR_CAVES), village.getCenter(), FURTHEST, 32, 64)
+        ).map(Pair::getFirst)).orElse(null);
+    }
+
+    static void forget() {
+        NEAREST.clear();
     }
 
     @Override
     public String getDescription() {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] lines = {
-            requesterName + ": \"Something's wrong near the old quarry road."
+            requesterName + ": \"Something's wrong out to the " + this.bearing.way() + "."
                 + " The ground smells of rotten eggs. A yellow spring appeared, just appeared."
                 + " I don't know what it is. Could you go look? Tell me what it is.\"",
-            requesterName + ": \"The livestock won't go near the south field anymore."
+            requesterName + ": \"The livestock won't graze to the " + this.bearing.way() + " anymore."
                 + " The children have been getting headaches. There's something yellow and bubbling"
                 + " out there, a spring, maybe, but it doesn't smell like water."
                 + " I need someone to go find out what we're dealing with.\"",
             requesterName + ": \"Rotten eggs. That's the only way to describe it."
-                + " A yellow patch opened up in the ground, maybe half a mile out."
+                + " A yellow patch opened up in the ground, " + this.bearing + " of here."
                 + " I don't want anyone going near it without knowing what it is first."
                 + " You seem like someone who doesn't mind finding things out.\""
         };
@@ -56,39 +62,26 @@ public class SulfurSpringQuest extends VillagerQuest {
 
     @Override
     public String getObjective() {
-        if (!exploredFar) {
-            return "Travel at least 150 blocks from the village and look for a sulfur spring";
-        } else if (!foundSpring) {
-            return "Find the sulfur spring, look for yellow bubbling ground (you're in the right area)";
-        } else {
-            return "Spring found, the quest will complete when you speak to a villager";
-        }
+        return this.foundSpring
+            ? "You found the sulfur. Go back and tell " + requesterName
+            : "Find the yellow, bubbling sulfur spring " + this.bearing + " of the village. It comes up from sulfur caves below";
+    }
+
+    @Override
+    public boolean whileCarried(ServerPlayer player) {
+        if (this.foundSpring || !this.isNearSulfurBlock(player)) return false;
+        this.foundSpring = true;
+        return true;
     }
 
     @Override
     public boolean checkCompletion(ServerPlayer player) {
-        if (!exploredFar) {
-            double distSq = player.blockPosition().distSqr(villageCenter);
-            if (distSq >= TRAVEL_DISTANCE_SQ) {
-                exploredFar = true;
-            }
-            return false;
-        }
+        return this.foundSpring;
+    }
 
-        if (!foundSpring) {
-            if (isNearSulfurBlock(player)) {
-                foundSpring = true;
-                player.sendSystemMessage(
-                    Component.literal("Sulfur spring found.")
-                        .withStyle(ChatFormatting.YELLOW),
-                    true
-                );
-            }
-            return false;
-        }
-
-        // Spring found; complete on the next check.
-        return true;
+    @Override
+    public String getProgressHint(ServerPlayer player) {
+        return "You haven't found it? Follow the smell. It was " + this.bearing + " of here.";
     }
 
     private boolean isNearSulfurBlock(ServerPlayer player) {
@@ -100,7 +93,7 @@ public class SulfurSpringQuest extends VillagerQuest {
         for (int x = -SPRING_SCAN_RADIUS; x <= SPRING_SCAN_RADIUS; x++) {
             for (int z = -SPRING_SCAN_RADIUS; z <= SPRING_SCAN_RADIUS; z++) {
                 BlockPos checkBase = new BlockPos(playerPos.getX() + x, 0, playerPos.getZ() + z);
-                if (checkBase.distSqr(playerPos) > SPRING_DETECT_RADIUS_SQ) continue;
+                if (!Bearing.within(playerPos, checkBase, SPRING_SCAN_RADIUS)) continue;
 
                 int checkSurface = world.getHeight(Heightmap.Types.WORLD_SURFACE, checkBase.getX(), checkBase.getZ());
                 // Scan a few blocks around surface Y to catch springs above or slightly below
@@ -113,7 +106,9 @@ public class SulfurSpringQuest extends VillagerQuest {
                 }
             }
         }
-        return false;
+        // Come at from below, through the caves.
+        return BlockPos.betweenClosedStream(playerPos.offset(-6, -4, -6), playerPos.offset(6, 6, 6))
+            .anyMatch(pos -> world.getBlockState(pos).is(Blocks.SULFUR) || world.getBlockState(pos).is(Blocks.POTENT_SULFUR));
     }
 
     @Override
