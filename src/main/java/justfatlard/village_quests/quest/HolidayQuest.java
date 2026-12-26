@@ -453,12 +453,9 @@ public class HolidayQuest {
       @Override
       public String getDescription() {
          String[] descriptions = new String[]{
-            this.requesterName
-               + ": \"You know what this place needs? Trees. A whole stack of them. I'm not kidding. Grab saplings and start planting. Everywhere. The whole area around the village.\"",
-            this.requesterName
-               + ": \"My grandmother planted the oak by the well. I was three. It's taller than the church now. We should do that. Sixty-four times. Today feels right.\"",
-            this.requesterName
-               + ": \"The hills used to be green. All of them. We cut them down and never put them back. A stack of saplings would start it. Sixty-four. Any kind you can find.\""
+            this.requesterName + ": \"It's Arbor Day! Would you plant 64 saplings around the village? Any kind will do.\"",
+            this.requesterName + ": \"We cut down a lot of trees to build this place. I'd like to put some back. Would you plant 64 saplings around the village?\"",
+            this.requesterName + ": \"My grandmother planted trees here every year. I want to carry on. Would you plant 64 saplings around the village? Any kind you like.\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
@@ -481,16 +478,15 @@ public class HolidayQuest {
 
       @Override
       public String getProgressHint(ServerPlayer player) {
-         return this.planted.isEmpty() ? "Nothing in the ground yet? Any kind of sapling will do." : this.planted.size() + " in the ground. We said a stack. Keep going.";
+         return this.planted.isEmpty() ? "You haven't planted any yet? Any kind of sapling will do." : this.planted.size() + " planted so far. We said 64.";
       }
 
       @Override
       public void onComplete(ServerPlayer player) {
          String[] msgs = new String[]{
-            this.requesterName + ": \"A full stack. You actually did it. *looks at the hills* Give it a year. You won't recognize this place.\"",
-            this.requesterName + ": \"I can see them from here. Little green dots everywhere. My grandmother would've loved this.\"",
-            this.requesterName
-               + ": \"*counting under breath* ...sixty-two, sixty-three, sixty-four. That's a stack. That's a forest. You just planted a forest.\""
+            this.requesterName + ": \"You planted all 64! This place is going to look wonderful.\"",
+            this.requesterName + ": \"I can see them from here. My grandmother would have loved this. Thank you.\"",
+            this.requesterName + ": \"That's a whole forest! Thank you.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          ServerLevel v = player.level();
@@ -525,12 +521,9 @@ public class HolidayQuest {
       @Override
       public String getDescription() {
          String[] descriptions = new String[]{
-            this.requesterName
-               + ": \"I saw a black cat. All black. Just sitting on the fence, staring at me. Today of all days. Can you find it? I need to know I'm not losing it.\"",
-            this.requesterName
-               + ": \"There's a black cat in the village. Haven't seen it before. It's Friday the 13th and there's a black cat. I don't like it. Can you go find it?\"",
-            this.requesterName
-               + ": \"Look, I'm not superstitious. But there is a solid black cat that wasn't here yesterday and it's Friday the 13th. Just... go look at it for me? Confirm I'm not crazy?\""
+            this.requesterName + ": \"It's Friday the 13th and I just saw a black cat. Would you find it for me? I want to know if it's really there.\"",
+            this.requesterName + ": \"There's a black cat in the village that wasn't here yesterday. On Friday the 13th! Would you go and find it?\"",
+            this.requesterName + ": \"I'm not superstitious, but it's Friday the 13th and there's a black cat about. Would you go and look at it for me?\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
@@ -555,15 +548,15 @@ public class HolidayQuest {
 
       @Override
       public String getProgressHint(ServerPlayer player) {
-         return "You haven't seen it? It's out there. Within 30 blocks of the bell, I'd swear to it.";
+         return "Haven't you seen it? It's somewhere within 30 blocks of the bell.";
       }
 
       @Override
       public void onComplete(ServerPlayer player) {
          String[] msgs = new String[]{
-            this.requesterName + ": \"You found it? Is it actually black? *relieved* Okay. Okay. It's just a cat. Right? Just a cat.\"",
-            this.requesterName + ": \"A black cat. On Friday the 13th. And it's just... sitting there? Fine. Fine. I'm going inside.\"",
-            this.requesterName + ": \"Did it look at you? It looked at me. Like it knew something. *shakes head* It's a cat. I'm being ridiculous.\""
+            this.requesterName + ": \"You found it? So it's only a cat. That's a relief.\"",
+            this.requesterName + ": \"A real black cat, today of all days. I'm staying indoors.\"",
+            this.requesterName + ": \"I was being silly, wasn't I? Thank you for checking.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          this.completed = true;
@@ -589,16 +582,9 @@ public class HolidayQuest {
       @Override
       public String getDescription() {
          String[] descriptions = new String[]{
-            this.requesterName
-               + ": \"My "
-               + this.animalWord
-               + " is upside down. I don't mean it fell over. It's standing. On the sky. With its legs up. Go look. I'll wait here.\"",
-            this.requesterName
-               + ": \"*dead serious* There is an upside-down "
-               + this.animalWord
-               + " in the village. It's walking around. On its back. Except it's not on its back. It's on the ceiling. There is no ceiling. I need help.\"",
-            this.requesterName
-               + ": \"Okay. I need you to come with me. Don't laugh. Don't you dare laugh. *points* See? SEE? It's upside down! How is it upside down?!\""
+            this.requesterName + ": \"My " + this.animalWord + " is walking around upside down! Somebody must have used a strange name tag on it. Would you give it another name?\"",
+            this.requesterName + ": \"There's an upside-down " + this.animalWord + " in the village. I think it's the name it was given. Could you rename it with a name tag?\"",
+            this.requesterName + ": \"Don't laugh, but my " + this.animalWord + " is upside down. A name tag with a new name should turn it over. Would you do that for me?\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
@@ -633,13 +619,9 @@ public class HolidayQuest {
       @Override
       public void onComplete(ServerPlayer player) {
          String[] msgs = new String[]{
-            this.requesterName + ": \"It's... right side up? You just... named it something else? That WORKED? What kind of world do we live in?\"",
-            this.requesterName
-               + ": \"*staring* It's normal now. You renamed it and it flipped. I need to go lie down. On my back. Right side up. Like a normal person.\"",
-            this.requesterName
-               + ": \"The children are disappointed. I am relieved. The "
-               + this.animalWord
-               + " looks confused. Everyone's confused. But at least gravity works again.\""
+            this.requesterName + ": \"It's the right way up again! And all you did was give it a new name?\"",
+            this.requesterName + ": \"It's back to normal. Thank you!\"",
+            this.requesterName + ": \"The children liked it better upside down. I don't think the " + this.animalWord + " did.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          this.completed = true;
@@ -656,12 +638,9 @@ public class HolidayQuest {
       @Override
       public String getDescription() {
          String[] descriptions = new String[]{
-            this.requesterName
-               + ": \"I saw it last night. A horse. Bone-white. Something on its back. Riding the edge of the village. I didn't sleep after that.\"",
-            this.requesterName
-               + ": \"The kids think it's funny. I don't think it's funny. There's a skeleton. On a horse. Made of bones. Circling us. Every night.\"",
-            this.requesterName
-               + ": \"Look, I'm not a superstitious person. But there is a dead horse with a dead rider outside our village and I would like it to stop.\""
+            this.requesterName + ": \"There's a skeleton riding a skeleton horse outside the village. Would you get rid of them both?\"",
+            this.requesterName + ": \"I saw a skeleton on a horse made of bones last night. I'm scared to go out. Would you kill it, and the horse?\"",
+            this.requesterName + ": \"My children saw a skeleton on a skeleton horse out there. Please get rid of it before it comes any closer.\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
@@ -709,25 +688,23 @@ public class HolidayQuest {
          if (this.expired) {
             this.cleanupMobs(world);
             String[] msgs = new String[]{
-               "The bone horse stopped coming. Nobody knows why. " + this.requesterName + " still checks the window every night.",
-               "It hasn't been back in two days. " + this.requesterName + " says that's worse. The waiting."
+               "The skeleton horse has gone away by itself. Thank you for looking for it.",
+               "It wandered off somewhere. I hope it doesn't come back."
             };
             VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          } else {
             String[] msgs = new String[]{
-               this.requesterName
-                  + ": \"It's done? The horse, the thing, it's gone? *exhales* I'm sleeping with the curtains closed for a month.\"",
-               this.requesterName
-                  + ": \"I heard the bones hit the ground from inside my house. That's a sound I'll be hearing for a while. But it's over. Thank you.\"",
-               this.requesterName + ": \"The kids wanted to keep the skull. I said absolutely not. *pause* ...Where did you put the skull?\""
-            };
+            this.requesterName + ": \"They're both gone? Thank you. I can sleep tonight.\"",
+            this.requesterName + ": \"I heard the bones hit the ground from inside my house! Thank you.\"",
+            this.requesterName + ": \"The children wanted to keep the skull. I said no.\""
+         };
             VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
             this.scheduleAftermathLetter(
                player,
                new String[]{
-                  "Found a pumpkin on my doorstep this morning. Carved into a horse skull. I know which kid did it. I'm keeping it.",
-                  "The children built a bone horse out of sticks. They ride it around the square making clip-clop sounds. I hate this village. I love this village."
-               }
+            "The children have built a horse out of sticks and they gallop it round the bell all day.",
+            "It's been quiet at night since you got rid of that skeleton. Thank you."
+         }
             );
          }
 
@@ -754,12 +731,9 @@ public class HolidayQuest {
       @Override
       public String getDescription() {
          String[] descriptions = new String[]{
-            this.requesterName
-               + ": \"Okay so my sheep ate something in the field, mushroom, flower, I don't know, and then it just LOST it. Sprinting, smashing through fences. I swear it was moving so fast it looked like it was changing colors. Now it's on somebody's roof. I need it back. Bring a lead.\"",
-            this.requesterName
-               + ": \"One of my sheep went completely crazy. Ate something weird, started running like a maniac, and I'm pretty sure it ended up on a roof. I could've sworn it was flashing different colors while it was running. Bring a lead, I need that thing back.\"",
-            this.requesterName
-               + ": \"*out of breath* The sheep. It ate a weird flower and went insane. So fast, creepers, I thought I was seeing things, it looked like it was changing color mid-stride. It's on a roof now. I can see it from here. Lead. Please.\""
+            this.requesterName + ": \"My sheep ate something strange, went running off, and now it's stuck on a roof. Would you put a lead on it and bring it to me?\"",
+            this.requesterName + ": \"One of my sheep is stuck on a roof and can't get down. Would you fetch it with a lead?\"",
+            this.requesterName + ": \"My sheep has gone mad and jumped onto a roof. I'd swear it was changing color, too! Would you bring it down to me on a lead?\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
@@ -784,10 +758,10 @@ public class HolidayQuest {
 
       @Override
       public void onComplete(ServerPlayer player) {
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"You got it down! How did you even, wait. Wait. Look at it.\"");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"Is it... is it changing color? Right now? You see that?\"");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"It just went blue. Now green. Now, what the Nether?! What did it EAT?\"");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"I'm keeping it. I don't care what's wrong with it. Hold on. I'm building it a pen right now.\"");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"You got it down! Wait. Look at it.\"");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"It really is changing color! Can you see that?\"");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"It's blue. Now it's green! What did it eat?\"");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"I'm keeping it. Thank you for bringing it back.\"");
          ServerLevel witnessBox = player.level();
          if (witnessBox instanceof ServerLevel) {
             this.buildRainbowSheepPen(witnessBox, this.villageCenter, this.sheepUuid);
@@ -884,8 +858,8 @@ public class HolidayQuest {
             "carved pumpkins on the fenceposts",
             villageCenter,
             "one of the children",
-            "They appeared overnight. Every night there's more.",
-            "I woke up and there were faces staring at me from every fence.",
+            "There are more of them every morning.",
+            "I woke up and there were pumpkin faces on all the fences.",
             8
          );
       }
@@ -894,10 +868,9 @@ public class HolidayQuest {
       public void onComplete(ServerPlayer player) {
          ThreadLocalRandom rng = ThreadLocalRandom.current();
          String[] resolutions = new String[]{
-            "It was one of the kids. Carved them in the barn after dark. *almost laughs* I was actually scared.",
-            "Caught the little one red-handed. Pumpkin guts everywhere. They looked so proud of themselves.",
-            "The baker's kid. Every night after bedtime. They said they wanted the village to look 'spooky.' Mission accomplished.",
-            "It was the shepherd's daughter. She's been saving pumpkin seeds all season. I'm not even mad. They look good, actually."
+            "It was one of the children. They wanted to scare everybody, and it worked on me!",
+            "It was one of the children. They've been carving them every night after bedtime.",
+            "It was one of the children. I'm not angry. They look good!"
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"" + resolutions[rng.nextInt(resolutions.length)] + "\"");
          this.completed = true;
@@ -916,12 +889,9 @@ public class HolidayQuest {
       @Override
       public String getDescription() {
          String[] descriptions = new String[]{
-            this.requesterName
-               + ": \"Okay, hear me out. Everyone's already on edge today. Put on a pumpkin head and go stand behind someone. Just... stand there. I want to see what happens.\"",
-            this.requesterName
-               + ": \"I dare you. Skull, pumpkin, whatever you've got. Put it on and walk up to someone. Slowly. Don't say anything. Today of all days, they'll lose it.\"",
-            this.requesterName
-               + ": \"*whispering* I've got an idea. You got a carved pumpkin? Or a mob head? Put it on and sneak up on someone. They're already jumpy today. Come on. It'll be funny.\""
+            this.requesterName + ": \"It's the day for it. Would you put on a carved pumpkin or a mob head and sneak up on somebody? I want to see them jump.\"",
+            this.requesterName + ": \"I dare you to scare somebody! Wear a carved pumpkin or a mob head and walk right up to them.\"",
+            this.requesterName + ": \"Let's play a trick. Put a carved pumpkin or a mob head on, then go and stand right next to somebody.\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
@@ -946,15 +916,15 @@ public class HolidayQuest {
 
       @Override
       public String getProgressHint(ServerPlayer player) {
-         return "Not me! Somebody else. On your head, and right up close to them.";
+         return "Not me! Wear it on your head and walk right up to somebody else.";
       }
 
       @Override
       public void onComplete(ServerPlayer player) {
          String[] msgs = new String[]{
-            this.requesterName + ": \"*dying laughing* Did you see their face?! They jumped! They actually jumped! Oh, that was worth it.\"",
-            this.requesterName + ": \"*can barely breathe* The SOUND they made. I'm going to remember that forever. You're terrible. Thank you.\"",
-            this.requesterName + ": \"*still laughing* They're going to be so mad. That was awful. That was the best thing I've seen all year.\""
+            this.requesterName + ": \"Ha! Did you see them jump? That was perfect.\"",
+            this.requesterName + ": \"I heard the scream from here! Thank you.\"",
+            this.requesterName + ": \"That was mean, and very funny.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          this.completed = true;
@@ -980,18 +950,9 @@ public class HolidayQuest {
       @Override
       public String getDescription() {
          String[] descriptions = new String[]{
-            this.requesterName
-               + ": \"I, uh... I got something for "
-               + this.targetName
-               + ". But I can't just hand it to them. That'd be weird. Could you leave it by their door tonight? Don't tell them it's from me.\"",
-            this.requesterName
-               + ": \"Look, I made something for "
-               + this.targetName
-               + ". I know, I know. Just... put it near their door after dark? And don't say my name. Please.\"",
-            this.requesterName
-               + ": \"It's the season, right? I want to do something nice for "
-               + this.targetName
-               + ". But if they knew it was me they'd make it into a whole thing. Just leave it where they'll find it.\""
+            this.requesterName + ": \"I have a present for " + this.targetName + ", but I don't want them to know it's from me. Would you leave it near them after dark?\"",
+            this.requesterName + ": \"I made something for " + this.targetName + ", and I'm too shy to give it to them. Would you drop it near them tonight, and not say who it's from?\"",
+            this.requesterName + ": \"I want to do something nice for " + this.targetName + " in secret. Would you leave this near them after dark?\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
@@ -1041,7 +1002,7 @@ public class HolidayQuest {
 
       @Override
       public String getProgressHint(ServerPlayer player) {
-         return "Not yet? After dark. Just drop it somewhere near " + this.targetName + " and walk away.";
+         return "You haven't done it yet? Wait until dark, then drop it near " + this.targetName + ".";
       }
 
       @Override
@@ -1054,9 +1015,9 @@ public class HolidayQuest {
       @Override
       public void onComplete(ServerPlayer player) {
          String[] completions = new String[]{
-            this.requesterName + ": \"You did it? They don't know? Good. Good. That's all I wanted.\"",
-            this.requesterName + ": \"*exhales* I've been thinking about doing that for months. Thank you. Don't tell anyone.\"",
-            this.requesterName + ": \"Was it weird? Standing at their door? ...Yeah, it would've been worse if I did it. Thanks.\""
+            this.requesterName + ": \"You left it, and they don't know it was me? Thank you!\"",
+            this.requesterName + ": \"I've wanted to do that for months. Thank you. Don't tell anyone!\"",
+            this.requesterName + ": \"I can't wait for them to find it. Thank you.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, completions[ThreadLocalRandom.current().nextInt(completions.length)]);
          this.completed = true;
@@ -1080,13 +1041,9 @@ public class HolidayQuest {
       @Override
       public String getDescription() {
          String[] descriptions = new String[]{
-            this.requesterName + ": \"There are squids. In the village water. They have names. I don't know what's happening. Please make it stop.\"",
-            this.requesterName
-               + ": \"I went to draw water this morning and there was a squid named Gerald in it. There are more. They're everywhere. It's Friday the 13th and I am not okay.\"",
-            this.requesterName
-               + ": \"I count "
-               + this.originalCount
-               + " squids. In our water. All of them with names. One of them is called 'The Professor.' I need an adult. Are you an adult?\""
+            this.requesterName + ": \"There are squid in our water, and somebody has given them all names. Would you get rid of them? You can leave " + ALLOWED + ".\"",
+            this.requesterName + ": \"I went to fetch water and there was a squid called Gerald in it, and lots more! Would you clear them out? You can leave " + ALLOWED + ".\"",
+            this.requesterName + ": \"I counted " + this.originalCount + " squid in our water. Would you get rid of all but " + ALLOWED + " of them?\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
@@ -1114,16 +1071,15 @@ public class HolidayQuest {
 
       @Override
       public String getProgressHint(ServerPlayer player) {
-         return "There are still " + this.squid.size() + " of them. I could live with " + ALLOWED + ".";
+         return "There are still " + this.squid.size() + " of them left. You can leave " + ALLOWED + ".";
       }
 
       @Override
       public void onComplete(ServerPlayer player) {
          String[] msgs = new String[]{
-            this.requesterName + ": \"Are they gone? All of them? ...What about The Professor? *pause* I mean, I don't care. Just asking.\"",
-            this.requesterName
-               + ": \"I'm not going to ask where they came from. I'm not going to ask why they had names. I'm just going to go inside and pretend this didn't happen.\"",
-            this.requesterName + ": \"One of the kids adopted one. Named it. It already had a name. They renamed it. I can't anymore. Thank you.\""
+            this.requesterName + ": \"They're gone? Thank you! I can fetch water again.\"",
+            this.requesterName + ": \"I still don't know how they got there, but thank you.\"",
+            this.requesterName + ": \"One of the children wanted to keep one. That's why I said you could leave some.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          ServerLevel squidBox = player.level();
@@ -1157,12 +1113,9 @@ public class HolidayQuest {
       @Override
       public String getDescription() {
          String[] descriptions = new String[]{
-            this.requesterName
-               + ": \"There's a rabbit in the village. It's got this pattern I've never seen before, black and white, really specific. Like someone painted it. The kids are calling it Toast. Can you go check on it?\"",
-            this.requesterName
-               + ": \"One of the children found a rabbit. Won't stop talking about it. Says its markings are 'special.' Called it Toast. Would you go look? I want to know if it's just a rabbit or... something else.\"",
-            this.requesterName
-               + ": \"Weird little rabbit showed up this morning. Black and white. The kids say it looks like toast. It just sits out there like it's waiting for someone.\""
+            this.requesterName + ": \"A little black and white rabbit has turned up in the village. The children call it Toast. Would you go and see if it's alright?\"",
+            this.requesterName + ": \"The children found a rabbit and named it Toast. They won't stop talking about it! Would you go and have a look at it?\"",
+            this.requesterName + ": \"There's a black and white rabbit sitting out there on its own. The children call it Toast. Would you check on it for me?\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
@@ -1187,17 +1140,15 @@ public class HolidayQuest {
 
       @Override
       public String getProgressHint(ServerPlayer player) {
-         return "You haven't seen it? It's out there. Within 30 blocks of the bell, I'd swear to it.";
+         return "Haven't you seen it? It's somewhere within 30 blocks of the bell.";
       }
 
       @Override
       public void onComplete(ServerPlayer player) {
          String[] msgs = new String[]{
-            this.requesterName
-               + ": \"It is a weird pattern, isn't it? The kids won't let it go. They built a little house for it out of dirt. It's staying, I guess.\"",
-            this.requesterName
-               + ": \"Something about that rabbit. It just sits there, calm as anything. Like it belongs here. Like it was always supposed to be here.\"",
-            this.requesterName + ": \"The kids are feeding it carrots. It won't eat from anyone else. Just them. *quiet* It's a good rabbit.\""
+            this.requesterName + ": \"It's alright? Good. The children want to keep it.\"",
+            this.requesterName + ": \"The children have built a little house for it. I think it's staying.\"",
+            this.requesterName + ": \"The children have been feeding it carrots all day. Thank you for checking on it.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          this.completed = true;
@@ -1218,12 +1169,9 @@ public class HolidayQuest {
       @Override
       public String getDescription() {
          String[] descriptions = new String[]{
-            this.requesterName
-               + ": \"People go by on the road this time of year. Sometimes they just sit down out there, in the cold. Nobody should do that alone. Would you light a campfire past the last house, for whoever's next?\"",
-            this.requesterName
-               + ": \"I saw a cold ring of ashes out by the road this morning. Somebody sat there all night. I'd like there to be a fire next time. A campfire, out at the edge of the village.\"",
-            this.requesterName
-               + ": \"You know who I think about, this time of year? Whoever's out past the last house with nowhere to go. I'd light them a fire myself but I'm scared of the dark. Could you?\""
+            this.requesterName + ": \"People travel past here at this time of year, and it's cold out. Would you light a campfire at the edge of the village for them?\"",
+            this.requesterName + ": \"Somebody slept outside the village last night with no fire. Would you light a campfire out there, for the next person who comes by?\"",
+            this.requesterName + ": \"I'd like there to be a fire at the edge of the village for anybody passing in the cold. I'm scared of the dark. Would you light one?\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
@@ -1249,15 +1197,15 @@ public class HolidayQuest {
 
       @Override
       public String getProgressHint(ServerPlayer player) {
-         return "No fire out there yet. Past the last house, " + NEAREST + " blocks from the bell or more, where the road people would see it.";
+         return "There's no fire out there yet. Put it " + NEAREST + " blocks from the bell or more.";
       }
 
       @Override
       public void onComplete(ServerPlayer player) {
          String[] completions = new String[]{
-            this.requesterName + ": \"You did? ...Thank you. We'll never know who sits down by it. That's not the point, is it.\"",
-            this.requesterName + ": \"I can see the smoke from my window. If anyone's out there tonight, they'll be warm. That's enough.\"",
-            this.requesterName + ": \"*quiet for a long time* ...Yeah. That's what this time of year is supposed to be about.\""
+            this.requesterName + ": \"Thank you. Whoever comes by tonight will be warm.\"",
+            this.requesterName + ": \"I can see the smoke from my window. Thank you.\"",
+            this.requesterName + ": \"That's kind of you. I feel better knowing it's there.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, completions[ThreadLocalRandom.current().nextInt(completions.length)]);
          VillagerMemory.recordMemory(this.villagerUuid, VillagerMemory.MemoryType.STRANGER_WARMED);
@@ -1280,15 +1228,9 @@ public class HolidayQuest {
       @Override
       public String getDescription() {
          String[] descriptions = new String[]{
-            this.requesterName
-               + ": \"*lowering voice* Okay. You know what day it is? It's the day. Go put a melon on "
-               + this.targetName
-               + "'s doorstep. Don't let them see you do it.\"",
-            this.requesterName + ": \"It's August 8th. You know the tradition. Melon. " + this.targetName + "'s porch. Don't get caught. Go.\"",
-            this.requesterName
-               + ": \"*hands you a melon* Take this. Put it on "
-               + this.targetName
-               + "'s step. If they ask, you don't know anything. I don't know anything. Nobody knows anything.\""
+            this.requesterName + ": \"It's the day for leaving things on doorsteps! Would you put this melon down next to " + this.targetName + ", or by their bed?\"",
+            this.requesterName + ": \"It's August 8th, and we always leave somebody a melon. This year it's " + this.targetName + ". Would you put it down near them, or by their bed?\"",
+            this.requesterName + ": \"Here's a melon. Would you leave it near " + this.targetName + ", or by their bed? It's a joke we play every year.\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
@@ -1319,15 +1261,15 @@ public class HolidayQuest {
 
       @Override
       public String getProgressHint(ServerPlayer player) {
-         return "No melon yet? Set it down right by " + this.targetName + ", or by their bed. Go, go.";
+         return "You haven't put the melon down yet? It goes right next to " + this.targetName + ", or by their bed.";
       }
 
       @Override
       public void onComplete(ServerPlayer player) {
          String[] msgs = new String[]{
-            this.requesterName + ": \"*peeks around the corner* You did it? It's there? *stifled laugh* Oh this is going to be so good. Just wait.\"",
-            this.requesterName + ": \"*barely containing it* Did they see you? No? Perfect. Now we wait. I've been waiting all year for this.\"",
-            this.requesterName + ": \"*whispering* Beautiful. Just sitting there on the step. They're going to be so confused. Best day of the year.\""
+            this.requesterName + ": \"You did it? I can't wait to see their face!\"",
+            this.requesterName + ": \"They'll have no idea where it came from. Thank you!\"",
+            this.requesterName + ": \"Ha! That's the best joke we play all year.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          this.completed = true;
