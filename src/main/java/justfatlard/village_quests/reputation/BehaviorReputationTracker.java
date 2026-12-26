@@ -30,7 +30,7 @@ public class BehaviorReputationTracker {
    private static final long DIALOGUE_WINDOW = 30000L;
 
    public static void processOvernightStays(MinecraftServer server) {
-      long worldTime = server.overworld().getGameTime();
+      long worldTime = server.overworld().getOverworldClockTime();
       if (worldTime % 24000L >= 13000L && worldTime % 24000L <= 23000L) {
          long currentNight = worldTime / 24000L;
 
@@ -132,7 +132,7 @@ public class BehaviorReputationTracker {
 
    public static void cleanup(MinecraftServer server) {
       long currentTime = System.currentTimeMillis();
-      long worldTime = server.overworld().getGameTime();
+      long worldTime = server.overworld().getOverworldClockTime();
       long currentNight = worldTime / 24000L;
       OVERNIGHT_STAYS.values().forEach(stays -> stays.entrySet().removeIf(entry -> currentNight - entry.getValue() > 7L));
       QUEST_ACCEPTANCE_TIMES.values().forEach(quests -> quests.entrySet().removeIf(entry -> currentTime - entry.getValue() > 3600000L));

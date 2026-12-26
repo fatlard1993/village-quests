@@ -127,8 +127,6 @@ public class VillageQuests implements ModInitializer {
    private static final long VILLAGE_CENTER_CACHE_TTL_TICKS = 100L;
    private static final long PLAYER_DEDUP_COOLDOWN_MS = 500L;
    private static final long COOLDOWN_MAP_TTL_MS = 5000L;
-   static final long MC_NIGHT_START_TICKS = 13000L;
-   static final long MC_NIGHT_END_TICKS = 23000L;
    private static final Logger LOGGER = LoggerFactory.getLogger("VillageQuests");
    private static final int VILLAGE_HEALTH_REACH = 96;
    private static final int HEALTH_CHECKS_PER_TICK = 2;
@@ -718,8 +716,7 @@ public class VillageQuests implements ModInitializer {
    }
 
    private void processOvernightStays(MinecraftServer server) {
-      long worldTime = server.overworld().getGameTime();
-      if (worldTime % 24000L >= MC_NIGHT_START_TICKS && worldTime % 24000L <= MC_NIGHT_END_TICKS && server.getTickCount() % 100 == 0) {
+      if (server.getTickCount() % 100 == 0) {
          BehaviorReputationTracker.processOvernightStays(server);
       }
    }
