@@ -92,18 +92,18 @@ class DialogueContent {
          registry,
          new Dialogue(
                "night_whisper_confession_echo",
-               "You know how I got here. You're still the only one. ...It sits easier, having it held by two.",
+               "You're still the only one who knows I just appeared here one day. I'm glad I told you.",
                30,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Still held.")
+            .walkAway("I haven't told anybody.")
       );
       register(
          registry,
          new Dialogue(
                "night_whisper_secret_room_echo",
-               "*glances toward the well* Still there. Still shut. Some nights that's all I need to know.",
+               "I walked right past the iron golem today! My knees were shaking, but I did it.",
                35,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -114,7 +114,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "night_whisper_memory_echo",
-               "Nothing new to tell you. The bell's been quiet. ...I listen differently now, since I told you.",
+               "My knee hasn't ached all week, so I don't think it's going to rain.",
                40,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -125,18 +125,18 @@ class DialogueContent {
          registry,
          new Dialogue(
                "night_whisper_lights_echo",
-               "I counted again at dusk. Same number. ...That should comfort me more than it does.",
+               "I've counted the torches, and they're all lit. I can go to bed now.",
                25,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Same number's good. Goodnight.")
+            .walkAway("Good. Goodnight!")
       );
       register(
          registry,
          new Dialogue(
                "night_whisper_sounds_echo",
-               "The humming's still down there. Quieter this week. Or I'm sleeping better since someone else knows.",
+               "I heard the cave noises again last night. I put my pillow over my head, and it helped.",
                15,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -146,124 +146,124 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "night_whisper_dream_echo", "Same dream. Further along now. The thing I'm building has doors.", 10, 999, Dialogue.DialogueType.NIGHT_SPECIAL
+               "night_whisper_dream_echo", "I had the building dream again. The house has doors now!", 10, 999, Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Doors. Goodnight.")
+            .walkAway("Doors! Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "night_whisper_fear_echo",
-               "The sheep still won't graze the west line. But nothing's come closer. Whatever watches is patient.",
+               "The Enderman was in the trees again last night. I didn't look at it, and it left me alone.",
                0,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("So are we.")
+            .walkAway("That's the right way to do it.")
       );
       register(
          registry,
          new Dialogue(
-               "night_whisper_visitor_echo", "Still digging, some nights. I don't watch anymore. Told you why.", 20, 999, Dialogue.DialogueType.NIGHT_SPECIAL
+               "night_whisper_visitor_echo", "I went to bed early every night this week, and I haven't seen one phantom!", 20, 999, Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("You did. Goodnight.")
+            .walkAway("Good. Goodnight!")
       );
       register(
          registry,
          new Dialogue(
-               "butcher_night_confession_echo", "Named the new calf this morning. Told you I would. ...Marigold.", 30, 999, Dialogue.DialogueType.NIGHT_SPECIAL
+               "butcher_night_confession_echo", "I named the new calf this morning. She's called Marigold.", 30, 999, Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Marigold. Goodnight.")
+            .walkAway("I like Marigold. Goodnight!")
       );
       register(
          registry,
          new Dialogue(
                "leatherworker_night_secret_echo",
-               "The floor stays shut. I sleep better since I told someone. Don't ask me why that works.",
+               "I tried my old leather cap on again. It still falls down over my eyes!",
                30,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("It just does.")
+            .walkAway("Ha! Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "toolsmith_night_confession_echo",
-               "The room's still full. ...I sold one last week. A hand rake. Small start.",
+               "I sold one of my best shovels last week! It was hard, but the farmer loves it.",
                40,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("A start's a start.")
+            .walkAway("Well done!")
       );
       register(
          registry,
          new Dialogue(
                "weaponsmith_night_regret_echo",
-               "You remember the blade. I can tell by how you look at the forge. ...Good. Somebody should look at it that way besides me.",
+               "I ask everybody what they want a sword for now, before I sell them one.",
                30,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Goodnight, smith.")
+            .walkAway("That's a good rule. Goodnight.")
       );
       register(
          registry,
          new Dialogue(
-               "fletcher_night_story_echo", "Still counting quivers twice. Old habit. Older story. You know the one.", 20, 999, Dialogue.DialogueType.NIGHT_SPECIAL
+               "fletcher_night_story_echo", "I found another of my grandfather's arrows today! It was stuck in the roof.", 20, 999, Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("I know the one.")
+            .walkAway("He really did miss a lot.")
       );
       register(
          registry,
          new Dialogue(
                "emotional_confession_echo",
-               "*quieter than usual* You've kept it. The thing about the fire. I notice, every market day, that nobody looks at me sideways. That's you keeping it.",
+               "Thank you for not telling anybody that I left the gate open. I check it twice every night now.",
                35,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("And I'll keep keeping it.")
+            .walkAway("I won't tell.")
       );
       register(
          registry,
          new Dialogue(
                "emotional_existential_crisis_echo",
-               "The tree's still there. Older bark every day, like everything else. I've made my peace with it. Mostly.",
+               "Remember the tree that grew in one night? There's a bird's nest in it now!",
                60,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Mostly's enough.")
+            .walkAway("That's lovely.")
       );
       register(
          registry,
          new Dialogue(
                "adult_reality_bread_echo",
-               "The bread still keeps. I've stopped asking at dinner. I save the wondering for you now.",
+               "I found a loaf at the back of the cupboard. It's months old, and it's still fresh!",
                30,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Ha. Save it up.")
+            .walkAway("Ha! Enjoy it.")
       );
       register(
          registry,
          new Dialogue(
                "adult_reality_breathing_echo",
-               "Went under again last week. Twelve minutes this time. ...I didn't tell my wife that either.",
+               "I stayed underwater for twelve minutes this time! Don't tell my wife.",
                40,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Your secret.")
+            .walkAway("I won't tell her.")
       );
       register(
          registry,
          new Dialogue(
                "adult_reality_corners_echo",
-               "No more curve dreams. I keep the drawing though. The one with the squares that wanted to be something else.",
+               "I tried to draw a circle again. It came out square again.",
                50,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -274,25 +274,25 @@ class DialogueContent {
          registry,
          new Dialogue(
                "butcher_reality_respawn_echo",
-               "Four cows Tuesday, four cows today. I've stopped counting on Wednesdays. You remember why.",
+               "There are four cows in the pen again today, and they all have the same spots!",
                30,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
             .setProfession("butcher")
-            .walkAway("I remember.")
+            .walkAway("They always do.")
       );
       register(
          registry,
          new Dialogue(
                "librarian_reality_books_echo",
-               "Another book I never shelved turned up this morning. I just shelved it. We have an understanding now, the shelf and I.",
+               "Another book turned up that I never ordered. I've put it on the shelf with the others.",
                40,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
             .setProfession("librarian")
-            .walkAway("You and the shelf.")
+            .walkAway("You'll need more shelves.")
       );
    }
 
@@ -355,7 +355,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "first_1_arrived",
-               "Mm. Well. The well's that way, the beds cost emeralds, and the dog by the church bites.",
+               "The beds cost emeralds, and the dog bites. Apart from that, it's a nice village.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
@@ -365,13 +365,13 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "first_1_passing", "Maybe's how half of us ended up staying. The other half left before winter.", -999, 999, Dialogue.DialogueType.GREETING
+               "first_1_passing", "That's what I said, and I've lived here for years now!", -999, 999, Dialogue.DialogueType.GREETING
             )
             .walkAway("We'll see.")
       );
       register(
          registry,
-         new Dialogue("first_1_nod", "Talkative. You'll fit right in with the fletcher.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("first_1_nod", "You don't say much, do you? That's alright.", -999, 999, Dialogue.DialogueType.GREETING)
             .walkAway("*nod again*")
       );
       register(
@@ -388,11 +388,11 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("first_2_quiet", "It's not quiet. You just got here.", -999, 999, Dialogue.DialogueType.GREETING).walkAway("Huh.")
+         new Dialogue("first_2_quiet", "You haven't heard the chickens in the morning yet.", -999, 999, Dialogue.DialogueType.GREETING).walkAway("Huh.")
       );
       register(
          registry,
-         new Dialogue("first_2_trouble", "That's what trouble usually says. We'll see.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("first_2_trouble", "I hope not! Welcome, then.", -999, 999, Dialogue.DialogueType.GREETING)
             .walkAway("We will.")
       );
       register(
@@ -404,17 +404,17 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("first_3_see", "That's not an answer. But it's honest.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("first_3_see", "Well, take your time.", -999, 999, Dialogue.DialogueType.GREETING)
             .walkAway("Best I've got.")
       );
       register(
          registry,
-         new Dialogue("first_3_company", "Company's mixed. Bread's good though.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("first_3_company", "We're friendly, most of us. And the bread's good.", -999, 999, Dialogue.DialogueType.GREETING)
             .walkAway("Noted.")
       );
       register(
          registry,
-         new Dialogue("first_3_undecided", "Decide before the snow. Roads close.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("first_3_undecided", "Stay a few days and see if you like it.", -999, 999, Dialogue.DialogueType.GREETING)
             .walkAway("I'll keep it in mind.")
       );
       register(
@@ -435,7 +435,7 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "first_4_nice", "It does the job. The roof leaks are ours to complain about, not yours.", -999, 999, Dialogue.DialogueType.GREETING
+               "first_4_nice", "Thank you! The roof leaks a bit, but it's home.", -999, 999, Dialogue.DialogueType.GREETING
             )
             .walkAway("Fair enough.")
       );
@@ -448,17 +448,17 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("first_5_herenow", "So you are. Give it a market day or two. People warm slow here.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("first_5_herenow", "I know everybody here, so I knew you were new. Welcome!", -999, 999, Dialogue.DialogueType.GREETING)
             .walkAway("Understood.")
       );
       register(
          registry,
-         new Dialogue("first_5_obvious", "You looked at the well like it was interesting. It's a well.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("first_5_obvious", "You stopped to look at everything. People who live here don't do that.", -999, 999, Dialogue.DialogueType.GREETING)
             .walkAway("Ha. Fair.")
       );
       register(
          registry,
-         new Dialogue("first_5_shake", "Suit yourself. The boots say otherwise.", -999, 999, Dialogue.DialogueType.GREETING).walkAway("")
+         new Dialogue("first_5_shake", "If you say so. You look like you've walked a long way.", -999, 999, Dialogue.DialogueType.GREETING).walkAway("")
       );
    }
 
@@ -1501,34 +1501,34 @@ class DialogueContent {
          registry,
          new Dialogue(
                "butcher_night_confession",
-               "*lowers voice* Sometimes I name them. Makes it harder. But more honest, maybe.",
+               "I give all my animals names. It makes this job harder, but I don't want to forget them.",
                30,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
             .addResponse(new Dialogue.DialogueResponse("Why make it harder on yourself?", 0, "butcher_names_why", false, null))
             .addResponse(new Dialogue.DialogueResponse("What was the last one called?", 0, "butcher_names_last", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Say nothing.", 0, "butcher_names_stay", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'm sorry.", 0, "butcher_names_stay", false, null))
       );
       register(
          registry,
          new Dialogue(
                "butcher_names_why",
-               "First year, it got easy. Easy scared me worse than the sound ever did. The names keep it from getting easy.",
+               "In my first year I stopped feeling sad about it, and I didn't like that. So now I give them names.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("It's late.")
+            .walkAway("It's late. Goodnight.")
       );
       register(
          registry,
-         new Dialogue("butcher_names_last", "Gerald. Big brown eyes. Terrible temper. ...Tuesday.", -999, 999, Dialogue.DialogueType.NIGHT_SPECIAL)
+         new Dialogue("butcher_names_last", "Gerald. He had big brown eyes and a terrible temper. That was last Tuesday.", -999, 999, Dialogue.DialogueType.NIGHT_SPECIAL)
             .walkAway("Goodnight.")
       );
       register(
          registry,
-         new Dialogue("butcher_names_stay", "...Thanks for not making it a thing.", -999, 999, Dialogue.DialogueType.NIGHT_SPECIAL)
+         new Dialogue("butcher_names_stay", "Thank you for listening.", -999, 999, Dialogue.DialogueType.NIGHT_SPECIAL)
             .arrival(1)
             .walkAway("*nod*")
       );
@@ -1616,36 +1616,36 @@ class DialogueContent {
          registry,
          new Dialogue(
                "fletcher_night_story",
-               "My grandfather claimed he made an arrow that could pierce the void itself. Never found it after he died.",
+               "My grandfather made an arrow and shot it straight up into the sky. He told everybody it never came down.",
                20,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .addResponse(new Dialogue.DialogueResponse("Maybe it pierced through to somewhere else.", 0, "fletcher_void_through", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Sounds like a tall tale.", 0, "fletcher_void_tale", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Keep looking.", 0, "fletcher_void_keep", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Maybe it's still going!", 0, "fletcher_void_through", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I think he made that up.", 0, "fletcher_void_tale", false, null))
+            .addResponse(new Dialogue.DialogueResponse("It must have landed somewhere.", 0, "fletcher_void_keep", false, null))
       );
       register(
          registry,
          new Dialogue(
                "fletcher_void_through",
-               "That's what he said it was for. He wasn't aiming at anything you could see. I was eight. I believed him. Still do, some nights.",
+               "That's what he said! I was eight, and I believed him. I still look up sometimes, just in case.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Some nights I would too.")
+            .walkAway("I would too.")
       );
       register(
          registry,
          new Dialogue(
                "fletcher_void_tale",
-               "Probably. He was full of them. But he never made another arrow after that one. Not one. A fletcher who stops fletching believes something.",
+               "Probably. I still find his old arrows all over the village, though. He missed a lot!",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("That's something.")
+            .walkAway("Ha! Goodnight.")
       );
       register(
          registry,
@@ -1739,42 +1739,42 @@ class DialogueContent {
          registry,
          new Dialogue(
                "leatherworker_night_secret",
-               "Found scales once. Not fish. Not lizard. Made one piece of armor. It whispers sometimes.",
+               "The first thing I ever made was a leather cap. It's much too big, and I've still got it.",
                30,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .addResponse(new Dialogue.DialogueResponse("What does it say?", 0, "leather_scales_what", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Why did you keep it?", 0, "leather_scales_what", false, null))
             .addResponse(new Dialogue.DialogueResponse("Can I see it?", 0, "leather_scales_see", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Why tell me?", 0, "leather_scales_why", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Why is that a secret?", 0, "leather_scales_why", false, null))
       );
       register(
          registry,
-         new Dialogue("leather_scales_what", "Names. Never ones I know. ...Last month it said one I did.", -999, 999, Dialogue.DialogueType.NIGHT_SPECIAL)
+         new Dialogue("leather_scales_what", "Because I was so proud of it! I wore it all day, and I couldn't see where I was going.", -999, 999, Dialogue.DialogueType.NIGHT_SPECIAL)
             .addResponse(new Dialogue.DialogueResponse("Whose?", 0, "leather_scales_whose", false, null))
-            .walkAway("That's enough for one night.")
+            .walkAway("Ha! Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "leather_scales_whose",
-               "*shakes head* No. That one stays mine. Ask me anything else and I'll probably tell you. Not that.",
+               "Because I tell everybody that I've always been good at this! Please don't tell them.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Leave it be.")
+            .walkAway("I won't tell.")
       );
       register(
          registry,
          new Dialogue(
                "leather_scales_see",
-               "Buried it under the floor two winters back. Some nights I think about digging it up. That's why it stays buried.",
+               "No! It's in a chest at the bottom of my bed. You'd laugh at it.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Leave it buried.")
+            .walkAway("I might. Goodnight.")
       );
       register(
          registry,
@@ -1865,12 +1865,12 @@ class DialogueContent {
          registry,
          new Dialogue(
                "toolsmith_night_confession",
-               "Sometimes I make a tool so perfect, I can't bear to sell it. Hidden room full of them.",
+               "Sometimes I make a shovel that's so good I can't sell it. I've got a chest full of them!",
                40,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .addResponse(new Dialogue.DialogueResponse("Some things are too good to let go.", 0, "toolsmith_hidden_keep", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'd keep them too.", 0, "toolsmith_hidden_keep", false, null))
             .addResponse(new Dialogue.DialogueResponse("That's wasteful.", 0, "toolsmith_hidden_waste", false, null))
             .addResponse(new Dialogue.DialogueResponse("Can I see them?", 0, "toolsmith_hidden_see", false, null))
       );
@@ -1878,7 +1878,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "toolsmith_hidden_keep",
-               "The wife says they're just shovels. They are just shovels. That's not the point. You get it. I can tell you get it.",
+               "My wife says they're only shovels. They are, but they're the best ones I ever made!",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -1889,18 +1889,18 @@ class DialogueContent {
          registry,
          new Dialogue(
                "toolsmith_hidden_waste",
-               "Wasteful's making a hundred dull ones because dull sells. Those shovels in there are the only proof I was ever any good.",
+               "You're right. Somebody could be digging with them. Maybe I'll sell just one.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Alright. Alright.")
+            .walkAway("Good idea.")
       );
       register(
          registry,
          new Dialogue(
                "toolsmith_hidden_see",
-               "No. ...Maybe. Not tonight. Ask me again when I've had less to think about.",
+               "Not tonight. It's late, and I'd want to show you every single one!",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -1995,115 +1995,115 @@ class DialogueContent {
          registry,
          new Dialogue(
                "weaponsmith_night_regret",
-               "Made a blade once. Too sharp. Cut through armor, shield, bone. The man I tested it on never looked right again. I destroyed it.",
+               "I sold a sword to a stranger once, and never asked what it was for. The next day I found out he was a pillager.",
                30,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .addResponse(new Dialogue.DialogueResponse("Some things shouldn't exist.", 0, "weapon_regret_shouldnt", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Was that wise?", 0, "weapon_regret_wise", false, null))
-            .addResponse(new Dialogue.DialogueResponse("How did you destroy it?", 0, "weapon_regret_how", false, null))
+            .addResponse(new Dialogue.DialogueResponse("You couldn't have known.", 0, "weapon_regret_shouldnt", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Did he hurt anybody?", 0, "weapon_regret_wise", false, null))
+            .addResponse(new Dialogue.DialogueResponse("What did you do?", 0, "weapon_regret_how", false, null))
       );
       register(
          registry,
          new Dialogue(
                "weapon_regret_shouldnt",
-               "That's what I told the forge. It didn't argue. Metal never does. It just does whatever you're capable of.",
+               "I could have asked. I ask everybody now.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Goodnight, smith.")
+            .walkAway("Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "weapon_regret_wise",
-               "Wise would've been never making it. I settled for wise-late. Most of my wisdom arrives late.",
+               "No, the iron golem got to him first. I still feel bad about it.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("It usually does.")
+            .walkAway("I'm glad nobody was hurt.")
       );
       register(
          registry,
          new Dialogue(
                "weapon_regret_how",
-               "Slow. Three nights of unmaking for one afternoon of making. The file's still got teeth missing.",
+               "I told the iron golem to watch out for him! And I've asked everybody what they want a sword for ever since.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Three nights. Right.")
+            .walkAway("That's a good idea.")
       );
    }
 
    private static void registerOntologicalDialogues(Map<String, Dialogue> registry) {
       register(
          registry,
-         new Dialogue("adult_reality_bread", "Bread never spoils. Milk never sours. Nothing rots. Ever wonder why?", 30, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("adult_reality_bread", "I left a loaf of bread in a chest for a whole year, and it was still fresh! Why doesn't food go bad?", 30, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("Honestly? Never thought about it.", 0, "reality_bread_never", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Convenient, though.", 0, "reality_bread_convenient", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Have you asked the others?", 0, "reality_bread_others", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Better not to pick at it.", 0, "reality_bread_drop", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That's lucky, though.", 0, "reality_bread_convenient", false, null))
+            .addResponse(new Dialogue.DialogueResponse("What do other people say?", 0, "reality_bread_others", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I wouldn't worry about it.", 0, "reality_bread_drop", false, null))
       );
       register(
          registry,
          new Dialogue(
                "reality_bread_never",
-               "Nobody has. That's the part that gets me. I stopped bringing it up at dinner. My wife looks at me like I asked why water's wet.",
+               "Nobody else has either! I asked my wife, and she told me to eat my dinner.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Huh. Anyway.")
+            .walkAway("Ha! Goodbye.")
       );
       register(
          registry,
-         new Dialogue("reality_bread_convenient", "Convenient. Sure. That's one way to sleep at night.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Suppose it is.")
+         new Dialogue("reality_bread_convenient", "It is! I never have to throw anything away.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("I suppose not.")
       );
       register(
          registry,
          new Dialogue(
                "reality_bread_others",
-               "Tried the mason once. He said the exact words back to me. Not agreed with me. Said them. Word for word, like he was waiting his turn. That scared me worse than the bread does.",
+               "I asked the mason, and he said it's always been like that. That's what everybody says!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Right. Well.")
+            .walkAway("Maybe it has.")
       );
       register(
          registry,
-         new Dialogue("reality_bread_drop", "*turns back to the oven* You're probably right. Forget I said anything.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("reality_bread_drop", "You're probably right. I'll just enjoy the bread.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .arrival(-1)
             .walkAway("Leave.")
       );
       register(
          registry,
-         new Dialogue("adult_reality_zombies", "Zombies burn in sunlight but not moonlight. It's the same sun.", 20, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("That makes no sense.", 0, "reality_zombies_nosense", false, null))
-            .addResponse(new Dialogue.DialogueResponse("The moon reflects differently?", 0, "reality_zombies_moon", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Just be glad they burn.", 0, "reality_zombies_glad", false, null))
+         new Dialogue("adult_reality_zombies", "Zombies burn in the sun, but they don't burn in the moonlight. I wonder why?", 20, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("I don't know.", 0, "reality_zombies_nosense", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Maybe the moon isn't hot enough.", 0, "reality_zombies_moon", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'm just glad they burn!", 0, "reality_zombies_glad", false, null))
       );
       register(
          registry,
          new Dialogue(
                "reality_zombies_nosense",
-               "None of it makes sense. The cleric says the moon is holy. The cleric says a lot of things that end arguments without answering them.",
+               "The cleric doesn't know either! I was sure they would.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Ha. He does.")
+            .walkAway("Ask the librarian.")
       );
       register(
          registry,
          new Dialogue(
                "reality_zombies_moon",
-               "Reflects what, though? If it's the same light, weaker should burn slower. Not never. I've thought about this more than my wife would like.",
+               "That must be it! It is cold at night. Thank you, I've wondered about that for years.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -2112,158 +2112,158 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("reality_zombies_glad", "Oh, I am. Gladness and wondering fit in the same head, turns out.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Suppose they do.")
+         new Dialogue("reality_zombies_glad", "Me too! I always wait until it's light before I go outside.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("That's sensible.")
       );
       register(
          registry,
          new Dialogue(
                "adult_reality_breathing",
-               "I held my breath underwater for ten minutes yesterday. Didn't even feel dizzy. That's not normal.",
+               "I was underwater for ten minutes yesterday, and I felt fine! That can't be normal.",
                40,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Physics doesn't work right here.", 0, "reality_breath_physics", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Practice makes perfect?", 0, "reality_breath_practice", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Don't question gifts.", 0, "reality_breath_gift", false, null))
+            .addResponse(new Dialogue.DialogueResponse("No, it isn't!", 0, "reality_breath_physics", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Have you been practicing?", 0, "reality_breath_practice", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Just be careful.", 0, "reality_breath_gift", false, null))
       );
       register(
          registry,
          new Dialogue(
                "reality_breath_physics",
-               "Ten minutes, though. My grandfather drowned in the spring flood. Took less than three. I counted once, after. So what changed?",
+               "I counted to six hundred, and I still didn't need to come up. I didn't tell my wife.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("I don't know.")
+            .walkAway("I'd keep that quiet.")
       );
       register(
          registry,
          new Dialogue(
-               "reality_breath_practice", "You don't practice drowning. Either the water lets you go or it doesn't.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "reality_breath_practice", "No! I only went in to get my hat.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Grim thought.")
+            .walkAway("Did you get it?")
       );
       register(
          registry,
-         new Dialogue("reality_breath_gift", "A gift needs a giver. That's the part that keeps me up.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("reality_breath_gift", "I will. I only go in where it's shallow.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .walkAway("Hm.")
       );
       register(
          registry,
          new Dialogue(
                "adult_reality_corners",
-               "I dreamed about corners that weren't right angles. Soft edges. Curves. Then I woke up and everything was square again.",
+               "I dreamed about something with no corners! It was smooth all the way round. Then I woke up, and everything was square again.",
                50,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("What do non-square corners look like?", 0, "reality_corners_what", false, null))
+            .addResponse(new Dialogue.DialogueResponse("What did it look like?", 0, "reality_corners_what", false, null))
             .addResponse(new Dialogue.DialogueResponse("Dreams are strange.", 0, "reality_corners_dreams", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Everything has always been square.", 0, "reality_corners_always", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Everything is square, though.", 0, "reality_corners_always", false, null))
       );
       register(
          registry,
          new Dialogue(
                "reality_corners_what",
-               "Soft. Like the corner was thinking about being somewhere else. I've tried drawing one every morning since. My hand makes squares.",
+               "It just went round and round, and it never got to a corner. I keep trying to draw it, and it always comes out square.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Keep trying.")
+            .walkAway("Keep trying!")
       );
       register(
          registry,
          new Dialogue(
                "reality_corners_dreams",
-               "Mine aren't. That's the thing. Forty years of dreams about wheat and fences. Then one curve.",
+               "Mine aren't, usually! I nearly always dream about wheat.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("One curve. Huh.")
+            .walkAway("Wheat's nice too.")
       );
       register(
          registry,
          new Dialogue(
-               "reality_corners_always", "That's what I said out loud, after. It helped. It didn't help all the way.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "reality_corners_always", "I know! The sun's square, and the moon's square. That's why it was such a strange dream.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
             .arrival(-1)
-            .walkAway("Sleep well anyway.")
+            .walkAway("Goodbye, then.")
       );
       register(
          registry,
-         new Dialogue("adult_reality_cows", "Every cow looks identical. Even their spots. Have you noticed?", 10, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Like they're copies.", 0, "reality_cows_copies", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Makes them easy to count.", 0, "reality_cows_count", false, null))
+         new Dialogue("adult_reality_cows", "All my cows look the same! They even have the same spots. Have you noticed?", 10, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Yes, exactly the same!", 0, "reality_cows_copies", false, null))
+            .addResponse(new Dialogue.DialogueResponse("How do you tell them apart?", 0, "reality_cows_count", false, null))
             .addResponse(new Dialogue.DialogueResponse("They're just cows.", 0, "reality_cows_just", false, null))
       );
       register(
          registry,
          new Dialogue(
-               "reality_cows_copies", "Copies of WHAT, is my question. Somewhere there's a first cow. I think about her.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "reality_cows_copies", "I had to put a name tag on one, or I'd never know which was which!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("The first cow. Sure.")
+            .walkAway("That's a good idea.")
       );
       register(
          registry,
          new Dialogue(
                "reality_cows_count",
-               "Counted forty back in spring. Forty exactly. It's never a number with a remainder. Nothing here has remainders.",
+               "I can't! I called all four of them Daisy, so I'm always right.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Now I'll count too.")
+            .walkAway("Ha! That works.")
       );
       register(
          registry,
-         new Dialogue("reality_cows_just", "Right. Just cows. *goes back to milking* ...Same spots, though.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Same spots. Yeah.")
+         new Dialogue("reality_cows_just", "I suppose so. They're very nice cows.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("They are.")
       );
       register(
          registry,
          new Dialogue(
                "adult_reality_night",
-               "Night falls like a curtain. Not gradual. One moment light, then dark. No dusk. No dimming.",
+               "It gets dark so fast here! I went out to pick one row of wheat, and it was night before I'd finished.",
                25,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("And dawn comes the same way.", 0, "reality_night_dawn", false, null))
-            .addResponse(new Dialogue.DialogueResponse("At least it's predictable.", 0, "reality_night_predictable", false, null))
-            .addResponse(new Dialogue.DialogueResponse("That's how night works.", 0, "reality_night_works", false, null))
+            .addResponse(new Dialogue.DialogueResponse("And it gets light just as fast.", 0, "reality_night_dawn", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Start earlier next time.", 0, "reality_night_predictable", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That's how it always is.", 0, "reality_night_works", false, null))
       );
       register(
          registry,
          new Dialogue(
                "reality_night_dawn",
-               "You've watched it too, then. Everyone's seen it. Nobody says it. We're all just... polite about it.",
+               "It does! I've hardly closed my eyes, and it's morning.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Guess we are.")
+            .walkAway("I know that feeling.")
       );
       register(
          registry,
          new Dialogue(
                "reality_night_predictable",
-               "So's the tide, my father used to say. He'd never seen the sea either.",
+               "I'll have to! I don't want to be outside with the zombies.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("That's a good one.")
+            .walkAway("No, you don't.")
       );
       register(
          registry,
          new Dialogue(
                "reality_night_works",
-               "Is it? My grandmother talked about dusk like it was a place. A long word for a slow thing. We don't have the slow thing.",
+               "I know. I should be used to it by now!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -2273,17 +2273,17 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "adult_reality_falling", "Fall from any height into water. Even one block deep. You're fine. How?", 35, 999, Dialogue.DialogueType.IDLE_CHAT
+               "adult_reality_falling", "I fell off a cliff into some water, and I didn't have a scratch! The water was only up to my waist.", 35, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Water shouldn't work like that.", 0, "reality_fall_shouldnt", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Lucky for us it does.", 0, "reality_fall_lucky", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Physics is suggestions here.", 0, "reality_fall_suggestions", false, null))
+            .addResponse(new Dialogue.DialogueResponse("You were lucky!", 0, "reality_fall_shouldnt", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Water always does that.", 0, "reality_fall_lucky", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Please don't do it again.", 0, "reality_fall_suggestions", false, null))
       );
       register(
          registry,
          new Dialogue(
                "reality_fall_shouldnt",
-               "I dropped a melon off the cliff to test. Smashed. Dropped another into a puddle. Bounced. I stopped testing.",
+               "I'm never lucky! I threw a pumpkin after me to see, and that was fine too.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -2293,28 +2293,28 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "reality_fall_lucky", "Luck's when it happens once. This happens every time. Every time is a rule, not luck.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "reality_fall_lucky", "Really? Always? I'm going to stop being scared of that cliff!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("A rule, then.")
+            .walkAway("Be careful, though.")
       );
       register(
          registry,
          new Dialogue(
-               "reality_fall_suggestions", "Suggestions. Ha. Wish my knees got the same suggestions the water does.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "reality_fall_suggestions", "I won't! My heart was beating so fast.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Don't we all.")
+            .walkAway("I'm not surprised.")
       );
       register(
          registry,
          new Dialogue(
                "farmer_reality_growth",
-               "Crops grow in perfect stages. One day nothing, next day sprout, then full grown. No in-between.",
+               "I never see my wheat grow. I look away, I look back, and it's taller!",
                20,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Like they jump between states.", 0, "reality_growth_jump", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Makes harvesting predictable.", 0, "reality_growth_predictable", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Maybe it waits until you look away.", 0, "reality_growth_jump", false, null))
+            .addResponse(new Dialogue.DialogueResponse("You could watch it more closely.", 0, "reality_growth_predictable", false, null))
             .addResponse(new Dialogue.DialogueResponse("That's farming.", 0, "reality_growth_farming", false, null))
             .setProfession("farmer")
       );
@@ -2322,42 +2322,42 @@ class DialogueContent {
          registry,
          new Dialogue(
                "reality_growth_jump",
-               "Jump's the word. I sat and watched a wheat row a whole afternoon, trying to catch it mid-jump. It waited me out. Grew the moment I turned for my hoe.",
+               "I think it does! I watched one row all afternoon, and it grew when I went to get my hoe.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Patient stuff, wheat.")
+            .walkAway("Ha! Clever wheat.")
       );
       register(
          registry,
          new Dialogue(
                "reality_growth_predictable",
-               "Predictable, sure. But my father talked about green wheat. GREEN wheat. I've never seen wheat be young.",
+               "I tried that. I got bored, and then I fell asleep, and it grew.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Huh. Green.")
+            .walkAway("Of course it did.")
       );
       register(
          registry,
          new Dialogue(
-               "reality_growth_farming", "It's this farming. My grandmother's stories had seasons in them. Slow ones.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "reality_growth_farming", "It is, and I wouldn't do anything else! You've got to be patient.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Different times.")
+            .walkAway("Good luck with it.")
       );
       register(
          registry,
          new Dialogue(
                "librarian_reality_books",
-               "Books appear from nowhere when I trade. I don't write them. Where do they come from?",
+               "Sometimes I find a book here that I never ordered. I don't know where they come from!",
                40,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("You don't know your own inventory?", 0, "reality_books_inventory", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Maybe they just show up?", 0, "reality_books_showup", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Don't you know all your books?", 0, "reality_books_inventory", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Maybe somebody left it for you.", 0, "reality_books_showup", false, null))
             .addResponse(new Dialogue.DialogueResponse("Does it matter?", 0, "reality_books_matter", false, null))
             .setProfession("librarian")
       );
@@ -2365,29 +2365,29 @@ class DialogueContent {
          registry,
          new Dialogue(
                "reality_books_inventory",
-               "I know every book on these shelves. And then a trade opens and I'm holding one I never shelved. This one says 'Smite IV'. I can't read half of it.",
+               "I know every one of them! And then somebody wants to trade, and there's a new one in my hand.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Keep that one shut.")
+            .walkAway("That's very strange.")
       );
       register(
          registry,
          new Dialogue(
                "reality_books_showup",
-               "Books don't 'just'. Books are MADE. Someone inks every letter. So either someone is writing them... or something is.",
+               "I hope so! I'd like to thank them. They're good books.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("On that note.")
+            .walkAway("I hope you find out.")
       );
       register(
          registry,
          new Dialogue(
                "reality_books_matter",
-               "It matters to a librarian. That's like asking the well-digger if the water minds where it's from.",
+               "It does to me! I like to know who wrote things.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -2398,128 +2398,128 @@ class DialogueContent {
          registry,
          new Dialogue(
                "blacksmith_reality_ore",
-               "Iron ore becomes ingots instantly in the furnace. No slag, no impurities. Perfect every time.",
+               "I put iron ore in my furnace, and I get a perfect ingot every single time. I've never spoiled one!",
                15,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Real smelting doesn't work like that.", 0, "reality_ore_real", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Count your blessings.", 0, "reality_ore_blessings", false, null))
-            .addResponse(new Dialogue.DialogueResponse("You complaining?", 0, "reality_ore_complaining", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Never? Not even once?", 0, "reality_ore_real", false, null))
+            .addResponse(new Dialogue.DialogueResponse("You must be good at it.", 0, "reality_ore_blessings", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Are you complaining?", 0, "reality_ore_complaining", false, null))
             .setProfession("weaponsmith")
       );
       register(
          registry,
          new Dialogue(
                "reality_ore_real",
-               "My uncle talked slag and dross and half-melts, from wherever his people came from. My furnace has never once made a mistake. Furnaces should make mistakes.",
+               "Not one! I even fell asleep once and left it going, and it was still perfect.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Strange blessing.")
+            .walkAway("That's a good furnace.")
       );
       register(
          registry,
          new Dialogue(
                "reality_ore_blessings",
-               "I do. Then I count the ingots. Both counts always come out even, and that's the strange part.",
+               "Thank you! I think it's the furnace, though.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Even counts. Ha.")
+            .walkAway("Maybe it's both.")
       );
       register(
          registry,
          new Dialogue(
-               "reality_ore_complaining", "Complaining about perfect? No. Noticing it. A smith notices when the work's too clean.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "reality_ore_complaining", "No, no! I'm very happy about it. I'd just like to know how it does it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Noted, smith.")
+            .walkAway("So would I.")
       );
       register(
          registry,
          new Dialogue(
                "butcher_reality_respawn",
-               "I butchered every cow in the pen Tuesday. Wednesday morning, four new ones. Same spots. Same weight. Where do they come from?",
+               "I butchered every cow in the pen on Tuesday, and on Wednesday there were four new ones! They even had the same spots.",
                30,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("That's disturbing to think about.", 0, "reality_respawn_disturbing", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Nature provides.", 0, "reality_respawn_nature", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Don't question the source.", 0, "reality_respawn_source", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Where did they come from?", 0, "reality_respawn_disturbing", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That's lucky.", 0, "reality_respawn_nature", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Don't worry about it.", 0, "reality_respawn_source", false, null))
             .setProfession("butcher")
       );
       register(
          registry,
          new Dialogue(
                "reality_respawn_disturbing",
-               "Disturbing is Tuesday's word. Wednesday I fed them like nothing happened. What else do you do?",
+               "I don't know! I looked all round the fence, and there wasn't a hole in it. So I fed them.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Feed them. Right.")
+            .walkAway("That's all you can do.")
       );
       register(
          registry,
          new Dialogue(
                "reality_respawn_nature",
-               "Provides EXACTLY four? Nature doesn't do exact. Nature does roughly. This pen does exact.",
+               "It is, but there are always four! Never three, never five.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Exact. Hm.")
+            .walkAway("That is odd.")
       );
       register(
          registry,
-         new Dialogue("reality_respawn_source", "Spoken like someone who eats the beef.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Can't deny it.")
+         new Dialogue("reality_respawn_source", "I suppose you're right. They're very good cows.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("I'm glad.")
       );
       register(
          registry,
          new Dialogue(
                "fisherman_reality_fishing",
-               "I can catch fish in a one-block pond. The same pond. Forever. Where are they coming from?",
+               "I've been fishing in the same little pond for nine years, and it never runs out of fish! It's one block wide.",
                25,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Infinite fish pocket dimension?", 0, "reality_fish_dimension", false, null))
-            .addResponse(new Dialogue.DialogueResponse("The pond provides.", 0, "reality_fish_provides", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Just keep fishing.", 0, "reality_fish_keep", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Where do they all come from?", 0, "reality_fish_dimension", false, null))
+            .addResponse(new Dialogue.DialogueResponse("It must be a good pond.", 0, "reality_fish_provides", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Keep fishing, then!", 0, "reality_fish_keep", false, null))
             .setProfession("fisherman")
       );
       register(
          registry,
          new Dialogue(
                "reality_fish_dimension",
-               "Say it plainer and it stops being funny: the pond makes fish. I've fished it nine years. It makes fish.",
+               "I don't know! I looked in it, and I couldn't see a single fish. Then I caught three.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("The pond makes fish.")
+            .walkAway("That's amazing.")
       );
       register(
          registry,
          new Dialogue(
-               "reality_fish_provides", "The cleric says the same about his collection plate. I trust the pond more.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "reality_fish_provides", "It's the best pond in the world! Don't tell the other fishermen where it is.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("As you should.")
+            .walkAway("I won't tell.")
       );
       register(
          registry,
          new Dialogue(
                "reality_fish_keep",
-               "Oh, I will. Best job in the village. I just keep one eye on the water between bites. In case it blinks.",
+               "Oh, I will! It's the best job in the village.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("In case it blinks. Right.")
+            .walkAway("Good luck!")
       );
    }
 
@@ -3451,43 +3451,43 @@ class DialogueContent {
          registry,
          new Dialogue(
                "night_whisper_fear",
-               "*whispering* Don't look now, but... something's been watching the village. From the forest. Every night.",
+               "There's an Enderman in the trees at night. It just stands there. I'm scared to look out of my window.",
                0,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .addResponse(new Dialogue.DialogueResponse("What kind of something?", 0, "night_fear_what", false, null))
-            .addResponse(new Dialogue.DialogueResponse("You're imagining things.", 0, "night_fear_imagining", false, null))
+            .addResponse(new Dialogue.DialogueResponse("How do you know it's an Enderman?", 0, "night_fear_what", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Are you sure it's not a tree?", 0, "night_fear_imagining", false, null))
             .addResponse(new Dialogue.DialogueResponse("I'll keep watch.", 0, "night_fear_watch", false, null))
       );
       register(
          registry,
          new Dialogue(
                "night_fear_what",
-               "Tall. Still. The sheep won't graze the west fence line anymore. Sheep know things before we do.",
+               "It's tall and black, and it has purple eyes. If you look right at its face, it gets angry.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("The west fence. Okay.")
+            .walkAway("I won't look at it, then.")
       );
       register(
          registry,
          new Dialogue(
                "night_fear_imagining",
-               "The sheep aren't. Check the west field grass if you think I'm making it up. It's uneaten in a straight line.",
+               "Trees don't have purple eyes! And trees don't pick up blocks and walk off with them.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
             .arrival(-1)
-            .walkAway("Maybe I will.")
+            .walkAway("That's true.")
       );
       register(
          registry,
          new Dialogue(
                "night_fear_watch",
-               "Then take the church steps. You can see the treeline without the treeline seeing you. ...Thank you.",
+               "Thank you! Don't look at its eyes, and if it comes after you, stand in some water. They hate water.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -3498,7 +3498,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "night_whisper_confession",
-               "*quietly* I wasn't born here. I just appeared one day. Full grown. With a name I already knew. No one questioned it.",
+               "I wasn't born here. One day I just appeared, all grown up, and I already knew my name. Nobody asked me about it.",
                30,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -3511,18 +3511,18 @@ class DialogueContent {
          registry,
          new Dialogue(
                "night_appeared_unsettling",
-               "Try being the one it happened to. I have memories of a childhood. I just can't find anyone who was IN it.",
+               "I remember being little, too. But nobody here remembers me being little.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("That's a lot. Goodnight.")
+            .walkAway("That is strange. Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "night_appeared_notknowing",
-               "That's what I tell myself on the good nights. This isn't one of the good nights.",
+               "I tell myself that too. Some nights I still lie awake wondering about it.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -3534,7 +3534,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "night_appeared_safe",
-               "I know. That's why you got it. You're the only one who'd believe there's a secret to keep.",
+               "Thank you. I've never told anybody else.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -3546,7 +3546,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "night_whisper_dream",
-               "*hushed* I've had the same dream every night. Building something. Can't stop. Wake up exhausted.",
+               "I have the same dream every night. I'm building a house, and I can't stop. I wake up so tired!",
                10,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -3559,7 +3559,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "night_dream_building",
-               "Can't tell. It's big and it isn't finished and I know EXACTLY where every block goes. That's the part that scares me.",
+               "It's a huge house, and I know where every single block goes. I couldn't build a shed when I'm awake!",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -3568,14 +3568,14 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("night_dream_cant", "Mine leaves sore hands. Explain that and I'll sleep easy.", -999, 999, Dialogue.DialogueType.NIGHT_SPECIAL)
+         new Dialogue("night_dream_cant", "Then why do my hands hurt in the morning?", -999, 999, Dialogue.DialogueType.NIGHT_SPECIAL)
             .walkAway("I can't. Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "night_dream_means",
-               "Then I wish it would say so plainly. I'm too old for riddles and too tired to dig.",
+               "Maybe it means I should build something! I'd have to learn how first.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -3586,58 +3586,58 @@ class DialogueContent {
          registry,
          new Dialogue(
                "night_whisper_visitor",
-               "*whispering* Someone visits the graveyard. Middle of the night. Not mourning. Digging.",
+               "Monsters flew at me last night! They were blue, with big wings and green eyes. I hadn't slept for three nights.",
                20,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .addResponse(new Dialogue.DialogueResponse("We should tell someone.", 0, "night_grave_tell", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Who is it?", 0, "night_grave_who", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Best not to interfere.", 0, "night_grave_interfere", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Those were phantoms.", 0, "night_grave_tell", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Are you hurt?", 0, "night_grave_who", false, null))
+            .addResponse(new Dialogue.DialogueResponse("You should go to bed, then.", 0, "night_grave_interfere", false, null))
       );
       register(
          registry,
          new Dialogue(
                "night_grave_tell",
-               "Tell them what? Nothing's missing. Nothing's disturbed by morning. Just fresh-turned earth that settles itself by dawn.",
+               "Phantoms? So they only come if you haven't slept? I'm going to bed right now!",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("That's worse. Goodnight.")
+            .walkAway("Good idea. Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "night_grave_who",
-               "Couldn't see the face. But they dig like they've done it all their life. Steady. Unhurried. Like it's a job.",
+               "I'm alright. I ran inside, and they couldn't follow me under the roof.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("A job. Great.")
+            .walkAway("That was clever. Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "night_grave_interfere",
-               "That's where I landed too. I stopped watching after the third night. Some things you unsee on purpose.",
+               "I'm going! They only come for people who don't sleep. I've learned my lesson.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("On purpose. Yeah.")
+            .walkAway("Goodnight, then.")
       );
       register(
          registry,
          new Dialogue(
                "night_whisper_memory",
-               "*lowers voice* Sometimes I remember things that haven't happened yet. I knew the storm was coming before the clouds did. Don't ask me how.",
+               "I always know when it's going to rain. My knee starts to ache the day before!",
                40,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .addResponse(new Dialogue.DialogueResponse("You're scaring me.", 0, "night_memory_scaring", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Your knee?", 0, "night_memory_scaring", false, null))
             .addResponse(new Dialogue.DialogueResponse("Tell me more.", 0, "night_memory_more", false, null))
             .addResponse(new Dialogue.DialogueResponse("Get some sleep.", 0, "night_memory_sleep", false, null))
       );
@@ -3645,18 +3645,18 @@ class DialogueContent {
          registry,
          new Dialogue(
                "night_memory_scaring",
-               "Good. Being the only scared one was worse. ...I knew you'd say that, by the way.",
+               "Yes, my left one! It's never been wrong. Everybody laughs until they get wet.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Stop that. Goodnight.")
+            .walkAway("Ha! Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "night_memory_more",
-               "Little things. The trader's cart, a day early. Rain on a clear morning. And once, the bell. I heard the bell a whole day before it rang.",
+               "It ached before the big storm last year. I told everybody to bring their animals in, and nobody listened.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -3668,57 +3668,57 @@ class DialogueContent {
          registry,
          new Dialogue(
                "night_memory_did",
-               "Nothing. What do you do with a day? I just... was kinder. To everyone. In case.",
+               "I brought all the animals in by myself. It took me all day, but not one of them got hurt.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("*let that sit*")
+            .walkAway("That was kind of you.")
       );
       register(
          registry,
-         new Dialogue("night_memory_sleep", "Sleep's where it happens, friend. But yes. Goodnight.", -999, 999, Dialogue.DialogueType.NIGHT_SPECIAL)
+         new Dialogue("night_memory_sleep", "You're right. I need to rest my knee! Goodnight.", -999, 999, Dialogue.DialogueType.NIGHT_SPECIAL)
             .walkAway("Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "night_whisper_secret_room",
-               "*barely audible* There's a room under the well. Found it as a child. Never told anyone. Things are down there.",
+               "Can I tell you a secret? I'm scared of the iron golem. I know it protects us, but it's so big!",
                35,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .addResponse(new Dialogue.DialogueResponse("What kind of things?", 0, "night_room_what", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Show me sometime.", 0, "night_room_show", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Leave it buried.", 0, "night_room_buried", false, null))
+            .addResponse(new Dialogue.DialogueResponse("What scares you about it?", 0, "night_room_what", false, null))
+            .addResponse(new Dialogue.DialogueResponse("We could go and see it together.", 0, "night_room_show", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Lots of people are.", 0, "night_room_buried", false, null))
       );
       register(
          registry,
          new Dialogue(
                "night_room_what",
-               "Jars. Shelves of jars, and the well rope goes down PAST the water line if you let it. That's all I'll say inside village walls.",
+               "It never says anything! It just stands behind you, and you don't know it's there until you turn round.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Jars. Okay. Goodnight.")
+            .walkAway("It's only looking after you. Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "night_room_show",
-               "No. I went back once, ten years past. The door I used isn't where I left it. Doors should stay where you leave them.",
+               "Would you? Not tonight, though. Maybe in the morning, when I can see it coming.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("They should.")
+            .walkAway("In the morning, then.")
       );
       register(
          registry,
          new Dialogue(
-               "night_room_buried", "That's the plan. Had to tell someone though. Secrets get heavy alone at night.", -999, 999, Dialogue.DialogueType.NIGHT_SPECIAL
+               "night_room_buried", "Really? I thought it was only me! Thank you. I feel better now.", -999, 999, Dialogue.DialogueType.NIGHT_SPECIAL
             )
             .walkAway("Goodnight, then.")
       );
@@ -3726,7 +3726,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "night_whisper_sounds",
-               "*whispering* You hear it too, right? The humming? Gets louder each night. Coming from below.",
+               "Did you hear that noise? It came from under the ground. I hear it when it's dark, and it scares me.",
                15,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -3739,75 +3739,75 @@ class DialogueContent {
          registry,
          new Dialogue(
                "night_hum_nothing",
-               "Lucky. It took me a year to start hearing it. I'm sorry for whoever finally points it out to you.",
+               "You're lucky! I hear it nearly every night.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Comforting. Thanks.")
+            .walkAway("I hope it stops soon.")
       );
       register(
          registry,
          new Dialogue(
                "night_hum_what",
-               "You DO? ...I don't know. But it's not random. It stops when the bell rings and starts again at dark. Things that stop for bells are listening.",
+               "The miners say it's only the caves. Dark caves make horrible noises, even when there's nothing in them.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Listening. Wonderful. Goodnight.")
+            .walkAway("Only the caves. Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "night_hum_investigate",
-               "I did. Dug three feet down in my cellar. The humming got quieter. Not gone, mind you. Quieter. Like it moved.",
+               "In the dark? No thank you! There are zombies and skeletons in caves. Go in the morning, and take torches.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Moved. Right. Goodnight.")
+            .walkAway("I will. Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "night_whisper_lights",
-               "Listen. Listen. The lights in the sky aren't stars. They move when you're not looking. Getting closer.",
+               "I count the torches every night before bed. If one's missing, a monster could appear in the dark spot!",
                25,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .addResponse(new Dialogue.DialogueResponse("You need rest.", 0, "night_lights_rest", false, null))
-            .addResponse(new Dialogue.DialogueResponse("I've noticed too.", 0, "night_lights_noticed", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Stop trying to scare me.", 0, "night_lights_scare", false, null))
+            .addResponse(new Dialogue.DialogueResponse("You should get some rest.", 0, "night_lights_rest", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I check them too.", 0, "night_lights_noticed", false, null))
+            .addResponse(new Dialogue.DialogueResponse("You're scaring me.", 0, "night_lights_scare", false, null))
       );
       register(
          registry,
          new Dialogue(
                "night_lights_rest",
-               "Rest. Yes. Everyone says rest. The lights don't rest. Someone should match their hours.",
+               "I will, when I've counted them all. I can't sleep until I know.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Not me. Goodnight.")
+            .walkAway("Goodnight, then.")
       );
       register(
          registry,
          new Dialogue(
                "night_lights_noticed",
-               "THEN IT'S NOT JUST ME. ...Sorry. Quiet. Sorry. Tomorrow, at dusk, count them with me. Count twice.",
+               "You do? Good! If you see a dark spot, please put a torch there.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Twice. At dusk.")
+            .walkAway("I will.")
       );
       register(
          registry,
          new Dialogue(
                "night_lights_scare",
-               "I'm not trying anything. Fear's just the only honest thing I've got left about this.",
+               "I'm sorry! There's nothing to be scared of if the torches are lit. That's why I count them.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -6405,42 +6405,42 @@ class DialogueContent {
          registry,
          new Dialogue(
                "emotional_existential_crisis",
-               "I planted a sapling yesterday. Today there's a tree. A full tree. I touched the bark and it was already old. How is the bark already old?",
+               "I planted a sapling yesterday, and today it's a big tree! How did it grow up in one night?",
                60,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Does it matter if we feel real?", 0, "emo_exist_matter", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Trees grow fast here.", 0, "emo_exist_matter", false, null))
             .addResponse(new Dialogue.DialogueResponse("Don't think about it.", 0, "emo_exist_dont", false, null))
-            .addResponse(new Dialogue.DialogueResponse("We're as real as anything.", 0, "emo_exist_real", false, null))
+            .addResponse(new Dialogue.DialogueResponse("It's a real tree, though.", 0, "emo_exist_real", false, null))
       );
       register(
          registry,
          new Dialogue(
                "emo_exist_matter",
-               "...That's either the wisest thing anyone's said to me or the most frightening. Ask me again when the tree's older. If it gets older.",
+               "They do, don't they? I wish I could grow that fast! I'm still waiting for my beard.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("When it's older.")
+            .walkAway("Ha! Goodbye.")
       );
       register(
          registry,
-         new Dialogue("emo_exist_dont", "I planted it. Thinking about it is all I've got left of planting it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("emo_exist_dont", "I can't help it! I wanted to watch it grow, and I missed it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .arrival(-1)
-            .walkAway("*leave it be*")
+            .walkAway("Plant another one.")
       );
       register(
          registry,
          new Dialogue(
                "emo_exist_real",
-               "The tree's real enough to shade the house. Maybe that's the only kind of real that ever mattered. ...Maybe.",
+               "It is! It's a very good tree. It keeps the sun off my house.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Maybe's enough.")
+            .walkAway("That's all you need.")
       );
       register(
          registry,
@@ -6530,7 +6530,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "emotional_confession",
-               "*head down* The fire last month. It was me. I knocked the lantern over and ran. I'm so sorry.",
+               "The cow that got lost last month was my fault. I left the gate open, and I never told anybody. I'm so sorry.",
                35,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -6543,40 +6543,40 @@ class DialogueContent {
          registry,
          new Dialogue(
                "emo_fire_why",
-               "Because you're not from here. You'll leave someday and take it with you. And because someone had to know and not hate me. I gambled on you.",
+               "Because you don't get angry with people. I had to tell somebody.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
             .arrival(1)
-            .walkAway("You gambled right.")
+            .walkAway("I'm glad you told me.")
       );
       register(
          registry,
          new Dialogue(
                "emo_fire_mistakes",
-               "Not all mistakes burn down a granary. ...But thank you for pretending the scale's the same.",
+               "The poor thing was out all night, in the rain! We got her back, but I still feel awful.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("*stay a moment, then go*")
+            .walkAway("She's safe now.")
       );
       register(
          registry,
          new Dialogue(
                "emo_fire_trust",
-               "Don't thank me. It's a weight, what I just handed you. I'm sorry for that too. ...But I sleep tonight, maybe.",
+               "No, thank you. I feel so much better now that I've told somebody.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
             .arrival(2)
-            .walkAway("Sleep. I'll carry it.")
+            .walkAway("Goodnight. Sleep well.")
       );
       register(
          registry,
-         new Dialogue("emotional_hope", "It held together. The village held together. I wasn't sure it would.", 45, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("emotional_hope", "I was so worried about the village, and we're all still here!", 45, 999, Dialogue.DialogueType.QUEST_COMPLETE)
             .addResponse(new Dialogue.DialogueResponse("It did.", 0, "emo_hope_did", false, null))
             .addResponse(new Dialogue.DialogueResponse("People here are tougher than they look.", 0, "emo_hope_tough", false, null))
             .walkAway("*smile and nod*")
@@ -6584,14 +6584,14 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "emo_hope_did", "It did. I keep counting the roofs. All there. Every morning I count them.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE
+               "emo_hope_did", "We are! I count all the houses every morning, just to be sure.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE
             )
-            .walkAway("Keep counting.")
+            .walkAway("I'm glad they're all there.")
       );
       register(
          registry,
-         new Dialogue("emo_hope_tough", "They'd better be. Have you SEEN how we look?", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
-            .walkAway("Ha. No comment.")
+         new Dialogue("emo_hope_tough", "We have to be! We've got zombies here every night.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+            .walkAway("That's true.")
       );
    }
 
