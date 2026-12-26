@@ -58,19 +58,19 @@ public class RecentActionsMemory {
     */
    public static String openingFor(RecentActionsMemory.PlayerAction action) {
       return switch (action.type) {
-         case QUEST_COMPLETED -> "I heard you helped " + action.details + ". That was good of you.";
-         case QUEST_ABANDONED -> "Word travels. " + action.details + " won't say your name today.";
-         case VILLAGER_HARMED -> "*steps back* After what you did to " + action.details + ". Don't.";
-         case VILLAGER_SAVED -> "*quietly* What you did for " + action.details + ". We noticed.";
-         case THEFT -> "*cold* We know what you took from " + action.details + ".";
-         case DEFENDED_VILLAGE -> "Quieter today. Because of last night, I think. Because of you.";
-         case HELPED_BUILD -> "The new " + action.details + " looks solid. Your work?";
-         case DESTROYED_PROPERTY -> "That " + action.details + " wasn't yours to break.";
-         case KILLED_ZOMBIE -> "Fewer groans in the dark tonight. Your doing?";
-         case KILLED_IRON_GOLEM -> "*won't come closer* The golem. We saw.";
-         case SURVIVED_NIGHT -> "You stayed through the night. Most don't.";
-         case DIED_AND_RETURNED -> "*stares* You look different. Like you've been somewhere far away.";
-         case RETURNED_GOODS -> "*nods* You put it back. That's the end of it, then, as far as I'm concerned.";
+         case QUEST_COMPLETED -> "I heard that you helped " + action.details + ". That was kind of you!";
+         case QUEST_ABANDONED -> "You let " + action.details + " down, you know. They were counting on you.";
+         case VILLAGER_HARMED -> "You hurt " + action.details + "! Stay away from me.";
+         case VILLAGER_SAVED -> "You saved " + action.details + "! Thank you so much.";
+         case THEFT -> "We know that you stole from " + action.details + ".";
+         case DEFENDED_VILLAGE -> "Thank you for fighting off the monsters! It's so much quieter now.";
+         case HELPED_BUILD -> "Did you build the new " + action.details + "? It looks great!";
+         case DESTROYED_PROPERTY -> "You broke that " + action.details + "! It wasn't yours.";
+         case KILLED_ZOMBIE -> "There aren't so many zombies about tonight. Was that you?";
+         case KILLED_IRON_GOLEM -> "You killed our golem! We all saw you.";
+         case SURVIVED_NIGHT -> "You stayed here all night! Most travelers don't.";
+         case DIED_AND_RETURNED -> "Are you all right? You look as if you've had a terrible time!";
+         case RETURNED_GOODS -> "You put it back. Thank you! Then we won't say any more about it.";
          default -> null;
       };
    }

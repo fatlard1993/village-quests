@@ -201,15 +201,15 @@ public class VillagerMemory {
             return null;
          } else if (count >= 10) {
             String[] lines = new String[]{
-               "I don't have to explain, do I? You already know.", "*says nothing*", "You've been here more than some who were born here."
+               "You've helped me so many times! I don't know how to thank you.", "It's my favorite person!", "It feels like you've lived here all your life."
             };
             return lines[rng.nextInt(lines.length)];
          } else if (count >= 5) {
-            String[] lines = new String[]{"You keep showing up. I've stopped being surprised.", "I was hoping it'd be you.", "Back again. *quiet nod* Good."};
+            String[] lines = new String[]{"You always turn up when I need you!", "I was hoping it would be you!", "You're back! Good."};
             return lines[rng.nextInt(lines.length)];
          } else {
             String[] lines = new String[]{
-               "Twice now. That's more than most.", "I remember you helped before. Didn't expect you back.", "Starting to recognize your face."
+               "You've helped me before! It's good to see you.", "You came back! I'm so glad.", "I know you now!"
             };
             return lines[rng.nextInt(lines.length)];
          }
@@ -269,12 +269,12 @@ public class VillagerMemory {
                   referencedMemory = VillagerMemory.MemoryType.VULNERABILITY_HANGOVER;
                   if (hasStrongMemory(villagerUuid, VillagerMemory.MemoryType.VULNERABILITY_HANGOVER)) {
                      String[] strongLines = new String[]{
-                        "*won't quite look at you* ...Hey.", "*shorter than usual* Hi.", "Don't ask how I'm doing."
+                        "Oh. Hello.", "Hello. I'm a bit embarrassed about what I told you.", "Please don't ask how I am today."
                      };
                      result = strongLines[ThreadLocalRandom.current().nextInt(strongLines.length)];
                   } else if (isFadingMemory(villagerUuid, VillagerMemory.MemoryType.VULNERABILITY_HANGOVER)) {
                      String[] fadingLines = new String[]{
-                        "I'm fine. I am. ...Mostly.", "*almost normal* Hey.", "Better today. Don't make a thing of it.", "*nods once* ...Yeah. I'm okay."
+                        "I'm all right now, I think.", "Hello! I'm feeling a bit better.", "I'm better today, thank you.", "Hello. Yes, I'm all right."
                      };
                      result = fadingLines[ThreadLocalRandom.current().nextInt(fadingLines.length)];
                   }
@@ -283,128 +283,128 @@ public class VillagerMemory {
                if (result == null && memories.contains(VillagerMemory.MemoryType.CHILD_RESCUED)) {
                   referencedMemory = VillagerMemory.MemoryType.CHILD_RESCUED;
                   if (isFadingMemory(villagerUuid, VillagerMemory.MemoryType.CHILD_RESCUED)) {
-                     result = "You saved my child. I think about it sometimes.";
+                     result = "I still think about the day you saved my child.";
                   } else {
-                     result = "You saved my child. I'll never forget.";
+                     result = "You saved my child. I'll never forget it!";
                   }
                } else if (memories.contains(VillagerMemory.MemoryType.VIOLENCE_REFUSED)) {
                   referencedMemory = VillagerMemory.MemoryType.VIOLENCE_REFUSED;
                   if (isFadingMemory(villagerUuid, VillagerMemory.MemoryType.VIOLENCE_REFUSED)) {
-                     result = "Oh... you. I almost forgot.";
+                     result = "I've almost forgiven you for the golem.";
                   } else {
-                     result = "...Oh. It's you.";
+                     result = "Oh. It's you. We still haven't got a golem.";
                   }
                } else if (memories.contains(VillagerMemory.MemoryType.HOME_REBUILT)) {
                   referencedMemory = VillagerMemory.MemoryType.HOME_REBUILT;
                   if (isFadingMemory(villagerUuid, VillagerMemory.MemoryType.HOME_REBUILT)) {
-                     result = "The house still stands. Sometimes I forget who built it.";
+                     result = "The house you built is still standing!";
                   } else {
-                     result = "The house still stands.";
+                     result = "I love my new home! Thank you.";
                   }
                } else if (memories.contains(VillagerMemory.MemoryType.GOLEM_LOST)) {
                   referencedMemory = VillagerMemory.MemoryType.GOLEM_LOST;
                   if (isFadingMemory(villagerUuid, VillagerMemory.MemoryType.GOLEM_LOST)) {
-                     result = "The new golem isn't the same. But it patrols the same path.";
+                     result = "The new golem isn't the same as the old one, but it does its best.";
                   } else {
-                     result = "The iron and poppies are still on the ground where it fell.";
+                     result = "I miss our golem. It died right over there.";
                   }
                } else if (memories.contains(VillagerMemory.MemoryType.ZOMBIE_CURED)) {
                   referencedMemory = VillagerMemory.MemoryType.ZOMBIE_CURED;
                   if (isFadingMemory(villagerUuid, VillagerMemory.MemoryType.ZOMBIE_CURED)) {
-                     result = "Some days I almost forget. Almost.";
+                     result = "Somebody broke one of our beds once. It was a horrible night.";
                   } else {
-                     result = "I'm still here. ...I keep checking.";
+                     result = "Somebody broke one of our beds, and now there aren't enough for everybody.";
                   }
                } else if (memories.contains(VillagerMemory.MemoryType.TAUGHT_SAFELY)) {
                   referencedMemory = VillagerMemory.MemoryType.TAUGHT_SAFELY;
                   result = isFadingMemory(villagerUuid, VillagerMemory.MemoryType.TAUGHT_SAFELY)
-                     ? "You showed my kid the safe way. I still think about that."
-                     : "My kid talks about you. About the campfire. About doing it the right way.";
+                     ? "I still think about how you showed my little one the safe way to do it."
+                     : "My little one keeps telling everybody about the campfire, and how you showed them the safe way!";
                } else if (memories.contains(VillagerMemory.MemoryType.TAUGHT_THEIR_CRAFT)) {
                   referencedMemory = VillagerMemory.MemoryType.TAUGHT_THEIR_CRAFT;
                   result = isFadingMemory(villagerUuid, VillagerMemory.MemoryType.TAUGHT_THEIR_CRAFT)
-                     ? "I taught you this once. I've lost track of when."
-                     : "*glances at the stand* Force of habit. I still look to see what you're brewing.";
+                     ? "I taught you how to brew, didn't I? That was a long time ago!"
+                     : "How's the brewing going?";
                } else if (memories.contains(VillagerMemory.MemoryType.FED_THE_HUNGRY)) {
                   referencedMemory = VillagerMemory.MemoryType.FED_THE_HUNGRY;
                   result = isFadingMemory(villagerUuid, VillagerMemory.MemoryType.FED_THE_HUNGRY)
-                     ? "I eat now. I don't steal. Because of what you did."
-                     : "You brought food. When I was ready to do something I couldn't take back.";
+                     ? "I've got enough to eat now, and I never had to steal. Thank you."
+                     : "Thank you for the food. I was so hungry that I nearly stole some.";
                } else if (memories.contains(VillagerMemory.MemoryType.GOLEM_HEALED)) {
                   referencedMemory = VillagerMemory.MemoryType.GOLEM_HEALED;
                   result = isFadingMemory(villagerUuid, VillagerMemory.MemoryType.GOLEM_HEALED)
-                     ? "The golem's still going strong. You fixed something nobody else would."
-                     : "The golem gave a flower to a kid yesterday. First time since you healed it.";
+                     ? "The golem's still going strong, thanks to you!"
+                     : "The golem gave a poppy to one of the children yesterday! That's because you mended it.";
                } else if (memories.contains(VillagerMemory.MemoryType.ANIMAL_RESCUED)) {
                   referencedMemory = VillagerMemory.MemoryType.ANIMAL_RESCUED;
                   result = isFadingMemory(villagerUuid, VillagerMemory.MemoryType.ANIMAL_RESCUED)
-                     ? "The animal's fine. Won't leave the pen anymore, but fine."
-                     : "You brought them back. I didn't think anyone would.";
+                     ? "The animal you brought back is doing very well!"
+                     : "You brought my animal back! I thought it was gone for good.";
                } else if (memories.contains(VillagerMemory.MemoryType.STRANGER_WARMED)) {
                   referencedMemory = VillagerMemory.MemoryType.STRANGER_WARMED;
                   result = isFadingMemory(villagerUuid, VillagerMemory.MemoryType.STRANGER_WARMED)
-                     ? "I think about that stranger sometimes. I hope they're okay."
-                     : "The campfire's still burning at the edge of the village. Someone keeps adding wood.";
+                     ? "I think about that stranger sometimes. I hope they're all right."
+                     : "The campfire's still burning for that stranger. It was kind of you to light it.";
                } else if (memories.contains(VillagerMemory.MemoryType.SAW_RAINBOW_SHEEP)) {
                   referencedMemory = VillagerMemory.MemoryType.SAW_RAINBOW_SHEEP;
                   result = isFadingMemory(villagerUuid, VillagerMemory.MemoryType.SAW_RAINBOW_SHEEP)
-                     ? "Remember the sheep? The one that changed colors? Sometimes I wonder if I imagined it."
-                     : "The sheep is still doing it. Still changing. I check every morning.";
+                     ? "Do you remember the sheep that changed colors? I still can't believe it!"
+                     : "That sheep is still changing colors! I look at it every morning.";
                } else if (memories.contains(VillagerMemory.MemoryType.SKY_BOOM)) {
                   referencedMemory = VillagerMemory.MemoryType.SKY_BOOM;
                   result = isFadingMemory(villagerUuid, VillagerMemory.MemoryType.SKY_BOOM)
-                     ? "The kids still talk about the sky boom. I think they made up half of what they saw."
-                     : "That thing you shot into the sky. The colors. The kids haven't stopped talking about it.";
+                     ? "The children still talk about your fireworks!"
+                     : "Your fireworks were wonderful! The children can't stop talking about them.";
                } else if (memories.contains(VillagerMemory.MemoryType.SQUID_SURVIVOR)) {
                   referencedMemory = VillagerMemory.MemoryType.SQUID_SURVIVOR;
                   result = isFadingMemory(villagerUuid, VillagerMemory.MemoryType.SQUID_SURVIVOR)
-                     ? "We don't talk about the squid thing. ...But sometimes I still hear flopping."
-                     : "I found another one yesterday. Behind the well. How are there still squids.";
+                     ? "Do you remember all those squid? What a mess!"
+                     : "I'm still finding squid everywhere! Where did they all come from?";
                } else if (memories.contains(VillagerMemory.MemoryType.SECRET_KEPT)) {
                   referencedMemory = VillagerMemory.MemoryType.SECRET_KEPT;
                   result = isFadingMemory(villagerUuid, VillagerMemory.MemoryType.SECRET_KEPT)
-                     ? "I trust you. That hasn't changed."
-                     : "Thank you. For not saying anything.";
+                     ? "I told you my secret, and you kept it. Thank you."
+                     : "Thank you for not telling anybody what I told you.";
                } else if (memories.contains(VillagerMemory.MemoryType.SECRET_REVEALED)) {
                   referencedMemory = VillagerMemory.MemoryType.SECRET_REVEALED;
                   result = isFadingMemory(villagerUuid, VillagerMemory.MemoryType.SECRET_REVEALED)
-                     ? "I'm still careful about what I say around you."
-                     : "I told you in confidence. *won't look at you* I won't make that mistake again.";
+                     ? "You told somebody my secret once. I'm still a bit careful around you."
+                     : "I told you a secret, and you told somebody else! I won't do that again.";
                } else if (memories.contains(VillagerMemory.MemoryType.CARETAKING_RECEIVED)) {
                   referencedMemory = VillagerMemory.MemoryType.CARETAKING_RECEIVED;
                   result = isFadingMemory(villagerUuid, VillagerMemory.MemoryType.CARETAKING_RECEIVED)
-                     ? "You were kind to me once. I think about that."
-                     : "*looks at you* ...I remember what you did. When things were bad.";
+                     ? "You were kind to me when I was sad. I still think about it."
+                     : "Thank you for being kind to me when things were bad.";
                } else if (memories.contains(VillagerMemory.MemoryType.UNSEEN_PROTECTION) && ThreadLocalRandom.current().nextFloat() < 0.05F) {
                   referencedMemory = VillagerMemory.MemoryType.UNSEEN_PROTECTION;
                   result = isFadingMemory(villagerUuid, VillagerMemory.MemoryType.UNSEEN_PROTECTION)
-                     ? "You're alright. I don't say that about everyone."
-                     : "I don't know what it is. But I feel better when you're here.";
+                     ? "I like having you around."
+                     : "I feel safer when you're here.";
                }
                break;
             case QUEST_OFFER:
                if (memories.contains(VillagerMemory.MemoryType.TRUST_BETRAYED)) {
                   referencedMemory = VillagerMemory.MemoryType.TRUST_BETRAYED;
                   if (isFadingMemory(villagerUuid, VillagerMemory.MemoryType.TRUST_BETRAYED)) {
-                     result = "I need help. I had my doubts once, but... that was a long time ago.";
+                     result = "I need some help. I didn't trust you once, but that was a long time ago.";
                   } else {
-                     result = "I... I need help. But can I trust you?";
+                     result = "I need some help. But can I trust you?";
                   }
                } else if (memories.contains(VillagerMemory.MemoryType.LIFE_SAVED)) {
                   referencedMemory = VillagerMemory.MemoryType.LIFE_SAVED;
                   if (isFadingMemory(villagerUuid, VillagerMemory.MemoryType.LIFE_SAVED)) {
-                     result = "The memory's fading, but... you were there when it mattered.";
+                     result = "You helped me once, when I really needed it.";
                   } else {
-                     result = "I wouldn't ask anyone else.";
+                     result = "You're the one I wanted to ask!";
                   }
                } else if (memories.contains(VillagerMemory.MemoryType.VIOLENCE_REFUSED) || memories.contains(VillagerMemory.MemoryType.SABOTAGE_REFUSED)) {
                   referencedMemory = memories.contains(VillagerMemory.MemoryType.VIOLENCE_REFUSED)
                      ? VillagerMemory.MemoryType.VIOLENCE_REFUSED
                      : VillagerMemory.MemoryType.SABOTAGE_REFUSED;
                   if (isFadingMemory(villagerUuid, referencedMemory)) {
-                     result = "I have a task. It's straightforward, I think.";
+                     result = "I've got a job for you, and there's nothing bad about it!";
                   } else {
-                     result = "This request is... simpler. I promise.";
+                     result = "I've got a job for you. It's nothing like the last one, I promise!";
                   }
                }
                break;
@@ -412,30 +412,30 @@ public class VillagerMemory {
                if (memories.contains(VillagerMemory.MemoryType.CHILD_RESCUED)) {
                   referencedMemory = VillagerMemory.MemoryType.CHILD_RESCUED;
                   if (isFadingMemory(villagerUuid, VillagerMemory.MemoryType.CHILD_RESCUED)) {
-                     result = "Something feels familiar about this fear...";
+                     result = "I'm so scared! It's like last time.";
                   } else {
-                     result = "Not again. Please, not again.";
+                     result = "Oh no, not again!";
                   }
                } else if (memories.contains(VillagerMemory.MemoryType.NIGHT_DEFENDED)) {
                   referencedMemory = VillagerMemory.MemoryType.NIGHT_DEFENDED;
                   if (isFadingMemory(villagerUuid, VillagerMemory.MemoryType.NIGHT_DEFENDED)) {
-                     result = "Someone helped me once, in the dark. Was it you?";
+                     result = "You kept us safe one night, didn't you?";
                   } else {
-                     result = "You were here before. When it was dark.";
+                     result = "You kept us safe before! Can you do it again?";
                   }
                } else if (memories.contains(VillagerMemory.MemoryType.HOME_DESTROYED)) {
                   referencedMemory = VillagerMemory.MemoryType.HOME_DESTROYED;
                   if (isFadingMemory(villagerUuid, VillagerMemory.MemoryType.HOME_DESTROYED)) {
-                     result = "I've lost things before. The sting fades, eventually.";
+                     result = "We've lost a bed already. I don't want to lose anything else!";
                   } else {
-                     result = "I have nothing left to lose.";
+                     result = "Somebody's already broken a bed here. Please don't let anything else get broken!";
                   }
                } else if (memories.contains(VillagerMemory.MemoryType.FRIEND_TRANSFORMED)) {
                   referencedMemory = VillagerMemory.MemoryType.FRIEND_TRANSFORMED;
                   if (isFadingMemory(villagerUuid, VillagerMemory.MemoryType.FRIEND_TRANSFORMED)) {
-                     result = "The sky looked like that when it happened. To them.";
+                     result = "There was lightning when my friend turned into a witch. I hate storms!";
                   } else {
-                     result = "Stay away from the lightning. Please. I've seen what it does.";
+                     result = "Keep away from the lightning! It turned my friend into a witch.";
                   }
                }
                break;
@@ -443,16 +443,16 @@ public class VillagerMemory {
                if (memories.contains(VillagerMemory.MemoryType.TOOL_REPAIRED)) {
                   referencedMemory = VillagerMemory.MemoryType.TOOL_REPAIRED;
                   if (isFadingMemory(villagerUuid, VillagerMemory.MemoryType.TOOL_REPAIRED)) {
-                     result = "You remind me of something... someone who fixes things.";
+                     result = "You're so good at mending things!";
                   } else {
-                     result = "Like my grandfather's tool. You fix things.";
+                     result = "You're so good at mending things! Thank you for my tool.";
                   }
                } else if (memories.contains(VillagerMemory.MemoryType.MYSTERY_RESOLVED)) {
                   referencedMemory = VillagerMemory.MemoryType.MYSTERY_RESOLVED;
                   if (isFadingMemory(villagerUuid, VillagerMemory.MemoryType.MYSTERY_RESOLVED)) {
-                     result = "You helped me once. With something I'd nearly forgotten.";
+                     result = "You helped me find something out once. Thank you.";
                   } else {
-                     result = "You found the truth once. Thank you again.";
+                     result = "Thank you for finding out what happened!";
                   }
                }
          }

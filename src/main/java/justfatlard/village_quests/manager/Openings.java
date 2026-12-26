@@ -50,33 +50,33 @@ final class Openings {
     * what you stole. {@code topic} is what the conversation is recorded as.
     */
    enum Kind {
-      HELD("held", true, null, "Right.", "*nod*", "I'll leave you to it."),
-      AFTERMATH("aftermath", true, ConversationMemory.ConversationTopic.DEEP_MOMENT, "Take care.", "Well.", "*nod*"),
-      REFUSAL_REMEMBERED("refused", true, ConversationMemory.ConversationTopic.DEEP_MOMENT, "It's alright.", "Leave it there."),
-      GUARDED("guarded", true, null, "Alright.", "Another time."),
-      GRIEF("grief", true, null, "*say nothing*", "*stay a moment*", "I'm sorry."),
-      WONDER("wonder", false, null, "Ha.", "*shake head*", "Don't look at me."),
+      HELD("held", true, null, "All right.", "You're welcome.", "I'll let you get on."),
+      AFTERMATH("aftermath", true, ConversationMemory.ConversationTopic.DEEP_MOMENT, "Look after yourself.", "I'm glad I could help.", "See you soon."),
+      REFUSAL_REMEMBERED("refused", true, ConversationMemory.ConversationTopic.DEEP_MOMENT, "It's all right.", "Don't worry about it."),
+      GUARDED("guarded", true, null, "All right.", "Another time."),
+      GRIEF("grief", true, null, "I'm so sorry.", "I'm sorry for your loss.", "I'm sorry."),
+      WONDER("wonder", false, null, "Ha!", "How strange!", "It wasn't me!"),
       CALLBACK_QUEST("cb_quest", false, null, "Anyway."),
-      CALLBACK_LORE("cb_lore", false, null, "Let's not get into it here."),
-      CALLBACK_GOSSIP("cb_gossip", false, null, "Say no more."),
-      CALLBACK("cb", false, null, "Ha. Yeah.", "True enough.", "Anyway."),
-      GOSSIP_ASK("gossip", false, ConversationMemory.ConversationTopic.GOSSIP, "I'll keep an eye out.", "Not my business."),
-      PRAISE("praise", false, null, "Ha.", "Don't start."),
-      ODDITY("oddity", false, null, "Don't ask.", "Later."),
-      OBSERVATION("observation", false, null, "Noted.", "I'll have a look."),
-      FIXED("fixed", false, null, "Ha.", "Somebody did."),
-      LORE("lore", false, ConversationMemory.ConversationTopic.LORE_SHARED, "Huh.", "I'll think on that.", "*nod slowly*"),
-      HOUR("hour", false, null, "Goodnight.", "Get some sleep.", "Same to you."),
-      WEATHER("weather", false, ConversationMemory.ConversationTopic.WEATHER, "Stay dry.", "It'll pass.", "*look at the sky*"),
-      CONFIDENCE("confidence", true, null, "Your secret.", "I won't tell.", "*nod*"),
-      PRESENCE("presence", true, null, "Guess so.", "Getting there.", "Feels like it."),
-      RECOGNITION("recognition", true, null, "Here I am.", "Couldn't stay away.", "*nod*"),
-      AFFINITY("affinity", false, null, "I'll keep an eye out.", "Noted.", "Ha. Maybe."),
-      CLUE("clue", true, null, "That helps.", "I'll follow that up.", "Thanks."),
+      CALLBACK_LORE("cb_lore", false, null, "Let's not talk about it here."),
+      CALLBACK_GOSSIP("cb_gossip", false, null, "I won't tell anybody."),
+      CALLBACK("cb", false, null, "Ha! Yes.", "That's true.", "Anyway, hello!"),
+      GOSSIP_ASK("gossip", false, ConversationMemory.ConversationTopic.GOSSIP, "I'll keep an eye on them.", "It's none of my business."),
+      PRAISE("praise", false, null, "Ha! Thank you.", "That's kind of you."),
+      ODDITY("oddity", false, null, "Don't ask!", "I'll tell you later."),
+      OBSERVATION("observation", false, null, "Thanks for telling me.", "I'll have a look."),
+      FIXED("fixed", false, null, "Ha!", "I'm glad it's fixed."),
+      LORE("lore", false, ConversationMemory.ConversationTopic.LORE_SHARED, "Oh, really?", "I'll think about that.", "That's interesting."),
+      HOUR("hour", false, null, "Goodnight.", "Get some sleep.", "You too."),
+      WEATHER("weather", false, ConversationMemory.ConversationTopic.WEATHER, "Stay dry!", "It'll be over soon.", "I'd better get going."),
+      CONFIDENCE("confidence", true, null, "I won't tell.", "Your secret's safe.", "That's nice to hear."),
+      PRESENCE("presence", true, null, "I like it here.", "I'm getting there.", "It feels like home."),
+      RECOGNITION("recognition", true, null, "Hello again!", "I like it here.", "It's good to see you."),
+      AFFINITY("affinity", false, null, "I'll keep an eye out for one.", "I'll remember that.", "Ha! Maybe."),
+      CLUE("clue", true, null, "That helps.", "I'll look into it.", "Thanks!"),
       REFERRAL("referral", true, null, "Another time, then.", "Not right now."),
       CRAFT("craft", true, null, "Alright.", "*nod*"),
-      NITWIT("nitwit", false, null, "Right.", "Sure.", "*nod slowly*"),
-      SECRET("secret", true, null, "I'd rather stay out of it.", "Ask someone else.");
+      NITWIT("nitwit", false, null, "All right.", "If you say so.", "That's nice."),
+      SECRET("secret", true, null, "I'd rather not get involved.", "Ask somebody else.");
 
       final String id;
       final boolean bare;
@@ -198,125 +198,125 @@ final class Openings {
 
       // Gratitude that has had time to settle. "The house still stands."
       exchange(Kind.AFTERMATH,
-         new Reply("It was nothing.", "It wasn't. Let me have this one.", 0, "*nod*"),
-         new Reply("How are things now?", "Better. Not the same. Better.", 0, "Good."),
-         new Reply("*say nothing*", "You're not one for speeches. Good. Neither am I.", 0, "Well.")
+         new Reply("It was nothing.", "It wasn't nothing to me! Thank you.", 0, "You're welcome."),
+         new Reply("How are things now?", "Much better, thank you!", 0, "Good."),
+         new Reply("You're welcome.", "I'm lucky to know you.", 0, "That's kind of you.")
       );
 
       // "I asked you to do something wrong. And you said no."
       exchange(Kind.REFUSAL_REMEMBERED,
-         new Reply("You'd have regretted it.", "I'd have regretted it. I regret asking. That's smaller. I can carry that.", 0, "It's alright."),
-         new Reply("*say nothing*", "Thank you for not making me say more.", 0, "*nod*")
+         new Reply("You would have been sorry.", "I would. I'm sorry I ever asked.", 0, "It's all right."),
+         new Reply("Let's forget about it.", "Thank you. I'd like that.", 0, "See you soon.")
       );
 
       // "How'd that go? The thing I asked about."
       exchange(Kind.CALLBACK_QUEST,
-         new Reply("Done, actually.", "Then I'm glad I asked you and not the fletcher. Don't tell him I said that.", 0, "Ha. I won't."),
-         new Reply("Still working on it.", "No hurry. Well. Some hurry. It'll keep.", 0, "It will."),
-         new Reply("It didn't work out.", "Some don't. Thanks for saying so instead of walking the long way round my door.", 0, "Fair.")
+         new Reply("It's all done!", "That's wonderful! Thank you for telling me.", 0, "See you soon."),
+         new Reply("I'm still working on it.", "There's no hurry. Good luck!", 0, "Thank you."),
+         new Reply("It didn't work out.", "Oh, that's a shame. Never mind!", 0, "Maybe next time.")
       );
 
       // "You didn't tell anyone what I said, did you?"
       exchange(Kind.CALLBACK_LORE,
-         new Reply("I haven't told anyone.", "Good. Keep not telling. It sounds mad said out loud.", 0, "It's between us."),
-         new Reply("I've been thinking about it too.", "Don't. That's my advice. I ignore it daily.", 0, "Ha. Noted.")
+         new Reply("I haven't told anybody.", "Good! Please don't. They'd laugh at me.", 0, "I promise."),
+         new Reply("I've been thinking about it too.", "Have you? I'm glad it isn't only me!", 0, "Ha! No, it isn't.")
       );
 
       // "Don't repeat what I told you."
       exchange(Kind.CALLBACK_GOSSIP,
-         new Reply("I won't repeat it.", "Good. This village has one secret, and it's that nobody keeps any.", 0, "Ha."),
-         new Reply("Was it true, though?", "*looks away* True enough that I shouldn't have said it.", 0, "Say no more.")
+         new Reply("I won't tell anybody.", "Thank you. I talk too much sometimes!", 0, "Ha! It's all right."),
+         new Reply("Was it true, though?", "I think so. But I shouldn't have said it.", 0, "I'll forget I heard it.")
       );
 
       // "Have you noticed Rowena looks tired lately?"
       exchange(Kind.GOSSIP_ASK,
-         new Reply("Now that you mention it.", "Right? Somebody should ask them. Not me. I'm bad at it.", 0, "I'll keep an eye out."),
-         new Reply("Can't say I have.", "Maybe it's only me, then. I notice things and then I can't stop.", 0, "Anyway.")
+         new Reply("Now that you mention it, yes.", "I thought so! Would you ask them if they're all right?", 0, "I'll do that."),
+         new Reply("No, I haven't.", "Maybe it's only me, then.", 0, "See you later.")
       );
 
       // "Tomas hasn't stopped talking about you."
       exchange(Kind.PRAISE,
-         new Reply("They exaggerate.", "They do. Not about this, I think.", 0, "Anyway."),
-         new Reply("I just did what needed doing.", "That's exactly what they said you'd say.", 0, "Ha.")
+         new Reply("It wasn't that much.", "That's not what they told me! They were so happy.", 0, "I'm glad."),
+         new Reply("I just wanted to help.", "That's what's so nice about you!", 0, "Thank you.")
       );
 
       // "You're glowing. You DO know that, right?"
       exchange(Kind.ODDITY,
-         new Reply("Long story.", "Keep it. I've got enough stories.", 0, "Anyway."),
-         new Reply("You get used to it.", "I won't. And I'd rather not learn how you did.", 0, "Fair.")
+         new Reply("It's a long story.", "Tell me one day! I love stories.", 0, "I will."),
+         new Reply("You get used to it.", "Do you? I don't think I would!", 0, "Ha! Maybe not.")
       );
 
       // "The fence by the east field has a gap in it."
       exchange(Kind.OBSERVATION,
-         new Reply("I'll take a look.", "Would you? I keep meaning to, and then it's dark.", 0, "Consider it looked at."),
-         new Reply("Whose job is that?", "Everyone's. Which is how it stays nobody's.", 0, "Noted.")
+         new Reply("I'll have a look.", "Would you? Thank you!", 0, "See you later."),
+         new Reply("Whose job is that?", "Nobody's, really. That's why it never gets done!", 0, "I'll see what I can do.")
       );
 
       // "Someone fixed the fence. Was that you?"
       exchange(Kind.FIXED,
-         new Reply("It needed doing.", "It did. Somebody had to notice it, then somebody had to do it. Both rarer than you'd think.", 0, "*nod*"),
-         new Reply("Wasn't me.", "Then somebody. Good for somebody.", 0, "Ha.")
+         new Reply("It needed doing.", "It did! Thank you for noticing.", 0, "You're welcome."),
+         new Reply("It wasn't me.", "Oh! Then I'd better find out who to thank.", 0, "Good idea.")
       );
 
       // What you did in the last few minutes, and the village saw. The owned
       // reply is always first; arriving at its close marks the action addressed.
-      action(RecentActionsMemory.ActionType.VILLAGER_HARMED, new String[]{"*go*", "*walk off*"},
-         new Reply("I was wrong. I know it.", "*doesn't come closer* Knowing is a start. They're the one who needs to hear it, not me.", 1, "I'll go to them."),
-         new Reply("They came at me first.", "*turns away* That's not what anyone saw.", -2, "Believe what you like."),
-         new Reply("*say nothing*", "Go on, then. Nothing to say to me either.", 0, "*go*")
+      action(RecentActionsMemory.ActionType.VILLAGER_HARMED, new String[]{"I'll go.", "Goodbye."},
+         new Reply("I was wrong. I'm sorry.", "Then go and say sorry to them, not to me.", 1, "I will."),
+         new Reply("They hit me first!", "I don't believe you. We don't fight.", -2, "Think what you like."),
+         new Reply("I don't want to talk about it.", "Then I don't want to talk to you either.", 0, "Goodbye.")
       );
-      action(RecentActionsMemory.ActionType.THEFT, new String[]{"*go*", "*turn and go*"},
-         new Reply("I'll put it back.", "Then put it back. What I know can change after that. Not before.", 1, "Fair."),
-         new Reply("I didn't take anything.", "*looks at your hands, then at your face* Alright.", -2, "Think what you want."),
-         new Reply("It was just sitting there.", "So is my door, at night. I still expect it shut come morning.", -1, "Point taken.")
+      action(RecentActionsMemory.ActionType.THEFT, new String[]{"I'll go.", "Goodbye."},
+         new Reply("I'll put it back.", "Please do. Then we can be friends again.", 1, "I'll do it now."),
+         new Reply("I didn't take anything.", "Yes, you did. Somebody saw you!", -2, "Think what you like."),
+         new Reply("It was just lying there.", "It was in our chest! It wasn't yours to take.", -1, "You're right.")
       );
       action(RecentActionsMemory.ActionType.DESTROYED_PROPERTY, new String[]{"*go*", "Alright."},
-         new Reply("I'll put it right.", "See that you do. The wood's the small part. The big part is you thought nobody would mind.", 1, "Understood."),
-         new Reply("It was in the way.", "So am I, most days. Nobody's put a pick through me yet.", -1, "Alright."),
-         new Reply("*say nothing*", "*goes back to work*", 0, "*go*")
+         new Reply("I'll mend it.", "Thank you. Please do it soon.", 1, "I will."),
+         new Reply("It was in my way.", "That doesn't mean you can break it!", -1, "All right."),
+         new Reply("I don't want to talk about it.", "Then I've got nothing to say to you.", 0, "Goodbye.")
       );
-      action(RecentActionsMemory.ActionType.QUEST_ABANDONED, new String[]{"Fair.", "Maybe so."},
-         new Reply("I'll go and explain.", "Explain. Don't excuse. They know the difference, they've had practice.", 1, "I'm going."),
-         new Reply("Things came up.", "They do. Say so before, next time. After is just news.", 0, "Fair."),
-         new Reply("It wasn't worth doing.", "It was worth asking for. That's what you left them holding.", -1, "Maybe so.")
+      action(RecentActionsMemory.ActionType.QUEST_ABANDONED, new String[]{"I'm sorry.", "All right."},
+         new Reply("I'll go and tell them I'm sorry.", "Good. They waited for you, you know.", 1, "I'm going now."),
+         new Reply("I was too busy.", "Then tell them, next time! They were counting on you.", 0, "You're right."),
+         new Reply("It wasn't worth doing.", "It mattered to them.", -1, "All right.")
       );
-      action(RecentActionsMemory.ActionType.KILLED_IRON_GOLEM, new String[]{"*go*", "*turn away*"},
-         new Reply("I know what I did.", "Then you know what it was to us. Three winters at that gate. It never once asked for anything.", 1, "I know."),
-         new Reply("It came at me.", "It comes at what hits us. Sit with that.", -2, "*turn away*"),
-         new Reply("*say nothing*", "*turns back to the work*", 0, "*go*")
+      action(RecentActionsMemory.ActionType.KILLED_IRON_GOLEM, new String[]{"I'll go.", "Goodbye."},
+         new Reply("I know, and I'm sorry.", "It looked after us every night. Who's going to do that now?", 1, "I'll make you another one."),
+         new Reply("It attacked me!", "It only does that when somebody hurts one of us.", -2, "I'll go."),
+         new Reply("I don't want to talk about it.", "Then please go away.", 0, "Goodbye.")
       );
 
       action(RecentActionsMemory.ActionType.VILLAGER_SAVED, new String[]{"Well.", "Good."},
-         new Reply("Anyone would have.", "No. That's the thing. Not anyone.", 0, "Well."),
-         new Reply("Are they alright?", "Shaken. By the fire, telling it bigger every hour. They'll be fine.", 0, "Good.")
+         new Reply("Anybody would have done it.", "No, they wouldn't! You were so brave.", 0, "Thank you."),
+         new Reply("Are they all right?", "They're a bit shaken, but they'll be fine.", 0, "Good.")
       );
-      action(RecentActionsMemory.ActionType.DEFENDED_VILLAGE, new String[]{"Glad of it.", "Ha. Alright."},
-         new Reply("Long night.", "For you. We slept. First night in a week I didn't lie there counting groans.", 0, "Glad of it."),
-         new Reply("They'll be back.", "They always are. So are you, lately. I'll take those odds.", 0, "Ha. Alright.")
+      action(RecentActionsMemory.ActionType.DEFENDED_VILLAGE, new String[]{"I'm glad I could help.", "You're welcome."},
+         new Reply("It was a long night.", "It must have been! We all slept well, thanks to you.", 0, "I'm glad."),
+         new Reply("They'll come back.", "I know. But so will you!", 0, "I will.")
       );
-      action(RecentActionsMemory.ActionType.HELPED_BUILD, new String[]{"*nod*", "Guess so."},
-         new Reply("Mine.", "Thought so. Nobody here squares a corner like that.", 0, "*nod*"),
-         new Reply("Took a few tries.", "It doesn't show. That's the whole trick.", 0, "Guess so.")
+      action(RecentActionsMemory.ActionType.HELPED_BUILD, new String[]{"Thank you.", "I'm glad you like it."},
+         new Reply("Yes, it's mine.", "I thought so! It's lovely.", 0, "Thank you."),
+         new Reply("It took me a few tries.", "You can't tell! It looks great.", 0, "Thank you.")
       );
       action(RecentActionsMemory.ActionType.KILLED_ZOMBIE, new String[]{"Sleep well.", "Goodnight."},
-         new Reply("One or two.", "One or two is one or two fewer at my door. I count.", 0, "Sleep well."),
-         new Reply("Couldn't sleep anyway.", "Neither could they, I suppose.", 0, "Ha. Goodnight.")
+         new Reply("I only got one or two.", "That's one or two fewer outside my door!", 0, "Sleep well."),
+         new Reply("I couldn't sleep anyway.", "Well, thank you. I'll sleep better now!", 0, "Ha! Goodnight.")
       );
       action(RecentActionsMemory.ActionType.SURVIVED_NIGHT, new String[]{"*nod*", "Maybe."},
-         new Reply("Wasn't planning to leave.", "Good. The ones who plan to stay are the ones who do.", 0, "*nod*"),
-         new Reply("Nowhere else to be.", "That's how most of us started. Then one day it was here.", 0, "Maybe.")
+         new Reply("I like it here.", "I'm glad! Stay as long as you want.", 0, "Thank you."),
+         new Reply("I've got nowhere else to go.", "Then stay here with us!", 0, "Maybe I will.")
       );
-      action(RecentActionsMemory.ActionType.QUEST_COMPLETED, new String[]{"Well.", "Ha. Alright."},
-         new Reply("They asked.", "Plenty get asked. Fewer turn up.", 0, "Well."),
-         new Reply("It wasn't much.", "They'll tell it like it was plenty. Let them.", 0, "Ha. Alright.")
+      action(RecentActionsMemory.ActionType.QUEST_COMPLETED, new String[]{"You're welcome.", "I'm glad I could help."},
+         new Reply("They asked me to.", "And you did it! Not everybody does.", 0, "Thank you."),
+         new Reply("It wasn't much.", "It was to them! They were so pleased.", 0, "I'm glad.")
       );
       action(RecentActionsMemory.ActionType.RETURNED_GOODS, new String[]{"Well.", "*nod*"},
-         new Reply("Said I would.", "People say. Fewer do. I'll remember which you were.", 0, "Well."),
-         new Reply("*say nothing*", "*nods again* Good. Then neither will I.", 0, "*nod*")
+         new Reply("I said I would.", "You did. Thank you for keeping your word.", 0, "You're welcome."),
+         new Reply("I'm sorry I took it.", "It's all right now. Let's forget about it.", 0, "Thank you.")
       );
       action(RecentActionsMemory.ActionType.DIED_AND_RETURNED, new String[]{"Anyway.", "Later."},
-         new Reply("I'm fine.", "You said that like you were checking. Alright.", 0, "Anyway."),
-         new Reply("Don't ask.", "Wasn't going to. Sit down before you fall down, though.", 0, "Later.")
+         new Reply("I'm fine.", "Are you sure? You look a bit pale.", 0, "I'm sure."),
+         new Reply("Don't ask!", "All right! But have something to eat.", 0, "I will.")
       );
    }
 

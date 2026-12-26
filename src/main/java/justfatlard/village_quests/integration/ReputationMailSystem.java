@@ -43,7 +43,7 @@ public class ReputationMailSystem {
                String villagerName = data.getString("villagerName").orElse("Someone");
                String villagerUuidStr = data.getString("villagerId").orElse(null);
                player.sendSystemMessage(
-                  Component.literal("You scribble a reply: \"I'll stop by soon.\"")
+                  Component.literal("You write back: \"I'll come and see you soon.\"")
                      .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC),
                   false
                );
@@ -55,7 +55,7 @@ public class ReputationMailSystem {
             Identifier.fromNamespaceAndPath("village-quests", "reply_busy"),
             (server, player, message, button) -> {
                player.sendSystemMessage(
-                  Component.literal("You scribble a reply: \"Can't help right now.\"")
+                  Component.literal("You write back: \"Sorry, I can't help right now.\"")
                      .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC),
                   false
                );
@@ -145,10 +145,10 @@ public class ReputationMailSystem {
          replyData.putString("villagerName", villagerName);
          buttons = List.of(
             new MailSystemIntegration.ButtonSpec(
-               "reply_visit", "Reply: \"I'll stop by soon\"", Identifier.fromNamespaceAndPath("village-quests", "reply_visit"), replyData
+               "reply_visit", "Reply: \"I'll come and see you soon\"", Identifier.fromNamespaceAndPath("village-quests", "reply_visit"), replyData
             ),
             new MailSystemIntegration.ButtonSpec(
-               "reply_busy", "Reply: \"Can't help right now\"", Identifier.fromNamespaceAndPath("village-quests", "reply_busy"), replyData
+               "reply_busy", "Reply: \"Sorry, I can't help right now\"", Identifier.fromNamespaceAndPath("village-quests", "reply_busy"), replyData
             )
          );
       }
@@ -163,11 +163,11 @@ public class ReputationMailSystem {
       long delayMinutes = 24 + ThreadLocalRandom.current().nextInt(48);
       ScheduledActions.scheduleServerAction(server, delayMinutes * 60L * 20L, () -> {
          String message = switch (ThreadLocalRandom.current().nextInt(5)) {
-            case 0 -> "Been thinking about what you did.\n\n" + reason + "\n\nFound this. Thought you might like it.\n\n" + villagerName;
-            case 1 -> "Thank you.\n\nThat's all. Just... thank you.\n\n(Found this in my storage)\n\n" + villagerName;
-            case 2 -> reason + "\n\nThe children made this for you.\n\n" + villagerName;
-            case 3 -> "Still can't believe you helped.\n\nThis isn't payment. Just... gratitude.\n\n" + villagerName;
-            default -> "Remember " + reason + "?\n\nWe all do.\n\n" + villagerName;
+            case 0 -> "I've been thinking about how kind you were " + reason + ". I found this, and I thought you might like it.\n\n" + villagerName;
+            case 1 -> "Thank you so much for helping me! I had this at home, and I'd like you to have it.\n\n" + villagerName;
+            case 2 -> "Thank you for helping me! The children wanted you to have this.\n\n" + villagerName;
+            case 3 -> "I still can't believe you said yes! Here's a little present.\n\n" + villagerName;
+            default -> "Do you remember " + reason + "? You came straight away. Thank you!\n\n" + villagerName;
          };
 
          ItemStack gift = switch (ThreadLocalRandom.current().nextInt(10)) {
@@ -208,43 +208,43 @@ public class ReputationMailSystem {
          switch (profession) {
             case "farmer":
                return switch (rand.nextInt(3)) {
-                  case 0 -> "The golden carrots...\n\nYou know the ones. They grow wild somewhere, I'm told. The children keep asking about them for the harvest celebration.\n\nIf you happen across any in your travels.\n\n"
+                  case 0 -> "I've been trying to grow golden carrots, and it doesn't work! I think you need gold nuggets to make them. If you find any gold, please come and see me.\n\n"
                      + villagerName;
-                  case 1 -> "Friend,\n\nThe harvest moon is coming. We're preparing, but... well, you know how these things go. There's always something missing.\n\nStop by if you're around.\n\n"
+                  case 1 -> "We've had such a good harvest! Come and see me if you've got time. There's always something to do on a farm.\n\n"
                      + villagerName;
-                  default -> "I was thinking of you yesterday.\n\nThe fields are ready but I keep feeling like we're forgetting something important. Maybe you'd know what it is.\n\n"
+                  default -> "I was thinking about you yesterday. The fields are ready, and I could do with some help. Will you come and see me?\n\n"
                      + villagerName;
                };
             case "librarian":
                return switch (rand.nextInt(2)) {
-                  case 0 -> "I found something curious in an old text.\n\nReferences to a book that shouldn't exist. In the woodland mansion, of all places. I shouldn't even be thinking about it, but...\n\nWell. You understand curiosity.\n\n"
+                  case 0 -> "I've been reading about woodland mansions. They're huge houses in the dark forest, and nobody nice lives there! Come and see me, and I'll tell you about them.\n\n"
                      + villagerName;
-                  default -> "Dear friend,\n\nThere are gaps in my collection. Important ones. The kind that keep a librarian awake at night.\n\nTea sometime?\n\n"
+                  default -> "I've got some empty shelves, and I'd love to fill them! If you come and see me, we can talk about books.\n\n"
                      + villagerName;
                };
             case "weaponsmith":
-               return "The forge has been quiet.\n\nNot for lack of work, but... I keep thinking about what stands between the bell and the door when the bell rings. Iron does. I make iron.\n\nYou know where to find me.\n\n"
+               return "I've been making a lot of swords lately, in case there's a raid. Come and see me if you need one.\n\n"
                   + villagerName;
             case "butcher":
-               return "Running low on supplies.\n\nThe hunters have been... unsuccessful lately. If you're out that way and see anything.\n\nNo pressure.\n\n"
+               return "I'm running out of meat. If you've got any to spare, please bring it to me!\n\n"
                   + villagerName;
             default:
-               return "It's been a while.\n\nThings have been... complicated here. Could use someone to talk to. Someone who gets it.\n\nIf you have time.\n\n"
+               return "I haven't seen you for a while, and I miss our talks. Will you come and see me?\n\n"
                   + villagerName;
          }
       } else if (reputation >= 50) {
          return switch (rand.nextInt(3)) {
             case 0 -> "Neighbor,\n\nThe "
                + (profession.equals("farmer") ? "harvest" : "work")
-               + " is piling up. More than I expected.\n\nIf you need work, I have it.\n\n"
+               + " is too much for me on my own! If you're looking for a job, come and see me.\n\n"
                + villagerName;
-            case 1 -> "Hello,\n\nBeen meaning to ask: are you still taking on jobs? I might have something.\n\n" + villagerName;
-            default -> "Hope this finds you well.\n\nIf you're looking for something to do, stop by. Nothing urgent.\n\n" + villagerName;
+            case 1 -> "Hello! Are you still looking for work? I might have something for you.\n\n" + villagerName;
+            default -> "I hope you're well! If you're looking for something to do, come and see me. There's no hurry.\n\n" + villagerName;
          };
       } else {
          return switch (rand.nextInt(2)) {
-            case 0 -> "To whom it may concern,\n\nWork available. Standard rates.\n\n" + villagerName;
-            default -> "Notice:\n\nSimple task needs doing. Inquire in person.\n\n" + villagerName;
+            case 0 -> "I've got a job that needs doing, and I'll pay you for it. Come and see me if you're interested.\n\n" + villagerName;
+            default -> "I'm looking for somebody to do a small job for me. Please come and see me.\n\n" + villagerName;
          };
       }
    }

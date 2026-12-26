@@ -20,12 +20,12 @@ public class RandomKindnessHandler {
          if (reputation >= 25 && !(rng.nextFloat() >= 0.1F)) {
             String[] messages = new String[]{
                "I picked this for you!",
-               "You're my favorite. Don't tell the others.",
-               "Here! I found this. It's for you.",
-               "I saved this from dinner. *holds it out with both hands*",
-               "*runs up* This is yours now.",
-               "You always come back. So I got you something.",
-               "I made you something. It's not very good. But I made it."
+               "You're my favorite! Don't tell the others.",
+               "Look what I found! It's for you.",
+               "I saved this from my dinner for you!",
+               "This is for you!",
+               "You always come back, so I got you something!",
+               "I've got a present for you!"
             };
             ItemStack[] gifts = new ItemStack[]{
                new ItemStack(Items.DANDELION),
@@ -49,11 +49,11 @@ public class RandomKindnessHandler {
          boolean isHungry = player.getFoodData().getFoodLevel() < 6;
          if (isPoisoned || isWithered) {
             String[] msgs = new String[]{
-               "*takes one look at you* Sit down. Drink this. Don't argue.",
-               "Blaze rot, you look awful. Here. Milk. Drink it now.",
-               "*already holding out a bucket* I saw you coming. Drink.",
-               "You're green. Greener than the creepers. Take this before you fall over.",
-               "*steps in close* Hey. Hey. Drink this. Right now."
+               "You look awful! Sit down and drink this milk.",
+               "Oh dear, you look terrible! Here, drink some milk.",
+               "I saw that you weren't well, so I brought you some milk. Drink it!",
+               "You've gone green! Drink this milk, it'll make you better.",
+               "Drink this, quickly! Milk's good for that."
             };
             return Optional.of(new KindnessResult(
                villagerName + ": \"" + msgs[rng.nextInt(msgs.length)] + "\"",
@@ -62,9 +62,9 @@ public class RandomKindnessHandler {
          }
          if (isHungry) {
             String[] msgs = new String[]{
-               "When's the last time you ate? Here. Don't be stubborn.",
-               "*pushes food into your hands* Eat. You look like you're about to pass out.",
-               "I can hear your stomach from here. Take this."
+               "When did you last eat? Here, have some bread.",
+               "You look so hungry! Eat this.",
+               "I can hear your tummy rumbling from here! Have some bread."
             };
             return Optional.of(new KindnessResult(
                villagerName + ": \"" + msgs[rng.nextInt(msgs.length)] + "\"",
@@ -82,52 +82,52 @@ public class RandomKindnessHandler {
             switch (elderRoll) {
                case 0:
                   messages = new String[]{
-                     "*sets down a cake* I don't know what day it is. But I'm glad you're here.",
-                     "I made this. For no reason. *almost embarrassed* Just take it."
+                     "I made you a cake! It isn't your birthday, but I'm glad you're here.",
+                     "I made this for you. I just wanted to!"
                   };
                   gift = new ItemStack(Items.CAKE);
                   break;
                case 1:
                   messages = new String[]{
-                     "I've been saving this. For someone who deserved it. *presses it into your hand*",
-                     "My grandfather found this in the mines. I want you to have it."
+                     "I've been saving this for somebody special. I'd like you to have it.",
+                     "This was my grandfather's. I want you to have it."
                   };
                   gift = new ItemStack(Items.DIAMOND);
                   gift.set(DataComponents.CUSTOM_NAME, Component.literal(villagerName + "'s Keepsake"));
                   break;
                case 2:
                   messages = new String[]{
-                     "Take this. Don't argue. Just take it.",
-                     "I had one of these once. When things were bad. Someone gave it to me. Now I'm giving it to you."
+                     "Please take this. You've done so much for us.",
+                     "Somebody gave me one of these when I really needed it. Now I'm giving one to you!"
                   };
                   gift = new ItemStack(Items.GOLDEN_APPLE);
                   gift.set(DataComponents.CUSTOM_NAME, Component.literal("Passed-Down Apple"));
                   break;
                default:
-                  messages = new String[]{"*quiet* The kids play by your door now. Here.", "I don't give these to people. Take it before I change my mind."};
+                  messages = new String[]{"The children love having you here, and so do I. This is for you.", "I don't give these to just anybody! It's for you."};
                   gift = new ItemStack(Items.CAKE);
             }
          } else {
             int variant = rng.nextInt(5);
             switch (variant) {
                case 0:
-                  messages = new String[]{"I made extra. Here.", "You look like you haven't eaten. Take this."};
+                  messages = new String[]{"I made too much, so this is for you.", "You look hungry! Have this."};
                   gift = new ItemStack(Items.BREAD, 2);
                   break;
                case 1:
-                  messages = new String[]{"My wife baked these. Thought of you.", "Take some. I can't eat them all."};
+                  messages = new String[]{"I baked these this morning, and I thought of you.", "Please have some! I can't eat them all."};
                   gift = new ItemStack(Items.COOKIE, 3);
                   break;
                case 2:
-                  messages = new String[]{"*hands you a flower without a word*", "From the garden. No reason."};
+                  messages = new String[]{"I picked you a flower!", "This is from my garden. I thought you'd like it."};
                   gift = new ItemStack(Items.POPPY);
                   break;
                case 3:
-                  messages = new String[]{"From my tree. Best ones this year.", "Here. Picked this morning."};
+                  messages = new String[]{"These are from my tree. They're the best ones this year!", "Here, I picked this just this morning."};
                   gift = new ItemStack(Items.APPLE, 2);
                   break;
                default:
-                  messages = new String[]{"I owe you more than this. But here.", "For the road. In case you're heading out."};
+                  messages = new String[]{"I'd like you to have this, for all your help.", "Here's something for your journey."};
                   gift = new ItemStack(Items.COOKED_BEEF, 2);
             }
          }

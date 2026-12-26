@@ -123,9 +123,9 @@ public class DialogueManager {
    static final String SECRET_SILENCE = "secret_silence";
    static final String SECRET_REVEAL = "secret_reveal";
    private static final String[] WORK_OFFER_BRIDGES = new String[]{
-      "*thinks for a second* Actually, yeah. ", "Now that you mention it. ", "Funny you should ask. ", "*sets something down* Alright. "
+      "Actually, yes! ", "Now that you mention it, yes. ", "I'm glad you asked. ", "Yes, please! "
    };
-   private static final String[] WAITING_OPENERS = new String[]{"Hey. ", "Oh, you're back. ", "*looks up* "};
+   private static final String[] WAITING_OPENERS = new String[]{"Hello! ", "Oh, you're back! ", "There you are! "};
    private static final String SUBMIT_QUEST_ITEMS = "submit_quest_items";
    private static final String DELIVER_DIALOGUE_ITEM = "deliver_dialogue_item";
    private static final String HAND_TO_RECIPIENT = "hand_to_recipient";
@@ -598,7 +598,7 @@ public class DialogueManager {
       this.responseActionIds.put(player.getUUID(), new ArrayList<>(List.of("cancel")));
       this.responseIndexMappings.put(player.getUUID(), List.of(-1));
       DialogueScreens.open(player,
-         DialogueScreens.buildScreen(villager.getUUID(), villagerName, profName, displayText, "mood_refusal", reputationBand, List.of("*leave them be*"), List.of("cancel"))
+         DialogueScreens.buildScreen(villager.getUUID(), villagerName, profName, displayText, "mood_refusal", reputationBand, List.of("I'll come back later."), List.of("cancel"))
       );
    }
 
@@ -612,7 +612,7 @@ public class DialogueManager {
       String reputationBand = VillageQuests.getReputationManager().getReputationLevel(reputation);
       ThreadLocalRandom rng = ThreadLocalRandom.current();
       String[] brushOffGreetings = new String[]{
-         "*barely looks up*", "*nods once, says nothing*", "*busy, nods at their wares*", "*glances at you, keeps working*"
+         "Do you want something?", "Let's just trade.", "I'm busy. What do you want?", "Hello. Are you here to trade?"
       };
       String greetingText = brushOffGreetings[rng.nextInt(brushOffGreetings.length)];
       String tradeText = DialogueContent.generateTradeText(villager, player, reputation);
@@ -817,7 +817,7 @@ public class DialogueManager {
                this.responseIndexMappings.put(player.getUUID(), List.of(-1));
                DialogueScreens.open(player,
                   DialogueScreens.buildScreen(villager.getUUID(), tName, profN,
-                     "...Were you bringing something? Your hands are empty.",
+                     "You haven't got it with you! Come back when you have.",
                      "delivery_empty", repBand, List.of(cancelText), List.of("cancel"))
                );
                return true;
@@ -882,31 +882,31 @@ public class DialogueManager {
             String promptText;
             if (justAccepted) {
                String[] alreadyLines = new String[]{
-                  "Wait, you've already got it on you? *laughs* Well alright then.",
-                  "Hold on. You have it? I just gave you a whole speech and you had it the whole time?",
-                  "...You already, okay. That works. Hand it over?",
-                  "Oh. You had it. Okay. You want to just give it to me now?"
+                  "Oh, you've already got one! That was quick.",
+                  "Wait, you had it all along? Ha! Can I have it?",
+                  "You've got it already! Can I have it, please?",
+                  "Oh, you've got it with you! Would you give it to me?"
                };
                promptText = alreadyLines[rng.nextInt(alreadyLines.length)];
             } else if (activeQuest instanceof DialogueQuest) {
                String[] dialogueReadyLines = new String[]{
-                  "You talked to them? What'd they say?", "You're back. How'd it go?", "Well? What happened?", "*looks at you expectantly* ...So?"
+                  "Did you talk to them? What did they say?", "You're back! How did it go?", "What happened?", "Did you find them?"
                };
                promptText = dialogueReadyLines[rng.nextInt(dialogueReadyLines.length)];
             } else if (activeQuest instanceof MobEventQuest) {
                String[] mobReadyLines = new String[]{
-                  "It's done? You're sure? *exhales* Thank you.",
-                  "I can tell by your face. It's handled. *nods slowly*",
-                  "You came back in one piece. That's all I needed to see.",
-                  "*peers past you* ...It's quiet now. You did it?"
+                  "Is it over? Thank you so much!",
+                  "You did it! I feel so much safer now.",
+                  "You're back, and you're not hurt! Thank goodness.",
+                  "It's quiet now. Did you do it?"
                };
                promptText = mobReadyLines[rng.nextInt(mobReadyLines.length)];
             } else {
                String[] readyLines = new String[]{
-                  "You got it? Let me see.",
-                  "Is that it? *lowers voice* Hand it over, let me check.",
-                  "You're back. And you've got it. *nods* Ready when you are.",
-                  "*looks at what you're carrying* That's the stuff. You handing it over?"
+                  "Did you get it? Let me see!",
+                  "Is that it? It looks just right!",
+                  "You're back, and you've got it! Thank you.",
+                  "Is that for me? It's just what I need!"
                };
                promptText = readyLines[rng.nextInt(readyLines.length)];
             }
@@ -918,11 +918,11 @@ public class DialogueManager {
 
             String[] submitVariants;
             if (activeQuest instanceof DialogueQuest) {
-               submitVariants = new String[]{"Tell them what happened.", "Here's what they said.", "It's done."};
+               submitVariants = new String[]{"Tell them what happened.", "I talked to them.", "It's done."};
             } else if (activeQuest instanceof MobEventQuest) {
-               submitVariants = new String[]{"It's taken care of.", "It's done.", "You're safe now."};
+               submitVariants = new String[]{"I've dealt with it.", "It's done.", "You're safe now."};
             } else {
-               submitVariants = new String[]{"*hand it over*", "Here you go.", "It's yours.", "Take it."};
+               submitVariants = new String[]{"Here it is.", "Here you go.", "It's yours.", "Take it."};
             }
 
             String submitText = submitVariants[rng.nextInt(submitVariants.length)];
@@ -931,10 +931,10 @@ public class DialogueManager {
             boolean isMisnomerSubmit = activeQuest instanceof MisnomerQuest;
             String quitText;
             if (isMisnomerSubmit) {
-               String[] mQuit = new String[]{"Actually... I can't do this.", "No. I changed my mind.", "I shouldn't have agreed."};
+               String[] mQuit = new String[]{"Actually, I can't do this.", "No. I've changed my mind.", "I shouldn't have said yes."};
                quitText = mQuit[rng.nextInt(mQuit.length)];
             } else {
-               String[] nQuit = new String[]{"I can't finish this one. Sorry.", "I have to drop this."};
+               String[] nQuit = new String[]{"I can't finish this. Sorry.", "I have to give up on this one."};
                quitText = nQuit[rng.nextInt(nQuit.length)];
             }
 
@@ -973,52 +973,52 @@ public class DialogueManager {
                   waitingText = hint;
                } else {
                   String[] creationWaitingLines = new String[]{
-                     "Haven't started yet? Take your time. I'm not going anywhere.",
-                     "I haven't seen any changes yet. But I trust you'll get to it.",
-                     "Whenever you're ready. The need's still there."
+                     "You haven't started yet, have you? Take your time.",
+                     "It isn't finished yet, but I'm sure you'll get there.",
+                     "I still need it, but there's no hurry."
                   };
                   waitingText = creationWaitingLines[rng.nextInt(creationWaitingLines.length)];
                }
             } else if (activeQuest instanceof MysteryQuest mysteryWait) {
                if (mysteryWait.getCluesInvestigated() < 3) {
                   String[] mysteryWaitLines = new String[]{
-                     "Have you talked to anyone yet? Someone must know something.",
-                     "Go ask around. People talk when they think no one's paying attention.",
-                     "I can't solve this alone. That's why I asked you. Talk to people.",
-                     "You haven't found anything? Keep asking. Someone saw something."
+                     "Have you talked to anybody yet? Somebody must know something.",
+                     "Go and ask some of the others. One of them must have seen something.",
+                     "Please ask around the village. I need to know what happened!",
+                     "Haven't you found anything out yet? Keep asking!"
                   };
                   waitingText = mysteryWaitLines[rng.nextInt(mysteryWaitLines.length)];
                } else {
                   String[] mysteryReadyLines = new String[]{
-                     "You've been asking around. So? Who do you think did it?", "I can see it on your face. You figured something out. Tell me."
+                     "You've asked everybody now. Who do you think did it?", "Did you find out who it was? Tell me!"
                   };
                   waitingText = mysteryReadyLines[rng.nextInt(mysteryReadyLines.length)];
                }
             } else if (activeQuest instanceof MobEventQuest) {
                String[] mobWaitLines = new String[]{
-                  "It's still out there? Be careful.",
-                  "Not handled yet? I can still hear it.",
-                  "You're back but I can tell it's not done. Go.",
-                  "Still? *peers past you nervously* Just be careful."
+                  "Are they still out there? Be careful!",
+                  "They're still there! I can hear them.",
+                  "They haven't gone yet. Please hurry!",
+                  "I'm too scared to go outside. Please be careful!"
                };
                waitingText = mobWaitLines[rng.nextInt(mobWaitLines.length)];
             } else if (activeQuest instanceof DialogueQuest) {
                String[] dialogueWaitLines = new String[]{
-                  "Did you talk to them yet? They're waiting.",
-                  "You haven't been over there yet? Go on, they need to hear from you.",
-                  "Still haven't spoken with them? Don't put it off.",
-                  "They're expecting you. Go talk to them."
+                  "Have you talked to them yet? They're waiting for you.",
+                  "You haven't been to see them yet! Please go and talk to them.",
+                  "Please go and talk to them soon.",
+                  "They're expecting you. Go and talk to them!"
                };
                waitingText = dialogueWaitLines[rng.nextInt(dialogueWaitLines.length)];
             } else if (activeQuest.getProgressHint(player) instanceof String hint) {
                waitingText = hint;
             } else {
                String[] waitingLines = new String[]{
-                  "Got the stuff? No? Alright. I'll be here.",
-                  "Still working on it? No rush. Well, some rush.",
-                  "*looks at your hands* Not yet, huh? I'll wait.",
-                  "Any luck? *looks at your face* ...I'll take that as a no.",
-                  "Hey. You got it? No? Okay. Don't forget about me."
+                  "Haven't you got it yet? That's all right, I'll wait.",
+                  "Are you still looking? There's no rush.",
+                  "Not yet? I'll be here.",
+                  "Did you have any luck? No? Keep trying!",
+                  "Have you got it yet? Don't forget about me!"
                };
                waitingText = waitingLines[rng.nextInt(waitingLines.length)];
             }
@@ -1030,18 +1030,18 @@ public class DialogueManager {
             String quitText;
             if (isMisnomer) {
                String[] misnomerQuitVariants = new String[]{
-                  "I thought about it. I can't do this.",
-                  "I'm not doing this. I changed my mind.",
-                  "No. I shouldn't have agreed. I'm done.",
-                  "I can't. I'm sorry I said yes."
+                  "I've thought about it, and I can't do this.",
+                  "I'm not going to do this. I've changed my mind.",
+                  "No. I shouldn't have said yes.",
+                  "I can't do it. I'm sorry I said yes."
                };
                quitText = misnomerQuitVariants[rng.nextInt(misnomerQuitVariants.length)];
             } else {
                String[] normalQuitVariants = new String[]{
-                  "I can't get this done. Sorry.",
-                  "I'm going to have to pass on this one.",
-                  "Something came up. I can't finish this.",
-                  "I'm in over my head. Sorry."
+                  "I can't finish this. Sorry.",
+                  "I'm going to have to give up on this one.",
+                  "I'm too busy to finish this. Sorry.",
+                  "This is too hard for me. Sorry."
                };
                quitText = normalQuitVariants[rng.nextInt(normalQuitVariants.length)];
             }
@@ -1089,14 +1089,14 @@ public class DialogueManager {
             boolean isFirstEvent = !AbsenceEventGenerator.hasPendingEvents(player, village);
             String absenceText;
             if (absenceEvents.size() != 1 && !isFirstEvent) {
-               absenceText = "Oh, and " + event;
+               absenceText = "And there's more! " + event;
             } else {
                String[] absenceOpeners = new String[]{
-                  "You've been gone a while. ",
-                  "Things happened while you were away. ",
-                  "Where've you been? ",
-                  "You missed some stuff. ",
-                  "It's been a while. "
+                  "You've been away for a while! ",
+                  "Things have happened while you were away. ",
+                  "Where have you been? ",
+                  "You missed a few things. ",
+                  "I haven't seen you for ages! "
                };
                String opener = absenceOpeners[ThreadLocalRandom.current().nextInt(absenceOpeners.length)];
                absenceText = opener + event;
@@ -1111,9 +1111,9 @@ public class DialogueManager {
                "I should have been here.",
                "I'm here now.",
                "I'm sorry I missed that.",
-               "I'll stay a while this time.",
-               "Thanks for telling me.",
-               "*quiet nod*"
+               "I'll stay longer this time.",
+               "Thank you for telling me.",
+               "I didn't know that."
             };
             Dialogue absenceDialogue = new Dialogue("absence_event", absenceText, -999, 999, Dialogue.DialogueType.GREETING)
                .walkAway(absenceExits[rng.nextInt(absenceExits.length)]);
@@ -1293,10 +1293,10 @@ public class DialogueManager {
          if (ActiveQuestManager.getQuestTo(player, villagerId, RedirectQuest.class, quest -> true) instanceof RedirectQuest redirectQuest) {
             String referrerName = redirectQuest.getRequesterName();
             String[] referralAcknowledgments = new String[]{
-               referrerName + " sent you? They never ask for help themselves.",
-               "Oh, " + referrerName + " told you to come by? Good. I do need a hand.",
-               "Ah, " + referrerName + "'s sending people my way now? Well, since you're here.",
-               referrerName + " mentioned me? Alright. I could use someone."
+               referrerName + " sent you? That was kind of them!",
+               "Oh, " + referrerName + " told you to come? Good! I do need some help.",
+               "Oh, did " + referrerName + " send you? Well, since you're here, there is something.",
+               referrerName + " told you about me? Good! I could do with some help."
             };
             return Openings.of(Openings.Kind.REFERRAL, referralAcknowledgments[rng.nextInt(referralAcknowledgments.length)]);
          }
@@ -1565,88 +1565,88 @@ public class DialogueManager {
       String potionLine = null;
       if (player.hasEffect(MobEffects.INVISIBILITY)) {
          String[] lines = new String[]{
-            "I can't... I can hear you but I can't see you. Where are you?",
-            "Either I'm losing my mind or you're not entirely here right now.",
-            "*talking to empty air* I know you're there. I can hear you breathing.",
-            "Hello? I heard footsteps but there's nobody. Oh. Oh, that's unsettling.",
-            "Something just brushed past me. If that's you, say something. Please.",
-            "The door opened on its own. I'm going to assume that was you and not panic."
+            "I can hear you, but I can't see you! Where are you?",
+            "Is somebody there? I can't see anybody!",
+            "I know you're there! I can see your footprints.",
+            "Hello? I heard somebody walking, but there's nobody here!",
+            "Something just bumped into me! Is that you?",
+            "Are you invisible? You made me jump!"
          };
          potionLine = lines[rng.nextInt(lines.length)];
       } else if (player.hasEffect(MobEffects.GLOWING)) {
          String[] lines = new String[]{
-            "You're glowing. You DO know that, right?",
-            "Is that normal? The glowing? Because it's not normal here.",
-            "*squinting* Creepers, you're bright. What did you eat?",
-            "I could see you coming from three houses away. You're lit up like a torch.",
-            "The children think you're a lantern. I'm not correcting them.",
-            "You're leaving a trail of light. It's pretty but it's also deeply weird."
+            "You're glowing! Did you know?",
+            "Why are you glowing? Does it hurt?",
+            "You're so bright! What did you eat?",
+            "I could see you coming from right over there! You're all lit up.",
+            "The children think you're a lantern!",
+            "I could see you glowing through the wall just now!"
          };
          potionLine = lines[rng.nextInt(lines.length)];
       } else if (player.hasEffect(MobEffects.SPEED)) {
          String[] lines = new String[]{
-            "Slow down. You're making me dizzy just looking at you.",
-            "You're moving weird. Fast. Too fast. You alright?",
-            "What's the rush? You're twitchy today.",
-            "You just walked here from the square in about two seconds. That's not walking.",
-            "My head's going back and forth watching you. Please stand still.",
-            "Did you run here? You're not even out of breath. That's wrong."
+            "Slow down! You're making me dizzy.",
+            "You're so fast today! Are you all right?",
+            "What's the rush?",
+            "How did you get here so quickly?",
+            "Please stand still! I can't keep up.",
+            "Did you run all the way here? You're so fast!"
          };
          potionLine = lines[rng.nextInt(lines.length)];
       } else if (player.hasEffect(MobEffects.STRENGTH)) {
          String[] lines = new String[]{
-            "*glances at your arms* You been lifting? Something's different.",
-            "You look bigger today. Don't take that the wrong way.",
-            "You're standing different. Like you could punch through a wall. Please don't.",
-            "I saw you break that log with your bare hands. We need to talk about that.",
-            "Whatever you're eating, the blacksmith wants some.",
-            "You just picked up that anvil like it was a bucket. I saw that. Don't lie."
+            "You look really strong today! What have you been eating?",
+            "You look stronger than you did yesterday.",
+            "You look like you could knock a wall down! Please don't.",
+            "I bet you could beat a zombie with one punch today!",
+            "What did you drink? I'd like to be that strong!",
+            "Could you help me move my anvil? You look strong enough!"
          };
          potionLine = lines[rng.nextInt(lines.length)];
       } else if (player.hasEffect(MobEffects.NIGHT_VISION)) {
          String[] lines = new String[]{
-            "Your eyes look weird. Like, really weird. Are they always that color?",
-            "You keep looking at things in the dark. What can you see that I can't?",
-            "Something's off about your eyes. They're catching light wrong.",
-            "Stop staring into dark corners. You're making me nervous.",
-            "Your pupils. That's not a normal size. What's going on with you?",
-            "You looked right at me through the wall just now. Don't think I didn't notice."
+            "Your eyes look funny. Are they always that color?",
+            "Can you see in the dark? I wish I could!",
+            "Your eyes are shining! Did you drink something?",
+            "What are you looking at over there? It's too dark for me to see.",
+            "Your eyes are huge! Are you all right?",
+            "I bet you don't need a torch tonight."
          };
          potionLine = lines[rng.nextInt(lines.length)];
       } else if (player.hasEffect(MobEffects.FIRE_RESISTANCE)) {
          String[] lines = new String[]{
-            "You smell like smoke? But you're not burned. How?",
-            "I saw you walk past the furnace like it was nothing. That's not normal.",
-            "You leaned on the campfire just now. LEANED on it. Your sleeve didn't even singe.",
-            "The blacksmith says you picked up a hot ingot. With your hands. He's still talking about it."
+            "You smell of smoke, but you're not burned! How did you do that?",
+            "You walked right through that fire! Didn't it hurt?",
+            "You were standing on the campfire, and you didn't even notice!",
+            "Can you really swim in lava? Please don't show me!"
          };
          potionLine = lines[rng.nextInt(lines.length)];
       } else if (player.hasEffect(MobEffects.JUMP_BOOST)) {
          String[] lines = new String[]{
-            "Did you just... how high did you just jump?",
-            "The way you move isn't natural. You're bouncing.",
-            "Stop jumping. You're scaring the chickens.",
-            "You cleared that fence without trying. The goats are jealous.",
-            "I watched you hop onto the church roof like it was a step. What.",
-            "The kids want to know how you jump like that. I want to know too."
+            "How high did you just jump?",
+            "You're so bouncy today!",
+            "Stop jumping! You're scaring the chickens.",
+            "You jumped right over that fence! I need to open the gate.",
+            "I saw you jump onto a roof! How did you do that?",
+            "The children want to know how you jump so high. So do I!"
          };
          potionLine = lines[rng.nextInt(lines.length)];
       } else if (player.hasEffect(MobEffects.SLOW_FALLING)) {
          String[] lines = new String[]{
-            "You fell off the church roof and just floated down. I saw it. Nobody believes me.",
-            "The way you landed just now. That wasn't falling. That was... drifting.",
-            "You stepped off a ledge and sank like a feather. I'm going to think about that all night.",
-            "The children are jumping off things trying to float like you. Please stop."
+            "I saw you fall off a roof, and you just floated down!",
+            "You came down so slowly! Are you as light as a feather?",
+            "You floated down like a chicken! How did you do that?",
+            "The children are trying to float like you. Please don't let them jump off anything!"
          };
          potionLine = lines[rng.nextInt(lines.length)];
       } else if (player.hasEffect(MobEffects.POISON) || player.hasEffect(MobEffects.WITHER)) {
          String[] lines = new String[]{
-            "You don't look good. Like, really don't look good. Are you okay?",
-            "Your skin's the wrong color. Sit down. Sit down right now.",
-            "Blaze rot, you look terrible. What happened to you?",
-            "You're green. Greener than usual. Have you eaten today?",
-            "I'm not a doctor but something is very wrong with your face right now.",
-            "The children are scared of you. Honestly? Me too. Go see the cleric."
+            "You don't look very well. Are you all right?",
+            "You look awful! Sit down for a minute.",
+            "Oh dear, you look terrible! What happened to you?",
+            "You've gone green! You should drink some milk.",
+            "You look really ill! Drink some milk, it helps.",
+            "You don't look well at all! Go and see the cleric."
          };
          potionLine = lines[rng.nextInt(lines.length)];
       }
@@ -1659,44 +1659,44 @@ public class DialogueManager {
       LocalTime now = LocalTime.now();
       if (!isChild && "nitwit".equals(profId) && now.getHour() == 16 && now.getMinute() >= 20 && now.getMinute() <= 22 && rng.nextDouble() < 0.6) {
          String[] highLines = new String[]{
-            "Heeey. Hey. Have you ever really looked at a pig? Like really looked?",
-            "*giggling at nothing* ...Oh. Hi. Sorry. What were we talking about?",
-            "I just had the best idea. I forgot it. But it was so good.",
-            "*staring at the clouds* That one looks like a creeper. They all look like creepers.",
-            "You ever think about how we're all just... here? Just standing around? Wild.",
-            "I'm so hungry. Is anyone else hungry? I could eat a whole cake. Two cakes.",
-            "*squinting* Your face is really face-shaped. You know?",
-            "Shhhh. Listen. ...You hear that? Me neither. Isn't that nice?",
-            "If a tree falls and nobody's in chunk range, does it still make a sound?",
-            "We eat bread. Bread comes from wheat. Wheat comes from the ground. We're basically eating dirt. Fancy dirt.",
-            "What if the iron golem is the only one of us who's actually awake?",
-            "Do you think fish know they're wet? Like, is that a thing they think about?",
-            "I tried to count all the blocks today. I got to twelve and then I forgot what counting was.",
-            "What if we're all just someone's really long dream? And when they wake up, poof.",
-            "You know what's weird? Doors. We just walk through walls. Through special wall holes. That's doors."
+            "Hello! Have you ever really looked at a pig? They're so pink!",
+            "Ha ha! Oh, hello. What were we talking about?",
+            "I had the best idea just now, and I've forgotten it!",
+            "That cloud looks like a creeper. They all look like creepers!",
+            "Why do we all go to the bell every day? We just stand there!",
+            "I'm so hungry! I could eat a whole cake. Two cakes!",
+            "You've got a very nice face. Did you know?",
+            "Shh! Listen. I can't hear anything. Isn't it nice?",
+            "If a tree falls over and nobody's there, does it make a sound? Trees here don't even fall over!",
+            "Bread comes from wheat, and wheat comes from the ground. So bread is just dirt!",
+            "Do you think the iron golem ever sleeps? I've never seen it lie down.",
+            "Do you think fish know they're wet?",
+            "I tried to count all the blocks in my house. I got to twelve and forgot what comes next!",
+            "What if this is all a dream, and I'm still in bed?",
+            "Isn't a door just a bit of wall that moves?"
          };
          return highLines[rng.nextInt(highLines.length)];
       }
 
       if (rng.nextDouble() < 0.5) {
          if (now.getHour() == 11 && now.getMinute() == 11) {
-            return "I don't know why, but today feels lucky. Don't ask me to explain it.";
+            return "I feel lucky today! I don't know why.";
          }
 
          if (now.getHour() == 23 && now.getMinute() == 11) {
-            return "Something about right now feels good. Don't know what. I'll take it.";
+            return "I'm so happy today, and I don't know why!";
          }
       }
 
       if (now.getHour() >= 3 && now.getHour() < 6 && rng.nextDouble() < 0.25) {
          String[] dawnLines = new String[]{
-            "Did you hear that? Swear I just heard birds.",
-            "You're up late. Or early. I can't tell anymore.",
-            "Heard chirping just now. There's no birds out. Weird.",
-            "Everything sounds louder at this hour. You ever notice that?",
-            "*yawns* Why are you awake? Why am I awake?",
-            "Dead quiet out there. Even the bugs shut up around now.",
-            "I keep hearing sounds that aren't from here. Wind, but from... somewhere else."
+            "I'm sure I just heard a bird! At this time of night?",
+            "You're up late! Or are you up early?",
+            "I can hear the crickets. Can you?",
+            "Everything sounds louder at night, doesn't it?",
+            "I'm so sleepy! Why are we both still awake?",
+            "It's so quiet out there tonight.",
+            "I can't sleep. I keep hearing noises outside."
          };
          return dawnLines[rng.nextInt(dawnLines.length)];
       }
@@ -1717,11 +1717,11 @@ public class DialogueManager {
             Villager other = nearbyVillagers.get(rng.nextInt(nearbyVillagers.size()));
             String otherName = VillageQuests.getNameManager().getName(other);
             String[] gossipLines = new String[]{
-               "I heard what you did for " + otherName + ". Word travels.",
-               otherName + " hasn't stopped talking about you.",
-               otherName + " says you fixed their gate without being asked. They've told everyone. Twice.",
-               otherName + " says it's been quieter since you took to sleeping here. Might be the golem. Might be you. They say you.",
-               "*lowers voice* " + otherName + " says you're the reason the fence got mended. That true?"
+               "I heard what you did for " + otherName + ". That was so kind!",
+               otherName + " never stops talking about you!",
+               otherName + " says you've been so helpful. They tell everybody!",
+               otherName + " says they feel safer when you sleep here.",
+               "I heard that you've been helping " + otherName + ". Is that true?"
             };
             return gossipLines[rng.nextInt(gossipLines.length)];
          }
@@ -1754,7 +1754,7 @@ public class DialogueManager {
       if (secretConfided != null && secretConfided) {
          ThreadLocalRandom confRng = ThreadLocalRandom.current();
          String[] ackLabels = new String[]{
-            "*nod quietly* Your secret's safe.", "I won't say anything.", "*quiet nod* Understood.", "I didn't hear a thing."
+            "I won't tell anybody.", "I won't say anything.", "Your secret's safe with me.", "I'll keep it to myself."
          };
          responseTexts.add(ackLabels[confRng.nextInt(ackLabels.length)]);
          originalIndices.add(-1);
@@ -1941,9 +1941,9 @@ public class DialogueManager {
             ThreadLocalRandom btnRng = ThreadLocalRandom.current();
             String[] redirectLabels = new String[]{
                "What do you need?",
-               "I'm listening.",
-               "Happy to help. What is it?",
-               "Tell me what needs doing."
+               "Yes, what is it?",
+               "I'm happy to help. What is it?",
+               "What would you like me to do?"
             };
             responseTexts.add(redirectLabels[btnRng.nextInt(redirectLabels.length)]);
             originalIndices.add(-1);
@@ -1964,8 +1964,8 @@ public class DialogueManager {
             ThreadLocalRandom mqRng = ThreadLocalRandom.current();
             String[] inquiryLabels = new String[]{
                "Have you heard anything about " + targetDesc + "?",
-               "I'm looking into something, know anything about " + targetDesc + "?",
-               "Someone mentioned " + targetDesc + ". Ring any bells?"
+               "Do you know anything about " + targetDesc + "?",
+               "Can I ask you about " + targetDesc + "?"
             };
             responseTexts.add(inquiryLabels[mqRng.nextInt(inquiryLabels.length)]);
             originalIndices.add(-1);
@@ -2002,12 +2002,12 @@ public class DialogueManager {
 
          if (!isFirstEncounter && this.pendingSecretProbe.remove(player.getUUID()) != null) {
             ThreadLocalRandom secRng = ThreadLocalRandom.current();
-            String[] silenceLabels = new String[]{"I haven't noticed anything.", "No, nothing comes to mind.", "Can't say I have.", "*shake your head*"};
+            String[] silenceLabels = new String[]{"I haven't noticed anything.", "No, I haven't.", "I don't think so.", "No, sorry."};
             responseTexts.add(silenceLabels[secRng.nextInt(silenceLabels.length)]);
             originalIndices.add(-1);
             actionIds.add("secret_silence");
             String[] revealLabels = new String[]{
-               "Actually, I heard something...", "Well. There is one thing.", "Promise you won't say I told you?", "Look, I shouldn't say this, but..."
+               "Yes, I heard something.", "Well, there is one thing.", "Can you keep a secret?", "I shouldn't tell you this, but I will."
             };
             responseTexts.add(revealLabels[secRng.nextInt(revealLabels.length)]);
             originalIndices.add(-1);
@@ -2249,7 +2249,7 @@ public class DialogueManager {
             } else if (activeQuest != null) {
                // The items left the inventory between screen-open and click:
                // refuse gracefully, quest stays ready for next time
-               this.sendBeats(player, villager, List.of("...You had it a second ago. Come back when it's actually on you."));
+               this.sendBeats(player, villager, List.of("You had it a moment ago! Come back when you've got it with you."));
             }
 
             this.customDialogueOptions.remove(player.getUUID());
@@ -2265,8 +2265,8 @@ public class DialogueManager {
                String reputationBand = VillageQuests.getReputationManager().getReputationLevel(currentRep);
                VillagerProfession prof = (VillagerProfession)villager.getVillagerData().profession().value();
                String profName = professionName(prof);
-               String warnText = villagerName + " trusts you. Letting this go will leave a mark on that.";
-               List<String> warnResponses = List.of("Let it go anyway.", "You're right. I'll finish it.");
+               String warnText = villagerName + " is counting on you. If you give up on this, they'll like you less.";
+               List<String> warnResponses = List.of("Give up on it anyway.", "You're right. I'll finish it.");
                List<String> warnActions = new ArrayList<>(List.of("abandon_work_confirmed", "cancel"));
                this.responseActionIds.put(player.getUUID(), warnActions);
                this.responseIndexMappings.put(player.getUUID(), List.of(-1, -1));
@@ -2370,7 +2370,7 @@ public class DialogueManager {
                List<String> beats = new ArrayList<>();
                beats.add(stripNamePrefix(clueLine, witnessName));
                if (mq.getCluesInvestigated() >= 3) {
-                  beats.add("That's all I know. Take it up with " + mq.getRequesterName() + ".");
+                  beats.add("That's all I know. Go and tell " + mq.getRequesterName() + ".");
                }
 
                this.customDialogueOptions.remove(player.getUUID());
@@ -2466,7 +2466,7 @@ public class DialogueManager {
                String prof = villager.isBaby() ? "child" : professionName(villager.getVillagerData().profession().value());
                Village cVillage = VillageQuests.getVillageManager().findNearestVillage(player.level(), villager.blockPosition());
                int cRep = cVillage != null ? VillageQuests.getReputationManager().getReputation(player, cVillage) : 0;
-               String[] customCloseExits = new String[]{"I see.", "Good to know.", "Huh.", "*nod*"};
+               String[] customCloseExits = new String[]{"I see.", "Good to know.", "Oh, really?", "Thanks for telling me."};
                DialogueScreens.open(player, DialogueScreens.buildScreen(
                   villager.getUUID(), vName, prof, result.getString(),
                   "custom_reply", VillageQuests.getReputationManager().getReputationLevel(cRep),
@@ -2525,7 +2525,7 @@ public class DialogueManager {
                // response handler treats an unknown id as "nothing more here" and closes
                // cleanly, which is exactly what its one button should do.
                if (response != null) {
-                  String[] customExits = new String[]{"I see.", "Good to know.", "Huh.", "*nod*"};
+                  String[] customExits = new String[]{"I see.", "Good to know.", "Oh, really?", "Thanks for telling me."};
                   this.sendDialogue(player, villager,
                      new Dialogue("custom_option_reply", response.getString(), -999, 999,
                         Dialogue.DialogueType.IDLE_CHAT)
@@ -2550,7 +2550,7 @@ public class DialogueManager {
                      if (originalIndex == 3) {
                         // Nothing decided, nothing recorded. They may ask again.
                         this.sendBeats(player, villager, List.of(pickOne(ThreadLocalRandom.current(),
-                           "Don't think too long.", "...Alright. It'll keep. It has so far.", "Think, then. I'll be here.")));
+                           "All right, but don't take too long.", "That's all right. I can wait.", "Think about it. I'll be here.")));
                         return;
                      }
 
@@ -2643,9 +2643,9 @@ public class DialogueManager {
             }
             ThreadLocalRandom abandonRng = ThreadLocalRandom.current();
             String[] misnomerAbandonMsgs = new String[]{
-               "...Okay. Okay. Maybe that's the right call.",
-               "You said yes. And now you're saying no. Good. That's good.",
-               "I thought you'd go through with it. I'm glad you didn't."
+               "All right. I think you're right, really.",
+               "You said yes, and now you're saying no? I'm glad, actually.",
+               "I thought you'd really do it. I'm glad you didn't."
             };
             justfatlard.village_quests.util.VillagerVoice.queue(player, villager.getUUID(), vName,
                misnomerAbandonMsgs[abandonRng.nextInt(misnomerAbandonMsgs.length)]);
@@ -2663,14 +2663,14 @@ public class DialogueManager {
       ThreadLocalRandom rng = ThreadLocalRandom.current();
       if (emotionalContext) {
          String[] empathetic = new String[]{
-            "*nods quietly*",
-            "I'll let you be.",
-            "Take care of yourself.",
+            "I'm so sorry.",
+            "I'll leave you alone now.",
+            "Look after yourself.",
             "I'm sorry. I'll go.",
-            "*says nothing, steps back*",
+            "I'll come back another day.",
             "I won't keep you.",
-            "I hear you. I'll go.",
-            "...Take your time."
+            "I understand. I'll go.",
+            "Take all the time you need."
          };
          return empathetic[rng.nextInt(empathetic.length)];
       } else {
@@ -2682,33 +2682,33 @@ public class DialogueManager {
          if (rng.nextDouble() < 0.6) {
             if (isThundering) {
                String[] storm = new String[]{
-                  "I should get inside.", "Get inside before the lightning gets worse.", "I'm heading for cover.", "Blaze it, I gotta go."
+                  "I should get inside.", "Get inside before the lightning gets worse!", "I'm going indoors.", "I'd better go. This storm's getting bad!"
                };
                return storm[rng.nextInt(storm.length)];
             }
 
             if (isRaining) {
-               String[] rain = new String[]{"I'll let you get out of the rain.", "I should get dry.", "Stay dry."};
+               String[] rain = new String[]{"I'll let you get out of the rain.", "I need to get dry.", "Stay dry!"};
                return rain[rng.nextInt(rain.length)];
             }
 
             if (isNight) {
-               String[] night = new String[]{"I should get inside before dark.", "Stay safe tonight.", "I won't keep you up.", "Getting late. I'll go."};
+               String[] night = new String[]{"I should get indoors.", "Stay safe tonight!", "I won't keep you up.", "It's getting late. I'll go."};
                return night[rng.nextInt(night.length)];
             }
 
             if (isMorning) {
-               String[] morning = new String[]{"Long day ahead. I'll let you start it.", "Early still. I'll come back.", "Morning's wasting."};
+               String[] morning = new String[]{"I'll let you start your day.", "It's still early. I'll come back later.", "Have a good morning!"};
                return morning[rng.nextInt(morning.length)];
             }
 
             if (reputation >= 50) {
-               String[] warm = new String[]{"Good seeing you.", "I'll be around.", "Take care of yourself.", "Same time tomorrow. Maybe."};
+               String[] warm = new String[]{"It was good to see you.", "See you soon!", "Look after yourself!", "See you tomorrow, maybe."};
                return warm[rng.nextInt(warm.length)];
             }
 
             if (reputation < 0) {
-               String[] cold = new String[]{"*walk away*", "Forget it.", "I'm leaving."};
+               String[] cold = new String[]{"Goodbye.", "Never mind.", "I'm leaving."};
                return cold[rng.nextInt(cold.length)];
             }
          }
@@ -2716,13 +2716,13 @@ public class DialogueManager {
          String[] generic = new String[]{
             "I should go.",
             "Anyway.",
-            "I'll let you get back to it.",
+            "I'll let you get on with your work.",
             "Later.",
-            "That's all.",
-            "Some other time.",
-            "*nod and leave*",
+            "That's all, thanks.",
+            "I'll come back later.",
+            "Goodbye.",
             "Right.",
-            "Just checking in."
+            "I just came to say hello."
          };
          return generic[rng.nextInt(generic.length)];
       }
@@ -2776,12 +2776,12 @@ public class DialogueManager {
          } else {
             ThreadLocalRandom rng = ThreadLocalRandom.current();
             String[] noWorkTexts = new String[]{
-               "Nothing right now. Ask someone else, maybe.",
-               "I'm managing. Check with the others.",
-               "Not today. Everything's handled.",
-               "Quiet day. Nothing needs doing.",
-               "*shakes head* I've got it covered.",
-               "All caught up, actually. Surprised me too."
+               "I haven't got anything for you today. Try asking somebody else.",
+               "I don't need any help, thank you. Ask the others!",
+               "Not today, thank you. I've got everything done.",
+               "There's nothing to do today!",
+               "No, thank you. I can manage.",
+               "No, I've finished everything! I can hardly believe it."
             };
             String noWorkText = noWorkTexts[rng.nextInt(noWorkTexts.length)];
             if (rng.nextDouble() < 0.15 && village != null) {
@@ -2792,12 +2792,12 @@ public class DialogueManager {
                   : "someone";
                List<String> availableHints = new ArrayList<>();
                if (reputation >= 25) {
-                  availableHints.add("Nothing from me. But " + hintVillagerName + " was going on about something odd this morning. Ask them, if you want a story.");
+                  availableHints.add("I haven't got anything. But " + hintVillagerName + " told me about something strange this morning. Go and ask them!");
                }
 
-               availableHints.add("Nothing that needs fetching. Half the fences round here need standing up straight, mind, if you're bored.");
+               availableHints.add("I don't need anything. You could always put some torches up, if you're bored!");
                if (reputation >= 50) {
-                  availableHints.add("Not today. Not everything wrong in this village is a thing you can carry back, either. Some of it you just have to sit with people for.");
+                  availableHints.add("Not today, thank you. But go and say hello to the others! They like it when you talk to them.");
                }
 
                if (!availableHints.isEmpty()) {
@@ -2871,7 +2871,7 @@ public class DialogueManager {
       // Delay is an answer too. The ethos names it beside refusal, and a screen
       // with only yes and no was forcing a verdict on the spot.
       responseTexts = new ArrayList<>(responseTexts);
-      responseTexts.add(pickOne(rng, "I need to think about that.", "Not tonight. Ask me again.", "Let me sleep on it."));
+      responseTexts.add(pickOne(rng, "I need to think about it.", "Not tonight. Ask me again tomorrow.", "Let me sleep on it."));
       misnomerActionIds.add("dialogue_response");
       misnomerIndices.add(3);
 
@@ -2896,8 +2896,8 @@ public class DialogueManager {
       String dialogueText;
       if (collision) {
          String[] collisionPrompts = new String[]{
-            "You've been asking around. Who do you think did it? You look like you already know.",
-            "You know something, don't you? Tell me who it was.",
+            "You've asked everybody now. Who do you think did it?",
+            "Do you know who it was? Please tell me!",
             "You've talked to everybody. Who was it?"
          };
          dialogueText = collisionPrompts[rng.nextInt(collisionPrompts.length)];
@@ -2925,7 +2925,7 @@ public class DialogueManager {
       }
 
       if (collision) {
-         String[] silenceTexts = new String[]{"I know, but I promised.", "I can't say.", "...I won't say."};
+         String[] silenceTexts = new String[]{"I know, but I promised not to say.", "I can't tell you.", "I'm not going to say."};
          responseTexts.add(silenceTexts[rng.nextInt(silenceTexts.length)]);
          actionIds.add("mystery_protect_secret");
          indexMapping.add(options.length);
@@ -2965,32 +2965,32 @@ public class DialogueManager {
       }
 
       String[] acceptVariants = new String[]{
-         "I'll take care of it.", "Consider it done.", "I'm on it.", "Say no more.", "I can do that.", "Alright.", "I'll handle it.", "Alright, I'll get on it."
+         "I'll do it.", "Of course I will.", "Leave it to me.", "No problem!", "I can do that.", "All right.", "I'll sort it out.", "All right, I'll start now."
       };
       String acceptText = acceptVariants[rng.nextInt(acceptVariants.length)];
       boolean hasActiveQuest = ActiveQuestManager.hasActiveQuest(player);
       String declineText;
       if (hasActiveQuest) {
          String[] busyVariants = new String[]{
-            "I've already got something going.",
-            "My hands are full right now.",
+            "I'm already helping somebody else.",
+            "I've got too much to do at the moment.",
             "I'm in the middle of something.",
-            "Ask me again when I'm done with the other thing.",
-            "One thing at a time.",
-            "Wish I could. Not right now."
+            "Ask me again when I've finished my other job.",
+            "I've got to finish something else first.",
+            "I'd like to, but not right now."
          };
          declineText = busyVariants[rng.nextInt(busyVariants.length)];
       } else {
          long timeOfDay = world.getOverworldClockTime() % 24000L;
          boolean isNight = timeOfDay >= 13000L;
          if (isNight) {
-            String[] nightDecline = new String[]{"Not tonight.", "Too dark for that.", "In the morning, maybe."};
+            String[] nightDecline = new String[]{"Not tonight.", "It's too dark for that.", "Maybe in the morning."};
             declineText = nightDecline[rng.nextInt(nightDecline.length)];
          } else if (world.isRaining()) {
-            String[] rainDecline = new String[]{"Not in this weather.", "When the rain stops, maybe.", "I'd rather stay dry."};
+            String[] rainDecline = new String[]{"Not in this weather.", "Maybe when the rain stops.", "I'd rather stay dry."};
             declineText = rainDecline[rng.nextInt(rainDecline.length)];
          } else {
-            String[] genericDecline = new String[]{"Not today.", "Maybe another time.", "I've got my own problems.", "Can't right now.", "Not this time."};
+            String[] genericDecline = new String[]{"Not today.", "Maybe another time.", "I'm too busy, sorry.", "I can't right now.", "Not this time."};
             declineText = genericDecline[rng.nextInt(genericDecline.length)];
          }
       }
@@ -3001,7 +3001,7 @@ public class DialogueManager {
       // Occasional second beat: asking about payment routes through the
       // work_payment / work_negotiation dialogues before committing.
       if (!hasActiveQuest && rng.nextDouble() < 0.25 && this.getDialogue("work_payment") != null) {
-         responseTexts.add("What's in it for me?");
+         responseTexts.add("What will you give me for it?");
          offerActionIds.add("work_show_payment");
          offerIndices.add(-1);
       }
@@ -3127,9 +3127,9 @@ public class DialogueManager {
       return true;
    }
 
-   private static final String[] BEAT_CONTINUE = new String[]{"*wait*", "*say nothing*", "Go on.", "*stay*"};
-   private static final String[] BEAT_LEAVE_EARLY = new String[]{"*leave quietly*", "I should go."};
-   private static final String[] BEAT_CLOSE = new String[]{"*nod*", "*say nothing*", "*stay a moment*", "I'll leave you to it.", "Take care."};
+   private static final String[] BEAT_CONTINUE = new String[]{"I'm listening.", "And then?", "Go on.", "What happened?"};
+   private static final String[] BEAT_LEAVE_EARLY = new String[]{"I'm sorry, I have to go.", "I should go."};
+   private static final String[] BEAT_CLOSE = new String[]{"Thank you for telling me.", "I see.", "I'm glad you told me.", "I'll let you get on.", "Look after yourself."};
 
    /**
     * Several lines said in one breath, a screen per beat. The pause between
@@ -3243,23 +3243,23 @@ public class DialogueManager {
             switch (type) {
                case HOME_REBUILT:
                   String[] homeLines = new String[]{
-                     "Good to see you again. I still think about what you built for us.", "Hey. I've been meaning to thank you properly."
+                     "It's good to see you! I love what you built for us.", "Hello! I never thanked you properly for building that. Thank you!"
                   };
                   return new VillagerMemory.Remembered(type, homeLines[rng.nextInt(homeLines.length)]);
                case GOLEM_HEALED:
                   String[] golemLines = new String[]{
-                     "The golem's still standing because of you. I see it every morning.",
-                     "I watched it patrol the whole village today. Because of what you did."
+                     "The golem's still going strong, thanks to you!",
+                     "I watched the golem walk all around the village today. Thank you for mending it!"
                   };
                   return new VillagerMemory.Remembered(type, golemLines[rng.nextInt(golemLines.length)]);
                case TOOL_REPAIRED:
                   String[] toolLines = new String[]{
-                     "I used the tool today. It felt right in my hands again. Because of you.", "Hey. I've been thinking about what you did for me."
+                     "I used my tool today, and it works perfectly! Thank you.", "Hello! Thank you again for mending my tool."
                   };
                   return new VillagerMemory.Remembered(type, toolLines[rng.nextInt(toolLines.length)]);
                case CHILD_RESCUED:
                   String[] childLines = new String[]{
-                     "My child is safe because of you. I won't forget that.", "I still can't sleep some nights. But my child is here. Because of you."
+                     "My little one is safe because of you. I'll never forget it.", "Thank you for bringing my little one home."
                   };
                   return new VillagerMemory.Remembered(type, childLines[rng.nextInt(childLines.length)]);
                case VIOLENCE_REFUSED:
@@ -3267,23 +3267,23 @@ public class DialogueManager {
                case THEFT_REFUSED:
                case SUBSTANCE_REFUSED:
                   String[] refusalLines = new String[]{
-                     "What you did... what you didn't do. I've been thinking about it.", "I asked you to do something wrong. And you said no."
+                     "Thank you for saying no, when I asked you to do that bad thing.", "I asked you to do something wrong, and you said no. I'm glad."
                   };
                   return new VillagerMemory.Remembered(type, refusalLines[rng.nextInt(refusalLines.length)]);
                case MYSTERY_RESOLVED:
                   String[] mysteryLines = new String[]{
-                     "You found the truth. I'm still sitting with it.", "I keep thinking about what you uncovered. Thank you."
+                     "Thank you for finding out what happened!", "I'm so glad you found out the truth. Thank you."
                   };
                   return new VillagerMemory.Remembered(type, mysteryLines[rng.nextInt(mysteryLines.length)]);
                case NIGHT_DEFENDED:
-                  String[] nightLines = new String[]{"That night you stayed. I won't forget it.", "You were here when it was dark. That meant something."};
+                  String[] nightLines = new String[]{"Thank you for staying with me that night.", "You came to see me when it was dark. I won't forget that."};
                   return new VillagerMemory.Remembered(type, nightLines[rng.nextInt(nightLines.length)]);
                case TAUGHT_SAFELY:
-                  return new VillagerMemory.Remembered(type, "My kid still talks about what you showed them.");
+                  return new VillagerMemory.Remembered(type, "My little one still talks about what you taught them!");
                case FED_THE_HUNGRY:
-                  return new VillagerMemory.Remembered(type, "I'm eating better now. Because of what you did.");
+                  return new VillagerMemory.Remembered(type, "I'm eating much better now, thanks to you!");
                case ANIMAL_RESCUED:
-                  return new VillagerMemory.Remembered(type, "The animals are settled. Thanks to you.");
+                  return new VillagerMemory.Remembered(type, "The animals are much happier now, thanks to you!");
             }
          }
       }
@@ -3324,23 +3324,23 @@ public class DialogueManager {
                if (item == Items.MUSHROOM_STEW || item == Items.BEETROOT_SOUP) {
                   this.pendingCareItem.put(player.getUUID(), item);
                   String[] soupLabels = new String[]{
-                     "You look like you haven't eaten. *offer the soup*", "*hold out the bowl* It's still warm.", "When's the last time you ate? Here."
+                     "You look hungry. Would you like some soup?", "I've got some soup for you.", "When did you last eat? Here, have this."
                   };
                   return soupLabels[ThreadLocalRandom.current().nextInt(soupLabels.length)];
                }
 
                if (item == Items.BREAD) {
                   this.pendingCareItem.put(player.getUUID(), item);
-                  String[] breadLabels = new String[]{"*hold out the bread quietly*", "Here. Don't argue.", "*set the bread down next to them*"};
+                  String[] breadLabels = new String[]{"I've got some bread for you.", "Here, have some bread.", "Would you like some bread?"};
                   return breadLabels[ThreadLocalRandom.current().nextInt(breadLabels.length)];
                }
 
                if (item == Items.COOKIE) {
                   this.pendingCareItem.put(player.getUUID(), item);
                   String[] cookieLabels = new String[]{
-                     "Here. You look like you need something sweet.",
-                     "I've got a cookie. You need it more than I do.",
-                     "Someone once told me cookies fix everything. Worth a try?"
+                     "Here, have something sweet.",
+                     "I've got a cookie for you.",
+                     "Would a cookie help?"
                   };
                   return cookieLabels[ThreadLocalRandom.current().nextInt(cookieLabels.length)];
                }
@@ -3348,7 +3348,7 @@ public class DialogueManager {
                if (item == Items.HONEY_BOTTLE) {
                   this.pendingCareItem.put(player.getUUID(), item);
                   String[] honeyLabels = new String[]{
-                     "Honey helps. For the throat. For... everything.", "Here. Honey. Just drink it.", "*offer the honey bottle* Trust me on this one."
+                     "Honey's good for you. Here, have some.", "I've got some honey for you.", "Would you like some honey?"
                   };
                   return honeyLabels[ThreadLocalRandom.current().nextInt(honeyLabels.length)];
                }
@@ -3373,7 +3373,7 @@ public class DialogueManager {
                   || item == Items.PITCHER_PLANT) {
                   this.pendingCareItem.put(player.getUUID(), item);
                   String[] flowerLabels = new String[]{
-                     "*offer the flower without saying anything*", "*hold out the flower*", "I picked this. For you.", "Here. Something alive."
+                     "I've got a flower for you.", "Would you like this flower?", "I picked this for you.", "I thought this might cheer you up."
                   };
                   return flowerLabels[ThreadLocalRandom.current().nextInt(flowerLabels.length)];
                }
@@ -3399,7 +3399,7 @@ public class DialogueManager {
 
          VillagerMemory.recordMemory(villager.getUUID(), VillagerMemory.MemoryType.CARETAKING_RECEIVED);
          String villagerName = VillageQuests.getNameManager().getName(villager);
-         this.sendBeats(player, villager, List.of("*takes it. Says nothing. Nods.*"));
+         this.sendBeats(player, villager, List.of("Thank you."));
          ThreadLocalRandom rng = ThreadLocalRandom.current();
          long delayMinutes = 3 + rng.nextInt(3);
          String itemDesc = getItemDescription(careItem);
@@ -3408,9 +3408,9 @@ public class DialogueManager {
          justfatlard.village_quests.util.ScheduledActions.scheduleServerAction(server, delayMinutes * 60L * 20L, () -> {
             ThreadLocalRandom mailRng = ThreadLocalRandom.current();
             String[] mailMessages = new String[]{
-               "I didn't ask for that. I'm glad you brought it anyway.\n\n- " + villagerName,
-               "The " + itemDesc + " helped more than you know. I keep it by my bed.\n\n- " + villagerName,
-               "Nobody else noticed. You did.\n\n- " + villagerName
+               "Thank you for what you gave me. It really cheered me up.\n\n- " + villagerName,
+               "Thank you for the " + itemDesc + ". It was so kind of you.\n\n- " + villagerName,
+               "You noticed that I was sad, and you were kind to me. Thank you.\n\n- " + villagerName
             };
             String message = mailMessages[mailRng.nextInt(mailMessages.length)];
             MailSystemIntegration.sendLetterFromVillager(server, playerId, villagerName, "A note", message);
@@ -3481,23 +3481,23 @@ public class DialogueManager {
       if (bestFlower != null) {
          this.pendingGiftItem.put(player.getUUID(), bestFlower);
          String name = getGiftItemName(bestFlower);
-         String[] labels = new String[]{"*offer the " + name + "*", "I picked this. For you."};
+         String[] labels = new String[]{"Would you like this " + name + "?", "I picked this for you."};
          return labels[rng.nextInt(labels.length)];
       } else if (bestFood != null) {
          this.pendingGiftItem.put(player.getUUID(), bestFood);
-         String[] labels = new String[]{"Here. I made extra.", "You hungry? *hold out the food*"};
+         String[] labels = new String[]{"Here, I made too much.", "Are you hungry? Have this."};
          return labels[rng.nextInt(labels.length)];
       } else if (bestSweet != null) {
          this.pendingGiftItem.put(player.getUUID(), bestSweet);
-         String[] labels = new String[]{"Want some? It's good.", "Here. Something sweet."};
+         String[] labels = new String[]{"Would you like some? It's good!", "Here, have something sweet."};
          return labels[rng.nextInt(labels.length)];
       } else if (bestCrafted != null) {
          this.pendingGiftItem.put(player.getUUID(), bestCrafted);
-         String[] labels = new String[]{"I want you to have this.", "I found something. Thought of you."};
+         String[] labels = new String[]{"I'd like you to have this.", "I found this, and I thought of you."};
          return labels[rng.nextInt(labels.length)];
       } else if (bestPrecious != null) {
          this.pendingGiftItem.put(player.getUUID(), bestPrecious);
-         String[] labels = new String[]{"I want you to have this.", "I found something. Thought of you."};
+         String[] labels = new String[]{"I'd like you to have this.", "I found this, and I thought of you."};
          return labels[rng.nextInt(labels.length)];
       } else {
          return null;
@@ -3520,25 +3520,25 @@ public class DialogueManager {
          String response;
          if (isAffinityMatch) {
             String[] reactions = new String[]{
-               "You remembered. *holds it like it's precious*",
-               "*takes it and doesn't say anything for a moment* ...This is my favorite. How did you know?",
-               "*nearly drops it* Where did you, thank you. Thank you.",
-               "*stares at it* Nobody's ever brought me one of these before."
+               "You remembered! I love these!",
+               "This is my favorite! How did you know?",
+               "Oh! Where did you find it? Thank you, thank you!",
+               "Nobody's ever given me one of these before! Thank you!"
             };
             response = reactions[rng.nextInt(reactions.length)];
          } else if (hasReceivedBefore) {
             String[] reactions = new String[]{
-               "*takes it* You keep doing this. *quiet* ...I like that you keep doing this.",
-               "Again? You're making a habit of it.",
-               "*nods* You know me well."
+               "You've brought me another one! You're so kind.",
+               "Another one? You're spoiling me!",
+               "You know me so well! Thank you."
             };
             response = reactions[rng.nextInt(reactions.length)];
          } else {
             String[] reactions = new String[]{
-               "*takes it* Oh. Thank you. I wasn't expecting that.",
-               "*looks at it, then at you* For me? *quiet* Thank you.",
-               "*surprised* I... yeah. Thanks. That's nice of you.",
-               "You didn't have to do that. *holds it carefully*"
+               "Oh! Thank you. I wasn't expecting that.",
+               "Is this for me? Thank you!",
+               "What a nice surprise! Thank you.",
+               "You didn't have to do that! Thank you."
             };
             response = reactions[rng.nextInt(reactions.length)];
          }
@@ -3754,7 +3754,7 @@ public class DialogueManager {
 
       if (darkCount >= 3) {
          observations.add(OBS_DARK_PATHS);
-         return "I almost tripped on the path again last night. Can't see a thing out there.";
+         return "I nearly tripped on the path last night! It's so dark out there. It needs some torches.";
       } else {
          for (int attempt = 0; attempt < 10; attempt++) {
             int dx = rng.nextInt(-32, 33);
@@ -3768,7 +3768,7 @@ public class DialogueManager {
                   if (world.getBlockState(adjacent).isAir() && world.getBlockState(beyond).is(BlockTags.FENCES)) {
                      observations.add(OBS_BROKEN_FENCES);
                      String direction = getCardinalDirection(center, checkPos);
-                     return "The fence by the " + direction + " field has a gap in it. The animals keep getting through.";
+                     return "There's a gap in the fence by the " + direction + " field, and the animals keep getting out.";
                   }
                }
             }
@@ -3784,7 +3784,7 @@ public class DialogueManager {
                int light = world.getMaxLocalRawBrightness(checkPos.above());
                if (light < 5) {
                   observations.add(OBS_UNLIT_HOUSES);
-                  return "Someone's house doesn't have any light inside. I can tell from the windows.";
+                  return "One of the houses hasn't got any light inside. It could do with a torch.";
                }
             }
          }
@@ -3799,7 +3799,7 @@ public class DialogueManager {
                if (above.isAir()) {
                   observations.add(OBS_EMPTY_FIELDS);
                   String direction = getCardinalDirection(center, checkPos);
-                  return "The " + direction + " field's sitting empty. Seems like a waste.";
+                  return "Nothing's growing in the " + direction + " field. Somebody should plant some seeds.";
                }
             }
          }
@@ -3829,7 +3829,7 @@ public class DialogueManager {
 
             if (darkCount < 2) {
                observations.remove(OBS_DARK_PATHS);
-               String[] lines = new String[]{"The path's lit up now. I noticed.", "Someone put torches along the path. Was that you?"};
+               String[] lines = new String[]{"The path's all lit up now! It's so much better.", "Somebody put torches along the path. Was that you?"};
                return lines[rng.nextInt(lines.length)];
             }
          }
@@ -3860,7 +3860,7 @@ public class DialogueManager {
 
             if (!stillBroken) {
                observations.remove(OBS_BROKEN_FENCES);
-               String[] lines = new String[]{"Someone fixed the fence. Was that you?", "The fence is solid again. Good."};
+               String[] lines = new String[]{"Somebody mended the fence! Was that you?", "The fence is mended! Good."};
                return lines[rng.nextInt(lines.length)];
             }
          }
@@ -3884,7 +3884,7 @@ public class DialogueManager {
 
             if (!stillEmpty) {
                observations.remove(OBS_EMPTY_FIELDS);
-               String[] lines = new String[]{"The field's growing again. Good to see.", "Someone planted the empty field. Was that you?"};
+               String[] lines = new String[]{"There are crops growing in the field again!", "Somebody planted seeds in the empty field. Was that you?"};
                return lines[rng.nextInt(lines.length)];
             }
          }
@@ -3909,7 +3909,7 @@ public class DialogueManager {
 
             if (!stillUnlit) {
                observations.remove(OBS_UNLIT_HOUSES);
-               return "The houses all have light now. Someone's been busy.";
+               return "All the houses have got light inside now! Did you do that?";
             }
          }
 
@@ -3943,15 +3943,15 @@ public class DialogueManager {
          String secretType = secretTypes[rng.nextInt(secretTypes.length)];
 
          String confiding = switch (secretType) {
-            case "stealing_food" -> "*looks around first, then lowers voice* Can I tell you something? "
+            case "stealing_food" -> "*whispers* Can I tell you something? "
                + subjectName
-               + " has been taking food from the storehouse at night. I saw them. Don't say anything. They're hungry. Just... let it be.";
-            case "cant_read" -> "*steps closer* I found out "
+               + " has been taking food from the chests at night. I saw them! Please don't tell anybody. I think they're just hungry.";
+            case "cant_read" -> "*whispers* I found something out. "
                + subjectName
-               + " can't read. They fake it at the library. I didn't say anything. Neither should you.";
+               + " can't read! They only look at the pictures. Please don't tell anybody.";
             case "crying_at_night" -> "*quietly* "
                + subjectName
-               + " has been crying at night. I can hear it through the wall. They'd be mortified if they knew anyone heard. So I didn't hear it. And neither did you.";
+               + " has been crying at night. I can hear it from my house. Please don't tell anybody I told you.";
             default -> null;
          };
          if (confiding == null) {
@@ -3983,9 +3983,9 @@ public class DialogueManager {
             } else {
                String subjectName = secret.subjectName();
                String[] probes = new String[]{
-                  "Have you noticed anything odd about " + subjectName + " lately?",
-                  subjectName + "'s been acting strange. You've been around. Noticed anything?",
-                  "I feel like " + subjectName + " is hiding something. You're closer to people here than I am. What do you think?"
+                  "Have you noticed anything strange about " + subjectName + " lately?",
+                  subjectName + " has been acting strangely. Do you know why?",
+                  "I think " + subjectName + " is hiding something. Do you know what it is?"
                };
                return probes[rng.nextInt(probes.length)];
             }
@@ -4005,7 +4005,7 @@ public class DialogueManager {
          }
 
          // The villager lets it go; the player's silence was the move.
-         this.sendBeats(player, villager, List.of("...Alright. Forget I asked."));
+         this.sendBeats(player, villager, List.of("All right. Forget I asked."));
       }
    }
 
@@ -4019,7 +4019,7 @@ public class DialogueManager {
             VillageQuests.getReputationManager().modifyReputation(player, village, -10);
          }
 
-         this.sendBeats(player, villager, List.of(secret.subjectName() + "? Really? I'll keep that in mind."));
+         this.sendBeats(player, villager, List.of(secret.subjectName() + "? Really? I'll remember that."));
          VillagerMemory.recordMemory(secret.subjectUuid(), VillagerMemory.MemoryType.TRUST_BETRAYED);
       }
    }
@@ -4150,21 +4150,21 @@ public class DialogueManager {
       int respectCount = VillagerMemory.getIndependenceRespectedCount(villagerUuid);
       if (reputation >= 75 && respectCount >= 5 && rng.nextFloat() < 0.2F) {
          String[] highRepLines = new String[]{
-            "Most people push. You don't.",
-            "You've never once made me feel like I owe you something. That's rare.",
-            "*quiet* I know if I asked, you'd show up. I don't need to test that."
+            "I like talking to you. You always listen.",
+            "You've helped me so much, and you never ask for anything back.",
+            "I know you'd help me if I needed it. Thank you."
          };
          return highRepLines[rng.nextInt(highRepLines.length)];
       } else if (reputation >= 25) {
          String[] mediumLines = new String[]{
-            "Thanks for asking. I do mean that. But I've got this.",
-            "Not today. Not because of you. Because of me. I need to do it myself.",
-            "*shakes head gently* I'm alright. Really."
+            "Thank you for asking! But I can manage this one.",
+            "Not today, thank you. I want to do it by myself.",
+            "No, thank you. I'm all right, really!"
          };
          return mediumLines[rng.nextInt(mediumLines.length)];
       } else {
          String[] lowLines = new String[]{
-            "I don't need help. Not being rude. Just don't.", "I've got my own way of doing things. It works.", "*already turning away* I handle my own."
+            "I don't need any help, thank you.", "I like to do things my own way.", "No. I can look after myself."
          };
          return lowLines[rng.nextInt(lowLines.length)];
       }

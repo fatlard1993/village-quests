@@ -109,28 +109,28 @@ public class ConversationMemory {
       // a question nobody asked, so the questioning topics only carry questions.
       String text = switch (lastTopic) {
          case WEATHER -> pickRandom(
-            "Remember that rain? My roof still hasn't dried.", "Better weather than last time we talked.", "At least it's not pouring like before."
+            "My roof's still wet from all that rain!", "The weather's better than last time we talked!", "I'm glad it isn't raining like it was last time."
          );
          case NIGHT_VISIT -> pickRandom(
-            "Late again? Or is this just when you visit now.", "You keep finding me at odd hours.", "The dark doesn't bother you, does it."
+            "You're here late again! Don't you ever sleep?", "You always come to see me at night!", "Aren't you scared of the dark?"
          );
          case QUEST_GIVEN -> pickRandom(
-            "How'd that go? The thing I asked about.",
-            "I've been meaning to ask. Did it work out?",
-            "Last time it was work. Did it get done, in the end?"
+            "How did it go with that job I asked you about?",
+            "I've been meaning to ask. Did you finish that job?",
+            "I asked you to do something last time. Did it get done?"
          );
          case LORE_SHARED -> pickRandom(
-            "I've been thinking about what I told you. Have you?",
-            "That thing I said last time. You've kept it to yourself?",
-            "You didn't tell anyone what I said, did you?"
+            "I've been thinking about what I told you last time.",
+            "You haven't told anybody what I said last time, have you?",
+            "Have you thought about what I told you?"
          );
-         case GOSSIP -> pickRandom("I shouldn't have said what I said.", "Don't repeat what I told you.", "You didn't hear that from me. Remember.");
-         case REFUSED_WORK -> pickRandom("No work today either. Just checking in.", "I had nothing for you last time. Still don't. Sorry.");
+         case GOSSIP -> pickRandom("I shouldn't have told you what I did last time.", "Please don't tell anybody what I told you!", "Remember, you didn't hear it from me!");
+         case REFUSED_WORK -> pickRandom("I haven't got any work today either, sorry.", "I had nothing for you last time, and I still haven't. Sorry!");
          case FIRST_MEETING -> pickRandom(
-            "I remember when you first showed up. Wasn't sure about you.", "You've been here a while now. Feels like it, anyway."
+            "I remember when you first came here. I wasn't sure about you!", "You've been here for a while now, haven't you?"
          );
-         case GATHERING -> pickRandom("The gathering was good. Wasn't it?", "Everyone's still talking about the other night.");
-         case DEEP_MOMENT -> pickRandom("I haven't forgotten what we talked about.", "Still thinking about what I told you. In a good way, mostly.");
+         case GATHERING -> pickRandom("That was a good evening at the bell, wasn't it?", "Everybody's still talking about our evening at the bell!");
+         case DEEP_MOMENT -> pickRandom("I haven't forgotten what we talked about.", "I've been thinking about our talk. I feel better for it.");
       };
       return new ConversationMemory.Callback(lastTopic, text);
    }
