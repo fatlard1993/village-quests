@@ -58,11 +58,17 @@ public final class HandingOver implements FabricClientGameTest {
 				check(message.whereabouts(session.player()).equals("Target" + seenAt(target)), "the book did not say where to find the one a message is for: " + message.whereabouts(session.player()));
 			});
 			take(session, new FetchItemQuest("Target", target.getUUID(), Items.DIAMOND, 5, 3));
+			session.onServer(server -> session.player().getInventory().clearContent());
+			click(session, giver);
+			waitFor(session, () -> ask(session, message::hasDeliveryItem), "a lost message was not written again by the one who sent it");
 			click(session, target);
 			answer(session, 0);
 			waitFor(session, message::isMessageDelivered, "the one a message was for did not take it");
 			session.onServer(server -> check(message.whereabouts(session.player()).equals("Asker" + seenAt(giver)), "with the reply in hand, the book did not say where to take it"));
 			click(session, giver);
+			session.onServer(server -> session.player().getInventory().clearContent());
+			click(session, target);
+			waitFor(session, () -> ask(session, message::hasReply), "a lost reply was not written again by the one who wrote it");
 			answer(session, 0);
 			waitFor(session, () -> !carrying(session, message), "the reply brought back did not finish the message");
 			session.onServer(server -> clear(session.player()));

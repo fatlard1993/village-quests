@@ -199,6 +199,19 @@ public class DialogueQuest extends VillagerQuest {
       };
    }
 
+   /** Whether what was to be carried there is gone from the player's hands, so its giver has to find another. */
+   public boolean lostOnTheWay(ServerPlayer player) {
+      return this.itemGiven && !this.messageDelivered && !this.hasDeliveryItem(player);
+   }
+
+   public boolean lostTheReply(ServerPlayer player) {
+      return this.messageDelivered && this.replyItemName != null && !this.hasReply(player);
+   }
+
+   public void giveAgain(ServerPlayer player) {
+      InventoryHelper.give(player, this.messageDelivered ? this.replyToken() : this.deliveryItem.copy());
+   }
+
    /** What you carry back, handed over when the message lands. */
    public ItemStack replyToken() {
       ItemStack reply = new ItemStack(Items.PAPER);

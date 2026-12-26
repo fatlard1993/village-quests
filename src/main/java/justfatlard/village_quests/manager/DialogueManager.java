@@ -735,6 +735,7 @@ public class DialogueManager {
 
    private boolean progressActiveQuest(ServerPlayer player, Villager villager) {
       if (this.offerDelivery(player, villager) || this.offerGoods(player, villager)) return true;
+      replaceLostReply(player, villager);
 
       VillagerQuest activeQuest = ActiveQuestManager.getQuestFrom(player, villager.getUUID());
       if (activeQuest instanceof MysteryQuest mysteryQuest) {
@@ -767,6 +768,17 @@ public class DialogueManager {
 
    private static DialogueQuest deliveryTo(ServerPlayer player, Villager villager) {
       return ActiveQuestManager.getQuestTo(player, villager.getUUID(), DialogueQuest.class, quest -> quest.hasDeliveryItem(player));
+   }
+
+   private static void replaceLostReply(ServerPlayer player, Villager villager) {
+      for (VillagerQuest carried : ActiveQuestManager.getActiveQuests(player)) {
+         // Not getQuestTo: with the message delivered, the quest leads back to its asker.
+         if (carried instanceof DialogueQuest quest && villager.getUUID().equals(quest.getTargetVillagerUuid()) && quest.lostTheReply(player)) {
+            quest.giveAgain(player);
+            justfatlard.village_quests.util.VillagerVoice.queue(player, villager.getUUID(), VillageQuests.getNameManager().getName(villager),
+               "Did you lose my reply to " + quest.getRequesterName() + "? Never mind, I've written it again. Here!");
+         }
+      }
    }
 
    private static VillagerQuest goodsTo(ServerPlayer player, Villager villager) {
@@ -1011,6 +1023,11 @@ public class DialogueManager {
                };
                waitingText = dialogueWaitLines[rng.nextInt(dialogueWaitLines.length)];
             } else if (activeQuest.getProgressHint(player) instanceof String hint) {
+            } else if (activeQuest instanceof DialogueQuest lost && lost.lostOnTheWay(player)) {
+               lost.giveAgain(player);
+               waitingText = "Did you lose what I gave you for " + lost.getTargetVillagerName() + "? Never mind, here's another one!";
+            } else if (activeQuest instanceof DialogueQuest lost && lost.lostTheReply(player)) {
+               waitingText = "Did you lose the reply? Go and see " + lost.getTargetVillagerName() + " again, and they'll write you another one.";
                waitingText = hint;
             } else {
                String[] waitingLines = new String[]{
