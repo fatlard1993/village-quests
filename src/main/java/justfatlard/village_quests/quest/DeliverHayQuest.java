@@ -1,31 +1,24 @@
 package justfatlard.village_quests.quest;
 
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.item.ItemEntity;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.manager.ConversationMemory;
 import justfatlard.village_quests.util.InventoryHelper;
-import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.Heightmap.Types;
 
 public class DeliverHayQuest extends TimeSensitiveQuest {
-   private final BlockPos hayLocation;
    private final String recipientName;
    private UUID recipientUuid;
    private final int hayAmount;
-   private boolean haySpawned = false;
 
-   public DeliverHayQuest(String requesterName, UUID villagerUuid, BlockPos hayLocation, String recipientName, UUID recipientUuid, int hayAmount) {
+   public DeliverHayQuest(String requesterName, UUID villagerUuid, String recipientName, UUID recipientUuid, int hayAmount) {
       super(VillagerQuest.QuestType.TIME_SENSITIVE, requesterName, villagerUuid, 10);
-      this.hayLocation = hayLocation;
       this.recipientName = recipientName;
       this.recipientUuid = recipientUuid;
       this.hayAmount = hayAmount;
@@ -33,7 +26,7 @@ public class DeliverHayQuest extends TimeSensitiveQuest {
 
    @Override
    public void onAccept(ServerPlayer player) {
-      this.spawnHay(player.level());
+      InventoryHelper.give(player, new ItemStack(Items.HAY_BLOCK, this.hayAmount));
    }
 
    @Override
@@ -43,14 +36,14 @@ public class DeliverHayQuest extends TimeSensitiveQuest {
 
    @Override
    public String getObjective() {
-      return "take the " + this.hayAmount + " hay bales standing near " + this.requesterName + " to " + this.recipientName + " before it rains";
+      return "take the " + this.hayAmount + " hay bales " + this.requesterName + " gave you to " + this.recipientName + " before it rains";
    }
 
    @Override
    public String getProgressHint(ServerPlayer player) {
       return this.checkActualCompletion(player)
          ? "That's the hay. It's " + this.recipientName + " who needs it, not me. Go on, before it rains."
-         : null;
+         : "It was " + this.hayAmount + " bales. Any hay will do, if you've lost those. " + this.recipientName + " needs it before it rains.";
    }
 
    @Override
@@ -115,30 +108,5 @@ public class DeliverHayQuest extends TimeSensitiveQuest {
       }
 
       this.completed = true;
-   }
-
-   public void spawnHay(ServerLevel world) {
-      if (!this.haySpawned) {
-         int placed = 0;
-
-         for (int i = 0; placed < this.hayAmount && i < this.hayAmount * 4; i++) {
-            int offX = i % 3;
-            int offZ = i / 3;
-            int surfaceY = world.getHeight(Types.MOTION_BLOCKING, this.hayLocation.getX() + offX, this.hayLocation.getZ() + offZ);
-            BlockPos pos = new BlockPos(this.hayLocation.getX() + offX, surfaceY, this.hayLocation.getZ() + offZ);
-            if (world.getBlockState(pos).canBeReplaced()) {
-               world.setBlockAndUpdate(pos, Blocks.HAY_BLOCK.defaultBlockState());
-               placed++;
-            }
-         }
-
-         // Nowhere left to stand them: the rest go at the asker's feet.
-         if (placed < this.hayAmount) {
-            world.addFreshEntity(new ItemEntity(world, this.hayLocation.getX() + 0.5, this.hayLocation.getY() + 0.5,
-               this.hayLocation.getZ() + 0.5, new ItemStack(Items.HAY_BLOCK, this.hayAmount - placed)));
-         }
-
-         this.haySpawned = true;
-      }
    }
 }

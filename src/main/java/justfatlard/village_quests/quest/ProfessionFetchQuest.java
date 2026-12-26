@@ -1,5 +1,6 @@
 package justfatlard.village_quests.quest;
 
+import justfatlard.village_quests.util.Skies;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -119,7 +120,7 @@ class ProfessionFetchQuest extends FetchItemQuest {
 
    private void completeFisherman(ServerPlayer player) {
       ServerLevel world = player.level();
-      boolean raining = world instanceof ServerLevel && world.isRaining();
+      boolean raining = Skies.isRaining(world, player.blockPosition());
       if (raining) {
          String[] rainLines = new String[]{
             "Fresh catch in the rain. That's dedication.",

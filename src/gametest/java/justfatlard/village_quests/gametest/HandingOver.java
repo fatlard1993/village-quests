@@ -1,5 +1,9 @@
 package justfatlard.village_quests.gametest;
 
+import justfatlard.village_quests.util.Skies;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.core.BlockPos;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -65,10 +69,11 @@ public final class HandingOver implements FabricClientGameTest {
 			session.onServer(server -> clear(session.player()));
 			check(sent.sendsTo().equals(target.getUUID()), "a recommendation lost who it was for");
 
-			DeliverHayQuest hay = take(session, new DeliverHayQuest("Asker", giver.getUUID(), giver.blockPosition(), "Target", target.getUUID(), 2));
+			DeliverHayQuest hay = take(session, new DeliverHayQuest("Asker", giver.getUUID(), "Target", target.getUUID(), 2));
 			session.onServer(server -> {
 				server.setWeatherParameters(24000, 0, false, false);
-				session.player().getInventory().add(new ItemStack(Items.HAY_BLOCK, 3));
+				check(session.player().getInventory().countItem(Items.HAY_BLOCK) == 2, "the hay to deliver was not handed over");
+				session.player().getInventory().add(new ItemStack(Items.HAY_BLOCK, 1));
 				check(!hay.canHandInTo(session.player(), giver.getUUID()), "the one who asked would take a neighbour's hay");
 			});
 			click(session, target);
@@ -76,6 +81,17 @@ public final class HandingOver implements FabricClientGameTest {
 			waitFor(session, () -> !carrying(session, hay), "the one the hay was for did not take it");
 			check(ask(session, player -> player.getInventory().countItem(Items.HAY_BLOCK)) == 1, "the wrong amount of hay was taken");
 			session.onServer(server -> clear(session.player()));
+
+			session.onServer(server -> {
+				ServerLevel level = session.player().level();
+				BlockPos here = session.player().blockPosition();
+				server.setWeatherParameters(0, 24000, true, false);
+				rainsIn(server, level, here, "plains", true, true);
+				rainsIn(server, level, here, "desert", false, false);
+				rainsIn(server, level, here, "snowy_plains", false, true);
+				rainsIn(server, level, here, "plains", true, true);
+				server.setWeatherParameters(24000, 0, false, false);
+			});
 
 			MisnomerQuest dust = take(session, new MisnomerQuest("Asker", giver.getUUID(), MisnomerQuest.MisnomerType.SUBSTANCE,
 				"glowstone dust", new ItemStack(Items.GLOWSTONE_DUST, 4)));
@@ -159,5 +175,13 @@ public final class HandingOver implements FabricClientGameTest {
 
 	private static void check(boolean holds, String otherwise) {
 		if (!holds) throw new AssertionError(otherwise);
+	}
+
+	/** The same rainy day, in another country. */
+	private static void rainsIn(MinecraftServer server, ServerLevel level, BlockPos here, String biome, boolean rain, boolean wet) {
+		String box = (here.getX() - 6) + " " + Math.max(level.getMinY(), here.getY() - 6) + " " + (here.getZ() - 6) + " " + (here.getX() + 6) + " " + (here.getY() + 6) + " " + (here.getZ() + 6);
+		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "fillbiome " + box + " minecraft:" + biome);
+		check(Skies.canRain(level, here) == rain, "whether it can rain in " + biome + " was wrong");
+		check(!level.isRaining() || Skies.isWet(level, here) == wet, "whether anything falls in " + biome + " was wrong");
 	}
 }

@@ -1,5 +1,6 @@
 package justfatlard.village_quests.manager;
 
+import justfatlard.village_quests.util.Skies;
 import net.minecraft.resources.Identifier;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.Dynamic;
@@ -349,8 +350,8 @@ public class DialogueManager {
    }
 
    public Dialogue getWeatherDialogue(ServerLevel world, BlockPos pos, boolean childOnly, int reputation) {
-      boolean isRaining = world.isRaining();
-      boolean isThundering = world.isThundering();
+      boolean isRaining = Skies.isWet(world, pos);
+      boolean isThundering = isRaining && world.isThundering();
       long timeOfDay = world.getOverworldClockTime() % 24000L;
       // Snow lines only where precipitation actually falls as snow. Previously the
       // snow greetings were unconditional candidates: "Snow's early this year" on a

@@ -1,5 +1,6 @@
 package justfatlard.village_quests.lore;
 
+import justfatlard.village_quests.util.Skies;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -780,7 +781,7 @@ public class ContextualLoreManager {
 
    private static String getWeatherMood(Villager villager, int reputation) {
       Level world = villager.level();
-      if (world.isRaining()) {
+      if (Skies.isRaining(world, villager.blockPosition())) {
          String[] rainMood = new String[]{
             "It's been raining a long time.",
             "The path by the church floods in the same spot every time. Same spot, same shape.",

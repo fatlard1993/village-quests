@@ -1,5 +1,6 @@
 package justfatlard.village_quests.quest;
 
+import justfatlard.village_quests.util.Skies;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.Direction;
@@ -446,7 +447,7 @@ public abstract class VillagerQuest {
 
             VillagerProfession profession = (VillagerProfession)villager.getVillagerData().profession().value();
             VillagerQuest.WorldContext ctx = villager.level() instanceof ServerLevel sw
-               ? new VillagerQuest.WorldContext(sw)
+               ? new VillagerQuest.WorldContext(sw, villager.blockPosition())
                : new VillagerQuest.WorldContext();
             VillagerQuest quest;
             if (reputation >= 75) {
@@ -756,14 +757,15 @@ public abstract class VillagerQuest {
          return null;
       } else {
          BlockPos center = village.getCenter();
-         boolean isRaining = world.isRaining();
+         boolean isRaining = Skies.isRaining(world, center);
+         boolean isWet = Skies.isWet(world, center);
          boolean isThundering = world.isThundering();
          long timeOfDay = world.getOverworldClockTime() % 24000L;
          boolean isNight = timeOfDay >= 13000L && timeOfDay < 23000L;
-         if ((isRaining || isThundering) && QuestRarityManager.canOfferWeatherQuest(village, "shelter_animals")) {
+         if (isWet && QuestRarityManager.canOfferWeatherQuest(village, "shelter_animals")) {
             QuestRarityManager.recordWeatherQuest(village, "shelter_animals");
             return new ShelterAnimalsQuest(villagerName, villager.getUUID(), center, village.getBiomeType());
-         } else if (isNight && !isRaining && !isThundering && QuestRarityManager.canOfferWeatherQuest(village, "warm_village")) {
+         } else if (isNight && !isWet && !isThundering && QuestRarityManager.canOfferWeatherQuest(village, "warm_village")) {
             QuestRarityManager.recordWeatherQuest(village, "warm_village");
             return new WarmTheVillageQuest(villagerName, villager.getUUID(), center, village.getBiomeType());
          } else if (isRaining && QuestRarityManager.canOfferWeatherQuest(village, "drain_flooding")) {
@@ -799,7 +801,7 @@ public abstract class VillagerQuest {
                }
             }
 
-            if (!isRaining && !isThundering && QuestRarityManager.canOfferWeatherQuest(village, "plant_flowers")) {
+            if (!isWet && !isThundering && QuestRarityManager.canOfferWeatherQuest(village, "plant_flowers")) {
                QuestRarityManager.recordWeatherQuest(village, "plant_flowers");
                return new PlantFlowersQuest(villagerName, villager.getUUID(), center, village.getBiomeType());
             } else {
@@ -851,13 +853,12 @@ public abstract class VillagerQuest {
          }
       }
 
-      if (QuestRarityManager.canOfferTimeSensitive("deliver_hay", timeOfDay, isRaining)) {
+      if (Skies.canRain(world, villager.blockPosition()) && QuestRarityManager.canOfferTimeSensitive("deliver_hay", timeOfDay, isRaining)) {
          Villager target = findNearbyVillagerTarget(world, villager);
          if (target != null) {
             String recipientName = VillageQuests.getNameManager().getName(target);
-            BlockPos hayPos = villager.blockPosition().offset(random.nextInt(10) - 5, 0, random.nextInt(10) - 5);
             int hayAmount = 2 + random.nextInt(3);
-            DeliverHayQuest quest = new DeliverHayQuest(villagerName, villager.getUUID(), hayPos, recipientName, target.getUUID(), hayAmount);
+            DeliverHayQuest quest = new DeliverHayQuest(villagerName, villager.getUUID(), recipientName, target.getUUID(), hayAmount);
             return quest;
          }
       }
@@ -1579,9 +1580,9 @@ public abstract class VillagerQuest {
       public final long timeOfDay;
       public final VillagerQuest.WorldContext.TimePhase phase;
 
-      public WorldContext(ServerLevel world) {
-         this.isRaining = world.isRaining();
-         this.isThundering = world.isThundering();
+      public WorldContext(ServerLevel world, BlockPos here) {
+         this.isRaining = Skies.isRaining(world, here);
+         this.isThundering = world.isThundering() && Skies.isWet(world, here);
          this.timeOfDay = world.getOverworldClockTime() % 24000L;
          if (this.timeOfDay < 6000L) {
             this.phase = VillagerQuest.WorldContext.TimePhase.EARLY_MORNING;
