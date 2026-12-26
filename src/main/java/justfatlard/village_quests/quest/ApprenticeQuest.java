@@ -480,7 +480,7 @@ public class ApprenticeQuest extends VillagerQuest {
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": '*quiet* They said to give it to you. Said you're the reason they got to try.'");
          ScheduledActions.schedule(player, 160, () -> {
                ItemStack gift = createFirstCreation(this.professionName, this.childName);
-               player.getInventory().add(gift);
+               InventoryHelper.give(player, gift);
                player.sendSystemMessage(
                   Component.literal("You received " + gift.getHoverName().getString() + ".")
                      .withStyle(new ChatFormatting[]{ChatFormatting.GOLD, ChatFormatting.ITALIC}),

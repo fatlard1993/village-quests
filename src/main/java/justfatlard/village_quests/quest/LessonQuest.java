@@ -224,7 +224,7 @@ public final class LessonQuest extends VillagerQuest {
 		// its own is its to manage, and taking it back out from under the mod
 		// that put it there is not this class's business.
 		if (this.craft.hooks().takesTheWork()) {
-			InventoryHelper.removeFirst(player.getInventory(), lesson.wants());
+			InventoryHelper.takeOnly(player.getInventory(), lesson.wants());
 		}
 
 		VillagerVoice.queue(player, this.mentorUuid, this.requesterName, lesson.atHandover());

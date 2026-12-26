@@ -1,5 +1,6 @@
 package justfatlard.village_quests.quest;
 
+import justfatlard.village_quests.util.InventoryHelper;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map.Entry;
@@ -282,7 +283,7 @@ public class QuestChainSeeds {
                      Component.literal("From " + villagerName + "'s Wife")
                         .withStyle(new ChatFormatting[]{ChatFormatting.GOLD, ChatFormatting.ITALIC})
                   );
-                  player.getInventory().add(gift);
+                  InventoryHelper.give(player, gift);
                   player.sendSystemMessage(
                      Component.literal("You received From " + villagerName + "'s Wife.")
                         .withStyle(new ChatFormatting[]{ChatFormatting.GOLD, ChatFormatting.ITALIC}),

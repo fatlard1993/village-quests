@@ -624,7 +624,7 @@ public class DialogueManager {
                   VillagerProfession kindProf = (VillagerProfession) villager.getVillagerData().profession().value();
                   String kindProfName = isChild ? "child" : professionName(kindProf);
                   // Gift is given immediately: no accept/decline
-                  player.getInventory().add(k.gift().copy());
+                  InventoryHelper.give(player, k.gift().copy());
                   net.minecraft.world.item.Item giftItem = k.gift().getItem();
                   DialogueScreens.ItemHint giftHint = DialogueScreens.ItemHint.give(giftItem, k.gift().getCount());
                   this.responseActionIds.put(player.getUUID(), new ArrayList<>(List.of("cancel")));

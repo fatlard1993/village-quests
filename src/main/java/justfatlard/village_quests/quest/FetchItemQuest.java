@@ -1,5 +1,7 @@
 package justfatlard.village_quests.quest;
 
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.component.DataComponents;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -9,10 +11,8 @@ import java.util.Random;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.util.InventoryHelper;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
@@ -101,12 +101,27 @@ public class FetchItemQuest extends VillagerQuest {
 
    @Override
    public boolean checkCompletion(ServerPlayer player) {
-      return InventoryHelper.countItem(player.getInventory(), this.requiredItem) >= this.requiredAmount;
+      return InventoryHelper.countMatching(player.getInventory(), this::willDo) >= this.requiredAmount;
+   }
+
+   /** Every disc is called "Music Disc", and a fish is still the fish in a bucket. */
+   private boolean willDo(ItemStack stack) {
+      return stack.is(this.requiredItem)
+         || this.requiredItem == Items.MUSIC_DISC_CAT && stack.has(DataComponents.JUKEBOX_PLAYABLE)
+         || this.requiredItem == Items.TROPICAL_FISH && stack.is(Items.TROPICAL_FISH_BUCKET);
+   }
+
+   /** Takes what was asked for, the plain thing before anything standing in for it. */
+   protected void takeAsked(ServerPlayer player) {
+      int left = this.requiredAmount - InventoryHelper.removeItem(player.getInventory(), this.requiredItem, this.requiredAmount);
+      for (; left > 0 && InventoryHelper.decrementFirst(player.getInventory(), this::willDo, 1); left--) {
+         if (this.requiredItem == Items.TROPICAL_FISH) InventoryHelper.give(player, new ItemStack(Items.WATER_BUCKET));
+      }
    }
 
    @Override
    public void onComplete(ServerPlayer player) {
-      InventoryHelper.removeItem(player.getInventory(), this.requiredItem, this.requiredAmount);
+      this.takeAsked(player);
       if (this.placeOnCompleteBlock != null && this.placeNearVillagerUuid != null) {
          if (player.level() instanceof ServerLevel world) {
             Entity villagerEntity = world.getEntity(this.placeNearVillagerUuid);

@@ -9,9 +9,6 @@ import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.lore.LoreFragment;
 import justfatlard.village_quests.lore.LoreRepository;
 import justfatlard.village_quests.reputation.ReputationEvent;
-import justfatlard.village_quests.util.InventoryHelper;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
@@ -55,7 +52,7 @@ class ProfessionFetchQuest extends FetchItemQuest {
                super.onComplete(player);
             } else {
                VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"Good. I can finish now. Don't ask what it is.\"");
-               InventoryHelper.removeItem(player.getInventory(), this.requiredItem, this.requiredAmount);
+               this.takeAsked(player);
                this.completed = true;
             }
             break;
@@ -116,7 +113,7 @@ class ProfessionFetchQuest extends FetchItemQuest {
       }
 
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, line);
-      InventoryHelper.removeItem(player.getInventory(), this.requiredItem, this.requiredAmount);
+      this.takeAsked(player);
       this.completed = true;
    }
 
@@ -144,7 +141,7 @@ class ProfessionFetchQuest extends FetchItemQuest {
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": " + dryLines[ThreadLocalRandom.current().nextInt(dryLines.length)]);
       }
 
-      InventoryHelper.removeItem(player.getInventory(), this.requiredItem, this.requiredAmount);
+      this.takeAsked(player);
       this.completed = true;
    }
 
@@ -162,7 +159,7 @@ class ProfessionFetchQuest extends FetchItemQuest {
          }
       }
 
-      InventoryHelper.removeItem(player.getInventory(), this.requiredItem, this.requiredAmount);
+      this.takeAsked(player);
       this.completed = true;
    }
 
@@ -184,7 +181,7 @@ class ProfessionFetchQuest extends FetchItemQuest {
          }
       }
 
-      InventoryHelper.removeItem(player.getInventory(), this.requiredItem, this.requiredAmount);
+      this.takeAsked(player);
       this.completed = true;
    }
 

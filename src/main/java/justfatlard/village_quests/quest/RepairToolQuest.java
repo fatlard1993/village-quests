@@ -2,7 +2,6 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import justfatlard.village_quests.util.InventoryHelper;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import justfatlard.village_quests.util.VillagerVoice;
@@ -25,7 +24,7 @@ class RepairToolQuest extends CreationQuest {
    @Override
    public void onAccept(ServerPlayer player) {
       if (!this.toolGiven) {
-         player.getInventory().add(this.brokenTool.copy());
+         InventoryHelper.give(player, this.brokenTool.copy());
          this.toolGiven = true;
       }
    }

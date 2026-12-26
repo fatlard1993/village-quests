@@ -33,6 +33,28 @@ public class InventoryHelper {
       return false;
    }
 
+   /** Takes from the first stack that will do, and no more of it than would have done. */
+   public static boolean takeOnly(Inventory inventory, Predicate<ItemStack> predicate) {
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
+         if (stack.isEmpty() || !predicate.test(stack)) continue;
+         int enough = 1;
+         while (enough < stack.getCount() && !predicate.test(stack.copyWithCount(enough))) enough++;
+         inventory.removeItem(i, enough);
+         return true;
+      }
+      return false;
+   }
+
+   public static int countMatching(Inventory inventory, Predicate<ItemStack> predicate) {
+      int count = 0;
+      for (int i = 0; i < inventory.getContainerSize(); i++) {
+         ItemStack stack = inventory.getItem(i);
+         if (!stack.isEmpty() && predicate.test(stack)) count += stack.getCount();
+      }
+      return count;
+   }
+
    public static boolean decrementFirst(Inventory inventory, Predicate<ItemStack> predicate, int amount) {
       for (int i = 0; i < inventory.getContainerSize(); i++) {
          ItemStack stack = inventory.getItem(i);
