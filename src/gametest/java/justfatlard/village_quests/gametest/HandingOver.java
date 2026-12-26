@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 import justfatlard.pandorical.api.PandoricalApi;
@@ -57,18 +58,18 @@ public final class HandingOver implements FabricClientGameTest {
 			session.onServer(server -> {
 				check(message.whereabouts(session.player()).equals("Target" + seenAt(target)), "the book did not say where to find the one a message is for: " + message.whereabouts(session.player()));
 			});
-			take(session, new FetchItemQuest("Target", target.getUUID(), Items.DIAMOND, 5, 3));
 			session.onServer(server -> session.player().getInventory().clearContent());
 			click(session, giver);
 			waitFor(session, () -> ask(session, message::hasDeliveryItem), "a lost message was not written again by the one who sent it");
+			take(session, new FetchItemQuest("Target", target.getUUID(), Items.DIAMOND, 5, 3));
 			click(session, target);
 			answer(session, 0);
 			waitFor(session, message::isMessageDelivered, "the one a message was for did not take it");
 			session.onServer(server -> check(message.whereabouts(session.player()).equals("Asker" + seenAt(giver)), "with the reply in hand, the book did not say where to take it"));
-			click(session, giver);
 			session.onServer(server -> session.player().getInventory().clearContent());
 			click(session, target);
 			waitFor(session, () -> ask(session, message::hasReply), "a lost reply was not written again by the one who wrote it");
+			click(session, giver);
 			answer(session, 0);
 			waitFor(session, () -> !carrying(session, message), "the reply brought back did not finish the message");
 			session.onServer(server -> clear(session.player()));
@@ -78,6 +79,12 @@ public final class HandingOver implements FabricClientGameTest {
 			session.onServer(server -> check(ActiveQuestManager.hasBusinessWith(session.player(), target.getUUID()), "the one recommended forgot why the player came"));
 			session.onServer(server -> clear(session.player()));
 			check(sent.sendsTo().equals(target.getUUID()), "a recommendation lost who it was for");
+			session.onServer(server -> {
+				for (int i = 0; i < 40; i++) {
+					VillagerQuest work = VillagerQuest.generateOwnWork(target, "Target", 0, ThreadLocalRandom.current(), "plains", session.player().getUUID());
+					check(work != null && !(work instanceof RedirectQuest), "the one recommended had " + (work == null ? "no work" : "only somebody else to recommend"));
+				}
+			});
 
 			DeliverHayQuest hay = take(session, new DeliverHayQuest("Asker", giver.getUUID(), "Target", target.getUUID(), 2));
 			session.onServer(server -> {

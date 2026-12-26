@@ -2188,7 +2188,7 @@ public class DialogueManager {
                ActiveQuestManager.completeQuest(player, rq, village, rq.getReputationShift());
             }
 
-            this.handleWorkInquiryResponse(player, villager, world, village);
+            this.handleWorkInquiryResponse(player, villager, world, village, sentHere);
             this.customDialogueOptions.remove(player.getUUID());
             this.responseIndexMappings.remove(player.getUUID());
             return;
@@ -2199,7 +2199,9 @@ public class DialogueManager {
             if (dq != null && dq.hasDeliveryItem(player)) {
 
                dq.consumeDeliveryItem(player);
+            boolean sentHere = false;
                dq.deliverMessage();
+               sentHere = true;
                // The reply is a thing, so the walk back is carrying something too
                // and the quest ends with a second handover rather than a proximity
                // check nobody sees.
@@ -2618,7 +2620,7 @@ public class DialogueManager {
 
                      if ("work_inquiry".equals(response.getNextDialogueId())) {
                         InteractionLimiter.recordUsed(player.getUUID(), villager.getUUID(), "work");
-                        this.handleWorkInquiryResponse(player, villager, worldx, village);
+                        this.handleWorkInquiryResponse(player, villager, worldx, village, false);
                         return;
                      }
 
@@ -2755,12 +2757,13 @@ public class DialogueManager {
       DialogueStateManager.endDialogue(villager.getUUID());
    }
 
-   private void handleWorkInquiryResponse(ServerPlayer player, Villager villager, ServerLevel world, Village village) {
+   /** @param sentHere whether another villager sent the player, having said this one needs help */
+   private void handleWorkInquiryResponse(ServerPlayer player, Villager villager, ServerLevel world, Village village, boolean sentHere) {
       VillageQuests.getWorkRequestManager().recordWorkRequest(world, player.getUUID(), villager.getUUID());
       String villagerName = VillageQuests.getNameManager().getName(villager);
       int reputation = village != null ? VillageQuests.getReputationManager().getReputation(player, village) : 0;
       ThreadLocalRandom workRng = ThreadLocalRandom.current();
-      if (VillagerMemory.isSelfSufficient(villager) && workRng.nextFloat() < 0.3F) {
+      if (!sentHere && VillagerMemory.isSelfSufficient(villager) && workRng.nextFloat() < 0.3F) {
          String declineText = this.getSelfSufficientDecline(villagerName, reputation, villager.getUUID());
          String reputationBand = VillageQuests.getReputationManager().getReputationLevel(reputation);
          VillagerProfession prof = (VillagerProfession)villager.getVillagerData().profession().value();
@@ -2775,7 +2778,11 @@ public class DialogueManager {
          );
       } else {
          VillagerQuest quest;
-         if (workRng.nextDouble() < 0.15) {
+         if (sentHere) {
+            quest = VillagerQuest.generateOwnWork(
+               villager, villagerName, reputation, workRng, village != null ? village.getBiomeType() : "plains", player.getUUID()
+            );
+         } else if (workRng.nextDouble() < 0.15) {
             quest = null;
          } else {
             quest = VillagerQuest.generateQuest(

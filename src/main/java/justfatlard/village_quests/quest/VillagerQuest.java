@@ -357,6 +357,18 @@ public abstract class VillagerQuest {
    /** How many times work is asked again aboard a ship before the crew says there's none. */
    private static final int ABOARD_ATTEMPTS = 4;
 
+   /** Tries enough that a villager somebody was sent to all but always has something. */
+   private static final int OWN_WORK_ATTEMPTS = 12;
+
+   /** Work this villager has for the player themselves, never another villager to go and ask. */
+   public static VillagerQuest generateOwnWork(Villager villager, String villagerName, int reputation, Random random, String biome, UUID playerId) {
+      for (int attempt = 0; attempt < OWN_WORK_ATTEMPTS; attempt++) {
+         VillagerQuest quest = generateQuest(villager, villagerName, reputation, random, biome, playerId);
+         if (quest != null && !(quest instanceof RedirectQuest)) return quest;
+      }
+      return null;
+   }
+
    public static VillagerQuest generateQuest(Villager villager, String villagerName, int reputation, Random random, String biome, UUID playerId) {
       Vessels.Vessel vessel = null;
       if (villager.level() instanceof ServerLevel vesselWorld) {
