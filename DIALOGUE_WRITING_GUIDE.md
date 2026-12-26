@@ -8,6 +8,30 @@ All dialogue is currently **hardcoded in Java** inside `DialogueContent.java` (a
 
 Dialogue entries are registered in `DialogueContent.registerAll()` as `Dialogue` objects with reputation range thresholds and response options. A node also carries `.arrival(n)` (reputation applied when the conversation *reaches* it - options themselves carry 0) and `.walkAway("...")` (the single closing button on a terminal beat). Sibling mods chain exchanges through `DialogueRegistry.DialogueBuilder.addExchange(...)`, whose handlers return a `Reply` that can carry options of its own.
 
+## The First Rule: Say It Plainly
+
+This outranks everything below. A player should understand every line on the first read, with no
+context but the screen in front of them.
+
+- **Whole sentences, saying the actual thing.** What happened, to whom, what they want.
+- **A request says what, how many, where, who for, and any time limit.** If it could be misread, it is
+  wrong, however nice it sounds.
+- **Only things that are in the game and in this village.** No mill, miller, church chest, old bridge or
+  unnamed friend. If a player might go and look for it, it has to be there.
+- **No hints in place of facts.** "Something's wrong" says nothing. "I heard zombies last night" does.
+- **No closing line that sums up the feeling.** Stop when the thing has been said.
+- **A reply answers what was said.** It does not turn it into a riddle or a comeback.
+- **Trail-offs, stage directions and one-word sentences are rare.** Most lines have none.
+
+| Not this | This |
+|---|---|
+| "He has iron. He has coal. His forge is cold. Something happened." | "The smith hasn't worked all week. Would you ask him if he's ill?" |
+| "It's not about the cat anymore." | "We both feed the same cat, and we each say it's ours." |
+| "The scraps are him apologizing to a door." | "He leaves fish out every night, hoping the cat comes home." |
+| "Words are cheap in autumn." | "I'll believe it when I've seen you help a few more times." |
+
+Personality comes from what people care about and how much they say, not from making the player guess.
+
 ## Core Principle: Villagers Are People, Not Content Dispensers
 
 Every line of dialogue should feel like it comes from someone who exists beyond their function. They have moods, memories, and things they'd rather not talk about.
@@ -66,16 +90,16 @@ Note: The current `DialogueManager.java` still uses a simplified 5-band mapping 
 #### Adult Villagers
 ```java
 // Context-aware greetings that avoid "hero" language
-MORNING: "Rooster was late again."
+MORNING: "Good morning! I'm late getting to the fields."
 RAINING: "This weather... good for the crops at least."
 NIGHT: "Shouldn't you be in bed? I should too..."
 AFTER_TRAGEDY: "Oh... hello. Sorry, I'm not myself today."
 
 // Profession-subtle hints (not "I AM THE BLACKSMITH")
-FARMER: "Dirt under my nails again. Always dirt."
-LIBRARIAN: "Sorry, lost in thought. Old habit."
-BUTCHER: "Busy morning. The whole village is hungry."
-TOOLSMITH: "Heat it. Bend it. Hit it. Heat it again."
+FARMER: "I've been weeding since sunrise and my back hurts."
+LIBRARIAN: "Sorry, I was reading. What did you say?"
+BUTCHER: "It's been a busy morning. Everybody wants meat today."
+TOOLSMITH: "Mind the furnace, it's still hot."
 ```
 
 ### 2. Work Inquiries (Natural Labor Exchange)
@@ -155,11 +179,9 @@ The danger zone for cryptic-sounding dialogue. Idle chat is where writers reach 
 "Saw the baker crying yesterday. Didn't ask."
 "My son tried to build a boat. In the middle of the field. No water for miles."
 
-// THINGS LEFT UNSAID (vary the shape: not every unsaid thing is a trail-off)
-"I used to think about leaving. Still do, some mornings."
-"*stares at the empty house across the road*"
-"*opens mouth, closes it, goes back to work*"
-"You ever notice how quiet it gets right before dawn?"
+// NOT WANTING TO TALK (say so)
+"I'd rather not talk about it today."
+"Ask me another time."
 ```
 
 **The trail-off trap:** `"I should tell you... never mind"` is one valid shape for something unsaid. But if every villager uses it, you've replaced mystery with a formula. Other shapes: changing the subject, going quiet, getting busy with their hands, staring at something specific, laughing at nothing. The unsaid thing is felt through what the person does *instead* of saying it.
@@ -562,26 +584,25 @@ if (reputation < -30 && random.nextBoolean()) {
 "*wiping sweat from forehead* The wheat won't harvest itself. You busy?"
 
 ### Version 4 (Best):
-"*looking at the fields* It's too much for one person. *pause* ...you any good with a scythe?"
+"I can't get all this wheat in by myself. Could you bring me 10 of it? It's the field by the bell."
 
 ### What changed at each step:
 - V1→V2: Removed game language
 - V2→V3: Added body, added directness
-- V3→V4: Added vulnerability (admitting it's too much), specific question (scythe, not generic "help")
+- V3→V4: Says why, how much and where, in words anybody would use
 
 ## The Voice Test
 
 Read your line out loud. Then read these:
 
-- "Everything dies. I just make it useful."
-- "Saw the baker crying yesterday. Didn't ask."
-- "I know what they call me. Behind their workstations."
-- "Heat it. Bend it. Hit it. Heat it again."
+- "I baked too much bread and they could use some."
+- "My cow got loose, broke their fence and ate half their garden."
+- "They start before sunrise and it wakes me up."
 - "I named a chicken after you! Don't tell her."
 
 Does your line belong in that company? If it sounds more *literary* than those, it's drifting. These lines are plain. They land because they're specific and embodied, not because they're poetic.
 
-One caution about this test: the five examples above all share a shape — short, clipped, dry. They're good exemplars of *plainness*, but they are not the only plain register. A line that rambles, over-qualifies, or takes three sentences to get nowhere can pass the voice test too, if that's how this person talks. Don't let the test grade everything toward punchy-terse; that's how a village ends up sounding like one person doing voices.
+One caution about this test: the examples above are all short. They're good exemplars of *plainness*, but they are not the only plain register. A line that rambles, over-qualifies, or takes three sentences to get nowhere can pass the voice test too, if that's how this person talks. Don't let the test grade everything toward punchy-terse; that's how a village ends up sounding like one person doing voices.
 
 ## Remember
 
@@ -592,7 +613,7 @@ Every line of dialogue is a chance to show that this villager:
 - Sometimes doesn't want to talk
 - Carries the weight of their own story
 
-The moment dialogue feels like it's "for" the player, we've failed.
+The moment a player has to read a line twice, we've failed.
 
 The moment every villager sounds the same kind of mysterious, we've failed.
 

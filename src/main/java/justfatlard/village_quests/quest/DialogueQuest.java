@@ -31,66 +31,65 @@ public class DialogueQuest extends VillagerQuest {
    private boolean itemGiven = false;
    private String replyItemName = null;
    private static final String[][] MESSAGE_VARIANTS = new String[][]{
-      {"the wheat shipment will be late", "I'm too busy with the harvest."},
-      {"I won't be able to help with the roof after all", "Something came up. They deserve to hear it from me, but..."},
-      {"their grandmother's recipe turned up in my things", "I've had it for years. Didn't realize until I was cleaning."},
-      {"the seeds they wanted are ready", "Took longer than I thought. They've been patient."},
-      {"I owe them an apology but I can't face them", "Just tell them I said it. They'll know what it means."},
-      {"the firewood is stacked by my door if they still need it", "I said I'd bring it over but my back isn't what it was."},
-      {"I'm not coming to the gathering", "I don't want to explain it myself. Just... let them know."},
-      {"the well water tastes different", "Might be nothing. Might be something. They should check their side."},
-      {"I found something of theirs in the field", "It's been there a while. They probably forgot about it."}
+      {"their wheat will be a few days late", "I'm behind on the harvest."},
+      {"I can't help fix their roof this week", "I hurt my back and I can't climb a ladder."},
+      {"I found their grandmother's recipe and they can have it back", "It got mixed up with my own papers years ago."},
+      {"the seeds they asked for are ready to pick up", "It took me longer than I promised."},
+      {"there's firewood stacked by my door if they still want it", "I said I'd carry it over, but it's too heavy for me."},
+      {"I won't be at the next gathering", "I'm not feeling well, and I don't want them waiting for me."},
+      {"I found their gloves in my field", "They must have dropped them when they were helping me."},
+      {"dinner is at my house tonight", "I'm cooking and I can't leave the pot."}
    };
+
    private static final String[][] APOLOGY_VARIANTS = new String[][]{
-      {"the broken fence", "My cow got loose and damaged their garden."},
-      {"what I said at the last gathering", "I said something at the last gathering. It came out wrong."},
-      {"the thing I borrowed", "I borrowed something and forgot. For months."},
-      {"the accusation", "I accused them of something they didn't do."},
-      {"missing the funeral", "I should have been there. I wasn't."},
-      {"the argument about the well", "I raised my voice. I shouldn't have."},
-      {"not visiting when they were sick", "I meant to go. Every day I meant to go. And then they got better and now it's worse."},
-      {"the look I gave them", "I didn't say anything. But they saw my face. That was enough."},
-      {"taking their spot at the gathering", "It was their seat. Everyone knows it. I sat there anyway."}
+      {"the broken fence", "My cow got loose, broke their fence and ate half their garden."},
+      {"what I said at the last gathering", "I made a joke about their cooking and it hurt their feelings."},
+      {"keeping their shovel so long", "I borrowed it months ago and forgot to give it back."},
+      {"blaming them", "Some of my bread went missing and I said they took it. They hadn't."},
+      {"shouting at them", "We argued about whose turn it was at the well, and I lost my temper."},
+      {"not visiting when they were sick", "They were in bed for a week and I never went to see them."},
+      {"taking their seat at the gathering", "They always sit there, I knew it, and I sat there anyway."}
    };
+
    private static final String[][] NEWS_VARIANTS = new String[][]{
-      {"there's a trader coming tomorrow", "They mentioned wanting to buy some books, and %s is our librarian."},
-      {"they finally decided about the new well", "It affects their side of the village more than anyone's."},
-      {"someone found iron near the eastern ridge", "They've been looking for a source. This matters to them."},
-      {"the old bridge is being torn down", "They should know before it happens. They use it every day."},
-      {"the harvest festival is moving to next week", "They were planning around the old date."}
+      {"I have more eggs than I can use, and they're welcome to some", "My hens are laying like mad."},
+      {"I heard zombies outside last night, so they should shut their door", "I don't think they heard."},
+      {"the golem has been checked over and it's fine", "They were worried about it."},
+      {"I've finished my work early and can help them tomorrow", "They asked me last week and I had to say no."},
+      {"we're all bringing food to the next gathering", "They missed it when we decided."}
    };
+
    private static final String[][] GOSSIP_VARIANTS = new String[][]{
-      {"the three emeralds that went missing from the church chest", "The lock wasn't broken. Someone has a key they shouldn't."},
-      {"why the miller hasn't ground flour in a week", "The mill wheel is fine. I checked. He just won't go inside."},
-      {"the new family that built near the edge", "The father won't use the well. Carries water from the river instead. Every morning."},
-      {"why the blacksmith stopped taking orders", "He has iron. He has coal. His forge is cold. Something happened."},
-      {"the fox that keeps sitting outside the butcher's door", "Same fox. Every morning. Just sitting. The butcher pretends not to notice."},
-      {"the iron golem at night", "It stopped patrolling. Just stands by the bell. Facing east. Every night the same direction."},
-      {"what the trader left behind", "A chest. Unlabeled. Under a tree. Nobody's opened it. Nobody wants to be the one."}
+      {"who keeps leaving their door open at night", "Zombies could walk right in, and I want to have a word with them."},
+      {"who has been feeding the cats", "Every cat in the village is at my door now."},
+      {"who took the last of the bread at the gathering", "I was looking forward to that bread."},
+      {"who has been ringing the bell at night", "It woke me up twice this week."},
+      {"who has been picking the flowers by the path", "I planted those."},
+      {"who has been snoring so loudly", "I can hear it from my bed."}
    };
+
    private static final String[][] MEDIATION_VARIANTS = new String[][]{
-      {"property boundaries", "You've been around enough. Maybe you could help sort this out."},
-      {"who gets water first in the morning", "It sounds small. It's not small to us."},
-      {"the noise from their workshop", "I've asked them to keep it down. They say they can't. We're stuck."},
-      {"a debt that's gone on too long", "Neither of us remembers the exact amount anymore. That's the problem."},
-      {"what happened to the shared tools", "We both think the other was supposed to return them. It's gotten cold between us."},
-      {"the cat that sleeps in both their houses", "Neither wants to claim it. Neither wants to give it up. It's about more than the cat."},
-      {"who replanted the flowers in the square", "One says they did it. Other says they did. The flowers don't care."},
-      {"the bed", "She says it was hers first. He says he claimed it fair. Neither of them is sleeping. It's been a week."},
-      {"the cat", "It sleeps in her house. It eats at his. Neither will give it up. It's not about the cat anymore."}
+      {"where my garden ends and theirs begins", "They planted a row on my side."},
+      {"who gets water first in the morning", "We both want to be at the well before work."},
+      {"the noise from their work", "They start before sunrise and it wakes me up."},
+      {"some emeralds they owe me", "I say five. They say three."},
+      {"some tools we share", "Each of us thought the other one had them."},
+      {"a cat we both feed", "We each say it's ours."},
+      {"a bed", "We both say we had it first, and neither of us is sleeping well."}
    };
+
    private static final Object[][] ITEM_DELIVERY_VARIANTS = new Object[][]{
-      {"They've been sick all week. I made soup but I can't leave the shop.", "Mushroom Soup for %s", Items.MUSHROOM_STEW},
-      {"I finished the tool they asked for. Took me all season.", "%s's New Hoe", Items.IRON_HOE},
-      {"My mother left this for them. In her will. I've been putting it off.", "Wrapped Package", Items.PAPER},
-      {"I baked extra. They won't ask for it themselves but they need it.", "Fresh Bread for %s", Items.BREAD},
-      {"I repaired their shears. They don't know I took them.", "%s's Repaired Shears", Items.SHEARS},
-      {"I wrote something down. For them. I can't say it out loud.", "Folded Note", Items.PAPER},
-      {"This was their mother's. I've had it too long.", "Old Leather Cap", Items.LEATHER_HELMET},
-      {"They lent me a bucket months ago. I kept forgetting. It's embarrassing.", "%s's Bucket", Items.BUCKET},
-      {"I carved this for their kid. It's nothing special. But I made it.", "Carved Toy", Items.STICK},
-      {"Their axe was dull. I sharpened it last night while they slept.", "%s's Sharpened Axe", Items.IRON_AXE}
+      {"They've been sick all week, so I made them soup. I can't leave my work.", "Mushroom Soup for %s", Items.MUSHROOM_STEW},
+      {"They asked me for a new hoe and I've finished it.", "%s's New Hoe", Items.IRON_HOE},
+      {"I baked too much bread and they could use some.", "Fresh Bread for %s", Items.BREAD},
+      {"Their shears were blunt, so I sharpened them.", "%s's Repaired Shears", Items.SHEARS},
+      {"I wrote them a letter.", "Letter for %s", Items.PAPER},
+      {"This cap belonged to their mother. They should have it.", "Old Leather Cap", Items.LEATHER_HELMET},
+      {"I borrowed their bucket months ago and forgot to give it back.", "%s's Bucket", Items.BUCKET},
+      {"I carved a toy for their child.", "Carved Toy", Items.STICK},
+      {"I sharpened their axe for them.", "%s's Sharpened Axe", Items.IRON_AXE}
    };
+
 
    public DialogueQuest(
       String requesterName,
@@ -184,9 +183,9 @@ public class DialogueQuest extends VillagerQuest {
    public String getDeliveryPrompt() {
       return switch (this.dialogueType) {
          case DELIVER_ITEM -> "Something for me? From " + this.requesterName + "?";
-         case DELIVER_APOLOGY -> this.requesterName + " sent you? ...Go on then.";
-         case GATHER_GOSSIP -> "You've got a question written down? That's very formal of you.";
-         default -> "You've come from " + this.requesterName + ", haven't you.";
+         case DELIVER_APOLOGY -> this.requesterName + " sent you? What do they want?";
+         case GATHER_GOSSIP -> "A question for me? What is it?";
+         default -> "Did " + this.requesterName + " send you?";
       };
    }
 
@@ -227,7 +226,7 @@ public class DialogueQuest extends VillagerQuest {
             + " I'm sorry about "
             + this.message
             + ".\"";
-         case DELIVER_NEWS -> this.requesterName + ": \"" + this.reason + " " + this.targetVillagerName + " should probably hear that " + this.message + ".\"";
+         case DELIVER_NEWS -> this.requesterName + ": \"" + this.reason + " " + this.targetVillagerName + " should know that " + this.message + ". Would you tell them?\"";
          case MEDIATE_DISPUTE -> this.requesterName
             + ": \""
             + this.targetVillagerName
@@ -235,16 +234,9 @@ public class DialogueQuest extends VillagerQuest {
             + this.message
             + ". "
             + this.reason
-            + " Maybe you could talk to them.\"";
-         case GATHER_GOSSIP -> this.requesterName + ": \"" + this.reason + " If you hear anything about " + this.message + ", I'd want to know.\"";
-         case VILLAGE_TO_VILLAGE -> this.requesterName
-            + ": \""
-            + this.reason
-            + " "
-            + this.targetVillagerName
-            + " is the one to talk to over there. They need to hear about "
-            + this.message
-            + ".\"";
+            + " Would you go and ask them to talk it over with me?\"";
+         case GATHER_GOSSIP -> this.requesterName + ": \"" + this.reason + " Would you ask " + this.targetVillagerName + " if they know " + this.message + "?\"";
+         case VILLAGE_TO_VILLAGE -> this.requesterName + ": \"" + this.reason + " Would you tell " + this.targetVillagerName + " that " + this.message + "?\"";
          case DELIVER_ITEM -> this.requesterName + ": \"" + this.reason + " Take this to " + this.targetVillagerName + " for me?\"";
       };
    }
@@ -254,16 +246,14 @@ public class DialogueQuest extends VillagerQuest {
       String hint = this.targetProfessionHint != null ? ", " + this.targetProfessionHint : "";
       if (!this.messageDelivered) {
          return switch (this.dialogueType) {
-            case DELIVER_MESSAGE -> "find " + this.targetVillagerName + hint + ": " + this.requesterName + " has something for them to hear";
-            case DELIVER_APOLOGY -> "find " + this.targetVillagerName + hint + ": " + this.requesterName + " needs to make things right";
-            case DELIVER_NEWS -> "find " + this.targetVillagerName + hint + ": they should hear what " + this.requesterName + " knows";
-            case MEDIATE_DISPUTE -> "find " + this.targetVillagerName + hint + ": " + this.requesterName + " and they need someone to sit between them";
-            case GATHER_GOSSIP -> this.requesterName + " wants to know what people are saying";
-            case VILLAGE_TO_VILLAGE -> "find " + this.targetVillagerName + hint + ": " + this.requesterName + " has word from the village";
+            case DELIVER_MESSAGE, DELIVER_NEWS, VILLAGE_TO_VILLAGE -> "take " + this.requesterName + "'s message to " + this.targetVillagerName + hint;
+            case DELIVER_APOLOGY -> "take " + this.requesterName + "'s apology to " + this.targetVillagerName + hint;
+            case MEDIATE_DISPUTE -> "ask " + this.targetVillagerName + " to talk things over with " + this.requesterName + hint;
+            case GATHER_GOSSIP -> "ask " + this.targetVillagerName + " if they know " + this.message + hint;
             case DELIVER_ITEM -> "bring " + (this.deliveryItemName != null ? this.deliveryItemName : "the item") + " to " + this.targetVillagerName + hint;
          };
       } else {
-         return "let " + this.requesterName + " know how it went";
+         return "take " + this.targetVillagerName + "'s reply back to " + this.requesterName;
       }
    }
 
@@ -289,58 +279,56 @@ public class DialogueQuest extends VillagerQuest {
          completionMessage = switch (this.dialogueType) {
             case DELIVER_MESSAGE -> {
                String[] closings = new String[]{
-                  "They said that? ...Hm. I wasn't expecting that. But okay.",
-                  "*quiet for a second* ...Right. Good to know where I stand.",
-                  "At least they know now. That's all I needed.",
-                  "...I see."
+                  "Good. Thanks for passing it on.",
+                  "Alright, that's one less thing on my mind.",
+                  "Thank you. I'd have been all day getting over there."
                };
                yield this.requesterName + ": \"" + this.deliveryReaction + "\" " + closings[rng.nextInt(closings.length)];
             }
             case DELIVER_APOLOGY -> {
                String[] closings = new String[]{
-                  "*exhales* They heard me. Even if it was through you. They heard me.",
-                  "Not enough? ...No. I know. But it's a start. It's a start.",
-                  "I should've gone myself. But I couldn't. So... thank you. For carrying that.",
-                  "*exhales* Okay."
+                  "I'm glad they heard it. I'll go and see them myself next.",
+                  "That's better than I expected. Thank you.",
+                  "Good. I've felt bad about it for days."
                };
                yield this.requesterName + ": \"" + this.deliveryReaction + "\" " + closings[rng.nextInt(closings.length)];
             }
             case DELIVER_NEWS -> {
                String[] closings = new String[]{
-                  "That's about what I expected.", "Better they heard it from us than found out on their own.", "*nods* At least it's done."
+                  "Good, now they know.",
+                  "Thanks for telling them.",
+                  "I'm glad that's sorted out."
                };
                yield this.requesterName + ": \"" + this.deliveryReaction + "\" " + closings[rng.nextInt(closings.length)];
             }
             case MEDIATE_DISPUTE -> {
                String[] closings = new String[]{
-                  "*quiet for a moment* They said they'd talk. That's more than I hoped for.",
-                  "Willing but not yet. ...I can work with that.",
-                  "You heard both sides. *quiet* Maybe there is a way through this after all.",
-                  "Fair enough."
+                  "So they'll talk. Thank you, I didn't know how to ask.",
+                  "Good. I'll go over there and we'll settle it.",
+                  "That's fair. I haven't been easy about it either."
                };
                yield this.requesterName + ": \"" + this.deliveryReaction + "\" " + closings[rng.nextInt(closings.length)];
             }
             case GATHER_GOSSIP -> {
                String[] closings = new String[]{
-                  "*lowers voice* ...Really? That's more than I expected. I owe you one.",
-                  "I had a feeling. Now I know for sure. That changes things.",
-                  "Hm. Figures."
+                  "Ha! I thought so. Thank you.",
+                  "Well, now I know. I'll have a word.",
+                  "Oh. I wouldn't have guessed that."
                };
                yield this.requesterName + ": \"" + this.deliveryReaction + "\" " + closings[rng.nextInt(closings.length)];
             }
-            case VILLAGE_TO_VILLAGE -> this.requesterName + ": Their answer?... \"" + this.deliveryReaction + "\" That'll do.";
+            case VILLAGE_TO_VILLAGE -> this.requesterName + ": So they said \"" + this.deliveryReaction + "\" Good. Thank you.";
             case DELIVER_ITEM -> {
                String[] closings = new String[]{
-                  "They took it? *nods slowly* Good. I was afraid they'd refuse.",
-                  "Did they say anything when they saw it? ...Tell me exactly what they said.",
-                  "I should've brought it myself. But I'm glad you were the one.",
-                  "Good."
+                  "Good, I'm glad they liked it.",
+                  "Thank you for taking it over.",
+                  "That's nice to hear."
                };
                yield this.requesterName + ": \"" + this.deliveryReaction + "\" " + closings[rng.nextInt(closings.length)];
             }
          };
       } else {
-         completionMessage = this.requesterName + ": \"Right. That's handled, then.\"";
+         completionMessage = this.requesterName + ": \"Good, that's done. Thank you.\"";
       }
 
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, completionMessage);
@@ -405,63 +393,58 @@ public class DialogueQuest extends VillagerQuest {
       return switch (this.dialogueType) {
          case DELIVER_MESSAGE -> {
             String[] reactions = new String[]{
-               "Oh. I see. Tell them I understand.",
-               "*reads the note* ...Hm. Alright.",
-               "I was hoping they'd come themselves. But. Thank you.",
-               "Tell them I got it. That's all they need to hear.",
-               "*quiet* ...I had a feeling."
+               "Oh, alright. Tell them thanks for letting me know.",
+               "That's fine. Tell them not to worry about it.",
+               "Good to know. Thank them for me."
             };
             yield reactions[rng.nextInt(reactions.length)];
          }
          case DELIVER_APOLOGY -> {
             String[] reactions = new String[]{
-               "*long pause* ...Tell them I heard them.",
-               "It's not enough. But it's a start.",
-               "*nods slowly* I needed to hear that. Even secondhand.",
-               "*looks away* ...It took them long enough. But it came.",
-               "I know it wasn't easy to say. Tell them I know that."
+               "I was angry about that. Tell them it's forgiven.",
+               "That was good of them. Tell them we're fine.",
+               "It took them long enough! But tell them thank you.",
+               "I'd rather they came and said it to me, but tell them I accept."
             };
             yield reactions[rng.nextInt(reactions.length)];
          }
          case DELIVER_NEWS -> {
             String[] reactions = new String[]{
-               "About time someone told me.", "Yeah, I figured. Good to know for sure, though.", "*sighs* I was afraid of that."
+               "Oh, I hadn't heard. Tell them thank you.",
+               "That's useful. Thank them for me.",
+               "Really? Glad somebody told me."
             };
             yield reactions[rng.nextInt(reactions.length)];
          }
          case MEDIATE_DISPUTE -> {
             String[] reactions = new String[]{
-               "Both sides, huh? That's... complicated.",
-               "I'll think about it. That's all I can promise.",
-               "Tell them... tell them I'm willing to talk. Not yet. But willing.",
-               "I didn't think they'd send someone. That means something.",
-               "*exhales* Fine. I'll hear them out. Once."
+               "Fine. Tell them to come by and we'll talk.",
+               "I don't want to fight about it either. Tell them I'll listen.",
+               "They're half right, I suppose. Tell them we can work it out."
             };
             yield reactions[rng.nextInt(reactions.length)];
          }
          case GATHER_GOSSIP -> {
             String[] reactions = new String[]{
-               "*lowers voice* Really? Well. That explains a few things.",
-               "I knew it. I just knew it.",
-               "*looks around first* That's more than I expected. Keep this between us."
+               "Yes, that was me. Tell them I'm sorry.",
+               "I think it's one of the children. Don't tell them I said so.",
+               "I've seen them do it themselves! They must have forgotten."
             };
             yield reactions[rng.nextInt(reactions.length)];
          }
          case VILLAGE_TO_VILLAGE -> {
             String[] reactions = new String[]{
-               "We've been hearing things. Good to have it straight from someone.",
-               "Tell them we'll think about it. No promises.",
-               "*quiet for a moment* That changes things. Not sure how yet."
+               "That's a good idea. Tell them I'm in.",
+               "I'd be glad to. Tell them to come and see me.",
+               "That means a lot. Tell them thank you."
             };
             yield reactions[rng.nextInt(reactions.length)];
          }
          case DELIVER_ITEM -> {
             String[] reactions = new String[]{
-               "*takes it carefully* Oh. This is... tell them thank you.",
-               "*looks it over* They made this. For me.",
-               "*holds it for a moment* ...I didn't expect this today.",
-               "*quiet* It's still warm.",
-               "I was wondering when this would arrive."
+               "Oh, that's kind! Tell them thank you.",
+               "Just what I needed. Thank them for me.",
+               "For me? That's lovely. Tell them I owe them one."
             };
             yield reactions[rng.nextInt(reactions.length)];
          }
@@ -569,11 +552,10 @@ public class DialogueQuest extends VillagerQuest {
          } else {
             type = DialogueQuest.DialogueType.VILLAGE_TO_VILLAGE;
             String[][] villageVariants = new String[][]{
-               {"word about working together", "We've kept to ourselves too long. Somebody has to start."},
-               {"the trade route is failing and both sides know it", "Neither village will say it first. Somebody from outside needs to."},
-               {"a family from here wants to settle there", "They need to know we aren't sending them away. They chose to go."},
-               {"the eastern road isn't safe anymore", "Our patrols don't go that far. Theirs don't come this far. The gap is the problem."},
-               {"what happened during the last raid wasn't their fault", "People are still blaming them. It's been long enough."}
+               {"I want us all to meet and plan for the next raid", "We weren't ready for the last one."},
+               {"I'd like them to help run the next gathering", "I've done it alone every time and I'm tired."},
+               {"I want to teach a child my trade, and I'd like their advice", "They're good with children and I'm not."},
+               {"I don't blame them for the last raid, and neither should anyone", "Some people here still say it was their fault. It wasn't."}
             };
             String[] variant = villageVariants[random.nextInt(villageVariants.length)];
             message = variant[0];
