@@ -63,6 +63,7 @@ public class MisnomerQuest extends VillagerQuest {
    private final MisnomerQuest.MisnomerType misnomerType;
    private final String targetDescription;
    private final ItemStack requestedItem;
+   private UUID victim = null;
    private boolean wasRefused = false;
    private boolean wasRefusedColdly = false;
    private boolean itemDelivered = false;
@@ -383,9 +384,15 @@ public class MisnomerQuest extends VillagerQuest {
    }
 
    @Override
+   public void migrateVillager(UUID oldUuid, UUID newUuid) {
+      super.migrateVillager(oldUuid, newUuid);
+      if (oldUuid.equals(this.victim)) this.victim = newUuid;
+   }
+
+   @Override
    public String getObjective() {
       return switch (this.misnomerType) {
-         case VIOLENCE -> this.requesterName + " asked you to hit " + this.targetDescription.replace("my ", "their ");
+         case VIOLENCE -> this.requesterName + " asked you to hit " + this.targetDescription;
          case SABOTAGE -> this.requesterName + " wants a workstation in the village broken";
          case THEFT -> this.requesterName + " asked you to take " + (this.stolenItemName == null ? "what the neighbors have put by" : "\"" + this.stolenItemName + "\"")
             + (this.stash == null ? "" : " from the chest at x " + this.stash.getX() + ", y " + this.stash.getY() + ", z " + this.stash.getZ())
@@ -395,7 +402,7 @@ public class MisnomerQuest extends VillagerQuest {
          case SUBSTANCE -> this.requesterName + " wants four glowstone dust";
          case CHILD_TNT -> this.requesterName + " wants TNT. A firework rocket might do instead";
          case CHILD_FIRE -> this.requesterName + " wants a flint and steel. A campfire might do instead";
-         case POISON_DELIVERY -> this.requesterName + " wants a poisonous potato, to feed to " + this.targetDescription.replace("my ", "their ");
+         case POISON_DELIVERY -> this.requesterName + " wants a poisonous potato, to feed to " + this.targetDescription;
       };
    }
 
@@ -429,7 +436,7 @@ public class MisnomerQuest extends VillagerQuest {
    }
 
    private boolean checkRecentVillagerAttack(ServerPlayer player) {
-      return DarkActionTracker.hasRecentVillagerAttack(player);
+      return DarkActionTracker.hasRecentAttackOn(player, this.victim);
    }
 
    private boolean checkRecentWorkstationBreak(ServerPlayer player, ServerLevel world) {
@@ -501,30 +508,10 @@ public class MisnomerQuest extends VillagerQuest {
             );
             if (!nearbyx.isEmpty()) {
                Villager victim = null;
-               if (this.targetDescription.contains("farmer")) {
-                  for (Villager v : nearbyx) {
-                     if (v.getVillagerData().profession().is(VillagerProfession.FARMER)) {
-                        victim = v;
-                        break;
-                     }
-                  }
-               }
-
-               if (victim == null && this.targetDescription.contains("neighbor")) {
-                  Iterator var14 = nearby.getEntities(EntityTypeTest.forClass(Villager.class), new AABB(player.blockPosition()).inflate(64.0), vx -> vx.getUUID().equals(this.villagerUuid)
-                     )
-                     .iterator();
-                  if (var14.hasNext()) {
-                     Villager asker = (Villager)var14.next();
-                     double minDist = Double.MAX_VALUE;
-
-                     for (Villager vx : nearbyx) {
-                        double dist = vx.distanceToSqr(asker);
-                        if (dist < minDist) {
-                           minDist = dist;
-                           victim = vx;
-                        }
-                     }
+               for (Villager v : nearbyx) {
+                  if (v.getUUID().equals(this.victim)) {
+                     victim = v;
+                     break;
                   }
                }
 
@@ -1023,8 +1010,10 @@ public class MisnomerQuest extends VillagerQuest {
                List<MisnomerQuest.MisnomerType> asks = adultAsks(hasTrade);
                Village home = VillageQuests.getVillageManager().findNearestVillage((ServerLevel)villager.level(), villager.blockPosition());
                if (home == null || chestWithRoom((ServerLevel)villager.level(), home.getCenter()) == null) asks.remove(MisnomerQuest.MisnomerType.THEFT);
+               if (findNearbyVillagerTarget((ServerLevel)villager.level(), villager) == null) asks.removeIf(MisnomerQuest::needsVictim);
                MisnomerQuest.MisnomerType type = asks.get(random.nextInt(asks.size()));
-               String target = generateTarget(type, random);
+               Villager victim = needsVictim(type) ? findNearbyVillagerTarget((ServerLevel)villager.level(), villager) : null;
+               String target = victim == null ? generateTarget(type) : VillageQuests.getNameManager().getName(victim);
                ItemStack item = null;
                if (type == MisnomerQuest.MisnomerType.WEAPON_REQUEST) {
                   item = random.nextBoolean() ? new ItemStack(Items.IRON_SWORD) : new ItemStack(Items.FLINT_AND_STEEL);
@@ -1036,7 +1025,9 @@ public class MisnomerQuest extends VillagerQuest {
                   LAST_MISNOMER_TIME.put(nearestPlayer.getUUID(), System.currentTimeMillis());
                }
 
-               return new MisnomerQuest(villagerName, villager.getUUID(), type, target, item);
+               MisnomerQuest ask = new MisnomerQuest(villagerName, villager.getUUID(), type, target, item);
+               if (victim != null) ask.victim = victim.getUUID();
+               return ask;
             }
          }
       }
@@ -1099,9 +1090,13 @@ public class MisnomerQuest extends VillagerQuest {
       }
    }
 
-   private static String generateTarget(MisnomerQuest.MisnomerType type, Random random) {
+   private static boolean needsVictim(MisnomerQuest.MisnomerType type) {
+      return type == MisnomerQuest.MisnomerType.VIOLENCE || type == MisnomerQuest.MisnomerType.POISON_DELIVERY;
+   }
+
+   private static String generateTarget(MisnomerQuest.MisnomerType type) {
       return switch (type) {
-         case VIOLENCE -> random.nextBoolean() ? "the farmer" : "my neighbor";
+         case VIOLENCE, POISON_DELIVERY -> "somebody";
          case SABOTAGE -> "workstation";
          case THEFT -> "The neighbors";
          case PANIC -> "the spreading corruption";
@@ -1109,7 +1104,6 @@ public class MisnomerQuest extends VillagerQuest {
          case SUBSTANCE -> "glowstone dust";
          case CHILD_TNT -> "TNT";
          case CHILD_FIRE -> "flint and steel";
-         case POISON_DELIVERY -> random.nextBoolean() ? "the farmer" : "my neighbor";
       };
    }
 

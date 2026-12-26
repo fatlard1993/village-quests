@@ -17,6 +17,7 @@ import net.minecraft.world.phys.AABB;
 public class DarkActionTracker {
    private static final long ACTION_EXPIRY_TIME = 300000L;
    private static final Map<UUID, Long> RECENT_VILLAGER_ATTACKS = new ConcurrentHashMap<>();
+   private static final Map<UUID, UUID> LAST_ATTACKED = new ConcurrentHashMap<>();
    private static final Map<UUID, Long> RECENT_WORKSTATION_BREAKS = new ConcurrentHashMap<>();
    private static final Map<UUID, Long> RECENT_CHEST_ACCESS = new ConcurrentHashMap<>();
    private static final Map<UUID, Long> RECENT_FIRE_USE = new ConcurrentHashMap<>();
@@ -24,6 +25,7 @@ public class DarkActionTracker {
    public static void recordVillagerAttack(ServerPlayer player, Villager villager) {
       if (ActiveQuestManager.getQuestOfType(player, MisnomerQuest.class) instanceof MisnomerQuest misnomerQuest) {
          RECENT_VILLAGER_ATTACKS.put(player.getUUID(), System.currentTimeMillis());
+         LAST_ATTACKED.put(player.getUUID(), villager.getUUID());
       }
    }
 
@@ -48,6 +50,11 @@ public class DarkActionTracker {
    public static boolean hasRecentVillagerAttack(ServerPlayer player) {
       Long lastAttack = RECENT_VILLAGER_ATTACKS.get(player.getUUID());
       return lastAttack == null ? false : System.currentTimeMillis() - lastAttack < 300000L;
+   }
+
+   /** @param victim the one who counts, or null when anybody does */
+   public static boolean hasRecentAttackOn(ServerPlayer player, UUID victim) {
+      return hasRecentVillagerAttack(player) && (victim == null || victim.equals(LAST_ATTACKED.get(player.getUUID())));
    }
 
    public static boolean hasRecentWorkstationBreak(ServerPlayer player) {
@@ -94,6 +101,7 @@ public class DarkActionTracker {
 
    public static void clearPlayerActions(UUID playerId) {
       RECENT_VILLAGER_ATTACKS.remove(playerId);
+      LAST_ATTACKED.remove(playerId);
       RECENT_WORKSTATION_BREAKS.remove(playerId);
       RECENT_CHEST_ACCESS.remove(playerId);
       RECENT_FIRE_USE.remove(playerId);
@@ -101,6 +109,7 @@ public class DarkActionTracker {
 
    public static void onServerStopping() {
       RECENT_VILLAGER_ATTACKS.clear();
+      LAST_ATTACKED.clear();
       RECENT_WORKSTATION_BREAKS.clear();
       RECENT_CHEST_ACCESS.clear();
       RECENT_FIRE_USE.clear();

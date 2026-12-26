@@ -791,7 +791,7 @@ public abstract class VillagerQuest {
       }
    }
 
-   private static Villager findNearbyVillagerTarget(ServerLevel world, Villager questGiver) {
+   static Villager findNearbyVillagerTarget(ServerLevel world, Villager questGiver) {
       AABB searchBox = new AABB(questGiver.blockPosition()).inflate(24.0);
       List<Villager> candidates = world.getEntities(EntityTypeTest.forClass(Villager.class), searchBox, v -> !v.getUUID().equals(questGiver.getUUID()) && !v.isBaby());
       if (candidates.isEmpty()) {
