@@ -1,5 +1,10 @@
 package justfatlard.village_quests.quest;
 
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import justfatlard.village_quests.util.VillagerVoice;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -30,9 +35,6 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.phys.AABB;
@@ -167,7 +169,7 @@ public class DeepQuestDialogues {
                case 7 -> new DeepQuestDialogues.PhantomNightmareQuest(villagerName, villagerUuid);
                case 8 -> new DeepQuestDialogues.WitchTransformationQuest(villagerName, villagerUuid);
                case 9 -> new DeepQuestDialogues.ZombieCureQuest(villagerName, villagerUuid);
-               case 10 -> new DeepQuestDialogues.WanderingTraderQuestV2(villagerName, villagerUuid);
+               case 10 -> new DeepQuestDialogues.WanderingTraderQuest(villagerName, villagerUuid);
                case 11 -> new DeepQuestDialogues.ChildGrowthQuest(villagerName, villagerUuid);
                case 12 -> new DeepQuestDialogues.MusicDiscQuestV2(villagerName, villagerUuid);
                case 13 -> new DeepQuestDialogues.BedDisputeQuest(villagerName, villagerUuid);
@@ -694,76 +696,22 @@ public class DeepQuestDialogues {
    }
 
    public static class CreeperTraumaQuest extends DeepQuest {
-      private BlockPos villageCenter;
-      private int tickCounter = 0;
-      private boolean cachedResult = false;
+      private static final int DIRT = 16;
 
       public CreeperTraumaQuest(String requesterName, UUID villagerUuid) {
          super(requesterName, villagerUuid);
-      }
-
-      @Override
-      public void onAccept(ServerPlayer player) {
-         ServerLevel village = player.level();
-         if (village instanceof ServerLevel) {
-            Village villagex = VillageQuests.getVillageManager().findNearestVillage(village, player.blockPosition());
-            if (villagex != null) {
-               this.villageCenter = villagex.getCenter();
-            }
-         }
+         this.requiredItem = Items.DIRT;
+         this.requiredAmount = DIRT;
       }
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"That hissing. The crater's still there. Bring dirt. I can't look at it anymore. Help me fill it.\"";
+         return this.requesterName + ": \"That hissing. I still see the hole every time I shut my eyes. Bring me dirt. Sixteen. I want it by my bed, where I can put my hand on it and know I could fill it.\"";
       }
 
       @Override
       public String getObjective() {
-         return "Fill the crater near the village with dirt";
-      }
-
-      @Override
-      public boolean checkCompletion(ServerPlayer player) {
-         if (this.completed) {
-            return true;
-         } else if (this.villageCenter == null) {
-            return false;
-         } else {
-            this.tickCounter++;
-            if (this.tickCounter < 100) {
-               return this.cachedResult;
-            } else {
-               this.tickCounter = 0;
-               ServerLevel solidCount = player.level();
-               if (!(solidCount instanceof ServerLevel)) {
-                  return false;
-               } else {
-                  ServerLevel world = solidCount;
-                  int var8 = 0;
-
-                  for (byte totalSamples = -16; totalSamples <= 16; totalSamples += 2) {
-                     for (int z = -16; z <= 16; z += 2) {
-                        BlockPos surface = world.getHeightmapPos(Types.MOTION_BLOCKING, this.villageCenter.offset(totalSamples, 0, z)).below();
-                        Block block = world.getBlockState(surface).getBlock();
-                        if (block == Blocks.DIRT || block == Blocks.GRASS_BLOCK || block == Blocks.COARSE_DIRT) {
-                           var8++;
-                        }
-                     }
-                  }
-
-                  int totalSamples = 72;
-                  this.cachedResult = var8 > totalSamples * 0.8;
-                  return this.cachedResult;
-               }
-            }
-         }
-      }
-
-      @Override
-      public void onComplete(ServerPlayer player) {
-         this.deliverDialogue(player);
-         this.completed = true;
+         return "Bring " + DIRT + " dirt to " + this.requesterName;
       }
 
       @Override
@@ -778,53 +726,10 @@ public class DeepQuestDialogues {
                Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.GREEN),
                Component.literal(this.requesterName + ": \"It was behind my house. Just standing there. In the rain.\"")
                   .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"The ground is flat again. I know the hole is gone. But I still see it.\"")
+               Component.literal(this.requesterName + ": \"It's flat now. It's been flat for a year. But I still walk around it.\"")
                   .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-               Component.literal(this.requesterName + ": \"Thank you. For covering it up. Even if I can't forget.\"")
+               Component.literal(this.requesterName + ": \"Thank you. For the dirt. You didn't laugh.\"")
                   .withStyle(ChatFormatting.RED)
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
-      }
-   }
-
-   public static class EndCuriosityQuest extends DeepQuest {
-      public EndCuriosityQuest(String requesterName, UUID villagerUuid) {
-         super(requesterName, villagerUuid);
-         this.requiredItem = Items.ENDER_PEARL;
-         this.requiredAmount = 1;
-      }
-
-      @Override
-      public String getDescription() {
-         return this.requesterName + ": \"You've been there, haven't you? The End? Bring me one of those pearls. I want to see it up close.\"";
-      }
-
-      @Override
-      public String getObjective() {
-         return "Bring an ender pearl to " + this.requesterName;
-      }
-
-      @Override
-      protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "I held the pearl up to the light. It felt like something was looking back.",
-            "The tall ones. The dark ones. They stand in the field at night. They take blocks and leave.",
-            "I found one of those pearls in the dirt. It was warm. Dirt isn't warm."
-         );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.DARK_PURPLE),
-               Component.literal(this.requesterName + ": \"You come back different. After you go wherever you go. Your eyes. Something in them changes.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC}),
-               Component.literal(
-                     this.requesterName
-                        + ": \"I can't even look down from the church roof. You walked into a portal and came back carrying things I've never seen.\""
-                  )
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"What's out there? No, don't tell me. I don't think I want to know. ...No, tell me.\"")
-                  .withStyle(ChatFormatting.GRAY)
             },
             null
          );
@@ -834,8 +739,6 @@ public class DeepQuestDialogues {
 
    public static class EndCuriosityQuestV2 extends DeepQuest {
       private BlockPos villageCenter;
-      private int tickCounter = 0;
-      private boolean cachedResult = false;
 
       public EndCuriosityQuestV2(String requesterName, UUID villagerUuid) {
          super(requesterName, villagerUuid);
@@ -863,32 +766,18 @@ public class DeepQuestDialogues {
 
       @Override
       public String getObjective() {
-         return "Place an ender pearl in an item frame near the village for " + this.requesterName;
+         return "Hang an item frame near the village bell and put an ender pearl in it, for " + this.requesterName;
       }
 
       @Override
       public boolean checkCompletion(ServerPlayer player) {
-         if (this.completed) {
-            return true;
-         } else if (this.villageCenter == null) {
-            return false;
-         } else {
-            this.tickCounter++;
-            if (this.tickCounter < 100) {
-               return this.cachedResult;
-            } else {
-               this.tickCounter = 0;
-               ServerLevel searchBox = player.level();
-               if (searchBox instanceof ServerLevel) {
-                  AABB var5 = new AABB(this.villageCenter).inflate(32.0);
-                  List frames = searchBox.getEntities(EntityTypeTest.forClass(ItemFrame.class), var5, frame -> frame.getItem().is(Items.ENDER_PEARL));
-                  this.cachedResult = !frames.isEmpty();
-                  return this.cachedResult;
-               } else {
-                  return false;
-               }
-            }
-         }
+         return this.completed || this.villageCenter != null && !player.level().getEntities(EntityTypeTest.forClass(ItemFrame.class),
+            new AABB(this.villageCenter).inflate(Standing.REACH), frame -> frame.getItem().is(Items.ENDER_PEARL)).isEmpty();
+      }
+
+      @Override
+      public String getProgressHint(ServerPlayer player) {
+         return "I keep looking at the walls. No pearl yet. Anywhere near the bell. In a frame.";
       }
 
       @Override
@@ -1276,9 +1165,8 @@ public class DeepQuestDialogues {
    }
 
    public static class MemorialTreeQuest extends DeepQuest {
-      private BlockPos memorialLocation;
-      private int tickCounter = 0;
-      private boolean cachedResult = false;
+      private BlockPos villageCenter;
+      private boolean planted = false;
       private final String deceasedName = DeepQuestDialogues.pickVariant("Maren", "Grim", "Elara", "Thatch", "Pip", "Wren");
 
       public MemorialTreeQuest(String requesterName, UUID villagerUuid) {
@@ -1287,66 +1175,31 @@ public class DeepQuestDialogues {
 
       @Override
       public void onAccept(ServerPlayer player) {
-         ServerLevel rng = player.level();
-         if (rng instanceof ServerLevel) {
-            ServerLevel sw = rng;
-            ThreadLocalRandom var17 = ThreadLocalRandom.current();
-            BlockPos playerPos = player.blockPosition();
-            BlockPos bestPos = null;
-
-            for (int saplings = 0; saplings < 30; saplings++) {
-               int dist = 20 + var17.nextInt(21);
-               double angle = var17.nextDouble() * Math.PI * 2.0;
-               int dx = (int)(Math.cos(angle) * dist);
-               int dz = (int)(Math.sin(angle) * dist);
-               int x = playerPos.getX() + dx;
-               int z = playerPos.getZ() + dz;
-               int surfaceY = sw.getHeight(Types.MOTION_BLOCKING, x, z);
-               BlockPos candidate = new BlockPos(x, surfaceY, z);
-               Block blockBelow = sw.getBlockState(candidate.below()).getBlock();
-               if ((
-                     blockBelow == Blocks.DIRT
-                        || blockBelow == Blocks.GRASS_BLOCK
-                        || blockBelow == Blocks.COARSE_DIRT
-                        || blockBelow == Blocks.PODZOL
-                  )
-                  && sw.canSeeSky(candidate)) {
-                  bestPos = candidate;
-                  break;
-               }
-            }
-
-            if (bestPos == null) {
-               int x = playerPos.getX() + 25;
-               int z = playerPos.getZ();
-               int y = sw.getHeight(Types.MOTION_BLOCKING, x, z);
-               bestPos = new BlockPos(x, y, z);
-            }
-
-            this.memorialLocation = bestPos;
-            Item[] saplingsx = new Item[]{Items.OAK_SAPLING, Items.BIRCH_SAPLING, Items.SPRUCE_SAPLING, Items.DARK_OAK_SAPLING};
-            ItemStack sapling = new ItemStack(saplingsx[var17.nextInt(saplingsx.length)]);
-            sapling.set(
-               DataComponents.CUSTOM_NAME,
-               Component.literal(this.deceasedName + "'s Tree").withStyle(new ChatFormatting[]{ChatFormatting.GREEN, ChatFormatting.ITALIC})
-            );
-            player.getInventory().add(sapling);
-            VillagerVoice.queue(player, this.villagerUuid, this.requesterName,
-               "*hands you the sapling, carefully* Somewhere open. Where the sun hits. You'll know the spot.");
-         }
+         Village village = VillageQuests.getVillageManager().findNearestVillage(player.level(), player.blockPosition());
+         this.villageCenter = village != null ? village.getCenter() : player.blockPosition();
+         ItemStack sapling = new ItemStack(Items.OAK_SAPLING);
+         sapling.set(
+            DataComponents.CUSTOM_NAME,
+            Component.literal(this.deceasedName + "'s Tree").withStyle(new ChatFormatting[]{ChatFormatting.GREEN, ChatFormatting.ITALIC})
+         );
+         InventoryHelper.give(player, sapling);
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName,
+            "*hands you the sapling, carefully* Somewhere open. Where the sun hits. You'll know the spot.");
       }
 
       @Override
       public String getDescription() {
          return this.requesterName
-            + ": \"Where it happened. Or near it. I don't care what kind. Just something alive. Can you plant something there? For "
+            + ": \"I've got a sapling. I've had it for weeks. I can't be the one to put it in the ground. Would you plant it, somewhere open, not far? For "
             + this.deceasedName
             + ".\"";
       }
 
       @Override
       public String getObjective() {
-         return "Plant " + this.deceasedName + "'s tree somewhere open";
+         return this.planted
+            ? "You planted " + this.deceasedName + "'s tree. Go back and tell " + this.requesterName
+            : "Plant " + this.deceasedName + "'s tree under open sky, within " + Standing.REACH + " blocks of the village bell";
       }
 
       @Override
@@ -1354,50 +1207,22 @@ public class DeepQuestDialogues {
          return Items.OAK_SAPLING;
       }
 
+      /** Any sapling, so a lost one can be made good. */
+      @Override
+      public boolean onPlaced(ServerPlayer player, BlockPos pos, BlockState placed) {
+         if (this.planted || !placed.is(BlockTags.SAPLINGS)) return false;
+         this.planted = Bearing.within(this.villageCenter, pos, Standing.REACH) && player.level().canSeeSky(pos);
+         return this.planted;
+      }
+
       @Override
       public boolean checkCompletion(ServerPlayer player) {
-         if (this.completed) {
-            return true;
-         } else if (this.memorialLocation == null) {
-            return false;
-         } else {
-            this.tickCounter++;
-            if (this.tickCounter < 80) {
-               return this.cachedResult;
-            } else {
-               this.tickCounter = 0;
-               ServerLevel x = player.level();
-               if (!(x instanceof ServerLevel)) {
-                  return false;
-               } else {
-                  ServerLevel world = x;
+         return this.completed || this.planted;
+      }
 
-                  for (int var8 = -5; var8 <= 5; var8++) {
-                     for (int y = -2; y <= 8; y++) {
-                        for (int z = -5; z <= 5; z++) {
-                           BlockPos check = this.memorialLocation.offset(var8, y, z);
-                           Block block = world.getBlockState(check).getBlock();
-                           if (block instanceof SaplingBlock
-                              || block == Blocks.OAK_LOG
-                              || block == Blocks.BIRCH_LOG
-                              || block == Blocks.SPRUCE_LOG
-                              || block == Blocks.DARK_OAK_LOG
-                              || block == Blocks.JUNGLE_LOG
-                              || block == Blocks.ACACIA_LOG
-                              || block == Blocks.CHERRY_LOG
-                              || block == Blocks.MANGROVE_LOG) {
-                              this.cachedResult = true;
-                              return true;
-                           }
-                        }
-                     }
-                  }
-
-                  this.cachedResult = false;
-                  return false;
-               }
-            }
-         }
+      @Override
+      public String getProgressHint(ServerPlayer player) {
+         return "Not yet? No hurry. If the sapling's gone, any sapling will do. It's the planting that matters.";
       }
 
       @Override
@@ -1437,50 +1262,11 @@ public class DeepQuestDialogues {
       }
    }
 
-   public static class MusicDiscQuest extends DeepQuest {
-      public MusicDiscQuest(String requesterName, UUID villagerUuid) {
-         super(requesterName, villagerUuid);
-         this.requiredItem = Items.MUSIC_DISC_CAT;
-         this.requiredAmount = 1;
-      }
-
-      @Override
-      public String getDescription() {
-         return this.requesterName
-            + ": \"My daughter used to hum. All day. Cooking, walking, everything. She stopped after the last raid. I heard there are discs. With music. Could you find one?\"";
-      }
-
-      @Override
-      public String getObjective() {
-         return this.requesterName + "'s daughter stopped humming: find a music disc";
-      }
-
-      @Override
-      protected void deliverDialogue(ServerPlayer player) {
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"She was three when she started. Hummed through everything. Meals, storms, bedtime.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"After the raid she just went quiet. Eats quiet. Walks quiet. Sleeps with her eyes open.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I'll put it by the window. Maybe she'll hear it.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC})
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 3);
-      }
-   }
-
    public static class MusicDiscQuestV2 extends DeepQuest {
       private BlockPos villageCenter;
-      private int tickCounter = 0;
-      private boolean cachedResult = false;
 
       public MusicDiscQuestV2(String requesterName, UUID villagerUuid) {
          super(requesterName, villagerUuid);
-         this.requiredItem = Items.MUSIC_DISC_CAT;
-         this.requiredAmount = 1;
       }
 
       @Override
@@ -1502,51 +1288,36 @@ public class DeepQuestDialogues {
 
       @Override
       public String getObjective() {
-         return "Find a music disc and place a jukebox in the village for " + this.requesterName + "'s daughter";
+         return "Put a jukebox near the village bell with a music disc in it, any disc, and leave it there for " + this.requesterName + "'s daughter";
       }
 
       @Override
       public boolean checkCompletion(ServerPlayer player) {
-         if (this.completed) {
-            return true;
-         } else if (this.villageCenter == null) {
-            return InventoryHelper.countItem(player.getInventory(), this.requiredItem) >= this.requiredAmount;
-         } else if (InventoryHelper.countItem(player.getInventory(), this.requiredItem) < this.requiredAmount) {
-            return false;
-         } else {
-            this.tickCounter++;
-            if (this.tickCounter < 80) {
-               return this.cachedResult;
-            } else {
-               this.tickCounter = 0;
-               ServerLevel x = player.level();
-               if (!(x instanceof ServerLevel)) {
-                  return false;
-               } else {
-                  ServerLevel world = x;
+         return this.completed || this.villageCenter != null && this.musicIn(player.level());
+      }
 
-                  for (byte var7 = -32; var7 <= 32; var7 += 2) {
-                     for (int y = -5; y <= 15; y++) {
-                        for (int z = -32; z <= 32; z += 2) {
-                           BlockPos pos = this.villageCenter.offset(var7, y, z);
-                           if (world.getBlockState(pos).getBlock() == Blocks.JUKEBOX) {
-                              this.cachedResult = true;
-                              return true;
-                           }
-                        }
-                     }
-                  }
-
-                  this.cachedResult = false;
-                  return false;
+      private boolean musicIn(ServerLevel world) {
+         int reach = Standing.REACH;
+         for (int chunkX = (this.villageCenter.getX() - reach) >> 4; chunkX <= (this.villageCenter.getX() + reach) >> 4; chunkX++) {
+            for (int chunkZ = (this.villageCenter.getZ() - reach) >> 4; chunkZ <= (this.villageCenter.getZ() + reach) >> 4; chunkZ++) {
+               LevelChunk chunk = world.getChunkSource().getChunkNow(chunkX, chunkZ);
+               if (chunk == null) continue;
+               for (BlockEntity at : chunk.getBlockEntities().values()) {
+                  if (at instanceof JukeboxBlockEntity jukebox && !jukebox.getTheItem().isEmpty()
+                     && Bearing.within(this.villageCenter, at.getBlockPos(), reach)) return true;
                }
             }
          }
+         return false;
+      }
+
+      @Override
+      public String getProgressHint(ServerPlayer player) {
+         return "It's still quiet. A jukebox with a disc in it, anywhere near the bell. Any tune at all.";
       }
 
       @Override
       public void onComplete(ServerPlayer player) {
-         InventoryHelper.removeItem(player.getInventory(), this.requiredItem, this.requiredAmount);
          this.deliverDialogue(player);
          this.completed = true;
       }
@@ -2065,7 +1836,8 @@ public class DeepQuestDialogues {
 
    public static class SunsetWatchQuest extends DeepQuest {
       private BlockPos targetLocation;
-      private int tickCounter = 0;
+      private Bearing bearing;
+      private boolean watched = false;
       private final String lostPerson = DeepQuestDialogues.pickVariant("my brother", "my friend", "her", "him");
 
       public SunsetWatchQuest(String requesterName, UUID villagerUuid) {
@@ -2108,7 +1880,8 @@ public class DeepQuestDialogues {
             }
 
             this.targetLocation = bestPos;
-            VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "*points east, toward the hills* Somewhere high. Around sunset.");
+            this.bearing = Bearing.from(playerPos, bestPos);
+            VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "*points* There. That way, " + this.bearing.way() + ". Around sunset.");
          }
       }
 
@@ -2117,40 +1890,32 @@ public class DeepQuestDialogues {
          return this.requesterName
             + ": \"There's a spot on the hill. "
             + this.lostPerson
-            + " used to go there in the evenings. I can't go alone. Would you just come with me?\"";
+            + " used to watch the sun go down from there. I can't go back. Would you sit there for me, one evening? Just so somebody does.\"";
       }
 
       @Override
       public String getObjective() {
-         return "Go to the hilltop with " + this.requesterName + " around sunset";
+         if (this.watched) return "You watched the sun go down. Go back and tell " + this.requesterName;
+         return "Be at the spot at sunset" + (this.bearing == null ? "" : ", " + this.bearing + " of where " + this.requesterName
+            + " asked, at x " + this.targetLocation.getX() + ", z " + this.targetLocation.getZ());
+      }
+
+      @Override
+      public boolean whileCarried(ServerPlayer player) {
+         if (this.watched || this.targetLocation == null) return false;
+         long timeOfDay = player.level().getOverworldClockTime() % 24000L;
+         this.watched = timeOfDay >= 11000L && timeOfDay <= 13500L && Bearing.within(player.blockPosition(), this.targetLocation, 8);
+         return this.watched;
       }
 
       @Override
       public boolean checkCompletion(ServerPlayer player) {
-         if (this.completed) {
-            return true;
-         } else if (this.targetLocation == null) {
-            return false;
-         } else {
-            this.tickCounter++;
-            if (this.tickCounter < 40) {
-               return false;
-            } else {
-               this.tickCounter = 0;
-               ServerLevel timeOfDay = player.level();
-               if (timeOfDay instanceof ServerLevel) {
-                  long timeOfDayx = timeOfDay.getOverworldClockTime() % 24000L;
-                  if (timeOfDayx >= 11000L && timeOfDayx <= 13000L) {
-                     double dist = player.blockPosition().distSqr(this.targetLocation);
-                     return dist <= 25.0;
-                  } else {
-                     return false;
-                  }
-               } else {
-                  return false;
-               }
-            }
-         }
+         return this.completed || this.watched;
+      }
+
+      @Override
+      public String getProgressHint(ServerPlayer player) {
+         return "Not yet? It has to be when the sun's going down. " + this.bearing + " of here.";
       }
 
       @Override
@@ -2183,7 +1948,7 @@ public class DeepQuestDialogues {
                Component.literal(this.requesterName + " sits down. Doesn't say anything for a while.")
                   .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
                Component.literal(this.requesterName + ": \"" + memory + "\"").withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I kept telling myself I'd come back. Couldn't do it alone.\"")
+               Component.literal(this.requesterName + ": \"I kept telling myself I'd go back. I couldn't. But somebody did.\"")
                   .withStyle(ChatFormatting.GRAY),
                Component.literal(this.requesterName + ": \"...Thank you. For sitting.\"")
                   .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC})
@@ -2276,7 +2041,7 @@ public class DeepQuestDialogues {
 
       @Override
       public String getObjective() {
-         return "Bring string to " + this.requesterName;
+         return "Bring " + this.requiredAmount + " string to " + this.requesterName;
       }
 
       @Override
@@ -2299,92 +2064,6 @@ public class DeepQuestDialogues {
             null
          );
          DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
-      }
-   }
-
-   public static class WanderingTraderQuestV2 extends DeepQuest {
-      private boolean broughtWrongItem = false;
-
-      public WanderingTraderQuestV2(String requesterName, UUID villagerUuid) {
-         super(requesterName, villagerUuid);
-         this.requiredItem = Items.STRING;
-         this.requiredAmount = 2;
-      }
-
-      @Override
-      public boolean checkCompletion(ServerPlayer player) {
-         if (this.completed) {
-            return true;
-         } else if (InventoryHelper.countItem(player.getInventory(), Items.STRING) >= 2) {
-            this.broughtWrongItem = false;
-            return true;
-         } else if (InventoryHelper.countItem(player.getInventory(), Items.WOOL.pick(DyeColor.WHITE)) < 1
-            && InventoryHelper.countItem(player.getInventory(), Items.LEAD) < 1
-            && InventoryHelper.countItem(player.getInventory(), Items.FISHING_ROD) < 1) {
-            return false;
-         } else {
-            this.broughtWrongItem = true;
-            return true;
-         }
-      }
-
-      @Override
-      public void onComplete(ServerPlayer player) {
-         if (!this.broughtWrongItem) {
-            InventoryHelper.removeItem(player.getInventory(), Items.STRING, 2);
-         }
-
-         this.deliverDialogue(player);
-         this.completed = true;
-      }
-
-      @Override
-      public String getDescription() {
-         return this.requesterName + ": \"The trader left again. I keep looking at the road. Bring me some string? I want to make something.\"";
-      }
-
-      @Override
-      public String getObjective() {
-         return "Bring string to " + this.requesterName;
-      }
-
-      @Override
-      protected void deliverDialogue(ServerPlayer player) {
-         if (this.broughtWrongItem) {
-            DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-               new Component[]{
-                  Component.literal(this.requesterName + ": \"That's not... no. It's fine. Thank you for trying.\"")
-                     .withStyle(ChatFormatting.GRAY),
-                  Component.literal(this.requesterName + ": \"I wanted to make a bracelet. Like the trader wears. Stupid, I know.\"")
-                     .withStyle(ChatFormatting.GRAY),
-                  Component.literal(this.requesterName + ": \"He carries everything on two llamas. Everything he owns. And I can't even pack a bag.\"")
-                     .withStyle(ChatFormatting.GRAY),
-                  Component.literal(this.requesterName + ": \"You came anyway. That's... yeah.\"")
-                     .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC})
-               },
-               null
-            );
-            DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
-         } else {
-            String opener = DeepQuestDialogues.pickVariant(
-               "He carries everything on two llamas. Everything. That's it.",
-               "I asked where he sleeps. He said 'wherever I stop.' Like it was the simplest thing.",
-               "He doesn't have a bed. No door. Nothing. He seemed fine with it."
-            );
-            DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-               new Component[]{
-                  Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.AQUA),
-                  Component.literal(this.requesterName + ": \"A house. A bed. A door that locks. And somehow I envy a man with two llamas.\"")
-                     .withStyle(ChatFormatting.GRAY),
-                  Component.literal(this.requesterName + ": \"I keep thinking I'll pack a bag. Every morning I think it. I never do.\"")
-                     .withStyle(ChatFormatting.GRAY),
-                  Component.literal(this.requesterName + ": \"I don't remember deciding to stay. I just... stayed.\"")
-                     .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC})
-               },
-               null
-            );
-            DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
-         }
       }
    }
 

@@ -1,5 +1,6 @@
 package justfatlard.village_quests.quest;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.Dynamic;
@@ -58,6 +59,7 @@ public class QuestRarityManager {
    private static final Map<UUID, Long> lastMailSent = new ConcurrentHashMap<>();
    private static final Map<UUID, Long> lastRaidNearby = new ConcurrentHashMap<>();
    private static final Map<UUID, Long> lastZombieBreach = new ConcurrentHashMap<>();
+   private static final Map<UUID, BlockPos> brokenDoors = new ConcurrentHashMap<>();
    private static final Map<UUID, Long> lastMobEvent = new ConcurrentHashMap<>();
    private static final long MOB_EVENT_COOLDOWN = 604800000L;
    private static final String STORAGE_KEY = "village_quests_rarity";
@@ -68,28 +70,13 @@ public class QuestRarityManager {
 
    public static boolean canOfferRepairQuest(Village village, String repairType) {
       UUID villageId = village.getId();
-      Map<String, Long> cooldowns = villageCooldowns.get(villageId);
-      if (cooldowns == null) {
-         return true;
-      } else {
-         Long lastTime = cooldowns.get(repairType);
-         if (lastTime == null) {
-            return true;
-         } else {
-            boolean cooldownPassed = System.currentTimeMillis() - lastTime > switch (repairType) {
-               case "door" -> 259200000L;
-               case "beds" -> 259200000L;
-               case "light" -> 259200000L;
-               default -> 259200000L;
-            };
-
-            return cooldownPassed && switch (repairType) {
-               case "door" -> hasRecentZombieBreach(villageId);
-               case "beds" -> hasRecentRaid(villageId);
-               default -> true;
-            };
-         }
-      }
+      boolean happened = switch (repairType) {
+         case "door" -> hasRecentZombieBreach(villageId);
+         case "beds" -> hasRecentRaid(villageId);
+         default -> true;
+      };
+      Long lastTime = villageCooldowns.getOrDefault(villageId, Map.of()).get(repairType);
+      return happened && (lastTime == null || System.currentTimeMillis() - lastTime > 259200000L);
    }
 
    public static void recordRepairQuest(Village village, String repairType) {
@@ -232,7 +219,8 @@ public class QuestRarityManager {
       tracker.recordMail();
    }
 
-   public static void recordZombieBreach(Village village) {
+   public static void recordZombieBreach(Village village, BlockPos door) {
+      brokenDoors.put(village.getId(), door.immutable());
       lastZombieBreach.put(village.getId(), System.currentTimeMillis());
       markDirty();
    }
@@ -240,6 +228,11 @@ public class QuestRarityManager {
    public static void recordRaidNearby(Village village) {
       lastRaidNearby.put(village.getId(), System.currentTimeMillis());
       markDirty();
+   }
+
+   /** The lower half of the door last broken down here, or null when nobody saw which. */
+   public static BlockPos brokenDoor(Village village) {
+      return brokenDoors.get(village.getId());
    }
 
    private static boolean hasRecentZombieBreach(UUID villageId) {
@@ -257,6 +250,7 @@ public class QuestRarityManager {
       villageCooldowns.values().forEach(map -> map.entrySet().removeIf(e -> e.getValue() < cutoff));
       lastRaidNearby.entrySet().removeIf(e -> e.getValue() < cutoff);
       lastZombieBreach.entrySet().removeIf(e -> e.getValue() < cutoff);
+      brokenDoors.keySet().retainAll(lastZombieBreach.keySet());
       lastMailSent.entrySet().removeIf(e -> e.getValue() < cutoff);
       lastDeepQuest.entrySet().removeIf(e -> e.getValue() < cutoff);
       markDirty();
@@ -280,6 +274,7 @@ public class QuestRarityManager {
       lastMailSent.clear();
       lastRaidNearby.clear();
       lastZombieBreach.clear();
+      brokenDoors.clear();
       lastMobEvent.clear();
    }
 
@@ -355,6 +350,8 @@ public class QuestRarityManager {
          CompoundTag zombieNbt = new CompoundTag();
          zombieNbt.putString("uuid", entry.getKey().toString());
          zombieNbt.putLong("time", entry.getValue());
+         BlockPos door = brokenDoors.get(entry.getKey());
+         if (door != null) zombieNbt.putLong("door", door.asLong());
          zombieList.add(zombieNbt);
       }
 
@@ -367,6 +364,7 @@ public class QuestRarityManager {
       lastDeepQuest.clear();
       lastRaidNearby.clear();
       lastZombieBreach.clear();
+      brokenDoors.clear();
       if (nbt.contains("villageCooldowns")) {
          ListTag cooldownsList = nbt.getList("villageCooldowns").orElse(new ListTag());
 
@@ -464,6 +462,7 @@ public class QuestRarityManager {
 
             final UUID capturedUuid = uuidx;
             zombieNbt.getLong("time").ifPresent(val -> lastZombieBreach.put(capturedUuid, val));
+            zombieNbt.getLong("door").ifPresent(val -> brokenDoors.put(capturedUuid, BlockPos.of(val)));
          }
       }
    }

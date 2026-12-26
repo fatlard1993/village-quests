@@ -776,11 +776,10 @@ public abstract class VillagerQuest {
             int bedsNeeded = 3 + random.nextInt(4);
             QuestRarityManager.recordRepairQuest(village, "beds");
             return new ReplaceStolenBedsQuest(villagerName, villager.getUUID(), center, bedsNeeded);
-         } else if (QuestRarityManager.canOfferRepairQuest(village, "door")) {
-            Villager target = findNearbyVillagerTarget(world, villager);
-            String victimName = target != null ? VillageQuests.getNameManager().getName(target) : "a neighbor";
+         } else if (QuestRarityManager.canOfferRepairQuest(village, "door") && QuestRarityManager.brokenDoor(village) != null
+            && world.isLoaded(QuestRarityManager.brokenDoor(village)) && !RepairDoorQuest.hangs(world, QuestRarityManager.brokenDoor(village))) {
             QuestRarityManager.recordRepairQuest(village, "door");
-            return new RepairDoorQuest(villagerName, villager.getUUID(), center, victimName);
+            return new RepairDoorQuest(villagerName, villager.getUUID(), center, QuestRarityManager.brokenDoor(village));
          } else {
             if (QuestRarityManager.canOfferBuildHome(village)) {
                List<PlotManager.Plot> plots = null;

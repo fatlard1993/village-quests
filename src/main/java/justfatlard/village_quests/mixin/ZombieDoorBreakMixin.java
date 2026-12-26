@@ -41,7 +41,7 @@ public abstract class ZombieDoorBreakMixin extends DoorInteractGoal {
                if (this.mob.level() instanceof ServerLevel serverWorld) {
                   Village village = VillageQuests.getVillageManager().findNearestVillage(serverWorld, pos);
                   if (village != null && pos.closerThan(village.getCenter(), 128.0)) {
-                     QuestRarityManager.recordZombieBreach(village);
+                     QuestRarityManager.recordZombieBreach(village, pos);
                   }
                }
             }
