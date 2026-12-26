@@ -54,10 +54,14 @@ public final class HandingOver implements FabricClientGameTest {
 
 			DialogueQuest message = take(session, new DialogueQuest("Asker", giver.getUUID(), DialogueQuest.DialogueType.DELIVER_MESSAGE,
 				"Target", target.getUUID(), "the seeds are ready", "They have been patient.", 3));
+			session.onServer(server -> {
+				check(message.whereabouts(session.player()).equals("Target" + seenAt(target)), "the book did not say where to find the one a message is for: " + message.whereabouts(session.player()));
+			});
 			take(session, new FetchItemQuest("Target", target.getUUID(), Items.DIAMOND, 5, 3));
 			click(session, target);
 			answer(session, 0);
 			waitFor(session, message::isMessageDelivered, "the one a message was for did not take it");
+			session.onServer(server -> check(message.whereabouts(session.player()).equals("Asker" + seenAt(giver)), "with the reply in hand, the book did not say where to take it"));
 			click(session, giver);
 			answer(session, 0);
 			waitFor(session, () -> !carrying(session, message), "the reply brought back did not finish the message");
@@ -171,6 +175,11 @@ public final class HandingOver implements FabricClientGameTest {
 			session.waitTicks(5);
 		}
 		throw new AssertionError(otherwise);
+	}
+
+	private static String seenAt(Villager who) {
+		BlockPos at = who.blockPosition();
+		return " was last seen at x " + at.getX() + ", y " + at.getY() + ", z " + at.getZ();
 	}
 
 	private static void check(boolean holds, String otherwise) {

@@ -46,7 +46,7 @@ public final class QuestBook {
 				.withStyle(ChatFormatting.DARK_GRAY)));
 		} else {
 			for (VillagerQuest quest : carrying) {
-				for (Component leaf : pagesFor(quest)) {
+				for (Component leaf : pagesFor(player, quest)) {
 					pages.add(Filterable.passThrough(leaf));
 				}
 			}
@@ -99,14 +99,14 @@ public final class QuestBook {
 	 * <p>The heading goes on the first leaf only. A name repeated at the top of every page of the
 	 * same letter reads like three letters from the same person.
 	 */
-	private static List<Component> pagesFor(VillagerQuest quest) {
+	private static List<Component> pagesFor(ServerPlayer player, VillagerQuest quest) {
 		String body = stripSpeaker(quest.getDescription(), quest.getRequesterName());
 
-		String objective = quest.getObjective();
+		String objective = whatAndWhere(player, quest);
 		boolean hasObjective = objective != null && !objective.isBlank();
 
 		List<Component> leaves = new ArrayList<>();
-		List<String> chunks = split(body, PAGE_BUDGET - headingCost(quest));
+		List<String> chunks = split(body, PAGE_BUDGET - headingCost(quest, objective));
 
 		for (int i = 0; i < chunks.size(); i++) {
 			net.minecraft.network.chat.MutableComponent out = Component.empty();
@@ -128,9 +128,15 @@ public final class QuestBook {
 		return leaves;
 	}
 
-	/** Room the heading and the objective take out of the first and last leaves. */
-	private static int headingCost(VillagerQuest quest) {
+	private static String whatAndWhere(ServerPlayer player, VillagerQuest quest) {
 		String objective = quest.getObjective();
+		String whereabouts = quest.whereabouts(player);
+		if (whereabouts == null) return objective;
+		return objective == null || objective.isBlank() ? whereabouts : objective + "\n\n" + whereabouts;
+	}
+
+	/** Room the heading and the objective take out of the first and last leaves. */
+	private static int headingCost(VillagerQuest quest, String objective) {
 		return quest.getRequesterName().length() + 2
 			+ (objective == null ? 0 : objective.length() + 2);
 	}

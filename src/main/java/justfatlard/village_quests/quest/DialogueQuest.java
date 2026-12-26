@@ -468,6 +468,11 @@ public class DialogueQuest extends VillagerQuest {
    }
 
    @Override
+   public Sought sought() {
+      return this.messageDelivered ? super.sought() : new Sought(this.targetVillagerName, this.targetVillagerUuid);
+   }
+
+   @Override
    public UUID sendsTo() {
       return this.messageDelivered ? null : this.targetVillagerUuid;
    }

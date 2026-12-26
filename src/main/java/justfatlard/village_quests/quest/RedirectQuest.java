@@ -75,6 +75,11 @@ public class RedirectQuest extends VillagerQuest {
    }
 
    @Override
+   public Sought sought() {
+      return new Sought(this.targetName, this.targetUuid);
+   }
+
+   @Override
    public UUID sendsTo() {
       return this.targetUuid;
    }

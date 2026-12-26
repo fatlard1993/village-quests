@@ -57,6 +57,11 @@ public class DeliverHayQuest extends TimeSensitiveQuest {
    }
 
    @Override
+   public Sought sought() {
+      return this.expired ? super.sought() : new Sought(this.recipientName, this.recipientUuid);
+   }
+
+   @Override
    public UUID sendsTo() {
       return this.expired ? null : this.recipientUuid;
    }

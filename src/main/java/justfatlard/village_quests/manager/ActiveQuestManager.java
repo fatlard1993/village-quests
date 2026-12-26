@@ -235,11 +235,18 @@ public class ActiveQuestManager {
 
    private static void showObjective(ServerPlayer player, VillagerQuest quest) {
       player.sendSystemMessage(Component.literal(quest.getObjective()).withStyle(ChatFormatting.YELLOW), true);
+      String whereabouts = quest.whereabouts(player);
+      if (whereabouts != null && !java.util.Objects.equals(quest.getVillagerUuid(), quest.sought().id())) {
+         player.sendSystemMessage(Component.literal(whereabouts).withStyle(ChatFormatting.YELLOW));
+      }
    }
 
    /** Let each quest carried in this dimension see its player, for work done away from whoever asked. */
    public static void watchCarried(ServerPlayer player) {
-      tellEach(player, quest -> quest.whileCarried(player));
+      tellEach(player, quest -> {
+         quest.noteSightings(player.level());
+         return quest.whileCarried(player);
+      });
    }
 
    public static void onPlaced(ServerPlayer player, BlockPos pos, net.minecraft.world.level.block.state.BlockState placed) {

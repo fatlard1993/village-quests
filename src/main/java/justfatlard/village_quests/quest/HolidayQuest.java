@@ -958,6 +958,11 @@ public class HolidayQuest {
       }
 
       @Override
+      public Sought sought() {
+         return this.left ? super.sought() : new Sought(this.targetName, this.targetUuid);
+      }
+
+      @Override
       public String getObjective() {
          return this.left
             ? "The gift is left. Go back and tell " + this.requesterName
@@ -1233,6 +1238,11 @@ public class HolidayQuest {
             this.requesterName + ": \"Here's a melon. Would you leave it near " + this.targetName + ", or by their bed? It's a joke we play every year.\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
+      }
+
+      @Override
+      public Sought sought() {
+         return this.melonPlaced ? super.sought() : new Sought(this.targetName, this.targetUuid);
       }
 
       @Override

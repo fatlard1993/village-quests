@@ -82,6 +82,11 @@ public class ErrandQuest extends VillagerQuest {
 	}
 
 	@Override
+	public Sought sought() {
+		return errand.target() == null ? super.sought() : new Sought(errand.target().name(), errand.target().id());
+	}
+
+	@Override
 	public String getObjective() {
 		String target = errand.target() == null ? "" : errand.target().name();
 		return switch (errand.kind()) {

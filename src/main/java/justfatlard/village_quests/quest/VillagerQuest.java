@@ -119,6 +119,42 @@ public abstract class VillagerQuest {
 
    public abstract String getObjective();
 
+   /** Somebody the player has to go and find. */
+   public record Sought(String name, UUID id) {}
+
+   /** Who the player goes to next: whoever asked, unless the quest sends them to somebody else first. */
+   public Sought sought() {
+      return new Sought(this.requesterName, this.villagerUuid);
+   }
+
+   private final Map<UUID, net.minecraft.core.GlobalPos> lastSeen = new ConcurrentHashMap<>();
+
+   /** Note where the people of this quest are, while they are loaded to be seen. */
+   public void noteSightings(ServerLevel around) {
+      this.noteSighting(around, this.villagerUuid);
+      this.noteSighting(around, this.sought().id());
+   }
+
+   private void noteSighting(ServerLevel around, UUID who) {
+      if (who == null) return;
+      for (ServerLevel level : around.getServer().getAllLevels()) {
+         net.minecraft.world.entity.Entity seen = level.getEntity(who);
+         if (seen == null) continue;
+         this.lastSeen.put(who, net.minecraft.core.GlobalPos.of(level.dimension(), seen.blockPosition()));
+         return;
+      }
+   }
+
+   /** "Ketl was last seen at x 10, y 64, z -20", or null for somebody never seen. */
+   public String whereabouts(ServerPlayer player) {
+      this.noteSightings(player.level());
+      Sought sought = this.sought();
+      net.minecraft.core.GlobalPos at = sought.id() == null ? null : this.lastSeen.get(sought.id());
+      if (at == null) return null;
+      return sought.name() + " was last seen at x " + at.pos().getX() + ", y " + at.pos().getY() + ", z " + at.pos().getZ()
+         + (at.dimension().equals(player.level().dimension()) ? "" : ", in another dimension");
+   }
+
    public abstract boolean checkCompletion(ServerPlayer var1);
 
    public abstract void onComplete(ServerPlayer var1);
@@ -215,6 +251,8 @@ public abstract class VillagerQuest {
 
    /** Follow a villager whose UUID changed, whichever part they play in this. */
    public void migrateVillager(UUID oldUuid, UUID newUuid) {
+      net.minecraft.core.GlobalPos seen = this.lastSeen.remove(oldUuid);
+      if (seen != null) this.lastSeen.put(newUuid, seen);
       if (oldUuid.equals(this.villagerUuid)) this.setVillagerUuid(newUuid);
    }
 
