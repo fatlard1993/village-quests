@@ -206,7 +206,22 @@ public final class LessonQuest extends VillagerQuest {
 
 	@Override
 	public Item getSubmissionItem() {
-		return this.lesson().displayItem();
+		return this.enough() == 0 ? null : this.lesson().displayItem();
+	}
+
+	@Override
+	public int getSubmissionAmount() {
+		return Math.max(1, this.enough());
+	}
+
+	/** How many of the item it is drawn with would do, or 0 when that item is only a picture of something else. */
+	private int enough() {
+		Item drawn = this.lesson().displayItem();
+		if (drawn == null) return 0;
+		for (int count = 1; count <= drawn.getDefaultMaxStackSize(); count++) {
+			if (this.lesson().wants().test(new ItemStack(drawn, count))) return count;
+		}
+		return 0;
 	}
 
 	@Override

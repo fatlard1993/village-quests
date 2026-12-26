@@ -138,7 +138,7 @@ public final class QuestBook {
 	private static boolean endsWithTheAsker(VillagerQuest quest, String objective) {
 		String asker = quest.getRequesterName();
 		return !(quest instanceof ErrandQuest) && quest.sendsTo() == null && quest.getSubmissionItem() == null
-			&& !objective.contains("to " + asker) && !objective.contains("tell " + asker);
+			&& !objective.contains("to " + asker) && !objective.contains("tell " + asker) && !objective.contains("ring " + asker);
 	}
 
 	private static String whatAndWhere(ServerPlayer player, VillagerQuest quest) {
