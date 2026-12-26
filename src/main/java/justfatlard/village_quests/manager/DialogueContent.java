@@ -32,7 +32,6 @@ class DialogueContent {
       "toolsmith_night_confession",
       "weaponsmith_night_regret",
       "fletcher_night_story",
-      "emotional_confession",
       "emotional_existential_crisis"
    };
    private static final String[] LORE_MOMENTS = new String[]{
@@ -52,7 +51,6 @@ class DialogueContent {
       registerTradeOfferDialogues(registry);
       registerPlotDialogues(registry);
       registerWorkDialogues(registry);
-      registerQuestDialogues(registry);
       registerEmotionalDialogues(registry);
       registerDialogueProgressions(registry);
       registerPresenceDialogues(registry);
@@ -214,17 +212,6 @@ class DialogueContent {
                "fletcher_night_story_echo", "I found another of my grandfather's arrows today! It was stuck in the roof.", 20, 999, Dialogue.DialogueType.NIGHT_SPECIAL
             )
             .walkAway("He really did miss a lot.")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emotional_confession_echo",
-               "Thank you for not telling anybody that I left the gate open. I check it twice every night now.",
-               35,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("I won't tell.")
       );
       register(
          registry,
@@ -5314,7 +5301,7 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "trade_offer_farmer", "Pulled more than I can use. Yours if you've got something worth swapping.", 25, 999, Dialogue.DialogueType.TRADE_OFFER
+               "trade_offer_farmer", "I've grown more than I can eat! Would you like to trade for some?", 25, 999, Dialogue.DialogueType.TRADE_OFFER
             )
             .addResponse(new Dialogue.DialogueResponse("What do you need?", 0))
             .addResponse(new Dialogue.DialogueResponse("Let me see what I have.", 0))
@@ -5323,7 +5310,7 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "trade_offer_farmer_alt", "The soil was generous this season. More than we can eat before it turns.", 25, 999, Dialogue.DialogueType.TRADE_OFFER
+               "trade_offer_farmer_alt", "It's been a good harvest, and I've got plenty left over. Do you want to buy some?", 25, 999, Dialogue.DialogueType.TRADE_OFFER
             )
             .addResponse(new Dialogue.DialogueResponse("I could take some off your hands.", 0))
             .addResponse(new Dialogue.DialogueResponse("What did you grow?", 0))
@@ -5331,44 +5318,44 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("trade_offer_farmer_alt2", "Cellar's full. Rather trade than watch it rot.", 10, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_farmer_alt2", "My chests are full of food. I'd rather trade it than let it go to waste.", 10, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("What have you got?", 0))
             .addResponse(new Dialogue.DialogueResponse("I might need some.", 0))
             .setProfession("farmer")
       );
       register(
          registry,
-         new Dialogue("trade_offer_butcher", "Animals were good to us this season. Got more than we need.", 0, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_butcher", "I've got more meat than I need. Would you like to trade for some?", 0, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("What do you have?", 0))
             .addResponse(new Dialogue.DialogueResponse("I'll take a look.", 0))
             .setProfession("butcher")
       );
       register(
          registry,
-         new Dialogue("trade_offer_butcher_alt", "Smoked more than the village needs. Hate to see it go to waste.", 0, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_butcher_alt", "I've smoked too much meat again. Would you take some?", 0, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("I could use provisions.", 0))
-            .addResponse(new Dialogue.DialogueResponse("What would you want for it?", 0))
+            .addResponse(new Dialogue.DialogueResponse("What do you want for it?", 0))
             .setProfession("butcher")
       );
       register(
          registry,
-         new Dialogue("trade_offer_butcher_alt2", "Salted too much last week. It'll keep, but I'd rather move it.", 10, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_butcher_alt2", "I cooked too much last week. Do you want to buy some?", 10, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("I'm interested.", 0))
-            .addResponse(new Dialogue.DialogueResponse("What are you after?", 0))
+            .addResponse(new Dialogue.DialogueResponse("What do you want for it?", 0))
             .setProfession("butcher")
       );
       register(
          registry,
-         new Dialogue("trade_offer_librarian", "I found a duplicate. My shelves can't hold duplicates.", 50, 999, Dialogue.DialogueType.TRADE_OFFER)
-            .addResponse(new Dialogue.DialogueResponse("What's the subject?", 0))
-            .addResponse(new Dialogue.DialogueResponse("I'll give it a home.", 0))
+         new Dialogue("trade_offer_librarian", "I've got two copies of the same book. Would you like one?", 50, 999, Dialogue.DialogueType.TRADE_OFFER)
+            .addResponse(new Dialogue.DialogueResponse("What's it about?", 0))
+            .addResponse(new Dialogue.DialogueResponse("I'd love one.", 0))
             .setProfession("librarian")
       );
       register(
          registry,
          new Dialogue(
                "trade_offer_librarian_alt",
-               "Someone left this on my desk. I've already read it twice. You might find it useful.",
+               "I've read this book twice now. Would you like to trade for it?",
                50,
                999,
                Dialogue.DialogueType.TRADE_OFFER
@@ -5381,33 +5368,33 @@ class DialogueContent {
          registry,
          new Dialogue(
                "trade_offer_librarian_alt2",
-               "Reorganizing. Some of these don't belong here anymore. Maybe with you.",
+               "I'm tidying my shelves, and I've got some things to get rid of. Do you want to see?",
                30,
                999,
                Dialogue.DialogueType.TRADE_OFFER
             )
-            .addResponse(new Dialogue.DialogueResponse("I'd like that.", 0))
+            .addResponse(new Dialogue.DialogueResponse("Yes, please.", 0))
             .addResponse(new Dialogue.DialogueResponse("Show me what you have.", 0))
             .setProfession("librarian")
       );
       register(
          registry,
-         new Dialogue("trade_offer_mason", "Cut more than the job needed. Happens when I measure in the dark.", 25, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_mason", "I've cut more stone than I need. Would you like some?", 25, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("I could use stone.", 0))
             .addResponse(new Dialogue.DialogueResponse("What kind?", 0))
             .setProfession("mason")
       );
       register(
          registry,
-         new Dialogue("trade_offer_mason_alt", "The quarry gave us more than we asked for. Good stone, too.", 25, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_mason_alt", "I've got a lot of good stone left over. Do you want to trade for some?", 25, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("I'll take some.", 0))
-            .addResponse(new Dialogue.DialogueResponse("What would you need in return?", 0))
+            .addResponse(new Dialogue.DialogueResponse("What do you want for it?", 0))
             .setProfession("mason")
       );
       register(
          registry,
          new Dialogue(
-               "trade_offer_mason_alt2", "Finished the wall early. Left me with extra blocks and nothing to build.", 10, 999, Dialogue.DialogueType.TRADE_OFFER
+               "trade_offer_mason_alt2", "I finished my wall, and I've still got blocks left. Could you use some?", 10, 999, Dialogue.DialogueType.TRADE_OFFER
             )
             .addResponse(new Dialogue.DialogueResponse("I can put them to use.", 0))
             .addResponse(new Dialogue.DialogueResponse("How many?", 0))
@@ -5415,28 +5402,28 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("trade_offer_fletcher", "I over-fletched. My hands won't stop when there's good wood.", 50, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_fletcher", "I've made far too many arrows. Would you like some?", 50, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("I could use some.", 0))
-            .addResponse(new Dialogue.DialogueResponse("They any good?", 0))
+            .addResponse(new Dialogue.DialogueResponse("Are they any good?", 0))
             .setProfession("fletcher")
       );
       register(
          registry,
          new Dialogue(
                "trade_offer_fletcher_alt",
-               "The feathering came out well on this batch. Too well to just sit in a barrel.",
+               "These arrows came out really well. Would you like to buy some?",
                50,
                999,
                Dialogue.DialogueType.TRADE_OFFER
             )
             .addResponse(new Dialogue.DialogueResponse("I'll put them to use.", 0))
-            .addResponse(new Dialogue.DialogueResponse("What are you looking for?", 0))
+            .addResponse(new Dialogue.DialogueResponse("What do you want for them?", 0))
             .setProfession("fletcher")
       );
       register(
          registry,
          new Dialogue(
-               "trade_offer_fletcher_alt2", "Spent all morning at the bench. Have more shafts than quivers now.", 30, 999, Dialogue.DialogueType.TRADE_OFFER
+               "trade_offer_fletcher_alt2", "I've been making arrows all morning. Do you need any?", 30, 999, Dialogue.DialogueType.TRADE_OFFER
             )
             .addResponse(new Dialogue.DialogueResponse("I'll take some off your hands.", 0))
             .setProfession("fletcher")
@@ -5444,7 +5431,7 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "trade_offer_shepherd", "The flock's coats came in thick this year. More than I can work through.", 0, 999, Dialogue.DialogueType.TRADE_OFFER
+               "trade_offer_shepherd", "The sheep have grown so much wool this year! Would you like some?", 0, 999, Dialogue.DialogueType.TRADE_OFFER
             )
             .addResponse(new Dialogue.DialogueResponse("I need wool.", 0))
             .addResponse(new Dialogue.DialogueResponse("What colors?", 0))
@@ -5454,25 +5441,25 @@ class DialogueContent {
          registry,
          new Dialogue(
                "trade_offer_shepherd_alt",
-               "Shearing day was yesterday. The shed's full and the sheep look relieved.",
+               "I've just sheared all the sheep, and I've got piles of wool. Do you want some?",
                0,
                999,
                Dialogue.DialogueType.TRADE_OFFER
             )
             .addResponse(new Dialogue.DialogueResponse("I could use some.", 0))
-            .addResponse(new Dialogue.DialogueResponse("They do look lighter.", 0))
+            .addResponse(new Dialogue.DialogueResponse("I'll have a look.", 0))
             .setProfession("shepherd")
       );
       register(
          registry,
-         new Dialogue("trade_offer_shepherd_alt2", "Dyed too much. Thought I had orders but they fell through.", 10, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_shepherd_alt2", "I've dyed too much wool. Would you like to buy some?", 10, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("What colors did you make?", 0))
             .addResponse(new Dialogue.DialogueResponse("I might take some.", 0))
             .setProfession("shepherd")
       );
       register(
          registry,
-         new Dialogue("trade_offer_fisherman", "River's been generous. I'd rather trade than waste.", 25, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_fisherman", "I've caught more fish than I can eat. Would you like to trade for some?", 25, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("What did you catch?", 0))
             .addResponse(new Dialogue.DialogueResponse("I could eat.", 0))
             .setProfession("fisherman")
@@ -5480,30 +5467,30 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "trade_offer_fisherman_alt", "Pulled in more than I expected. Some days the water just gives.", 25, 999, Dialogue.DialogueType.TRADE_OFFER
+               "trade_offer_fisherman_alt", "The fish were biting today! Do you want some?", 25, 999, Dialogue.DialogueType.TRADE_OFFER
             )
             .addResponse(new Dialogue.DialogueResponse("I'll take some.", 0))
-            .addResponse(new Dialogue.DialogueResponse("Good day on the water?", 0))
+            .addResponse(new Dialogue.DialogueResponse("Did you catch a lot?", 0))
             .setProfession("fisherman")
       );
       register(
          registry,
-         new Dialogue("trade_offer_fisherman_alt2", "The bucket's full and my arms are done. Take what you need.", 10, 999, Dialogue.DialogueType.TRADE_OFFER)
-            .addResponse(new Dialogue.DialogueResponse("What would you want for it?", 0))
-            .addResponse(new Dialogue.DialogueResponse("Appreciate it.", 0))
+         new Dialogue("trade_offer_fisherman_alt2", "My bucket's full of fish! Would you like to buy some?", 10, 999, Dialogue.DialogueType.TRADE_OFFER)
+            .addResponse(new Dialogue.DialogueResponse("What do you want for it?", 0))
+            .addResponse(new Dialogue.DialogueResponse("Yes, please.", 0))
             .setProfession("fisherman")
       );
       register(
          registry,
-         new Dialogue("trade_offer_toolsmith", "Made one too many. Happens when I'm working through something.", 75, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_toolsmith", "I've made one tool too many. Would you like to buy it?", 75, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("I could use a spare.", 0))
-            .addResponse(new Dialogue.DialogueResponse("Working through what?", 0))
+            .addResponse(new Dialogue.DialogueResponse("What is it?", 0))
             .setProfession("toolsmith")
       );
       register(
          registry,
          new Dialogue(
-               "trade_offer_toolsmith_alt", "Forge was hot and I kept going. Have a few pieces that need homes.", 50, 999, Dialogue.DialogueType.TRADE_OFFER
+               "trade_offer_toolsmith_alt", "I've been busy, and I've got tools to spare. Do you want to see them?", 50, 999, Dialogue.DialogueType.TRADE_OFFER
             )
             .addResponse(new Dialogue.DialogueResponse("What did you make?", 0))
             .addResponse(new Dialogue.DialogueResponse("I'll take a look.", 0))
@@ -5513,18 +5500,18 @@ class DialogueContent {
          registry,
          new Dialogue(
                "trade_offer_toolsmith_alt2",
-               "The handle on this one's not perfect. Works fine though. Yours if you want it.",
+               "The handle on this one's a bit crooked, but it works fine. Do you want it?",
                25,
                999,
                Dialogue.DialogueType.TRADE_OFFER
             )
-            .addResponse(new Dialogue.DialogueResponse("Good enough for me.", 0))
-            .addResponse(new Dialogue.DialogueResponse("What's wrong with it?", 0))
+            .addResponse(new Dialogue.DialogueResponse("That's good enough for me.", 0))
+            .addResponse(new Dialogue.DialogueResponse("Let me see it.", 0))
             .setProfession("toolsmith")
       );
       register(
          registry,
-         new Dialogue("trade_offer_weaponsmith", "Finished a commission, had metal left. Made something with it.", 50, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_weaponsmith", "I had some metal left over, so I made something extra. Would you like to buy it?", 50, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("What is it?", 0))
             .addResponse(new Dialogue.DialogueResponse("I might need one.", 0))
             .setProfession("weaponsmith")
@@ -5532,54 +5519,54 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "trade_offer_weaponsmith_alt", "The apprentice's work. Not bad, actually. I just don't need two.", 50, 999, Dialogue.DialogueType.TRADE_OFFER
+               "trade_offer_weaponsmith_alt", "I've got two of these, and I only need one. Would you like the other?", 50, 999, Dialogue.DialogueType.TRADE_OFFER
             )
             .addResponse(new Dialogue.DialogueResponse("I'll give it a look.", 0))
-            .addResponse(new Dialogue.DialogueResponse("Is it reliable?", 0))
+            .addResponse(new Dialogue.DialogueResponse("Is it any good?", 0))
             .setProfession("weaponsmith")
       );
       register(
          registry,
          new Dialogue(
-               "trade_offer_weaponsmith_alt2", "Couldn't sleep, so I worked. Now I have more blades than sense.", 30, 999, Dialogue.DialogueType.TRADE_OFFER
+               "trade_offer_weaponsmith_alt2", "I couldn't sleep, so I made more swords! Do you want one?", 30, 999, Dialogue.DialogueType.TRADE_OFFER
             )
-            .addResponse(new Dialogue.DialogueResponse("I could take one off your hands.", 0))
+            .addResponse(new Dialogue.DialogueResponse("I'll have a look.", 0))
             .setProfession("weaponsmith")
       );
       register(
          registry,
-         new Dialogue("trade_offer_cleric", "The temple's stores are full. What we don't use, we share.", 75, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_cleric", "I've got more than I need at the moment. Would you like to trade?", 75, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("What do you have?", 0))
-            .addResponse(new Dialogue.DialogueResponse("That's generous.", 0))
+            .addResponse(new Dialogue.DialogueResponse("Yes, please.", 0))
             .setProfession("cleric")
       );
       register(
          registry,
-         new Dialogue("trade_offer_cleric_alt", "Brewed more than the sick needed. A good problem to have.", 50, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_cleric_alt", "I've got plenty to spare today. Do you need anything?", 50, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("I could use some.", 0))
             .addResponse(new Dialogue.DialogueResponse("What kind?", 0))
             .setProfession("cleric")
       );
       register(
          registry,
-         new Dialogue("trade_offer_cleric_alt2", "These won't keep. Better they go to someone who needs them now.", 30, 999, Dialogue.DialogueType.TRADE_OFFER)
-            .addResponse(new Dialogue.DialogueResponse("I'll take them.", 0))
-            .addResponse(new Dialogue.DialogueResponse("What are they for?", 0))
+         new Dialogue("trade_offer_cleric_alt2", "I'd like to clear out my chest. Is there anything here you want?", 30, 999, Dialogue.DialogueType.TRADE_OFFER)
+            .addResponse(new Dialogue.DialogueResponse("I'll have a look.", 0))
+            .addResponse(new Dialogue.DialogueResponse("What have you got?", 0))
             .setProfession("cleric")
       );
       register(
          registry,
-         new Dialogue("trade_offer_cartographer", "Mapped the same ridge twice. Only need one.", 25, 999, Dialogue.DialogueType.TRADE_OFFER)
-            .addResponse(new Dialogue.DialogueResponse("I'll take the spare.", 0))
+         new Dialogue("trade_offer_cartographer", "I've drawn the same map twice! Do you want one?", 25, 999, Dialogue.DialogueType.TRADE_OFFER)
+            .addResponse(new Dialogue.DialogueResponse("I'll take one.", 0))
             .addResponse(new Dialogue.DialogueResponse("How far does it go?", 0))
             .setProfession("cartographer")
       );
       register(
          registry,
          new Dialogue(
-               "trade_offer_cartographer_alt", "Drew a route I'll never walk again. Might as well pass it on.", 25, 999, Dialogue.DialogueType.TRADE_OFFER
+               "trade_offer_cartographer_alt", "I've got some maps I don't need any more. Do you want to see them?", 25, 999, Dialogue.DialogueType.TRADE_OFFER
             )
-            .addResponse(new Dialogue.DialogueResponse("Where does it lead?", 0))
+            .addResponse(new Dialogue.DialogueResponse("Where do they show?", 0))
             .addResponse(new Dialogue.DialogueResponse("I could use a map.", 0))
             .setProfession("cartographer")
       );
@@ -5587,7 +5574,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "trade_offer_cartographer_alt2",
-               "My desk is all ink and parchment. Some of these maps need to leave.",
+               "My desk is covered in maps! Would you take some?",
                10,
                999,
                Dialogue.DialogueType.TRADE_OFFER
@@ -5597,62 +5584,62 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("trade_offer_leatherworker", "Tanned more hide than I had orders for. The leather's good.", 25, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_leatherworker", "I've got more leather than I need. Would you like some?", 25, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("I could use some.", 0))
             .addResponse(new Dialogue.DialogueResponse("What kind of leather?", 0))
             .setProfession("leatherworker")
       );
       register(
          registry,
-         new Dialogue("trade_offer_leatherworker_alt", "Made a set that didn't fit the buyer. Their loss.", 25, 999, Dialogue.DialogueType.TRADE_OFFER)
-            .addResponse(new Dialogue.DialogueResponse("Might fit me.", 0))
-            .addResponse(new Dialogue.DialogueResponse("What happened to them?", 0))
+         new Dialogue("trade_offer_leatherworker_alt", "I made some armor, and it doesn't fit me! Do you want to try it?", 25, 999, Dialogue.DialogueType.TRADE_OFFER)
+            .addResponse(new Dialogue.DialogueResponse("It might fit me.", 0))
+            .addResponse(new Dialogue.DialogueResponse("Let me see it.", 0))
             .setProfession("leatherworker")
       );
       register(
          registry,
          new Dialogue(
-               "trade_offer_leatherworker_alt2", "The stitching on this one's tight. Almost hate to let it go.", 10, 999, Dialogue.DialogueType.TRADE_OFFER
+               "trade_offer_leatherworker_alt2", "I'm really proud of this one. Would you like to buy it?", 10, 999, Dialogue.DialogueType.TRADE_OFFER
             )
-            .addResponse(new Dialogue.DialogueResponse("I'll take care of it.", 0))
+            .addResponse(new Dialogue.DialogueResponse("I'd love to.", 0))
             .setProfession("leatherworker")
       );
       register(
          registry,
          new Dialogue(
                "trade_offer_armorer",
-               "Hammered out a spare. Figured someone might need the weight on their shoulders.",
+               "I've made some spare armor. Do you need any?",
                50,
                999,
                Dialogue.DialogueType.TRADE_OFFER
             )
-            .addResponse(new Dialogue.DialogueResponse("I could use protection.", 0))
-            .addResponse(new Dialogue.DialogueResponse("How heavy is it?", 0))
+            .addResponse(new Dialogue.DialogueResponse("I could do with some.", 0))
+            .addResponse(new Dialogue.DialogueResponse("What have you got?", 0))
             .setProfession("armorer")
       );
       register(
          registry,
-         new Dialogue("trade_offer_armorer_alt", "The iron cooperated today. Made more than I planned.", 50, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_armorer_alt", "I've made more armor than I planned to. Do you want to see it?", 50, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("I'll take a look.", 0))
             .addResponse(new Dialogue.DialogueResponse("What did you make?", 0))
             .setProfession("armorer")
       );
       register(
          registry,
-         new Dialogue("trade_offer_armorer_alt2", "Client changed their mind. Their loss. It's solid work.", 30, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_offer_armorer_alt2", "Somebody ordered this and then changed their mind. Would you like it?", 30, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("I'll take it.", 0))
             .setProfession("armorer")
       );
       register(
          registry,
-         new Dialogue("trade_need_materials", "Running low on what I need. You have anything worth trading?", -999, 999, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_need_materials", "I'm running out of things I need. Have you got anything to trade?", -999, 999, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("What do you need?", 0))
             .addResponse(new Dialogue.DialogueResponse("I might.", 0))
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("trade_barter_proposition", "Neither of us has much. But maybe between us we have enough.", -50, 50, Dialogue.DialogueType.TRADE_OFFER)
+         new Dialogue("trade_barter_proposition", "I haven't got much, but I'd still like to trade. Would you?", -50, 50, Dialogue.DialogueType.TRADE_OFFER)
             .addResponse(new Dialogue.DialogueResponse("Let's see.", 0))
             .setProfession("any")
       );
@@ -5663,7 +5650,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "plot_offer",
-               "There's a plot past the well. South side, good drainage. Previous owner moved on. It's yours if you want it.",
+               "There's an empty plot of land for sale in the village. Would you like to buy it?",
                50,
                999,
                Dialogue.DialogueType.QUEST_OFFER
@@ -5676,157 +5663,157 @@ class DialogueContent {
          registry,
          new Dialogue(
                "plot_offer_more",
-               "Old fence on two sides, well water close, and the morning shade off the chapel keeps the lettuce from bolting. Walk it before you decide. Land tells you things standing on it that talk never does.",
+               "It costs 32 emeralds, and then it's yours to build on. Ask me for work and I'll sort it out.",
                -999,
                999,
                Dialogue.DialogueType.QUEST_OFFER
             )
-            .walkAway("I'll walk it.")
+            .walkAway("I'll think about it.")
       );
       register(
          registry,
          new Dialogue(
                "plot_offer_land",
-               "Loam over clay. Drains quick, holds through a dry week. The previous owner grew beets nobody could lift one-handed.",
+               "It's big enough for a house and a garden. When you buy it, I'll show you where the edges are.",
                -999,
                999,
                Dialogue.DialogueType.QUEST_OFFER
             )
-            .walkAway("Beets. Impressive.")
+            .walkAway("That sounds good.")
       );
       register(
          registry,
          new Dialogue(
                "plot_offer_notnow",
-               "No hurry. Land doesn't walk off. ...Though this one's the last on the south side, for what that's worth.",
+               "That's all right! Come and ask me if you change your mind.",
                -999,
                999,
                Dialogue.DialogueType.QUEST_OFFER
             )
-            .walkAway("Fair warning taken.")
+            .walkAway("I will.")
       );
       register(
          registry,
-         new Dialogue("plot_owner_greeting_1", "Your fence needs mending. Just saying.", -999, 999, Dialogue.DialogueType.GREETING)
-            .addResponse(new Dialogue.DialogueResponse("I'll get to it.", 0, "plot_fence_getto", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Yours isn't much better.", 0, "plot_fence_yours", false, null))
+         new Dialogue("plot_owner_greeting_1", "Have you got a fence? The sheep around here eat everything!", -999, 999, Dialogue.DialogueType.GREETING)
+            .addResponse(new Dialogue.DialogueResponse("I'll build one.", 0, "plot_fence_getto", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Is yours any good?", 0, "plot_fence_yours", false, null))
             .walkAway("*nod*")
       );
       register(
          registry,
-         new Dialogue("plot_fence_getto", "Creepers take fences. I said the same about mine three springs back.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("Ha. Tomorrow. Really.")
+         new Dialogue("plot_fence_getto", "Good idea. Don't forget the gate! I did that once.", -999, 999, Dialogue.DialogueType.GREETING)
+            .walkAway("I'll remember the gate.")
       );
       register(
          registry,
          new Dialogue(
-               "plot_fence_yours", "Mine's got character. Yours has holes. There's a difference and it favors me.", -999, 999, Dialogue.DialogueType.GREETING
+               "plot_fence_yours", "Mine keeps the sheep out. The rabbits still get in, though!", -999, 999, Dialogue.DialogueType.GREETING
             )
-            .walkAway("Barely.")
+            .walkAway("Oh dear!")
       );
       register(
          registry,
-         new Dialogue("plot_owner_greeting_2", "Neighbor. Your garden's coming along.", -999, 999, Dialogue.DialogueType.GREETING)
-            .addResponse(new Dialogue.DialogueResponse("Thanks. Lot of work still.", 0, "plot_garden_work", false, null))
+         new Dialogue("plot_owner_greeting_2", "Hello, neighbor! How's your plot coming along?", -999, 999, Dialogue.DialogueType.GREETING)
+            .addResponse(new Dialogue.DialogueResponse("There's still a lot to do.", 0, "plot_garden_work", false, null))
             .addResponse(new Dialogue.DialogueResponse("It's nice to have my own space.", 0, "plot_garden_space", false, null))
             .walkAway("*nod*")
       );
       register(
          registry,
          new Dialogue(
-               "plot_garden_work", "Always is. Gardens don't finish, they just change what they demand. Ask my back.", -999, 999, Dialogue.DialogueType.GREETING
+               "plot_garden_work", "There always is! Mine's never finished either.", -999, 999, Dialogue.DialogueType.GREETING
             )
-            .walkAway("Ha. I believe it.")
+            .walkAway("Ha! That makes me feel better.")
       );
       register(
          registry,
          new Dialogue(
                "plot_garden_space",
-               "It changes how you sleep, doesn't it. Knowing the ground under you answers to your name.",
+               "I'm so glad. It's nice having you next door.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("It does.")
+            .walkAway("I like it here.")
       );
       register(
          registry,
-         new Dialogue("plot_owner_greeting_3", "*quiet nod* Morning.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("plot_owner_greeting_3", "Morning, neighbor!", -999, 999, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("Morning.", 0, "plot_morning_morning", false, null))
             .addResponse(new Dialogue.DialogueResponse("Anything happening today?", 0, "plot_morning_happening", false, null))
-            .walkAway("*nod back*")
+            .walkAway("Bye for now.")
       );
       register(
          registry,
-         new Dialogue("plot_morning_morning", "Mm.", -999, 999, Dialogue.DialogueType.GREETING).walkAway("*carry on*")
+         new Dialogue("plot_morning_morning", "I'm off to do some work. See you later!", -999, 999, Dialogue.DialogueType.GREETING).walkAway("See you later!")
       );
       register(
          registry,
          new Dialogue(
                "plot_morning_happening",
-               "Market cart's due, the cleric's sweeping like company's coming, and the goats got someone's laundry. Tuesday, basically.",
+               "Not much. I'm working until the evening, and then I'll be at the bell with everybody.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("Tuesday. Right.")
+            .walkAway("I might see you there.")
       );
       register(
          registry,
-         new Dialogue("plot_owner_greeting_4", "Same time tomorrow, then.", -999, 999, Dialogue.DialogueType.GREETING)
-            .addResponse(new Dialogue.DialogueResponse("Same time tomorrow.", 0, "plot_tomorrow_same", false, null))
-            .addResponse(new Dialogue.DialogueResponse("If I'm still standing.", 0, "plot_tomorrow_standing", false, null))
+         new Dialogue("plot_owner_greeting_4", "Hello again! I see you nearly every day now.", -999, 999, Dialogue.DialogueType.GREETING)
+            .addResponse(new Dialogue.DialogueResponse("I live here!", 0, "plot_tomorrow_same", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Is that a good thing?", 0, "plot_tomorrow_standing", false, null))
             .walkAway("*nod*")
       );
       register(
          registry,
          new Dialogue(
-               "plot_tomorrow_same", "Good. You're the only part of the morning that's optional and shows up anyway.", -999, 999, Dialogue.DialogueType.GREETING
+               "plot_tomorrow_same", "You do! I still can't believe it.", -999, 999, Dialogue.DialogueType.GREETING
             )
-            .walkAway("See you then.")
+            .walkAway("See you tomorrow.")
       );
       register(
          registry,
-         new Dialogue("plot_tomorrow_standing", "You will be. You're too stubborn not to.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("Ha. Tomorrow.")
+         new Dialogue("plot_tomorrow_standing", "Of course it is! I like having a neighbor.", -999, 999, Dialogue.DialogueType.GREETING)
+            .walkAway("Me too.")
       );
       register(
          registry,
-         new Dialogue("plot_owner_greeting_5", "Keep your chickens off my garden.", -999, 999, Dialogue.DialogueType.GREETING)
-            .addResponse(new Dialogue.DialogueResponse("Sorry about that.", 0, "plot_chickens_sorry", false, null))
-            .addResponse(new Dialogue.DialogueResponse("They have a mind of their own.", 0, "plot_chickens_mind", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Your garden, my chickens. We'll sort it out.", 0, "plot_chickens_sortout", false, null))
+         new Dialogue("plot_owner_greeting_5", "If you get any chickens, please keep them out of my garden!", -999, 999, Dialogue.DialogueType.GREETING)
+            .addResponse(new Dialogue.DialogueResponse("I will.", 0, "plot_chickens_sorry", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Chickens go where they like.", 0, "plot_chickens_mind", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'll build them a pen.", 0, "plot_chickens_sortout", false, null))
       );
       register(
          registry,
          new Dialogue(
                "plot_chickens_sorry",
-               "The brown one's the ringleader. I've watched her case the fence like a burglar. I want you to know I respect her.",
+               "Thank you! The last ones ate all my seeds.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("I'll speak with her.")
+            .walkAway("I'll keep them away.")
       );
       register(
          registry,
-         new Dialogue("plot_chickens_mind", "Then fence their minds in. My cabbages don't negotiate.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("Fair. Fence it is.")
+         new Dialogue("plot_chickens_mind", "Then please build them a pen!", -999, 999, Dialogue.DialogueType.GREETING)
+            .walkAway("All right, I will.")
       );
       register(
          registry,
          new Dialogue(
                "plot_chickens_sortout",
-               "That's what neighbors say right before a feud or a friendship. Pick the second one.",
+               "Thank you! And I'd love some eggs, if you've got any to spare.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("The second one.")
+            .walkAway("It's a deal.")
       );
       register(
          registry,
-         new Dialogue("plot_owner_greeting_6", "*glances at your plot, then back* You're still here.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("plot_owner_greeting_6", "You're still living here! I'm glad.", -999, 999, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("Still here.", 0, "plot_stillhere_still", false, null))
             .addResponse(new Dialogue.DialogueResponse("Where else would I go?", 0, "plot_stillhere_where", false, null))
             .walkAway("*nod*")
@@ -5835,29 +5822,29 @@ class DialogueContent {
          registry,
          new Dialogue(
                "plot_stillhere_still",
-               "Good. The last one lasted a winter. You've got the look of someone who stays past the hard month.",
+               "Good! The village feels safer with you in it.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("And then some.")
+            .walkAway("I'll do my best.")
       );
       register(
          registry,
          new Dialogue(
                "plot_stillhere_where",
-               "That's the answer. Folks with somewhere else always go there eventually. Glad you're short on options.",
+               "Nowhere! You've got to stay now.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("Ha. Thanks. I think.")
+            .walkAway("All right, I will!")
       );
       register(
          registry,
          new Dialogue(
                "neighbor_comment_positive",
-               "The new neighbor's been pulling their weight. That counts for something.",
+               "You've been such a help since you moved in.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -5869,204 +5856,204 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "neighbor_pos_part", "Parts add up. That's the whole trick of a village. Nobody does more than a part.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "neighbor_pos_part", "Well, it's a big part! We all noticed.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("*nod and carry on*")
+            .walkAway("Thank you.")
       );
       register(
          registry,
          new Dialogue(
                "neighbor_pos_worth",
-               "It is. Takes newcomers longer to see it, usually. Or maybe we stop seeing it and you're the reminder.",
+               "I think so too. I've lived here all my life.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Happy to remind.")
+            .walkAway("I can see why.")
       );
       register(
          registry,
          new Dialogue(
                "neighbor_pos_thanks",
-               "Don't thank me. I'm just reporting what the fence-line committee concluded. ...There's no committee. There's absolutely a committee.",
+               "You're welcome! It's true.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Tell the committee hi.")
+            .walkAway("See you soon.")
       );
       register(
          registry,
          new Dialogue(
                "neighbor_comment_jealous",
-               "Must be nice to afford land here. Some of us have lived here our whole lives.",
+               "I'd love to buy some land here, but I can't afford it.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("I earned my way here.", 0, "neighbor_jealous_earned", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Maybe you'll get your chance too.", 0, "neighbor_jealous_chance", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Life isn't always fair.", 0, "neighbor_jealous_fair", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I had to save up for it.", 0, "neighbor_jealous_earned", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Maybe you will one day.", 0, "neighbor_jealous_chance", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That's not very fair.", 0, "neighbor_jealous_fair", false, null))
       );
       register(
          registry,
          new Dialogue(
-               "neighbor_jealous_earned", "Mm. Earning's easier some years than others. Wasn't aimed at you. Mostly.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "neighbor_jealous_earned", "I know you did. I'm just a bit jealous!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("*let it go*")
+            .walkAway("I understand.")
       );
       register(
          registry,
-         new Dialogue("neighbor_jealous_chance", "Maybe. The elder says patience. The elder has a house.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Ha. Point taken.")
+         new Dialogue("neighbor_jealous_chance", "I hope so! I've got 3 emeralds saved up so far.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("That's a good start.")
       );
       register(
          registry,
-         new Dialogue("neighbor_jealous_fair", "No. But neighbors saying so out loud doesn't help either of us.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("neighbor_jealous_fair", "No, it isn't. But I don't mind that it's you.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .arrival(-1)
-            .walkAway("*leave it*")
+            .walkAway("That's kind of you.")
       );
       register(
          registry,
-         new Dialogue("neighbor_morning_chat", "Saw smoke from your chimney early. Couldn't sleep either?", 75, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("The roosters woke me.", 0, "neighbor_smoke_roosters", false, null))
+         new Dialogue("neighbor_morning_chat", "Good morning! You're up early. Couldn't you sleep?", 75, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("I like being up early.", 0, "neighbor_smoke_roosters", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
-               "neighbor_smoke_roosters", "Them and me both. First light's not bad company though, once you're stuck with it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "neighbor_smoke_roosters", "I like getting up early. It's so quiet, and the zombies have all burned up!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Could be worse company.")
+            .walkAway("That's the best part.")
       );
       register(
          registry,
          new Dialogue(
-               "neighbor_fence_comment", "That fence between our plots. Maybe we could share the garden space?", 100, 999, Dialogue.DialogueType.IDLE_CHAT
+               "neighbor_fence_comment", "We could grow a garden together, if you like. You grow carrots and I'll grow potatoes!", 100, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Let's discuss it.", 0, "neighbor_share_discuss", false, null))
-            .addResponse(new Dialogue.DialogueResponse("I prefer boundaries.", 0, "neighbor_share_boundaries", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That sounds nice.", 0, "neighbor_share_discuss", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'd rather have my own.", 0, "neighbor_share_boundaries", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "neighbor_share_discuss",
-               "Over supper, then. I'll bring the argument for tomatoes, you bring your own opinions and I'll correct them.",
+               "Lovely! Then we can swap when they're ready.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Supper it is.")
+            .walkAway("I'll get planting.")
       );
       register(
          registry,
          new Dialogue(
-               "neighbor_share_boundaries", "Fair enough. Good fences and all that. The offer stays where I left it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "neighbor_share_boundaries", "That's all right. I'll still give you some potatoes.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Appreciated.")
+            .walkAway("Thank you!")
       );
       register(
          registry,
-         new Dialogue("neighbor_noise_complaint", "I hear you working over there at all hours. The wall between our plots is thinner than you think.", 50, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Sorry, I'll keep it down.", 0, "neighbor_noise_sorry", false, null))
-            .addResponse(new Dialogue.DialogueResponse("You're welcome to join.", 0, "neighbor_noise_join", false, null))
+         new Dialogue("neighbor_noise_complaint", "Do you work at night? I can hear you banging about when I'm trying to sleep!", 50, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Sorry! I'll be quieter.", 0, "neighbor_noise_sorry", false, null))
+            .addResponse(new Dialogue.DialogueResponse("You can come and help.", 0, "neighbor_noise_join", false, null))
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("neighbor_noise_sorry", "Past the bell hour is all I ask. The wall and I thank you.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Past the bell. Done.")
+         new Dialogue("neighbor_noise_sorry", "Thank you! I need my sleep.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Goodnight, then.")
       );
       register(
          registry,
          new Dialogue(
                "neighbor_noise_join",
-               "*snorts* Careful what you offer. I've got opinions about joinery and nowhere to put them.",
+               "At night? With zombies about? No, thank you!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Bring the opinions.")
+            .walkAway("Ha! That's fair.")
       );
       register(
          registry,
-         new Dialogue("neighbor_borrowed_tools", "I still have that hoe I borrowed. Want it back now?", 75, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Keep it as long as you need.", 0, "neighbor_hoe_keep", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Yes, I need it back.", 0, "neighbor_hoe_back", false, null))
+         new Dialogue("neighbor_borrowed_tools", "Could you lend me a hoe some time? Mine's nearly worn out.", 75, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Of course.", 0, "neighbor_hoe_keep", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I need mine, sorry.", 0, "neighbor_hoe_back", false, null))
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("neighbor_hoe_keep", "It'll come back sharpened. That's the interest rate between neighbors.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Best rate around.")
+         new Dialogue("neighbor_hoe_keep", "Thank you! I'll bring it straight back when I've finished.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("No hurry.")
       );
       register(
          registry,
          new Dialogue(
-               "neighbor_hoe_back", "Fair. It's leaning on your side of the fence by morning. Thanks for the lending.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "neighbor_hoe_back", "That's all right. I'll make a new one. It's only 2 sticks and some stone.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("By morning. Thanks.")
+            .walkAway("Good luck!")
       );
       register(
          registry,
-         new Dialogue("neighbor_shared_crops", "My pumpkins are growing into your plot. Want to split the harvest?", 100, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Fair is fair.", 0, "neighbor_pumpkins_fair", false, null))
+         new Dialogue("neighbor_shared_crops", "I grow pumpkins, and I always have too many. Would you like some when they're ready?", 100, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Yes, please!", 0, "neighbor_pumpkins_fair", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "neighbor_pumpkins_fair",
-               "Fair is fair. The vines don't read property lines and honestly I respect that about them.",
+               "Good! You can make a pie with them. You need sugar and an egg as well.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Ha. Split it is.")
+            .walkAway("I'll do that.")
       );
       register(
          registry,
          new Dialogue(
-               "neighbor_cat_problem", "Your cat keeps hunting birds in my garden. Could you keep them inside?", 50, 999, Dialogue.DialogueType.IDLE_CHAT
+               "neighbor_cat_problem", "Your cat was in my garden again! It chases all the rabbits.", 50, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("I'll try.", 0, "neighbor_cat_try", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Cats will be cats.", 0, "neighbor_cat_cats", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'll try to keep it at home.", 0, "neighbor_cat_try", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That's what cats do.", 0, "neighbor_cat_cats", false, null))
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("neighbor_cat_try", "That's all anyone can do with a cat. We're both being honest about that.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("That we are.")
+         new Dialogue("neighbor_cat_try", "Thank you! You could tell it to sit. They do listen, sometimes.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("I'll try that.")
       );
       register(
          registry,
-         new Dialogue("neighbor_cat_cats", "And gardens will be quieter without birds. Think on it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("neighbor_cat_cats", "I suppose so. It does keep the creepers away!", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .arrival(-1)
-            .walkAway("*think on it*")
+            .walkAway("There you go, then.")
       );
       register(
          registry,
-         new Dialogue("neighbor_plot_envy", "Your plot gets more sun than mine. The previous owner complained too.", 25, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Complained about the sun?", 0, "neighbor_envy_sun", false, null))
-            .walkAway("*squint at the sun*")
+         new Dialogue("neighbor_plot_envy", "I wish I'd bought your plot! It's a lovely spot.", 25, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("I got lucky.", 0, "neighbor_envy_sun", false, null))
+            .walkAway("Thank you!")
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "neighbor_envy_sun",
-               "About me mentioning the sun. Weekly. It's a tradition now. You're part of it.",
+               "You did! I'll have to come and visit instead.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Honored, I guess.")
+            .walkAway("You're always welcome.")
       );
       register(
          registry,
          new Dialogue(
-               "neighbor_market_day", "Setting up a stall for market day? We could share a spot, split the cost.", 75, 999, Dialogue.DialogueType.IDLE_CHAT
+               "neighbor_market_day", "Have you ever thought about selling things? We could set up a stall together!", 75, 999, Dialogue.DialogueType.IDLE_CHAT
             )
             .addResponse(new Dialogue.DialogueResponse("Good idea.", 0, "neighbor_stall_good", false, null))
             .setProfession("any")
@@ -6075,47 +6062,47 @@ class DialogueContent {
          registry,
          new Dialogue(
                "neighbor_stall_good",
-               "Then it's settled. I talk to customers, you look trustworthy. It's what we're each best at.",
+               "I'd sell bread. You could sell all the things you find when you go exploring!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Ha. Deal.")
+            .walkAway("I've got plenty of those.")
       );
       register(
          registry,
-         new Dialogue("neighbor_storm_damage", "That storm last night. Did your roof survive? Mine's leaking again.", 50, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("I can help fix it.", 0, "neighbor_leak_help", false, null))
+         new Dialogue("neighbor_storm_damage", "My roof's leaking in this rain! Is yours all right?", 50, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("I can help you fix it.", 0, "neighbor_leak_help", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "neighbor_leak_help",
-               "Then I'll stop pretending the bucket's a solution. Come by after breakfast. Bring dry socks.",
+               "Would you? Thank you! It only needs a few planks.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("After breakfast.")
+            .walkAway("I'll come when it's dry.")
       );
       register(
          registry,
-         new Dialogue("neighbor_suspicious", "Heard digging under your place late last night. That was you... right?", 25, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Just moving stuff around down there.", 0, "neighbor_dig_moving", false, null))
-            .walkAway("*say nothing*")
+         new Dialogue("neighbor_suspicious", "I heard digging under the ground last night. Was that you?", 25, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Yes, it was me.", 0, "neighbor_dig_moving", false, null))
+            .walkAway("No, it wasn't.")
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "neighbor_dig_moving",
-               "Mm. That's what I told myself. The scraping though. Scraping's not moving. ...Your business. The wall's thin, is all.",
+               "Oh, good! I was scared it was a monster.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Thin walls. Understood.")
+            .walkAway("Only me. Sorry!")
       );
    }
 
@@ -6128,279 +6115,30 @@ class DialogueContent {
       // Reputation deltas stay 0 here; MisnomerQuest handles all consequences itself.
       register(
          registry,
-         new Dialogue("misnomer_offer", "*asks for something they shouldn't*", -999, 999, Dialogue.DialogueType.QUEST_OFFER)
+         new Dialogue("misnomer_offer", "There's something I want to ask you.", -999, 999, Dialogue.DialogueType.QUEST_OFFER)
             .addResponse(new Dialogue.DialogueResponse("...Fine.", 0))
             .addResponse(new Dialogue.DialogueResponse("No.", 0))
-            .addResponse(new Dialogue.DialogueResponse("No. And don't ask again.", 0))
+            .addResponse(new Dialogue.DialogueResponse("No. And don't ask me again.", 0))
             // 3 = not yet: the screen closes with nothing decided, and they may ask again.
-            .addResponse(new Dialogue.DialogueResponse("I need to think about that.", 0))
+            .addResponse(new Dialogue.DialogueResponse("I need to think about it.", 0))
       );
       register(
          registry,
-         new Dialogue("work_available_direct", "Good timing. There's something that needs doing.", -999, 999, Dialogue.DialogueType.QUEST_OFFER)
-            .addResponse(new Dialogue.DialogueResponse("I can handle it.", 0))
+         new Dialogue("work_available_direct", "I'm glad you asked! I've got a job for you.", -999, 999, Dialogue.DialogueType.QUEST_OFFER)
+            .addResponse(new Dialogue.DialogueResponse("I'll do it.", 0))
             .addResponse(new Dialogue.DialogueResponse("What is it?", 0))
             .addResponse(new Dialogue.DialogueResponse("Maybe another time.", 0))
       );
       register(
          registry,
-         new Dialogue("work_redirect", "Nothing from me, but the %s mentioned needing a hand.", -999, 999, Dialogue.DialogueType.QUEST_OFFER)
-            .addResponse(new Dialogue.DialogueResponse("I'll go find them.", 0))
-            .addResponse(new Dialogue.DialogueResponse("Which one exactly?", 0))
-            .addResponse(new Dialogue.DialogueResponse("I'll check later.", 0))
-      );
-      register(
-         registry,
-         new Dialogue("no_work_available", "Nothing right now. Try asking around.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("no_work_available", "I haven't got anything for you at the moment. Try asking somebody else.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("Thanks anyway.", 0))
             .addResponse(new Dialogue.DialogueResponse("I'll keep looking.", 0))
-            .addResponse(new Dialogue.DialogueResponse("Let me know if something comes up.", 0))
-      );
-      register(
-         registry,
-         new Dialogue("work_cooldown", "You've done enough for one day. Go rest.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Right. I'll come back.", 0))
-            .addResponse(new Dialogue.DialogueResponse("Fair enough.", 0))
-            .addResponse(new Dialogue.DialogueResponse("See you tomorrow.", 0))
-      );
-      register(
-         registry,
-         new Dialogue("redirected_work_check", "Actually, yes. I could use a hand with something.", -999, 999, Dialogue.DialogueType.QUEST_OFFER)
-            .addResponse(new Dialogue.DialogueResponse("What do you need?", 0))
-            .addResponse(new Dialogue.DialogueResponse("I'm here to help.", 0))
-            .addResponse(new Dialogue.DialogueResponse("Tell me more.", 0))
-      );
-      register(
-         registry,
-         new Dialogue(
-               "redirected_work_redirect_again", "Just finished that myself. But the %s might still need someone.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
-            )
-            .addResponse(new Dialogue.DialogueResponse("I'll check with them.", 0))
-            .addResponse(new Dialogue.DialogueResponse("Thanks.", 0))
-            .addResponse(new Dialogue.DialogueResponse("This is getting complicated.", 0))
-      );
-   }
-
-   private static void registerQuestDialogues(Map<String, Dialogue> registry) {
-      register(
-         registry,
-         new Dialogue("quest_offer_farmer_high", "Could use your help with the harvest, if you have time.", 25, 999, Dialogue.DialogueType.QUEST_OFFER)
-            .addResponse(new Dialogue.DialogueResponse("I can help, but I'm stretched thin.", 1, null, true, "farmer_wheat_1"))
-            .addResponse(new Dialogue.DialogueResponse("I'll make time.", 3, null, true, "farmer_wheat_1"))
-            .walkAway("Not right now.")
-      );
-      register(
-         registry,
-         new Dialogue("quest_offer_farmer", "Need hands for the harvest. Interested?", -10, 24, Dialogue.DialogueType.QUEST_OFFER)
-            .addResponse(new Dialogue.DialogueResponse("What's the pay?", 0, null, true, "farmer_wheat_1"))
-            .addResponse(new Dialogue.DialogueResponse("Yes, I can help.", 2, null, true, "farmer_wheat_1"))
-            .walkAway("Not interested.")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "quest_offer_farmer_low",
-               "*long look* Fine. I need workers for the harvest. But no funny business.",
-               -999,
-               -11,
-               Dialogue.DialogueType.QUEST_OFFER
-            )
-            .addResponse(new Dialogue.DialogueResponse("Fine, I'll do it.", 1, null, true, "farmer_wheat_1"))
-            .addResponse(new Dialogue.DialogueResponse("I'll work hard.", 3, null, true, "farmer_wheat_1"))
-            .walkAway("Forget it then.")
+            .addResponse(new Dialogue.DialogueResponse("Tell me if anything comes up.", 0))
       );
    }
 
    private static void registerEmotionalDialogues(Map<String, Dialogue> registry) {
-      register(
-         registry,
-         new Dialogue(
-               "emotional_raid_survivor",
-               "*standing in the rubble* Void take those pillagers. They're gone. All of them. The food, the tools, the beds. Everything.",
-               -999,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .addResponse(new Dialogue.DialogueResponse("I'm so sorry.", 0, "emo_raid_sorry", false, null))
-            .addResponse(new Dialogue.DialogueResponse("*stand in silence*", 0, "emo_raid_silence", false, null))
-            .addResponse(new Dialogue.DialogueResponse("We'll rebuild.", 0, "emo_raid_rebuild", false, null))
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_raid_sorry",
-               "Everyone's sorry. The pillagers weren't. ...No. Thank you. Sorry still counts for something.",
-               -999,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("*stay nearby*")
-      );
-      register(
-         registry,
-         new Dialogue("emo_raid_silence", "*after a while* ...The bench survived. Of all things. The bench.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("*sit on the bench with them*")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_raid_rebuild", "'We'. ...You said 'we'. Half the village said 'you'll rebuild'. You said we.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("Starting tomorrow.")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emotional_child_loss",
-               "*holding a single poppy* My daughter was picking flowers by the fence. Now she's items on the ground. A dress. Some seeds. A poppy.",
-               40,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .addResponse(new Dialogue.DialogueResponse("There are no words.", 0, "emo_loss_nowords", false, null))
-            .addResponse(new Dialogue.DialogueResponse("*place a hand on their shoulder*", 0, "emo_loss_hand", false, null))
-            .addResponse(new Dialogue.DialogueResponse("I'll help however I can.", 0, "emo_loss_help", false, null))
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_loss_nowords", "No. There aren't. Everyone keeps trying anyway. You're the first to say so.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("*stay as long as they need*")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_loss_hand", "*doesn't move away* ...She liked you. She said your armor was silly. She liked you.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("*stay*")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_loss_help",
-               "There's nothing to help with. That's the thing. Everything's done. There's just... after, now.",
-               -999,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .arrival(2)
-            .walkAway("*leave them the quiet*")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emotional_zombie_fear",
-               "Three nights ago. Under this sleeve. The bite's not healing. My teeth ache.",
-               30,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .addResponse(new Dialogue.DialogueResponse("We'll find a cure.", 0, "emo_bite_cure", false, null))
-            .addResponse(new Dialogue.DialogueResponse("How much time?", 0, "emo_bite_time", false, null))
-            .addResponse(new Dialogue.DialogueResponse("You're still you.", 0, "emo_bite_stillyou", false, null))
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_bite_cure",
-               "Golden apple and the weakness. I know the recipe. Everyone knows the recipe. I just need someone to do it if I turn before we get them.",
-               -999,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("Then I'll hurry.")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_bite_time",
-               "The cleric wouldn't say. Which is the cleric's way of saying not much. My teeth ache worse at sundown.",
-               -999,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("I'll come by before then.")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_bite_stillyou",
-               "*looks at their reflection in the window* ...Tell me that again tomorrow. Every day you see me. Deal?",
-               -999,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("Every day. Deal.")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emotional_gratitude_burst",
-               "They're safe. I keep saying it and it keeps being true.",
-               50,
-               999,
-               Dialogue.DialogueType.QUEST_COMPLETE
-            )
-            .addResponse(new Dialogue.DialogueResponse("Breathe. It's over.", 0, "emo_grat_breathe", false, null))
-            .addResponse(new Dialogue.DialogueResponse("They're tough. They would have managed.", 0, "emo_grat_tough", false, null))
-            .addResponse(new Dialogue.DialogueResponse("I was just here.", 0, "emo_grat_justhere", false, null))
-      );
-      register(
-         registry,
-         new Dialogue("emo_grat_breathe", "*breathes* ...Okay. Okay. The ground's still where I left it. Good.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
-            .walkAway("*sit with them a minute*")
-      );
-      register(
-         registry,
-         new Dialogue("emo_grat_tough", "Don't. Don't hand this back. Let me owe you this one thing.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
-            .walkAway("Alright. You owe me.")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_grat_justhere",
-               "'Just here' is the whole thing. Do you know how few people are just HERE when it counts?",
-               -999,
-               999,
-               Dialogue.DialogueType.QUEST_COMPLETE
-            )
-            .walkAway("*nod and let them rest*")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emotional_anger_release",
-               "*staring at ashes* Wither take it. They burned it. Years of work. My hands keep making fists.",
-               20,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .addResponse(new Dialogue.DialogueResponse("Let it out.", 0, "emo_anger_letout", false, null))
-            .addResponse(new Dialogue.DialogueResponse("That won't bring it back.", 0, "emo_anger_wontbring", false, null))
-            .addResponse(new Dialogue.DialogueResponse("I'd be angry too.", 0, "emo_anger_metoo", false, null))
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_anger_letout", "*a sound that isn't a word* ...There. Out. It didn't help. The ashes don't care.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("*stand with them*")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_anger_wontbring", "I know that. My hands don't. Give them a day to catch up with my head.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("A day, then.")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_anger_metoo", "Good. Then I'm not broken for it. That's what I needed to hear, I think.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("*leave them to the quiet*")
-      );
       register(
          registry,
          new Dialogue(
@@ -6446,212 +6184,107 @@ class DialogueContent {
          registry,
          new Dialogue(
                "emotional_relief",
-               "*hurries over* I thought you were dead. Don't ever do that again.",
+               "You're alive! I heard that you'd died. I was so worried!",
                40,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("I'm okay. I'm here.", 0, "emo_relief_here", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Takes more than that to stop me.", 0, "emo_relief_takesmore", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'm all right.", 0, "emo_relief_here", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I got better!", 0, "emo_relief_takesmore", false, null))
             .addResponse(new Dialogue.DialogueResponse("Sorry I worried you.", 0, "emo_relief_sorry", false, null))
       );
       register(
          registry,
          new Dialogue(
                "emo_relief_here",
-               "I know. I can see that NOW. Ten minutes ago I was planning what to say at your... just. Don't.",
+               "Thank goodness. Please be more careful!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("I won't. Promise.")
+            .walkAway("I will, I promise.")
       );
       register(
          registry,
          new Dialogue(
                "emo_relief_takesmore",
-               "That's what the last one said. ...Joke. That was a joke. Don't die and it stays funny.",
+               "I'm glad you did! Did you lose any of your things?",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Ha. Staying alive.")
+            .walkAway("I'm going back for them.")
       );
       register(
          registry,
          new Dialogue(
                "emo_relief_sorry",
-               "Worried. *short laugh* Yes. Let's call it worried. ...Supper's on me. Non-negotiable.",
+               "It's not your fault. Come and have some soup with me.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Non-negotiable it is.")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emotional_desperation", "*staring at the empty field* The harvest failed. The cellar's empty. We're going to starve.", 10, 999, Dialogue.DialogueType.IDLE_CHAT
-            )
-            .addResponse(new Dialogue.DialogueResponse("We'll find a way.", 0, "emo_starve_way", false, null))
-            .addResponse(new Dialogue.DialogueResponse("I have extra food.", 0, "emo_starve_food", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Stay strong.", 0, "emo_starve_strong", false, null))
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_starve_way",
-               "Which way? Show me the way and I'll walk it. I'm not proud anymore. Pride went with the second planting.",
-               -999,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("Tomorrow, then.")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_starve_food",
-               "...I'll pay it back. In work or in kind. Write it down somewhere so I can pay it back. Please.",
-               -999,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("We'll sort it later.")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_starve_strong", "Strong doesn't fill the cellar. But it's what I've got. ...It's what I've got.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("*head off*")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emotional_confession",
-               "The cow that got lost last month was my fault. I left the gate open, and I never told anybody. I'm so sorry.",
-               35,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .addResponse(new Dialogue.DialogueResponse("Why tell me?", 0, "emo_fire_why", false, null))
-            .addResponse(new Dialogue.DialogueResponse("We all make mistakes.", 0, "emo_fire_mistakes", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Thank you for trusting me.", 0, "emo_fire_trust", false, null))
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_fire_why",
-               "Because you don't get angry with people. I had to tell somebody.",
-               -999,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .arrival(1)
-            .walkAway("I'm glad you told me.")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_fire_mistakes",
-               "The poor thing was out all night, in the rain! We got her back, but I still feel awful.",
-               -999,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .walkAway("She's safe now.")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_fire_trust",
-               "No, thank you. I feel so much better now that I've told somebody.",
-               -999,
-               999,
-               Dialogue.DialogueType.IDLE_CHAT
-            )
-            .arrival(2)
-            .walkAway("Goodnight. Sleep well.")
-      );
-      register(
-         registry,
-         new Dialogue("emotional_hope", "I was so worried about the village, and we're all still here!", 45, 999, Dialogue.DialogueType.QUEST_COMPLETE)
-            .addResponse(new Dialogue.DialogueResponse("It did.", 0, "emo_hope_did", false, null))
-            .addResponse(new Dialogue.DialogueResponse("People here are tougher than they look.", 0, "emo_hope_tough", false, null))
-            .walkAway("*smile and nod*")
-      );
-      register(
-         registry,
-         new Dialogue(
-               "emo_hope_did", "We are! I count all the houses every morning, just to be sure.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE
-            )
-            .walkAway("I'm glad they're all there.")
-      );
-      register(
-         registry,
-         new Dialogue("emo_hope_tough", "We have to be! We've got zombies here every night.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
-            .walkAway("That's true.")
+            .walkAway("Thank you. That sounds good.")
       );
    }
 
    private static void registerDialogueProgressions(Map<String, Dialogue> registry) {
       register(
          registry,
-         new Dialogue("work_inquiry", "Could use a hand with something, if you're not busy.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("work_inquiry", "I could do with some help, if you aren't busy.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("What is it?", 0, "work_details", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Sure, whatever you need.", 0))
+            .addResponse(new Dialogue.DialogueResponse("Of course. What can I do?", 0))
             .addResponse(new Dialogue.DialogueResponse("Not today.", 0))
       );
       register(
          registry,
-         new Dialogue("work_details", "The wheat needs bringing in. More than I can manage alone.", -999, 999, Dialogue.DialogueType.QUEST_OFFER)
+         new Dialogue("work_details", "My wheat needs harvesting, and there's too much for me. Would you help?", -999, 999, Dialogue.DialogueType.QUEST_OFFER)
             .addResponse(new Dialogue.DialogueResponse("I'll help.", 2, null, true, "farmer_wheat_1"))
-            .addResponse(new Dialogue.DialogueResponse("What's in it for me?", 0, "work_payment", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Will you pay me?", 0, "work_payment", false, null))
             .addResponse(new Dialogue.DialogueResponse("I can't right now.", 0))
       );
       register(
          registry,
-         new Dialogue("work_payment", "There'd be something in it for you. I won't forget it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Good enough. I'll help.", 2, null, true, "farmer_wheat_1"))
-            .addResponse(new Dialogue.DialogueResponse("That's a bit vague.", -1, "work_negotiation", false, null))
-            .addResponse(new Dialogue.DialogueResponse("I'll pass.", 0))
+         new Dialogue("work_payment", "I will! I've got some emeralds saved up.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Then I'll help.", 2, null, true, "farmer_wheat_1"))
+            .addResponse(new Dialogue.DialogueResponse("How much?", -1, "work_negotiation", false, null))
+            .addResponse(new Dialogue.DialogueResponse("No, thank you.", 0))
       );
       register(
          registry,
-         new Dialogue("work_negotiation", "Take it or leave it. No hard feelings either way.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Alright. I'm in.", 1, null, true, "farmer_wheat_1"))
-            .addResponse(new Dialogue.DialogueResponse("I'll find something else.", 0))
+         new Dialogue("work_negotiation", "A few emeralds. That's all I can spare.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("All right, I'll help.", 1, null, true, "farmer_wheat_1"))
+            .addResponse(new Dialogue.DialogueResponse("No, thank you.", 0))
             .addResponse(new Dialogue.DialogueResponse("Maybe another time.", 0))
       );
       register(
          registry,
-         new Dialogue("child_found_item", "I found this shiny rock! Do you think it's valuable?", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("child_found_item", "I found this shiny rock! Is it worth a lot?", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("It's beautiful! Keep it safe.", 0, "child_rock_keep", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Could be! Show it to the mason, they'd know.", 0, "child_rock_mason", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Just a regular rock, kid.", 0, "child_rock_regular", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Show it to the mason. They'll know.", 0, "child_rock_mason", false, null))
+            .addResponse(new Dialogue.DialogueResponse("It's just an ordinary rock.", 0, "child_rock_regular", false, null))
       );
       register(
          registry,
          new Dialogue(
-               "child_rock_keep", "I KNEW it! I'm keeping it forever. Or trading it for a frog. Depends what frogs cost.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "child_rock_keep", "I will! I'm going to keep it under my pillow.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Solid plan.")
+            .walkAway("Good idea.")
       );
       register(
          registry,
          new Dialogue(
-               "child_rock_mason", "The MASON. Yes. He knows every rock personally. Okay. Okay, I'm going.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "child_rock_mason", "The mason knows all about rocks! I'll go and ask.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Off you go.")
+            .walkAway("Off you go, then.")
       );
       register(
          registry,
          new Dialogue(
-               "child_rock_regular", "*holds it closer* You don't know anything about rocks. This one's got a SPARKLE.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "child_rock_regular", "No, it isn't! Look how shiny it is!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
             .arrival(-1)
-            .walkAway("My mistake. Sparkle on.")
+            .walkAway("You're right. It's very shiny.")
       );
    }
 
@@ -6676,139 +6309,139 @@ class DialogueContent {
       List<String> options = new ArrayList<>();
       switch (professionId) {
          case "farmer":
-            options.add("What's fresh?");
-            options.add("Got anything from the fields?");
-            options.add("I could use some produce.");
+            options.add("What have you grown?");
+            options.add("Have you got any food?");
+            options.add("I'd like to buy some crops.");
             if (isMorning) {
-               options.add("Early harvest?");
+               options.add("Did you pick anything this morning?");
             }
 
             if (isRaining) {
-               options.add("Rain's good for your crops. Anything picked before it hit?");
+               options.add("The rain's good for your crops! Have you got any for sale?");
             }
             break;
          case "librarian":
-            options.add("Anything worth reading?");
-            options.add("I'll browse the shelves.");
-            options.add("What do you have in stock?");
+            options.add("Have you got any good books?");
+            options.add("Can I look at your books?");
+            options.add("What have you got for sale?");
             if (isEvening) {
-               options.add("Good night for reading. What do you have?");
+               options.add("I'd like something to read tonight. What have you got?");
             }
 
             if (isThundering) {
-               options.add("Stuck inside anyway. What do you have?");
+               options.add("I'm staying in out of the rain. Have you got any books?");
             }
             break;
          case "cleric":
-            options.add("What do you have brewing?");
-            options.add("Need some supplies.");
+            options.add("What have you got for sale?");
+            options.add("I need some supplies.");
             options.add("Potions?");
             if (isNight) {
-               options.add("Anything for what's out there tonight?");
+               options.add("Have you got anything to help me against the monsters?");
             }
             break;
          case "armorer":
-            options.add("What can you fit me for?");
-            options.add("I could use some protection.");
-            options.add("Let me see what you've got.");
+            options.add("What armor have you got?");
+            options.add("I need some armor.");
+            options.add("Can I see what you've got?");
             if (isNight) {
-               options.add("Something sturdy, for the dark.");
+               options.add("I need some armor before it gets dark.");
             }
             break;
          case "weaponsmith":
-            options.add("What's on the rack?");
-            options.add("Need something with an edge.");
-            options.add("Show me what you've forged.");
+            options.add("What weapons have you got?");
+            options.add("I need a sword.");
+            options.add("Can I see what you've made?");
             if (isNight) {
-               options.add("Something for the night.");
+               options.add("I need a weapon for tonight.");
             }
             break;
          case "toolsmith":
-            options.add("Need better tools.");
+            options.add("I need better tools.");
             options.add("What have you got?");
-            options.add("Mine are wearing down.");
+            options.add("My tools are wearing out.");
             if (isMorning) {
-               options.add("Long day ahead. Got tools?");
+               options.add("I've got a lot of digging to do. Have you got any tools?");
             }
             break;
          case "butcher":
-            options.add("What cuts do you have?");
-            options.add("Hungry. What's available?");
-            options.add("I'll take some meat.");
+            options.add("What meat have you got?");
+            options.add("I'm hungry! What have you got?");
+            options.add("I'd like to buy some meat.");
             if (isEvening) {
-               options.add("Something for dinner.");
+               options.add("I need something for dinner.");
             }
             break;
          case "leatherworker":
-            options.add("What have you made lately?");
-            options.add("Need some leather goods.");
-            options.add("Show me what's durable.");
+            options.add("What have you made?");
+            options.add("I'd like something made of leather.");
+            options.add("Can I see what you've got?");
             if (isRaining) {
-               options.add("Anything waterproof?");
+               options.add("Have you got any leather boots?");
             }
             break;
          case "mason":
-            options.add("Building something. Got stone?");
-            options.add("What materials do you have?");
-            options.add("I need blocks.");
+            options.add("I'm building something. Have you got any stone?");
+            options.add("What blocks have you got?");
+            options.add("I need some blocks.");
             break;
          case "cartographer":
-            options.add("Got any maps?");
-            options.add("Where haven't I been?");
-            options.add("Show me what you've charted.");
+            options.add("Have you got any maps?");
+            options.add("I'd like to go exploring. Have you got a map?");
+            options.add("Can I see your maps?");
             if (reputation >= 30) {
-               options.add("Anything off the usual charts?");
+               options.add("Have you got a map of somewhere far away?");
             }
             break;
          case "fisherman":
-            options.add("Good catch today?");
-            options.add("What came out of the water?");
-            options.add("I'll take some fish.");
+            options.add("Did you catch anything today?");
+            options.add("What have you caught?");
+            options.add("I'd like to buy some fish.");
             if (isRaining) {
-               options.add("They must be biting in this weather. What'd you pull in?");
+               options.add("The fish bite more in the rain! What have you caught?");
             }
             break;
          case "fletcher":
-            options.add("Need arrows.");
-            options.add("What have you fletched?");
-            options.add("Show me what flies straight.");
+            options.add("I need some arrows.");
+            options.add("What have you made?");
+            options.add("Can I see your bows?");
             break;
          case "shepherd":
-            options.add("Got wool?");
-            options.add("What colors are in?");
-            options.add("I need some dyes.");
+            options.add("Have you got any wool?");
+            options.add("What colors have you got?");
+            options.add("I need some dye.");
             break;
          default:
-            options.add("Let me see what you have.");
-            options.add("Anything worth trading for?");
-            options.add("I'll browse.");
+            options.add("Can I see what you've got?");
+            options.add("Have you got anything to trade?");
+            options.add("I'd like to trade.");
       }
 
       if (reputation >= 50) {
-         options.add("The usual?");
+         options.add("Can we trade?");
          options.add("Let's trade.");
       } else if (reputation >= 10) {
-         options.add("Mind if I take a look?");
-         options.add("See anything I'd want?");
+         options.add("Can I see what you've got?");
+         options.add("Have you got anything I'd like?");
       } else if (reputation <= -30) {
          options.add("I need to trade.");
-         options.add("Just business.");
+         options.add("I'm only here to trade.");
       } else if (reputation <= -10) {
-         options.add("Can we trade or not?");
+         options.add("Will you trade with me?");
       }
 
       if (isNight) {
-         options.add("Late, I know. But I need a few things.");
+         options.add("I know it's late, but can we trade?");
       } else if (isMorning) {
-         options.add("Got time to trade?");
+         options.add("Have you got time to trade?");
       } else if (isEvening) {
-         options.add("Still open?");
+         options.add("Can we still trade this late?");
       }
 
       if (isThundering) {
-         options.add("Quick trade, before the storm gets worse.");
+         options.add("Can we trade, quickly, before the storm gets worse?");
       } else if (isRaining) {
-         options.add("Might as well trade while we're both stuck in here.");
+         options.add("We're both stuck inside, so shall we trade?");
       }
 
       return options.get(random.nextInt(options.size()));
@@ -6831,110 +6464,110 @@ class DialogueContent {
          // too soon), so they must be player-voice, not the villager's brush-off.
          long daysRemaining = cooldownRemaining / 24000L;
          if (daysRemaining > 1L) {
-            options.add("I know it's soon, but... anything?");
-            options.add("Still nothing for me, I figure.");
+            options.add("I know I've only just asked, but is there any work yet?");
+            options.add("Is there still no work for me?");
          } else if (daysRemaining == 1L) {
-            options.add("Any chance something's come up?");
-            options.add("Nothing yet, huh. Tomorrow, maybe?");
+            options.add("Has any work come up?");
+            options.add("Still no work? I'll ask again tomorrow.");
          } else {
-            options.add("Asking again. Worth a shot.");
-            options.add("Anything change since I asked?");
+            options.add("I thought I'd ask again. Is there any work?");
+            options.add("Is there anything to do yet?");
          }
 
          return options.get(random.nextInt(options.size()));
       } else {
          switch (professionId) {
             case "farmer":
-               options.add("Need a hand in the fields?");
-               options.add("Any harvesting to do?");
+               options.add("Do you need help in the fields?");
+               options.add("Is there any harvesting to do?");
                if (isMorning) {
-                  options.add("Good morning for field work.");
+                  options.add("Do you need help in the fields this morning?");
                }
 
                if (isRaining) {
-                  options.add("Anything indoors need doing?");
+                  options.add("Do you need help with anything indoors?");
                }
                break;
             case "librarian":
-               options.add("Books need organizing?");
-               options.add("Any reading that needs doing?");
+               options.add("Do you need help with your books?");
+               options.add("Can I help you with anything?");
                if (isEvening || isNight) {
-                  options.add("Quiet night. Need help with anything?");
+                  options.add("Do you need help with anything tonight?");
                }
                break;
             case "cleric":
-               options.add("Need help with brewing?");
-               options.add("Anything need doing around the temple?");
+               options.add("Do you need help with your potions?");
+               options.add("Can I help you with anything?");
                break;
             case "armorer":
-               options.add("Need a hand at the forge?");
-               options.add("Anything need polishing or mending?");
+               options.add("Do you need help making armor?");
+               options.add("Does anything need mending?");
                break;
             case "weaponsmith":
-               options.add("Blades need sharpening?");
-               options.add("Anything need forging?");
+               options.add("Do any swords need sharpening?");
+               options.add("Do you need help making weapons?");
                break;
             case "toolsmith":
-               options.add("Any tools need repairing?");
-               options.add("Could use some workshop time.");
+               options.add("Do any tools need mending?");
+               options.add("Do you need help making tools?");
                break;
             case "butcher":
-               options.add("Need a hand with the cutting?");
-               options.add("Anything need cutting or smoking?");
+               options.add("Do you need help with the meat?");
+               options.add("Do you need help with the smoker?");
                break;
             case "leatherworker":
-               options.add("Any tanning or stitching work?");
-               options.add("Need a hand with orders?");
+               options.add("Do you need help with the leather?");
+               options.add("Can I help you with anything?");
                break;
             case "mason":
-               options.add("Any stonework to be done?");
-               options.add("Walls need building?");
+               options.add("Do you need help with any stone?");
+               options.add("Do you need help building something?");
                if (!isRaining) {
-                  options.add("Good weather to build. Need hands?");
+                  options.add("It's a good day for building. Do you need help?");
                }
                break;
             case "cartographer":
-               options.add("Any scouting that needs doing?");
-               options.add("Need help charting?");
+               options.add("Do you need anybody to go exploring?");
+               options.add("Do you need help with your maps?");
                break;
             case "fisherman":
-               options.add("Nets need mending?");
-               options.add("Need help on the water?");
+               options.add("Do you need help with the fishing?");
+               options.add("Can I help you catch anything?");
                if (isRaining) {
-                  options.add("Good weather for fish. Need help on the lines?");
+                  options.add("It's good fishing weather. Do you need help?");
                }
                break;
             case "fletcher":
-               options.add("Any fletching to be done?");
-               options.add("Need help with arrows?");
+               options.add("Do you need help making bows?");
+               options.add("Do you need help making arrows?");
                break;
             case "shepherd":
-               options.add("Sheep need tending?");
-               options.add("Any shearing or dyeing?");
+               options.add("Do you need help with the sheep?");
+               options.add("Is there any shearing to do?");
                break;
             default:
-               options.add("Anything need doing?");
+               options.add("Do you need help with anything?");
                options.add("I'm looking for work.");
-               options.add("Could use something to do.");
+               options.add("Have you got a job for me?");
          }
 
          if (reputation >= 50) {
-            options.add("Put me to work.");
+            options.add("What can I do for you?");
          } else if (reputation >= 10) {
-            options.add("I can help out.");
+            options.add("I can help you, if you like.");
          } else if (reputation <= -30) {
-            options.add("Got any work for me?");
-            options.add("Let me prove myself.");
+            options.add("Have you got any work for me?");
+            options.add("I'd like to help. Is there anything I can do?");
          } else if (reputation <= -10) {
-            options.add("Looking for work, if you'll have me.");
+            options.add("I'm looking for work, if you'll have me.");
          }
 
          if (isNight) {
-            options.add("Anything that needs doing tonight?");
+            options.add("Do you need help with anything tonight?");
          } else if (isMorning) {
-            options.add("Full day ahead. Got work?");
+            options.add("Is there any work to do today?");
          } else if (isEvening) {
-            options.add("Before dark. Anything?");
+            options.add("Is there anything to do before it gets dark?");
          }
 
          return options.get(random.nextInt(options.size()));
@@ -6946,95 +6579,95 @@ class DialogueContent {
       if (random.nextDouble() < 0.5) {
          String[] profTemplates = switch (professionId) {
             case "farmer" -> new String[]{
-               "*looks up from the field* Hey. I'm %s. Crops won't tend themselves, but I got a minute.",
-               "Howdy. Name's %s. Mind the furrows, just planted those.",
-               "*squints at the sky, then at you* The name's %s. Rain's late. You new here?",
-               "*looks up from hoeing* Oh. Hey. Didn't see you there.",
-               "*knee-deep in the field* Hm? Yeah, hi. Give me a second."
+               "Hello! I'm %s. I grow the food around here.",
+               "Hello! My name's %s. Please don't jump on the crops!",
+               "I'm %s, the farmer. Are you new here?",
+               "Oh, hello! I didn't see you there.",
+               "Hello! I'm just seeing to the crops."
             };
             case "librarian" -> new String[]{
-               "*looks up from the book* Hm? Oh. I'm %s. I was in the middle of something.",
-               "Hello. %s. *sets the book down* You can talk. Quietly.",
-               "*glances up from a stack of books* %s. Sorry. I lose track when I'm cataloguing.",
-               "*doesn't look up* One moment. *finishes writing, then looks up* Right. Hello.",
-               "*re-shelving books* Careful where you step. I have a system."
+               "Oh, hello! I'm %s. I was in the middle of a good book.",
+               "Hello. I'm %s. Do you like reading?",
+               "Hello! I'm %s, the librarian. I've got lots of books.",
+               "Hello! I'll just finish this page.",
+               "Hello! I'm putting my books back in order."
             };
             case "cleric" -> new String[]{
-               "*mixing something, glances up* Oh. Hi. I'm %s.",
-               "*quiet, measuring out dried herbs* %s. Sorry, my hands are full.",
-               "Hello. %s. Don't get many new faces around here.",
-               "*sweeping the chapel steps* Hm? Oh, hello. Didn't hear you walk up.",
-               "*reading, half-distracted* Mm. New face. *closes the book* Sorry. I'm %s."
+               "Oh, hello! I'm %s, the cleric.",
+               "Hello! I'm %s. I make potions.",
+               "Hello! I'm %s. We don't get many new people here.",
+               "Oh, hello! I didn't hear you coming.",
+               "You're new here! I'm %s. It's nice to meet you."
             };
             case "weaponsmith" -> new String[]{
-               "*sets down hammer* Name's %s. If it's a blade you're after, talk numbers first.",
-               "Hey. %s. *eyes your gear* Seen better. Seen worse.",
-               "*over the forge* I'm %s. Make it quick, the forge doesn't wait.",
-               "*quenching a blade, steam hissing* Hang on... *waits for the sizzle to stop* Yeah?",
-               "*holds a blade up to the light* Hm. Not bad. *looks up* Oh. Hey."
+               "My name's %s. I make swords and axes.",
+               "Hello! I'm %s. Do you need a new sword?",
+               "I'm %s, the weaponsmith. Hello!",
+               "Hello! Have you come to look at my swords?",
+               "Oh, hello! Be careful, that one's sharp."
             };
             case "armorer" -> new String[]{
-               "*tapping dents out of a chestplate* %s. You'll have to speak up, the hammering.",
-               "*looks up from polishing* Hi. %s. You're not from around here.",
-               "The name's %s. Stand still. I'm sizing you up. Professionally.",
-               "*holding a helmet up to the light, squinting* One second. *sets it down* Alright. Hi.",
-               "*rummaging through metal scraps* New face. *glances over* You look about a medium."
+               "Hello! I'm %s. I make armor.",
+               "Hello! I'm %s. You're not from around here, are you?",
+               "My name's %s. You look like you could do with some armor!",
+               "Hello! I'm just finishing this helmet.",
+               "You're new here! Do you need any armor?"
             };
             case "toolsmith" -> new String[]{
-               "Hey. %s. *holds up a chisel to the light* What breaks first where you're from?",
-               "*glances at your hands* I'm %s. You work with those?",
-               "Name's %s. I make things that don't break. That's the job.",
-               "*filing down a blade edge* Hm? Oh. Hey. Didn't see you.",
-               "*sorting nails by size* Talk if you want. I can listen and count."
+               "Hello! I'm %s. I make tools.",
+               "I'm %s, the toolsmith. Do you do a lot of digging?",
+               "My name's %s. If you need a good pickaxe, come to me!",
+               "Oh, hello! I didn't see you there.",
+               "Hello! I'm just tidying up my tools."
             };
             case "butcher" -> new String[]{
-               "*at the block* Hey. I'm %s. Hungry?",
-               "Hi. %s. If you can smell that, good. Means it's fresh.",
-               "*sharpening a knife* I'm %s. Don't mind this. Professional habit.",
-               "*chopping, doesn't stop* Yeah? What do you need?",
-               "*at the block* Hm. New. You eat pork?"
+               "Hello! I'm %s. Are you hungry?",
+               "Hello! I'm %s, the butcher. I've got some meat cooking.",
+               "I'm %s. Do you like pork chops?",
+               "Hello! What can I get you?",
+               "You're new here! Are you hungry?"
             };
             case "leatherworker" -> new String[]{
-               "*stitching without looking up* %s. Hang on. Almost done with this seam.",
-               "*sniffs* I'm %s. You get used to the smell.",
-               "Hi. %s. *looks at your boots* Those have some miles on them.",
-               "*pulling a hide taut on a frame* One second. This part's tricky.",
-               "*over the tanning frame* Hey. Don't touch anything wet."
+               "Hello! I'm %s. I make things out of leather.",
+               "I'm %s, the leatherworker. Hello!",
+               "Hello! I'm %s. Have you walked a long way?",
+               "Hello! I'm just finishing some boots.",
+               "Hello! Please don't touch anything wet."
             };
             case "fletcher" -> new String[]{
-               "I'm %s. *nocks an arrow, then lowers it* Just testing the draw.",
-               "*at the fletching table* Hey. %s. You shoot?",
-               "*looking at an arrowhead* %s. These tips aren't sitting right. Give me a second.",
-               "*counting arrows into a bundle* Almost... *finishes* There. Hi.",
-               "*trimming feathers* The wind's been shifting. Makes the fletching fussy."
+               "I'm %s. I make bows and arrows.",
+               "Hello! I'm %s. Have you got a bow?",
+               "My name's %s. I'm just making some arrows.",
+               "Hello! I'm counting my arrows. I lost one yesterday.",
+               "Hello! Have you found any feathers? I always need more."
             };
             case "cartographer" -> new String[]{
-               "*tracing a line on parchment* Hm? Oh. %s. You startled me.",
-               "*unrolls a map, then rolls it back up* Hi. %s. Wanderer?",
-               "*squinting at compass markings* Sorry, I... *looks up* Right. Hello. I'm %s.",
-               "*half-finished map in hand* New face. Which direction did you come from?",
-               "*muttering measurements* Fourteen... no, fifteen. *notices you* Oh. How long were you standing there?"
+               "Oh, hello! I'm %s. I was busy with a map.",
+               "Hello! I'm %s. Do you like exploring?",
+               "Hello! I'm %s, the cartographer. I draw maps.",
+               "You're new here! Which way did you come from?",
+               "Oh! Hello. How long have you been standing there?"
             };
             case "fisherman" -> new String[]{
-               "I'm %s. *casts a line* Talk while I wait. Fish don't mind.",
-               "*mending a net* Hey. %s. You like fish? Everyone likes fish.",
-               "Name's %s. Half this job is just waiting. You any good at that?",
-               "*watching the water* Shh. *long pause* ...false alarm. Hi.",
-               "*untangling line* Good timing. I needed a distraction from this knot."
+               "I'm %s. I catch the fish around here.",
+               "Hello! I'm %s. Do you like fish?",
+               "My name's %s. I spend most of my day fishing.",
+               "Shh! You'll scare the fish. Hello.",
+               "Hello! I'm just untangling my fishing line."
             };
             case "shepherd" -> new String[]{
-               "Hi. I'm %s. *counts sheep under breath* Don't startle them.",
-               "*among the sheep* Hey. %s. They're calmer today.",
-               "I'm %s. You from far? The flock always knows when strangers come.",
-               "*whistles softly at a sheep* Come on. *to you* Sorry. She wanders.",
-               "*pulling burrs from wool* Hey. Watch your step, they bunch up when they're nervous."
+               "Hello! I'm %s. I look after the sheep.",
+               "Hello! I'm %s. Do you like sheep?",
+               "I'm %s, the shepherd. Have you come far?",
+               "Hello! Have you seen a sheep go past?",
+               "Hello! Don't run, or you'll scare the sheep."
             };
             case "mason" -> new String[]{
-               "Hey. I'm %s. *nods at the wall* Built this myself. Still holding.",
-               "*sets down the chisel* Name's %s. Stone and mortar. That's what I know.",
-               "I'm %s. If it's standing, I probably laid the foundation.",
-               "*tapping a chisel* New face. *goes back to work*",
-               "*looks along the wall joint* Hm. That'll hold. *turns* Oh. Hey."
+               "Hello! I'm %s. I build things out of stone.",
+               "My name's %s. I'm the mason.",
+               "I'm %s. If you need any bricks, come to me!",
+               "You're new here! Do you like building?",
+               "Oh, hello! I was just cutting some stone."
             };
             default -> null;
          };
@@ -7044,27 +6677,27 @@ class DialogueContent {
       }
 
       String[] templates = new String[]{
-         "Don't think we've met. I'm %s.",
-         "Hey. Name's %s. Don't think I've seen you before.",
-         "*nods* I'm %s. Welcome, I suppose.",
-         "Hi. I'm %s. You new here?",
-         "*looks up* Hm. New face. I'm %s.",
-         "Howdy. Name's %s. Just get here?",
-         "*glances over* Hey. Haven't seen you around.",
-         "*pauses what they're doing* Oh. Hi. You just arrive?"
+         "I don't think we've met. I'm %s.",
+         "Hello! My name's %s. I haven't seen you before.",
+         "I'm %s. Welcome to the village!",
+         "Hello! I'm %s. Are you new here?",
+         "Hello! You're new. I'm %s.",
+         "Hello! My name's %s. Have you just got here?",
+         "Hello! I haven't seen you before.",
+         "Oh, hello! Have you just got here?"
       };
       return String.format(templates[random.nextInt(templates.length)], villagerName);
    }
 
    static String getRecognitionLine() {
       String[] lines = new String[]{
-         "Oh, you again.",
-         "Back so soon?",
-         "*slight nod*",
-         "Still here, then.",
-         "Wasn't sure you'd come back.",
-         "Already? *half-smile*",
-         "*looks up briefly, then back to work*"
+         "Hello again!",
+         "You're back already!",
+         "Oh, it's you! Hello.",
+         "You're still here! Good.",
+         "I'm glad you came back.",
+         "Hello! Did you forget something?",
+         "Hello! I'm just busy with something."
       };
       ThreadLocalRandom random = ThreadLocalRandom.current();
       return lines[random.nextInt(lines.length)];
@@ -7074,25 +6707,25 @@ class DialogueContent {
       ThreadLocalRandom rng = ThreadLocalRandom.current();
       if (world.isThundering() && rng.nextDouble() < 0.35) {
          String[] stormGreetings = new String[]{
-            "*flinches at thunder* Sorry. Loud one.",
-            "I keep counting between the flash and the sound.",
-            "The animals won't settle. Neither will I.",
-            "Stay close to the buildings.",
-            "Blaze rot, this storm won't quit."
+            "That thunder made me jump!",
+            "Did you see that lightning?",
+            "The animals don't like this storm, and neither do I.",
+            "Stay indoors until the storm's over!",
+            "I don't like this storm at all. Stay away from the trees!"
          };
          return stormGreetings[rng.nextInt(stormGreetings.length)];
       } else if (world.isRaining() && rng.nextDouble() < 0.25) {
          String[] rainGreetings = new String[]{
-            "The crops need this. I don't.",
-            "Everything smells different in the rain.",
-            "*out of the rain* Hm.",
-            "Mud everywhere. The paths are rivers."
+            "This rain's good for the crops.",
+            "I like the smell of the rain.",
+            "I'm soaked! I should have stayed indoors.",
+            "There's water everywhere!"
          };
          return rainGreetings[rng.nextInt(rainGreetings.length)];
       } else {
          long timeOfDay = world.getOverworldClockTime() % 24000L;
          if (!world.isRaining() && timeOfDay >= 6000L && timeOfDay < 8000L && rng.nextDouble() < 0.15) {
-            String[] heatGreetings = new String[]{"Too hot to think straight.", "Even the shade is warm today.", "Water's low."};
+            String[] heatGreetings = new String[]{"It's so hot today!", "I'm staying in the shade.", "It's a good day for a swim!"};
             return heatGreetings[rng.nextInt(heatGreetings.length)];
          } else {
             return null;
@@ -7102,14 +6735,14 @@ class DialogueContent {
 
    static String getGossipDialogue(String targetVillagerName) {
       String[] gossipTemplates = new String[]{
-         "Have you noticed %s looks tired lately?",
-         "%s and the farmer were arguing again. About the well, I think.",
-         "%s has been keeping to themselves. Not sure what that's about.",
-         "I saw %s walking the edge of the village at dawn. Strange.",
-         "%s was up before dawn today. That's not like them.",
-         "*lowers voice* Something's going on with %s.",
-         "%s hasn't been themselves. Not sure what it is.",
-         "Saw %s heading out past the fields yesterday. Alone."
+         "Have you seen %s today? They looked tired.",
+         "%s and I had a good long talk yesterday.",
+         "%s has been very quiet lately. I hope they're all right.",
+         "I saw %s going for a walk this morning.",
+         "%s was up very early today!",
+         "I think %s could do with some company. Would you say hello to them?",
+         "%s made me laugh so much yesterday!",
+         "Have you met %s? They're nice."
       };
       ThreadLocalRandom random = ThreadLocalRandom.current();
       String template = gossipTemplates[random.nextInt(gossipTemplates.length)];
@@ -7134,10 +6767,10 @@ class DialogueContent {
          boolean isPrivate = nearbyVillagers.isEmpty() && otherPlayers == 0;
          boolean isCrowd = nearbyVillagers.size() >= 3;
          if (isPrivate && var10.nextDouble() < 0.2) {
-            String[] privatePrefixes = new String[]{"*lowers voice*", "*glances around first*", "*steps closer*"};
+            String[] privatePrefixes = new String[]{"*lowers voice*", "*whispers*"};
             return privatePrefixes[var10.nextInt(privatePrefixes.length)];
          } else if (isCrowd && var10.nextDouble() < 0.2) {
-            String[] crowdPrefixes = new String[]{"*louder*", "*catches your eye*", "*half-turns back*"};
+            String[] crowdPrefixes = new String[]{"*speaks up*"};
             return crowdPrefixes[var10.nextInt(crowdPrefixes.length)];
          } else {
             return null;
@@ -7148,46 +6781,46 @@ class DialogueContent {
    private static void registerPresenceDialogues(Map<String, Dialogue> registry) {
       register(
          registry,
-         new Dialogue("presence_tourist", "You're always passing through, aren't you?", 10, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("I have things to do.", 0, "presence_tourist_things", false, null))
-            .addResponse(new Dialogue.DialogueResponse("I keep meaning to stay longer.", 0, "presence_tourist_meaning", false, null))
+         new Dialogue("presence_tourist", "You never stay very long, do you?", 10, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("I've got a lot to do.", 0, "presence_tourist_things", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'd like to stay longer.", 0, "presence_tourist_meaning", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
-               "presence_tourist_things", "So does everyone here. They do them here, is the difference.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "presence_tourist_things", "You're always so busy! Come and see us when you're not.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("*keep walking*")
+            .walkAway("I will.")
       );
       register(
          registry,
          new Dialogue(
                "presence_tourist_meaning",
-               "Meaning to counts for a little. Doing it counts for the rest. The bench isn't going anywhere.",
+               "Please do! Come to the bell one evening. We all meet up there.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("One of these days.")
+            .walkAway("I'd like that.")
       );
       register(
          registry,
-         new Dialogue("presence_tourist_2", "I see you on the road more than I see you in the village.", 10, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("*nod*")
+         new Dialogue("presence_tourist_2", "You're always off somewhere! I hardly ever see you.", 10, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("I'll be back soon.")
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("presence_tourist_child", "Are you leaving again? You always leave.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("I'll be back.", 0, "presence_child_back", false, null))
-            .addResponse(new Dialogue.DialogueResponse("*say nothing*", 0, "presence_child_silence", false, null))
+         new Dialogue("presence_tourist_child", "Are you going away again? You're always going away!", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("I'll come back.", 0, "presence_child_back", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I have to go, sorry.", 0, "presence_child_silence", false, null))
             .setProfession("child")
       );
       register(
          registry,
          new Dialogue(
-               "presence_child_back", "That's what you said LAST time. I checked the road twice. ...Okay. But hurry.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "presence_child_back", "You'd better! I want to show you my frog.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
             .walkAway("I'll hurry back.")
       );
@@ -7195,164 +6828,164 @@ class DialogueContent {
          registry,
          new Dialogue(
                "presence_child_silence",
-               "*watches you a moment* The golem waits by the gate when you're gone. Somebody should tell you that.",
+               "All right. Will you bring me something?",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("*go, and look back once*")
+            .walkAway("I'll try!")
       );
       register(
          registry,
-         new Dialogue("presence_settled", "You've been around long enough that I forgot to notice.", 50, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("That's the idea.", 0, "presence_settled_idea", false, null))
+         new Dialogue("presence_settled", "I can't remember what it was like here without you!", 50, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("That's nice to hear.", 0, "presence_settled_idea", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
-               "presence_settled_idea", "Then it's working. Strange compliment, I know. Furniture doesn't get thanked either.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "presence_settled_idea", "It's true! You're one of us now.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("I'll take it.")
+            .walkAway("Thank you.")
       );
       register(
          registry,
-         new Dialogue("presence_settled_2", "The baker saved you bread this morning. Without being asked.", 75, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("", 0, "presence_bread_smile", false, null))
+         new Dialogue("presence_settled_2", "I saved some bread for you this morning!", 75, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Thank you!", 0, "presence_bread_smile", false, null))
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("presence_bread_smile", "Go get it before the cat does. She knows it's yours too.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("*go get the bread*")
+         new Dialogue("presence_bread_smile", "You're welcome. I made too much, and I know you're always hungry.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("I am! See you soon.")
       );
       register(
          registry,
-         new Dialogue("mood_anxious_storm", "Something about the thunder makes me jumpy. Always has.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("It'll pass.", 0, "mood_storm_pass", false, null))
+         new Dialogue("mood_anxious_storm", "I don't like thunder. It always makes me jump!", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("It'll be over soon.", 0, "mood_storm_pass", false, null))
             .addResponse(new Dialogue.DialogueResponse("I don't like it either.", 0, "mood_storm_either", false, null))
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("mood_storm_pass", "It will. Storms keep their word that way. It's the waiting that doesn't.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Sit it out inside.")
+         new Dialogue("mood_storm_pass", "I hope so. I'm staying indoors until it is.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Good idea.")
       );
       register(
          registry,
-         new Dialogue("mood_storm_either", "Then stand here a minute. Jumpy's easier in pairs.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("*stand a minute*")
+         new Dialogue("mood_storm_either", "Don't stand under a tree, will you? That's where the lightning hits!", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("I'll be careful.")
       );
       register(
          registry,
-         new Dialogue("mood_tired_dawn", "Don't talk to me yet. I'm still deciding if today is worth it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("*wait*", 0, "mood_dawn_wait", false, null))
+         new Dialogue("mood_tired_dawn", "I'm so tired! I've only just got up.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Didn't you sleep well?", 0, "mood_dawn_wait", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
-               "mood_dawn_wait", "*a long minute passes* ...Fine. It's worth it. Barely. Don't make me regret the math.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "mood_dawn_wait", "No! The zombies were groaning all night.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("No promises.")
+            .walkAway("I'll see what I can do about them.")
       );
       register(
          registry,
-         new Dialogue("mood_withdrawn", "*won't look at you directly* Not today. Please.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("*step back*", 0, "mood_withdrawn_back", false, null))
+         new Dialogue("mood_withdrawn", "I don't feel like talking today. Sorry.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("That's all right.", 0, "mood_withdrawn_back", false, null))
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("mood_withdrawn_back", "*the smallest nod of thanks*", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("mood_withdrawn_back", "Thank you. Come back tomorrow.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .arrival(1)
-            .walkAway("*leave quietly*")
+            .walkAway("I will.")
       );
    }
 
    private static void registerVillageDeathDialogues(Map<String, Dialogue> registry) {
       register(
          registry,
-         new Dialogue("village_death_1", "The baker's stall is empty today. Nobody's said anything.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("*say nothing*")
+         new Dialogue("village_death_1", "Somebody in the village died. We're all very sad.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("I'm so sorry.")
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("village_death_2", "Someone left flowers by their door. I don't know who.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("*nod*")
+         new Dialogue("village_death_2", "I'm going to plant some flowers for the one we lost.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("That's a nice idea.")
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("village_death_3", "Their tools are still on the bench. Nobody wants to move them.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("*look at the bench*", 0, "death_tools_look", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Someone should.", 0, "death_tools_someone", false, null))
+         new Dialogue("village_death_3", "Have you heard? One of us died. I can't stop thinking about it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("What happened?", 0, "death_tools_look", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'm so sorry.", 0, "death_tools_someone", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
-               "death_tools_look", "*looks with you* ...Third day. The hammer hasn't moved. Maybe that's its job now.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "death_tools_look", "I don't want to talk about it. Please help us keep the monsters away.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("*leave the bench be*")
+            .walkAway("I will.")
       );
       register(
          registry,
          new Dialogue(
                "death_tools_someone",
-               "Someone will. When it stops being theirs and starts being tools again. Takes as long as it takes.",
+               "Thank you. They were a good neighbor, and I miss them.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("As long as it takes.")
+            .walkAway("I understand.")
       );
       register(
          registry,
-         new Dialogue("village_death_4", "The golem walked past their house three times this morning. It knows.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("*say nothing*")
+         new Dialogue("village_death_4", "We lost somebody. The village feels so quiet now.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("I'm sorry.")
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("village_death_child", "Where did they go? Mom won't tell me.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("*kneel down*", 0, "death_child_kneel", false, null))
-            .addResponse(new Dialogue.DialogueResponse("They're gone. I'm sorry.", 0, "death_child_gone", false, null))
+         new Dialogue("village_death_child", "Somebody died, and everybody's sad. Are they coming back?", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("No, they aren't.", 0, "death_child_kneel", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'm afraid not. I'm sorry.", 0, "death_child_gone", false, null))
             .setProfession("child")
       );
       register(
          registry,
          new Dialogue(
-               "death_child_kneel", "*waits, watching your face* ...Is it a far place? Mom looked at the hills when I asked.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "death_child_kneel", "Oh. I liked them. They used to wave at me.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("*stay until they're done asking*")
+            .walkAway("I'm sorry.")
       );
       register(
          registry,
          new Dialogue(
-               "death_child_gone", "Gone like the birds go? ...Okay. Okay. The birds come back sometimes, you know.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "death_child_gone", "Oh. I'm going to draw a picture of them, so that I don't forget.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Sometimes they do.")
+            .walkAway("That's a lovely idea.")
       );
       register(
          registry,
-         new Dialogue("village_death_quiet", "It's quieter. Isn't it quieter? I keep listening for them.", 10, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("I hear it too.", 0, "death_quiet_hear", false, null))
-            .walkAway("*nod slowly*")
+         new Dialogue("village_death_quiet", "I miss the one who died. I keep looking for them at the bell.", 10, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("I miss them too.", 0, "death_quiet_hear", false, null))
+            .walkAway("I'm sorry.")
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("death_quiet_hear", "*nods* ...We'll get used to it. That's the part I hate most.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("*stand in it a moment*")
+         new Dialogue("death_quiet_hear", "It helps to talk about it. Thank you.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Come and find me if you need me.")
       );
    }
 
    private static void registerQuestImpactDialogues(Map<String, Dialogue> registry) {
       register(
          registry,
-         new Dialogue("quest_impact_flowers", "The flowers you planted, the bees came back. Did you know?", 25, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("quest_impact_flowers", "The bees love the flowers you planted!", 25, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("I hoped they would.", 0, "impact_bees_hoped", false, null))
             .setProfession("any")
       );
@@ -7360,149 +6993,149 @@ class DialogueContent {
          registry,
          new Dialogue(
                "impact_bees_hoped",
-               "They did more than come back. The cleric's candles have honey in them again. Your flowers are in the church now, in a way.",
+               "There were three of them this morning! We might get some honey.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("In a way. Ha.")
+            .walkAway("That would be lovely.")
       );
       register(
          registry,
          new Dialogue(
-               "quest_impact_light", "I walked home in the light last night. First time in months. Because of you.", 25, 999, Dialogue.DialogueType.IDLE_CHAT
+               "quest_impact_light", "I can walk home in the light now, thanks to you! There aren't any monsters on the way.", 25, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("*nod*")
+            .walkAway("I'm glad.")
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "quest_impact_beds",
-               "Everyone slept last night. The whole village. I could hear snoring through the wall and I almost cried.",
+               "Everybody's got a bed now, thanks to you! We all slept so well.",
                25,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("That's what matters.", 0, "impact_beds_matters", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'm glad.", 0, "impact_beds_matters", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "impact_beds_matters",
-               "It is. Never thought snoring would be my favorite sound. Don't tell the snorer.",
+               "Somebody snores, though. I'm not going to say who!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Ha. Never.")
+            .walkAway("Ha! I won't ask.")
       );
       register(
          registry,
-         new Dialogue("quest_impact_home", "The new family's kid drew on the walls. All over them. They look happy.", 25, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Good.", 0, "impact_walls_good", false, null))
+         new Dialogue("quest_impact_home", "Thank you for building that house! It's lovely.", 25, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("I'm glad you like it.", 0, "impact_walls_good", false, null))
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("impact_walls_good", "The mother tried to scrub it. Stopped halfway. Some messes you keep.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Some you do.")
+         new Dialogue("impact_walls_good", "I do! I wish I lived in it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Maybe I'll build another one.")
       );
       register(
          registry,
          new Dialogue(
                "quest_impact_door",
-               "I tested the new door. Five times. The latch clicks every time. I don't know why that makes me feel safe, but it does.",
+               "The door you put in works really well! I've been opening and closing it all day.",
                25,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("", 0, "impact_door_smile", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Ha! Don't wear it out.", 0, "impact_door_smile", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
-               "impact_door_smile", "Five times. Click, click, click, click, click. Best sound in the village this week.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "impact_door_smile", "I can't help it! It makes such a good noise.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("*leave smiling*")
+            .walkAway("See you soon.")
       );
       register(
          registry,
          new Dialogue(
                "quest_impact_golem",
-               "The golem gave a flower to a child today. It hasn't done that since before the raid.",
+               "The golem looks so much better, thanks to you!",
                25,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("It remembers.", 0, "impact_golem_remembers", false, null))
+            .addResponse(new Dialogue.DialogueResponse("It only needed some iron.", 0, "impact_golem_remembers", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
-               "impact_golem_remembers", "It remembers everything, I think. It just doesn't say. Today it said.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "impact_golem_remembers", "It gave one of the children a poppy yesterday. They were so happy!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("*watch the golem go*")
+            .walkAway("That's lovely.")
       );
       register(
          registry,
          new Dialogue(
                "quest_impact_signal",
-               "There's smoke on the ridge every morning now. Theirs. They're still answering.",
+               "I can see the campfire you lit from my house!",
                25,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("They see you.", 0, "impact_smoke_see", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'm glad it's still burning.", 0, "impact_smoke_see", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "impact_smoke_see",
-               "Every morning. I wave like a fool. My husband says the ridge can't see waving. The smoke says otherwise.",
+               "It is, even in the rain! I look at it every night.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Keep waving.")
+            .walkAway("Good.")
       );
       register(
          registry,
          new Dialogue(
-               "quest_impact_refusal", "I keep thinking about what you didn't do. When I asked. Thank you for that.", 50, 999, Dialogue.DialogueType.IDLE_CHAT
+               "quest_impact_refusal", "Do you remember when I asked you to do something bad, and you said no? Thank you.", 50, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("You would have regretted it.", 0, "impact_refusal_regret", false, null))
-            .walkAway("*nod*")
+            .addResponse(new Dialogue.DialogueResponse("You would have been sorry.", 0, "impact_refusal_regret", false, null))
+            .walkAway("That's all right.")
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "impact_refusal_regret",
-               "I regret plenty I did do. You kept one off the list. That's... I know what that's worth now.",
+               "I would. I'm so glad you didn't do it.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
             .arrival(2)
-            .walkAway("*nod and go*")
+            .walkAway("So am I.")
       );
    }
 
    static String getMicroIntimacy() {
       String[] lines = new String[]{
-         "I saved the last apple for you. Don't tell anyone.",
-         "I had a dream about the old days. Before you were here. It was quieter. Not better. Just quieter.",
-         "My kid drew a picture of the village. You're in it. Little stick figure by the well.",
-         "...I almost left once. Packed a bag. Didn't.",
-         "I've been meaning to fix that shelf for three years. Maybe tomorrow.",
-         "The golem watched me eat lunch yesterday. Just stood there. I shared my bread with it.",
-         "I found a flower growing through the cobblestone. I built the path around it.",
-         "Sometimes I sit on the roof at night. Don't tell anyone."
+         "I saved an apple for you. Don't tell the others!",
+         "It's much nicer here since you came.",
+         "My little one drew a picture of the village, and you're in it!",
+         "I nearly moved away once. I'm glad I didn't.",
+         "I've been meaning to fix my roof for three years. Maybe I'll do it tomorrow!",
+         "The golem watched me eat my lunch yesterday. I offered it some bread, but it didn't want any.",
+         "I found a flower growing in the middle of the path. I walk around it now.",
+         "Sometimes I go up on my roof at night to look at the stars. Don't tell anybody!"
       };
       ThreadLocalRandom rng = ThreadLocalRandom.current();
       return lines[rng.nextInt(lines.length)];
@@ -7510,29 +7143,29 @@ class DialogueContent {
 
    static String getElderFriendMicroIntimacy() {
       String[] lines = new String[]{
-         "*quiet* I don't worry as much anymore. I used to worry all the time.",
-         "I told the baker I'd cover their shift. First time I've volunteered for anything in years.",
-         "My mother would've liked this village. The way it is now.",
-         "*looking at the sky* Good day. That's all. Just a good day.",
-         "I'm making something. Can't tell you what yet. But it's for someone.",
-         "I slept the whole night. No nightmares. That's worth mentioning.",
-         "*almost smiles* Good morning. I don't know why I'm in a good mood. Don't ruin it."
+         "I used to worry all the time. I don't any more, now that you're here.",
+         "I'm going to learn how to swim this year. Don't laugh!",
+         "My mother would have loved this village.",
+         "I'm having such a good day today!",
+         "I'm making a present for somebody, but I can't tell you who it's for.",
+         "I slept all night, and nothing woke me up!",
+         "I'm in such a good mood today, and I don't even know why."
       };
       ThreadLocalRandom rng = ThreadLocalRandom.current();
       return lines[rng.nextInt(lines.length)];
    }
 
    static String getEarlyPresenceLine() {
-      String[] lines = new String[]{"You're still new here.", "Getting used to the place?", "The paths take a while to learn."};
+      String[] lines = new String[]{"You're still new here, aren't you?", "Are you getting used to the village?", "Do you know your way around yet?"};
       ThreadLocalRandom rng = ThreadLocalRandom.current();
       return lines[rng.nextInt(lines.length)];
    }
 
    static String getEstablishedPresenceLine() {
       String[] lines = new String[]{
-         "You've been around a while now.",
-         "Starting to feel like you've always been here.",
-         "I was about to call you 'the outsider' and realized that doesn't fit anymore."
+         "You've been here for a while now! Do you like it?",
+         "It feels like you've always lived here.",
+         "I used to call you the stranger. I don't any more!"
       };
       ThreadLocalRandom rng = ThreadLocalRandom.current();
       return lines[rng.nextInt(lines.length)];
@@ -7540,10 +7173,10 @@ class DialogueContent {
 
    static String getDeepPresenceLine() {
       String[] lines = new String[]{
-         "I remember when you first showed up.",
-         "Funny, I almost introduced you to someone as a local the other day.",
-         "You've been here a while. Longer than some.",
-         "Saw the kids playing near your place. They don't do that by strangers' houses."
+         "I remember the day you first came here.",
+         "I forget you weren't born here!",
+         "You've been here for ages now.",
+         "The children talk about you all the time."
       };
       ThreadLocalRandom rng = ThreadLocalRandom.current();
       return lines[rng.nextInt(lines.length)];
@@ -7556,10 +7189,10 @@ class DialogueContent {
             return null;
          } else {
             String[] lines = new String[]{
-               "If someone ever brought me " + itemName + ", I'd probably cry.",
-               "I'd trade half my stock for " + itemName + " right now.",
-               "You ever just think about " + itemName + "? No? Just me then.",
-               "I keep almost asking people for " + itemName + ". Never do though."
+               "I'd be so happy if somebody brought me " + itemName + "!",
+               "There's nothing I'd like more than " + itemName + ".",
+               "If you ever find " + itemName + ", would you bring it to me?",
+               "I've been wishing for " + itemName + ", but I don't like to ask."
             };
             return lines[rng.nextInt(lines.length)];
          }
@@ -7567,10 +7200,10 @@ class DialogueContent {
          return null;
       } else {
          String[] lines = new String[]{
-            "I've been craving " + itemName + " lately. Can't explain it.",
-            "You know what I haven't had in a while? " + itemName + ". *sighs*",
-            "I saw someone with " + itemName + " the other day. Made me jealous.",
-            "Had a dream about " + itemName + " last night. Woke up disappointed."
+            "I'd really like " + itemName + ".",
+            "Do you know what I'd love? " + itemName + "!",
+            "I saw somebody with " + itemName + " the other day. I was so jealous!",
+            "I had a dream about " + itemName + " last night."
          };
          return lines[rng.nextInt(lines.length)];
       }

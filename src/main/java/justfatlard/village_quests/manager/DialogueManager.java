@@ -1195,8 +1195,6 @@ public class DialogueManager {
             Dialogue deathDialogue = this.getDialogue(deathIds[rng.nextInt(deathIds.length)]);
             greeting = deathDialogue != null ? deathDialogue : this.getGreetingDialogue(reputation);
          } else if (playerRecentlyReturnedFromDeath(player) && rng.nextDouble() < 0.3) {
-            // "I thought you were dead. Don't ever do that again.", gated on
-            // the player actually having died and come back recently
             Dialogue reliefDialogue = this.getDialogue("emotional_relief");
             greeting = reliefDialogue != null && reputation >= reliefDialogue.getMinReputation()
                ? reliefDialogue
