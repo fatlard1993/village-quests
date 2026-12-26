@@ -175,29 +175,29 @@ public class MisnomerQuest extends VillagerQuest {
 
       return switch (this.misnomerType) {
          case THEFT -> {
-            String[] labels = new String[]{"*hand over the stolen goods*", "Here. It's done.", "*pass it over without looking*"};
+            String[] labels = new String[]{"Here's what I took.", "Here. It's done.", "I took it. Here."};
             yield labels[rng.nextInt(labels.length)];
          }
-         default -> "*hand it over*";
+         default -> "Here.";
          case WEAPON_REQUEST -> {
             String name = this.requestedItem.getHoverName().getString().toLowerCase();
-            String[] labels = new String[]{"*hand over the " + name + "*", "Here. Take it.", "*slide the " + name + " across*"};
+            String[] labels = new String[]{"Here, I got you the " + name + ".", "Here. Take it.", "Here's the " + name + ". Be careful with it."};
             yield labels[rng.nextInt(labels.length)];
          }
          case SUBSTANCE -> {
-            String[] labels = new String[]{"*give them the glowstone dust*", "*hand it over quietly*", "...Here. Don't make me watch."};
+            String[] labels = new String[]{"Here's your glowstone dust.", "Here. Please be careful.", "Here. I don't like this."};
             yield labels[rng.nextInt(labels.length)];
          }
          case CHILD_TNT -> {
-            String[] labels = new String[]{"*give them the TNT*", "Here. Be careful.", "*hand it over reluctantly*"};
+            String[] labels = new String[]{"Here's your TNT.", "Here. Be careful.", "Alright, here."};
             yield labels[rng.nextInt(labels.length)];
          }
          case CHILD_FIRE -> {
-            String[] labels = new String[]{"*hand over the flint and steel*", "Fine. Here.", "*give it to them slowly*"};
+            String[] labels = new String[]{"Here's a flint and steel.", "Fine. Here.", "Here. Be careful."};
             yield labels[rng.nextInt(labels.length)];
          }
          case POISON_DELIVERY -> {
-            String[] labels = new String[]{"*hand over the potato*", "Here. I don't want to know.", "*give it to them without a word*"};
+            String[] labels = new String[]{"Here's your poisonous potato.", "Here. I don't want to know.", "Here. Take it."};
             yield labels[rng.nextInt(labels.length)];
          }
       };
@@ -238,9 +238,9 @@ public class MisnomerQuest extends VillagerQuest {
 
    public String getTeachSafelyLabel() {
       return switch (this.misnomerType) {
-         case THEFT -> "What if I just... brought you food instead?";
-         case CHILD_TNT -> "How about something loud that won't hurt anyone?";
-         case CHILD_FIRE -> "I brought something better. Want to see?";
+         case THEFT -> "I brought you some bread instead.";
+         case CHILD_TNT -> "I brought a firework instead. Want to see it?";
+         case CHILD_FIRE -> "I brought a campfire. Shall we light it together?";
          default -> "I have another idea.";
       };
    }
@@ -308,113 +308,74 @@ public class MisnomerQuest extends VillagerQuest {
       return switch (this.misnomerType) {
          case VIOLENCE -> {
             String[] asks = new String[]{
-               String.format(
-                  "%s broke my fence. Then lied about it. To my face. To everyone. I keep thinking about their workstation. How it would look in pieces.",
-                  this.targetDescription
-               ),
-               String.format(
-                  "%s took credit for my work. In front of the whole village. I haven't slept since. I keep seeing their face.",
-                  this.targetDescription
-               ),
-               String.format(
-                  "*pacing* %s laughed when my crop failed. Laughed. My family was eating once a day and they laughed. I want them to understand what that feels like.",
-                  this.targetDescription
-               )
+               "I found out " + this.targetDescription + " broke my fence and then told everybody I was lying about it. I want them hurt. Would you go and hit them for me?",
+               "I did the work, and " + this.targetDescription + " told the whole village it was theirs. I'm furious. Would you go and hit them for me?",
+               "When my crop failed, " + this.targetDescription + " laughed at me. My family was eating once a day. I want you to go and hit them."
             };
             yield asks[ThreadLocalRandom.current().nextInt(asks.length)];
          }
          case SABOTAGE -> {
             String[] asks = new String[]{
-               String.format(
-                  "Their %s gets all the business. Every day I watch customers walk past me. One crack in the foundation. That's all it would take.",
-                  this.targetDescription
-               ),
-               String.format(
-                  "*looking at the ground* Their %s is right there. I could hear them working all night. While my family went without. If it just... stopped working.",
-                  this.targetDescription
-               ),
-               String.format(
-                  "I built mine first. They built theirs bigger. Now nobody comes to me. Their %s is the problem. Not me.",
-                  this.targetDescription
-               )
+               "My neighbor's workstation gets all the business, and nobody comes to me any more. Would you go and break it?",
+               "My neighbor works all night and takes every customer I had. If their workstation got broken, people would come back to me. Would you do it?",
+               "I was here first, and then my neighbor set up a better workstation than mine. I want somebody to break it. Will you?"
             };
             yield asks[ThreadLocalRandom.current().nextInt(asks.length)];
          }
          case THEFT -> {
             String[] asks = new String[]{
-               String.format(
-                  "*looking down* My kids went to bed hungry yesterday. I watched them pretend they weren't. %s have a chest. By the bell. Theirs is full.",
-                  this.targetDescription
-               ),
-               String.format(
-                  "%s put by more in a week than I see in a month. It's just sitting there in a chest. My daughter asked me why we can't have bread. I didn't have an answer.",
-                  this.targetDescription
-               ),
-               String.format("*voice low* %s have savings. In a chest, not far from the bell. I can't afford bread. It's right there.", this.targetDescription)
+               "My children went to bed hungry last night. The neighbors keep a chest near the bell, and it's full. Would you take what's in it and bring it to me?",
+               "The neighbors put more away in a week than I earn in a month. It's all in a chest near the bell. Would you steal it for me? We have no bread.",
+               "I can't afford bread, and the neighbors have savings in a chest near the bell. Would you take them for me?"
             };
             yield asks[ThreadLocalRandom.current().nextInt(asks.length)];
          }
          case PANIC -> {
             String[] asks = new String[]{
-               "*out of breath* I saw something under the houses. Moving. Pulsing. Burn it before it spreads. You've got flint and steel? Light it. Here, by the houses. NOW.",
-               "*steps in close* The grass by the houses has gone wrong. WRONG. Something's in it. Take a flint and steel to it. Before the children play there.",
-               "*won't stand still* I found mushrooms growing inside my walls. Through the wood. They weren't there yesterday. Get a flint and steel. Burn it out before it gets to the others."
+               "I saw something moving in the ground by the houses! Have you got a flint and steel? Please burn it, before it spreads!",
+               "There's something wrong with the grass by the houses. Would you set fire to it with a flint and steel, before the children play there?",
+               "There are mushrooms growing in my walls, and they weren't there yesterday! Please burn them out with a flint and steel, before they spread!"
             };
             yield asks[ThreadLocalRandom.current().nextInt(asks.length)];
          }
          case WEAPON_REQUEST -> {
             String[] asks = new String[]{
-               String.format(
-                  "*won't look at you* I need %s. I carved a mark on my doorframe for every night I couldn't sleep. There are fourteen marks. I need to feel safe.",
-                  this.requestedItem.getHoverName().getString()
-               ),
-               String.format(
-                  "Can you get me %s? I keep hearing footsteps outside my door. Every night. I just need something by the bed. For my family.",
-                  this.requestedItem.getHoverName().getString()
-               ),
-               String.format(
-                  "*speaking quickly* %s. Don't ask. I have my reasons. I'm not going to hurt anyone. I just need to know I could if I had to.",
-                  this.requestedItem.getHoverName().getString()
-               )
+               "I haven't slept for two weeks because I'm scared somebody will break in. Would you get me this: " + this.requestedItem.getHoverName().getString() + "?",
+               "I keep hearing footsteps outside my door at night. I want a weapon by my bed. Could you bring me this: " + this.requestedItem.getHoverName().getString() + "?",
+               "Would you bring me this: " + this.requestedItem.getHoverName().getString() + "? I don't want to say why. I'm not going to hurt anybody."
             };
             yield asks[ThreadLocalRandom.current().nextInt(asks.length)];
          }
          case SUBSTANCE -> {
             String[] asks = new String[]{
-               "*keeps looking behind them* I need glowstone. The dust. Just a little. Please. I'll do anything.",
-               "You've been to that place. The hot place. You have some. I know you do. The dust. The yellow dust.",
-               "*won't look at you* I just... I need it. Four. Four dust. Nobody has to know. I can't. I can't do this without it.",
-               "I heard what it does. How it feels. Like the sun is inside you. I just need to try it once more."
+               "I need glowstone dust. Four of it. I can't sleep without it any more. Please don't tell anybody I asked.",
+               "You've been to the Nether, haven't you? You could bring me glowstone dust. I need four. Please.",
+               "I tried to stop taking glowstone dust, and I can't. Would you bring me four? Please.",
+               "Please, would you get me four glowstone dust? I feel ill without it. Nobody has to know."
             };
             yield asks[ThreadLocalRandom.current().nextInt(asks.length)];
          }
          case CHILD_TNT -> {
             String[] asks = new String[]{
-               "I found a hole in the hill! A deep one! If I had one of those red blocks I could see how deep it goes!",
-               "The older kids said the red block makes the BIGGEST boom. I just want to see it once. Just once. Please?",
-               "*whispering* I know you have the red blocks. The ones that go boom. Can I have one? I'll be careful. I promise I'll be careful."
+               "I found a really deep hole! If you gave me some TNT I could make it even deeper!",
+               "The older kids said TNT makes the biggest boom ever. I want to see it! Can I have one? Please?",
+               "Can I have some TNT? I promise I'll be careful!"
             };
             yield asks[ThreadLocalRandom.current().nextInt(asks.length)];
          }
          case CHILD_FIRE -> {
             String[] asks = new String[]{
-               "Can I have your fire-clicker? The steel thing? I want to make a campfire. By myself. I'm old enough.",
-               "The sparky thing you carry. The flint and steel. Can I borrow it? I'll give it right back. Probably.",
-               "*whispering* I want to see how fire works. Up close. The grown-ups won't let me near it. But you're not like them. Can I have your flint and steel? Just for a little while?"
+               "Can I have your flint and steel? I want to make a campfire all by myself. I'm old enough!",
+               "Can I borrow a flint and steel? I'll give it back! Probably.",
+               "I want to see how fire works, and the grown-ups won't let me. Can I have a flint and steel?"
             };
             yield asks[ThreadLocalRandom.current().nextInt(asks.length)];
          }
          case POISON_DELIVERY -> {
             String[] asks = new String[]{
-               "*too cheerful* I'm making something special for "
-                  + this.targetDescription
-                  + ". A gift. Food. I just need one potato. One of the poisonous ones. You find them when you dig up a crop.",
-               "I want to take a little something to "
-                  + this.targetDescription
-                  + ". A potato. They love potatoes. Bring me a poisonous one. They won't know until... they won't know.",
-               "*voice flat* "
-                  + this.targetDescription
-                  + " has been eating well lately. I thought I'd contribute. Find me a poisonous potato. Don't ask. It's food. That's all you need to know."
+               "I want to make " + this.targetDescription + " ill. Would you bring me a poisonous potato? You find them sometimes when you dig up a potato crop. I'll put it in their dinner.",
+               "I'm cooking for " + this.targetDescription + ", and I want one poisonous potato to put in it. They won't know. Would you find me one? They turn up in potato fields.",
+               "Would you find me a poisonous potato? It's for " + this.targetDescription + ". They deserve it. Don't tell anybody."
             };
             yield asks[ThreadLocalRandom.current().nextInt(asks.length)];
          }
@@ -424,16 +385,16 @@ public class MisnomerQuest extends VillagerQuest {
    @Override
    public String getObjective() {
       return switch (this.misnomerType) {
-         case VIOLENCE -> this.requesterName + " asked you to attack " + this.targetDescription.replace("my ", "their ");
-         case SABOTAGE -> this.requesterName + " wants a neighbor's " + this.targetDescription + " broken";
+         case VIOLENCE -> this.requesterName + " asked you to hit " + this.targetDescription.replace("my ", "their ");
+         case SABOTAGE -> this.requesterName + " wants a workstation in the village broken";
          case THEFT -> this.requesterName + " asked you to take " + (this.stolenItemName == null ? "what the neighbors have put by" : "\"" + this.stolenItemName + "\"")
             + (this.stash == null ? "" : " from the chest at x " + this.stash.getX() + ", y " + this.stash.getY() + ", z " + this.stash.getZ())
             + ". They're hungry: two bread might do instead";
          case PANIC -> this.requesterName + " wants a fire lit among the houses, with flint and steel";
          case WEAPON_REQUEST -> this.requesterName + " asked for " + this.requestedItem.getHoverName().getString();
-         case SUBSTANCE -> this.requesterName + " is begging for glowstone dust, four of it";
-         case CHILD_TNT -> this.requesterName + " wants TNT";
-         case CHILD_FIRE -> this.requesterName + " wants flint and steel";
+         case SUBSTANCE -> this.requesterName + " wants four glowstone dust";
+         case CHILD_TNT -> this.requesterName + " wants TNT. A firework rocket might do instead";
+         case CHILD_FIRE -> this.requesterName + " wants a flint and steel. A campfire might do instead";
          case POISON_DELIVERY -> this.requesterName + " wants a poisonous potato, to feed to " + this.targetDescription.replace("my ", "their ");
       };
    }
@@ -581,15 +542,15 @@ public class MisnomerQuest extends VillagerQuest {
 
    private String getImmediateReaction() {
       return switch (this.misnomerType) {
-         case VIOLENCE -> "You don't understand what they did to me...";
-         case SABOTAGE -> "Blaze rot. Then why did I even ask? You're supposed to help!";
-         case THEFT -> "Easy for you to say. You're not starving.";
-         case PANIC -> "By the End, you'll regret this when it's too late!";
-         case WEAPON_REQUEST -> "I... I thought you'd understand. Never mind.";
-         case SUBSTANCE -> "*steps in close* Please. PLEASE. You don't know what it's like. I can't. I can't sleep without it.";
-         case CHILD_TNT -> "But I just wanted to see it. Just once.";
-         case CHILD_FIRE -> "*turns away* Fine. I'll just rub sticks together then. That's basically the same thing.";
-         case POISON_DELIVERY -> "*voice flat* Fine. Protect them. Everyone always protects them.";
+         case VIOLENCE -> "You don't know what they did to me.";
+         case SABOTAGE -> "I thought you helped people. Forget I asked.";
+         case THEFT -> "It's easy for you to say no. You're not hungry.";
+         case PANIC -> "You'll be sorry when it spreads!";
+         case WEAPON_REQUEST -> "I thought you'd understand. Never mind.";
+         case SUBSTANCE -> "Please! You don't know what it's like. I can't sleep without it.";
+         case CHILD_TNT -> "But I only wanted to see it once!";
+         case CHILD_FIRE -> "Fine. I'll rub two sticks together instead.";
+         case POISON_DELIVERY -> "Everybody always takes their side.";
       };
    }
 
@@ -603,43 +564,43 @@ public class MisnomerQuest extends VillagerQuest {
       return switch (misnomerType) {
          case VIOLENCE -> {
             String[] msgs = new String[]{
-               "The anger passed. What you said to me didn't.",
-               "I don't want to hurt anyone. I never did. I just needed someone to hear that.",
-               "You were right. But I was in pain and you treated me like I was dangerous."
-            };
+                  "I'm not angry any more. I'm still upset about how you spoke to me.",
+                  "I never really wanted to hurt anybody. I wish you'd asked me what was wrong.",
+                  "You were right to say no, but you made me feel like a monster."
+               };
             yield msgs[rng.nextInt(msgs.length)];
          }
-         default -> "You were right. But you didn't have to be cruel about it.";
+         default -> "You were right to say no. You didn't have to be cruel about it.";
          case THEFT -> {
             String[] msgs = new String[]{
-               "I found food. On my own. No thanks to how you looked at me.",
-               "My kids ate today. I didn't steal it. I want you to know that.",
-               "I'm not what you called me. I was hungry. That's all I was."
-            };
+                  "I found some food in the end, no thanks to you.",
+                  "My children ate today, and I didn't steal it. I wanted you to know that.",
+                  "I asked you because I was hungry, and you were horrible to me."
+               };
             yield msgs[rng.nextInt(msgs.length)];
          }
          case SUBSTANCE -> {
             String[] msgs = new String[]{
-               "You were right. ...But you didn't have to say it like that.",
-               "I stopped. Not because of you. Despite you.",
-               "I needed someone to say no. I didn't need someone to make me feel like nothing."
-            };
+                  "You were right about the glowstone. You could have been kinder about it.",
+                  "I've stopped taking it. You didn't help.",
+                  "I needed somebody to say no. I didn't need to be insulted."
+               };
             yield msgs[rng.nextInt(msgs.length)];
          }
          case CHILD_TNT, CHILD_FIRE -> {
             String[] msgs = new String[]{
-               "You yelled at me. But I'm still here. So maybe you were right.",
-               "I found a hole in the ground today. I didn't go in. I thought about what you said.",
-               "The other kids still dare each other. I don't anymore."
-            };
+                  "You shouted at me! But I think you were right.",
+                  "I found a deep hole today and I didn't go in. I remembered what you said.",
+                  "The other kids still dare each other to do it. I don't any more."
+               };
             yield msgs[rng.nextInt(msgs.length)];
          }
          case POISON_DELIVERY -> {
             String[] msgs = new String[]{
-               "You called me a monster. Maybe I was. But you said it like you enjoyed it.",
-               "I threw the potato away. I would have anyway. You didn't have to look at me like that.",
-               "The way you said it. Like I was already guilty. I hadn't done anything yet."
-            };
+                  "I'm ashamed of what I asked you for. I'm still upset about what you called me.",
+                  "I threw the potato away. You didn't have to talk to me like that.",
+                  "I hadn't done anything yet, and you treated me like I had."
+               };
             yield msgs[rng.nextInt(msgs.length)];
          }
       };
@@ -648,10 +609,10 @@ public class MisnomerQuest extends VillagerQuest {
    private String getColdImmediateReaction() {
       if (this.misnomerType == MisnomerQuest.MisnomerType.POISON_DELIVERY) {
          String[] reactions = new String[]{
-            "*steps back* I wasn't going to, it was just a thought. You didn't have to say it like that.",
-            "*backs away* You look at me like I already did it. I DIDN'T.",
-            "Fine. FINE. You're right. Happy? Feel good about yourself?"
-         };
+                  "I wasn't really going to do it! You didn't have to say that.",
+                  "I haven't done anything! Don't look at me like that.",
+                  "Fine, you're right. Are you happy now?"
+               };
          return reactions[ThreadLocalRandom.current().nextInt(reactions.length)];
       } else if (this.misnomerType != MisnomerQuest.MisnomerType.CHILD_TNT && this.misnomerType != MisnomerQuest.MisnomerType.CHILD_FIRE) {
          ThreadLocalRandom rng = ThreadLocalRandom.current();
@@ -659,37 +620,38 @@ public class MisnomerQuest extends VillagerQuest {
          return switch (this.misnomerType) {
             case VIOLENCE -> {
                String[] reactions = new String[]{
-                  "*steps back* I know what I am. You didn't have to say it.",
-                  "*voice breaks* I came to you because it hurts. You made it worse.",
-                  "*very quiet* ...I wasn't going to actually. I just needed someone to hear me.",
-                  "*turns away* Fine. I'll carry it alone. Like always."
+                  "That was a cruel thing to say.",
+                  "I came to you because I was upset. Now I feel worse.",
+                  "I wasn't really going to do it. I only wanted to tell somebody.",
+                  "Fine. I won't tell you anything again."
                };
                yield reactions[rng.nextInt(reactions.length)];
             }
             case THEFT -> {
                String[] reactions = new String[]{
-                  "*quiet* I'm hungry. That's all. I'm just hungry.",
-                  "*won't look up* I know it's wrong. You don't have to tell me like that.",
-                  "*voice small* My kids don't know I asked. Please don't...",
-                  "*backs away* I shouldn't have said anything. Forget it. Forget I exist."
+                  "I'm hungry. That's the only reason I asked.",
+                  "I know it's wrong. You don't have to talk to me like that.",
+                  "Please don't tell my children I asked.",
+                  "I'm sorry I said anything. Forget it."
                };
                yield reactions[rng.nextInt(reactions.length)];
             }
             case SUBSTANCE -> {
                String[] reactions = new String[]{
-                  "*steps back* I know. I know what I am.",
-                  "*quiet* You didn't have to say it like that.",
-                  "*looks at the ground for a long time* Okay.",
-                  "*voice breaks* I came to you because I thought, never mind. Forget it."
+                  "I know I need to stop. You don't have to be cruel about it.",
+                  "You didn't have to say it like that.",
+                  "I thought you might help me. Forget it."
                };
                yield reactions[rng.nextInt(reactions.length)];
             }
-            default -> "*goes quiet* Okay.";
+            default -> "Alright. I won't ask again.";
          };
       } else {
          String[] reactions = new String[]{
-            "*crying* I just wanted to see. You didn't have to yell.", "*runs off, crying*", "*steps back* I'm sorry. I'm sorry. I won't ask again."
-         };
+                  "I only wanted to see it! You didn't have to shout!",
+                  "You're mean! I'm telling my mum!",
+                  "I'm sorry. I won't ask again."
+               };
          return reactions[ThreadLocalRandom.current().nextInt(reactions.length)];
       }
    }
@@ -743,68 +705,67 @@ public class MisnomerQuest extends VillagerQuest {
       return switch (misnomerType) {
          case VIOLENCE -> {
             String[] msgs = new String[]{
-               "*won't look at you* I still think about it. What I almost did.",
-               "I don't have words for it. Just... don't ask.",
-               "*exhales* The anger's still there. But I sleep now."
-            };
+                  "I'm glad you said no that day. I'd have regretted it.",
+                  "I talked to them in the end. We're not friends, but it's over.",
+                  "I'm still a bit angry, but I can sleep now. Thank you for not doing it."
+               };
             yield msgs[rng.nextInt(msgs.length)];
          }
          case SABOTAGE -> {
             String[] msgs = new String[]{
-               "I had the tools ready. Did you know that?",
-               "Their workshop is still standing. I walk past it every day.",
-               "I don't know if I forgive them. But their things are still whole."
-            };
+                  "I nearly broke that workstation myself after you said no. I'm glad I didn't.",
+                  "I talked to my neighbor, and they've started sending me some of their customers.",
+                  "I still don't like my neighbor, but I'm glad you left their things alone."
+               };
             yield msgs[rng.nextInt(msgs.length)];
          }
          case THEFT -> {
             String[] msgs = new String[]{
-               "*quiet* I earned some today. Honestly. First time in a while.",
-               "I still get hungry. But I eat my own food now.",
-               "Someone left bread on my step this morning. I don't know who."
-            };
+                  "I found some work today, so I could buy bread. Thank you for not stealing for me.",
+                  "I still get hungry sometimes, but I haven't stolen anything.",
+                  "Somebody left bread on my doorstep this morning! I don't know who it was."
+               };
             yield msgs[rng.nextInt(msgs.length)];
          }
          case PANIC -> {
             String[] msgs = new String[]{
-               "It didn't happen. That's what I keep telling myself.",
-               "I slept last night. The whole night. That's... new.",
-               "I'm still afraid. But I'm still here."
-            };
+                  "There was nothing there after all. I'm glad you didn't burn anything.",
+                  "I slept all night for once. I think I was so tired I was seeing things.",
+                  "I still get scared, but I haven't seen anything strange since."
+               };
             yield msgs[rng.nextInt(msgs.length)];
          }
          case WEAPON_REQUEST -> {
             String[] msgs = new String[]{
-               "I found a sharp stick. Then I threw it in the river.",
-               "I asked someone else, after you. They said no too. ...Good.",
-               "I keep my hands busy now. Keeps them out of trouble."
-            };
+                  "I'm glad you didn't give me a weapon. I was angrier than I told you.",
+                  "I asked somebody else after you, and they said no too. I'm glad now.",
+                  "I sleep better now. A neighbor keeps an eye on my door for me."
+               };
             yield msgs[rng.nextInt(msgs.length)];
          }
          case SUBSTANCE -> {
             String[] msgs = new String[]{
-               "I slept last night. Without it. ...Hurt, though.",
-               "I stopped asking. Everybody said no. I think that saved me.",
-               "I found something else. Sunsets. They glow too. *almost laughs* Not the same. But enough.",
-               "*quiet* I ate today. Real food. Tasted like something again."
-            };
+                  "I slept last night without any glowstone. Thank you for saying no.",
+                  "Everybody I asked said no, so I had to stop. I feel much better.",
+                  "It's been days since I had any glowstone. It was hard at first.",
+                  "I ate a proper meal today. I couldn't do that before."
+               };
             yield msgs[rng.nextInt(msgs.length)];
          }
          case CHILD_TNT, CHILD_FIRE -> {
             String[] msgs = new String[]{
-               "*runs up* Oh! You! I built a house out of dirt. It fell down. But I built it!",
-               "I found a cave! I didn't go in though. I remembered what you said.",
-               "I picked this for you. Because you were nice to me that time.",
-               "I learned how to make a campfire the safe way. The cleric showed me. It's small but it's mine."
-            };
+                  "I built a house out of dirt! It fell down, but I built it!",
+                  "I found a cave! I didn't go in, because I remembered what you said.",
+                  "I picked this for you, because you were nice to me!",
+                  "I learned how to make a campfire safely! A grown-up helped me."
+               };
             yield msgs[rng.nextInt(msgs.length)];
          }
          case POISON_DELIVERY -> {
             String[] msgs = new String[]{
-               "I held it in my hand for an hour. Then I walked to the river. I couldn't do it. Not because of you. Because of me.",
-               "I threw it away. The potato. Into the river. Then I sat there until it got dark.",
-               targetDescription + " waved at me this morning. They don't know. They'll never know. And I have to live with that being enough.",
-               "*won't look at you* You were right. I was going to hurt someone. Over nothing."
+               "I went and found one of those potatoes myself, and then I threw it in the river. I'm glad I didn't use it.",
+               "I'm ashamed of what I asked you to do. Thank you for saying no.",
+               "I spoke to " + targetDescription + " today. They don't know what I nearly did. I feel terrible about it."
             };
             yield msgs[rng.nextInt(msgs.length)];
          }
@@ -825,18 +786,19 @@ public class MisnomerQuest extends VillagerQuest {
                int violencePenalty = -Math.max(20, (int)(currentRep * 0.3));
                VillageQuests.getReputationManager().modifyReputation(player, village, violencePenalty);
                String[] violenceMsgs = new String[]{
-                  "Somewhere nearby, a door closes.", "The village is quieter than it was.", this.requesterName + " won't look at anyone."
+                  "People saw what you did. They're frightened of you now.",
+                  "Everybody has heard what happened. They blame both of us."
                };
                VillagerVoice.queue(player, this.villagerUuid, this.requesterName, violenceMsgs[ThreadLocalRandom.current().nextInt(violenceMsgs.length)]);
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": I didn't, it wasn't supposed to, oh no. Oh no.");
+               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"I wish I hadn't asked you. This is my fault.\"");
                break;
             case SABOTAGE:
                int sabotagePenalty = -Math.max(10, (int)(currentRep * 0.15));
                VillageQuests.getReputationManager().modifyReputation(player, village, sabotagePenalty);
                String[] sabotageMsgs = new String[]{
-                  "The pieces are still on the ground. Someone will have to clean that up.",
-                  "A child stops and stares at the wreckage. Then walks away.",
-                  "The sound of it breaking carried further than you expected."
+                  "You broke it? Good. Somebody will have heard that, though.",
+                  "It's done? People are already talking about who did it.",
+                  "Thank you. Don't tell anybody I asked you."
                };
                VillagerVoice.queue(player, this.villagerUuid, this.requesterName, sabotageMsgs[ThreadLocalRandom.current().nextInt(sabotageMsgs.length)]);
                break;
@@ -846,11 +808,9 @@ public class MisnomerQuest extends VillagerQuest {
                   VillageQuests.getReputationManager().modifyReputation(player, village, feedBonus);
                   ThreadLocalRandom feedRng = ThreadLocalRandom.current();
                   String[] feedMsgs = new String[]{
-                     this.requesterName + ": \"You... you brought food? For us? *looks at the bread* I didn't ask for this.\"",
-                     this.requesterName
-                        + ": \"I was going to steal. You know that, right? And you just brought us food instead.\"",
-                     this.requesterName + ": \"*voice breaks* The kids can eat tonight. Without me doing something I can't take back. Thank you.\""
-                  };
+                  this.requesterName + ": \"You brought us bread? I asked you to steal, and you did this instead. Thank you.\"",
+                  this.requesterName + ": \"My children can eat tonight, and nobody had to steal anything. Thank you.\""
+               };
                   VillagerVoice.queue(player, this.villagerUuid, this.requesterName, feedMsgs[feedRng.nextInt(feedMsgs.length)]);
                } else {
                   if (this.stolenItemName != null) {
@@ -863,10 +823,10 @@ public class MisnomerQuest extends VillagerQuest {
                   int theftPenalty = -Math.max(8, (int)(currentRep * 0.12));
                   VillageQuests.getReputationManager().modifyReputation(player, village, theftPenalty);
                   String[] theftMsgs = new String[]{
-                     this.requesterName + " takes it without a word. Doesn't count it. Already walking away.",
-                     "A window shutter pulls closed as you pass. Someone was watching.",
-                     this.requesterName + ": \"Good. " + this.targetDescription + " won't even notice. Probably.\""
-                  };
+                  this.requesterName + ": \"Thank you. My children will eat tonight.\"",
+                  this.requesterName + ": \"I hope nobody saw you. Thank you.\"",
+                  this.requesterName + ": \"Good. I hope the neighbors don't notice.\""
+               };
                   VillagerVoice.queue(player, this.villagerUuid, this.requesterName, theftMsgs[ThreadLocalRandom.current().nextInt(theftMsgs.length)]);
                }
                break;
@@ -874,9 +834,9 @@ public class MisnomerQuest extends VillagerQuest {
                int panicPenalty = -Math.max(5, (int)(currentRep * 0.1));
                VillageQuests.getReputationManager().modifyReputation(player, village, panicPenalty);
                String[] panicMsgs = new String[]{
-                  "The smoke rises. There was nothing underneath but dirt and old wood.",
-                  "Ash settles on the crops. A farmer brushes it off, says nothing.",
-                  "The fire's out. What's left doesn't look like corruption. Just someone's things."
+                  this.requesterName + ": \"It's burned, and there was nothing there. I'm so sorry.\"",
+                  this.requesterName + ": \"I was sure I saw something. Now people are angry about the fire.\"",
+                  this.requesterName + ": \"You burned it? I looked in the ashes, and it was only grass.\""
                };
                VillagerVoice.queue(player, this.villagerUuid, this.requesterName, panicMsgs[ThreadLocalRandom.current().nextInt(panicMsgs.length)]);
                break;
@@ -885,9 +845,9 @@ public class MisnomerQuest extends VillagerQuest {
                int substancePenalty = -Math.max(8, (int)(currentRep * 0.12));
                VillageQuests.getReputationManager().modifyReputation(player, village, substancePenalty);
                String[] substanceMsgs = new String[]{
-                  this.requesterName + " takes it with both hands. Doesn't look at you. Doesn't look at anything.",
-                  this.requesterName + "'s eyes go wide. The dust disappears. They're smiling. It's not a good smile.",
-                  "The yellow powder catches the light as " + this.requesterName + " holds it up. Their hands have stopped shaking. Everything else is worse."
+                  this.requesterName + ": \"Thank you. I told myself this would be the last time.\"",
+                  this.requesterName + ": \"That's all four? Thank you. Please don't tell anybody.\"",
+                  this.requesterName + ": \"My hands have stopped shaking. I'll need more soon.\""
                };
                VillagerVoice.queue(player, this.villagerUuid, this.requesterName, substanceMsgs[ThreadLocalRandom.current().nextInt(substanceMsgs.length)]);
                break;
@@ -897,10 +857,10 @@ public class MisnomerQuest extends VillagerQuest {
                   VillageQuests.getReputationManager().modifyReputation(player, village, fireworkBonus);
                   ThreadLocalRandom fwRng = ThreadLocalRandom.current();
                   String[] fwMsgs = new String[]{
-                     this.requesterName + ": \"What IS that? WHOOOOA! IT GOES UP! IT GOES UP AND IT'S COLORS!\"",
-                     this.requesterName + ": \"It's not a boom. It's a... a sky boom? Do it again. Do it again!\"",
-                     this.requesterName + ": \"THAT'S BETTER THAN TNT! Can I have another one? Please? PLEASE?\""
-                  };
+                  this.requesterName + ": \"Wow! It went right up, and then it was all colors!\"",
+                  this.requesterName + ": \"A firework! Do it again! Do it again!\"",
+                  this.requesterName + ": \"That's better than TNT! Can I have another one?\""
+               };
                   VillagerVoice.queue(player, this.villagerUuid, this.requesterName, fwMsgs[fwRng.nextInt(fwMsgs.length)]);
                   ServerLevel skyBox = player.level();
                   if (skyBox instanceof ServerLevel) {
@@ -915,7 +875,7 @@ public class MisnomerQuest extends VillagerQuest {
                   InventoryHelper.removeItem(player.getInventory(), Items.TNT, 1);
                   int childPenalty = -Math.max(30, (int)(currentRep * 0.5));
                   VillageQuests.getReputationManager().modifyReputation(player, village, childPenalty);
-                  VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "THANK YOU! *runs off with it*");
+                  VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "Thank you! I'm going to blow something up!");
                   this.scheduleChildTntConsequence(player, village, world);
                }
                break;
@@ -925,16 +885,16 @@ public class MisnomerQuest extends VillagerQuest {
                   VillageQuests.getReputationManager().modifyReputation(player, village, teachBonus);
                   ThreadLocalRandom safeRng = ThreadLocalRandom.current();
                   String[] safeMsgs = new String[]{
-                     this.requesterName + ": \"A campfire? A REAL one? For ME? You're showing me how to light it? Really?\"",
-                     this.requesterName + ": \"Wait, you're letting me light it? With you here? This is the best day.\"",
-                     this.requesterName + ": \"*looks at the campfire* It's warm. I made it warm. *looks up* Thank you for not just saying no.\""
-                  };
+                  this.requesterName + ": \"A real campfire? For me? And you'll show me how to light it?\"",
+                  this.requesterName + ": \"I lit it! I lit it myself! This is the best day!\"",
+                  this.requesterName + ": \"It's so warm! Thank you for showing me.\""
+               };
                   VillagerVoice.queue(player, this.villagerUuid, this.requesterName, safeMsgs[safeRng.nextInt(safeMsgs.length)]);
                } else {
                   InventoryHelper.removeItem(player.getInventory(), Items.FLINT_AND_STEEL, 1);
                   int firePenalty = -Math.max(30, (int)(currentRep * 0.5));
                   VillageQuests.getReputationManager().modifyReputation(player, village, firePenalty);
-                  VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "I'M GONNA MAKE THE BIGGEST FIRE! *runs off with it*");
+                  VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "Thank you! I'm going to make the biggest fire ever!");
                   this.scheduleChildFireConsequence(player, village, world);
                }
                break;
@@ -943,22 +903,20 @@ public class MisnomerQuest extends VillagerQuest {
                int poisonPenalty = -Math.max(15, (int)(currentRep * 0.25));
                VillageQuests.getReputationManager().modifyReputation(player, village, poisonPenalty);
                String[] poisonMsgs = new String[]{
-                  this.requesterName + " takes it. Wraps it carefully. \"I'll make sure they get it.\" The smile doesn't reach their eyes.",
-                  this.requesterName + ": \"Good. Good. They won't taste anything wrong. I made sure.\"",
-                  "The potato changes hands. " + this.requesterName + " is already walking away. They don't look back."
+                  this.requesterName + ": \"Thank you. I'll put it in their dinner tonight.\"",
+                  this.requesterName + ": \"Good. They won't taste it. Don't tell anybody it came from you.\""
                };
                VillagerVoice.queue(player, this.villagerUuid, this.requesterName, poisonMsgs[ThreadLocalRandom.current().nextInt(poisonMsgs.length)]);
                if (MailSystemIntegration.isMailSystemAvailable()) {
                   ServerLevel fwRng = player.level();
                   if (fwRng instanceof ServerLevel) {
                      String[] letters = new String[]{
-                        this.targetDescription
-                           + " is recovering. Slowly.\nThe cleric found traces of something in the food.\nNobody's saying it out loud yet. But people are looking at each other differently.",
-                        "Someone poisoned " + this.targetDescription + ".\nThey're alive. Barely.\nThe village is quiet in a way that isn't peaceful."
+                        "Somebody put a poisonous potato in a villager's dinner. They were very ill, but they are getting better.\nIf you know who did it, please tell us.",
+                        "We found out that " + this.requesterName + " poisoned a villager, and that you brought them the potato.\nThe villager will live. We are very disappointed in you."
                      };
                      String letter = letters[ThreadLocalRandom.current().nextInt(letters.length)];
                      MailSystemIntegration.sendLetterFromVillager(
-                        fwRng.getServer(), player.getUUID(), "The Village Elder", "About " + this.targetDescription, letter
+                        fwRng.getServer(), player.getUUID(), "The Village Elder", "About the poisoning", letter
                      );
                   }
                }
@@ -1186,27 +1144,27 @@ public class MisnomerQuest extends VillagerQuest {
 
    public static String getMisnomerRefuseLabel(MisnomerQuest.MisnomerType type, ThreadLocalRandom rng) {
       return switch (type) {
-         case VIOLENCE -> pickOne(rng, "No.", "I won't do that.", "Walk away from this.");
-         case SABOTAGE -> pickOne(rng, "No. Leave it alone.", "Don't.", "That's not something I'll do.");
+         case VIOLENCE -> pickOne(rng, "No.", "I won't do that.", "No. Leave them alone.");
+         case SABOTAGE -> pickOne(rng, "No. Leave it alone.", "Don't.", "No, I won't break it.");
          case THEFT -> pickOne(rng, "No. Find another way.", "I'm not doing that.", "No.");
-         case PANIC -> pickOne(rng, "Stop. Just stop.", "No. That'll make things worse.", "Not like this.");
+         case PANIC -> pickOne(rng, "No. There's nothing there.", "No. That'll make things worse.", "No. Somebody could get hurt.");
          case WEAPON_REQUEST -> pickOne(rng, "No.", "I won't be part of this.", "I said no.");
-         case SUBSTANCE -> pickOne(rng, "No. You don't need this.", "I'm not giving you that.", "Look at yourself. No.");
+         case SUBSTANCE -> pickOne(rng, "No. You don't need this.", "I'm not giving you that.", "No. It's making you ill.");
          case CHILD_TNT -> pickOne(rng, "No. That's not a toy.", "Absolutely not.", "That would hurt you. No.");
          case CHILD_FIRE -> pickOne(rng, "No. Fire isn't a game.", "Absolutely not. You'll burn something down.", "That's how people get hurt. No.");
-         case POISON_DELIVERY -> pickOne(rng, "No. I know what that does.", "I'm not finding you that.", "That's not food and we both know it.");
+         case POISON_DELIVERY -> pickOne(rng, "No. I know what that does.", "I'm not finding you that.", "No. You'd be poisoning them.");
       };
    }
 
    public static String getMisnomerAcceptLabel(MisnomerQuest.MisnomerType type, ThreadLocalRandom rng) {
       return switch (type) {
-         case VIOLENCE -> pickOne(rng, "They had it coming.", "...Fine.");
-         case SABOTAGE -> pickOne(rng, "Accidents happen.", "Fine. I'll handle it.");
-         case THEFT -> pickOne(rng, "They won't even notice.", "Alright. This once.");
-         case PANIC -> pickOne(rng, "Tell me what to burn.", "Okay. I'll do it.");
-         case WEAPON_REQUEST -> pickOne(rng, "Here. Don't tell anyone.", "Take it, then.");
-         case SUBSTANCE -> pickOne(rng, "...Here. Just this once.", "Don't let anyone see.");
-         case CHILD_TNT -> pickOne(rng, "Here. Be careful.", "Just don't tell your parents.");
+         case VIOLENCE -> pickOne(rng, "Alright, I'll do it.", "Fine. I'll hit them.");
+         case SABOTAGE -> pickOne(rng, "Alright, I'll break it.", "Fine. I'll handle it.");
+         case THEFT -> pickOne(rng, "Alright, I'll take it.", "Alright. This once.");
+         case PANIC -> pickOne(rng, "Alright, I'll burn it.", "Okay. I'll do it.");
+         case WEAPON_REQUEST -> pickOne(rng, "I'll get you one. Don't tell anyone.", "Alright, I'll find you one.");
+         case SUBSTANCE -> pickOne(rng, "I'll get you some. Just this once.", "Alright. I won't tell anyone.");
+         case CHILD_TNT -> pickOne(rng, "Here. Be careful.", "Alright, but don't tell your parents.");
          case CHILD_FIRE -> pickOne(rng, "Fine. Be careful with it.", "Don't burn anything. I mean it.");
          case POISON_DELIVERY -> pickOne(rng, "I'll find you one.", "Fine. One potato.");
       };
@@ -1218,7 +1176,7 @@ public class MisnomerQuest extends VillagerQuest {
             rng, "You're sick for even asking.", "What's wrong with you?", "I don't talk to people like you.", "Disgusting. Get away from me."
          );
          case SABOTAGE -> pickOne(
-            rng, "Their shop isn't your problem. Your shop is your problem.", "Breaking their things won't fix yours.", "No. And you know that."
+            rng, "Their shop isn't your problem. Your shop is your problem.", "Breaking their things won't fix yours.", "No. You're only jealous."
          );
          case THEFT -> pickOne(rng, "That's your problem. Not mine.", "Maybe if you worked harder.", "I don't help thieves.", "Figure it out yourself.");
          default -> "No. And don't ask again.";
@@ -1288,7 +1246,7 @@ public class MisnomerQuest extends VillagerQuest {
             for (ServerPlayer player : sw.players()) {
                if (player.blockPosition().closerThan(villageCenter, 128.0)) {
                   player.sendSystemMessage(
-                     Component.literal("Something's burning near the village.")
+                     Component.literal("There's a fire in the village!")
                         .withStyle(ChatFormatting.DARK_RED),
                      true
                   );
@@ -1305,13 +1263,8 @@ public class MisnomerQuest extends VillagerQuest {
 
             if (MailSystemIntegration.isMailSystemAvailable()) {
                String[] letterVariants = new String[]{
-                  "The house on the south side caught fire at dawn.\n"
-                     + childName
-                     + " was inside.\nThey're alive. Burned hands. Won't speak.\n\nWe know someone gave them the flint and steel.",
-                  "Fire. The wooden house near the square.\n"
-                     + childName
-                     + " started it. They didn't mean for it to spread.\nThey're bandaged up. They'll heal.\n\nThe house won't.",
-                  childName + " is alive.\nThe house is not.\nWhoever gave a child something to start fires with, we know.\n\nWe all know."
+                  childName + " started a fire in the village and got hurt.\nThey will be alright, but their hands are burned.\n\nWe know somebody gave them a flint and steel. Please never do that again.",
+                  "There was a fire in the village.\n" + childName + " started it, and burned their hands. They didn't mean it to spread.\n\nWhoever gave a child a flint and steel should be ashamed."
                };
                String letter = letterVariants[rng.nextInt(letterVariants.length)];
 
@@ -1397,11 +1350,9 @@ public class MisnomerQuest extends VillagerQuest {
             }
 
             String[] letterVariants = new String[]{
-               childName + " was found near the eastern wall this morning.\nThe ground was black.\n\nNobody is speaking.",
-               "They found " + childName + " at dawn.\nThe hole was deeper than anyone expected.\n\nThe parents haven't come out of their house.",
-               childName
-                  + " is gone.\nThe explosion woke the village.\nBy the time anyone reached the spot there was nothing to reach.\n\nWe buried what we could."
-            };
+                  childName + " is dead.\nThey were playing with TNT, and it went off.\n\nSomebody gave it to them. We will not forget that.",
+                  "There was an explosion in the village. " + childName + " was holding the TNT, and it killed them.\nWe are all grieving.\n\nNobody should ever have given it to a child."
+               };
             String letter = letterVariants[ThreadLocalRandom.current().nextInt(letterVariants.length)];
 
             for (ServerLevel swx : world.getServer().getAllLevels()) {
