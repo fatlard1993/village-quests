@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import justfatlard.village_quests.manager.ActiveQuestManager;
+import justfatlard.village_quests.quest.ErrandQuest;
 import justfatlard.village_quests.quest.VillagerQuest;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
@@ -36,8 +37,8 @@ public final class QuestBook {
 	/** Roughly a page of the vanilla book at default width before it starts scrolling. */
 	private static final int PAGE_LINE_BUDGET = 14;
 
-	/** Characters that fit on one, at about nineteen to a line. */
-	private static final int PAGE_BUDGET = PAGE_LINE_BUDGET * 19;
+	/** Characters sure to fit on a line: it is 114 pixels, and most letters are 6. */
+	private static final int LINE = 19;
 
 	public static void open(ServerPlayer player) {
 		List<VillagerQuest> carrying = ActiveQuestManager.getActiveQuests(player);
@@ -105,10 +106,12 @@ public final class QuestBook {
 		String body = stripSpeaker(quest.getDescription(), quest.getRequesterName());
 
 		String objective = whatAndWhere(player, quest);
-		boolean hasObjective = objective != null && !objective.isBlank();
-
 		List<Component> leaves = new ArrayList<>();
-		List<String> chunks = split(body, PAGE_BUDGET - headingCost(quest, objective));
+		List<String> chunks = split(body, PAGE_LINE_BUDGET - 2);
+		// The objective shares the last leaf when there is room for all of it, and otherwise has its own:
+		// the client draws nothing past the bottom of a page, and this is the half that says what to do.
+		String last = chunks.getLast();
+		boolean shares = lines(last) + (chunks.size() == 1 ? 2 : 0) + 1 + lines(objective) <= PAGE_LINE_BUDGET;
 
 		for (int i = 0; i < chunks.size(); i++) {
 			net.minecraft.network.chat.MutableComponent out = Component.empty();
@@ -118,30 +121,36 @@ public final class QuestBook {
 					.append(Component.literal("\n\n"));
 			}
 			out.append(Component.literal(chunks.get(i)).withStyle(ChatFormatting.DARK_GRAY));
-
-			// The objective rides the last leaf, where the reader ends up: it is the half that
-			// changes as you make progress, and the half worth the ink.
-			if (hasObjective && i == chunks.size() - 1) {
-				out.append(Component.literal("\n\n"))
-					.append(Component.literal(objective).withStyle(ChatFormatting.BLACK));
+			if (shares && i == chunks.size() - 1) {
+				out.append(Component.literal("\n\n")).append(Component.literal(objective).withStyle(ChatFormatting.BLACK));
 			}
 			leaves.add(out);
+		}
+		if (!shares) {
+			for (String leaf : split(objective, PAGE_LINE_BUDGET)) {
+				leaves.add(Component.literal(leaf).withStyle(ChatFormatting.BLACK));
+			}
 		}
 		return leaves;
 	}
 
+	/** Work that is only over once its asker hears of it, where the objective does not already say so. */
+	private static boolean endsWithTheAsker(VillagerQuest quest, String objective) {
+		String asker = quest.getRequesterName();
+		return !(quest instanceof ErrandQuest) && quest.sendsTo() == null && quest.getSubmissionItem() == null
+			&& !objective.contains("to " + asker) && !objective.contains("tell " + asker);
+	}
+
 	private static String whatAndWhere(ServerPlayer player, VillagerQuest quest) {
 		String objective = quest.getObjective();
+		if (objective != null && !objective.isBlank()) {
+			objective = Character.toUpperCase(objective.charAt(0)) + objective.substring(1);
+			if (endsWithTheAsker(quest, objective)) objective += (objective.endsWith(".") ? "" : ".") + " Then go and see " + quest.getRequesterName() + ".";
+		}
 		String whereabouts = quest.whereabouts(player);
 		String timeLeft = quest.timeLeft(player);
 		return Stream.of(objective, whereabouts, timeLeft == null ? null : "Time left: " + timeLeft)
 			.filter(line -> line != null && !line.isBlank()).collect(Collectors.joining("\n\n"));
-	}
-
-	/** Room the heading and the objective take out of the first and last leaves. */
-	private static int headingCost(VillagerQuest quest, String objective) {
-		return quest.getRequesterName().length() + 2
-			+ (objective == null ? 0 : objective.length() + 2);
 	}
 
 	/**
@@ -165,23 +174,43 @@ public final class QuestBook {
 	 * reader expects a page to end; failing that at a space; and only failing both does it cut,
 	 * which takes a word longer than a whole page to provoke.
 	 */
-	private static List<String> split(String text, int budget) {
-		List<String> chunks = new ArrayList<>();
+	private static List<String> split(String text, int firstLeaf) {
+		List<String> leaves = new ArrayList<>();
 		String rest = text.trim();
-		int room = Math.max(64, budget);
-
-		while (rest.length() > room) {
-			int cut = rest.lastIndexOf("\n\n", room);
-			if (cut < room / 2) cut = rest.lastIndexOf(' ', room);
-			if (cut < room / 2) cut = room;
-
-			chunks.add(rest.substring(0, cut).trim());
+		int room = firstLeaf;
+		while (lines(rest) > room) {
+			int fits = 0;
+			for (int at = 0; at < rest.length(); at++) {
+				if (Character.isWhitespace(rest.charAt(at))) {
+					if (lines(rest.substring(0, at)) > room) break;
+					fits = at;
+				}
+			}
+			if (fits == 0) fits = Math.min(rest.length(), room * LINE);
+			int paragraph = rest.lastIndexOf("\n\n", fits);
+			int cut = paragraph > fits / 2 ? paragraph : fits;
+			leaves.add(rest.substring(0, cut).trim());
 			rest = rest.substring(cut).trim();
-
-			// Only the first leaf pays for the heading; the rest get the whole page.
-			room = Math.max(64, PAGE_BUDGET);
+			room = PAGE_LINE_BUDGET;
 		}
-		chunks.add(rest);
-		return chunks;
+		leaves.add(rest);
+		return leaves;
+	}
+
+	/** How many lines this takes on a page, wrapped at words as the client wraps it. */
+	private static int lines(String text) {
+		int lines = 0;
+		for (String paragraph : text.split("\n", -1)) {
+			int used = 0;
+			lines++;
+			for (String word : paragraph.split(" ")) {
+				if (used > 0 && used + 1 + word.length() > LINE) {
+					lines++;
+					used = 0;
+				}
+				used += (used > 0 ? 1 : 0) + word.length();
+			}
+		}
+		return lines;
 	}
 }
