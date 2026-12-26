@@ -533,8 +533,8 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("child_found_later", "Okay. But it might be gone later. Found things don't wait.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("Then next time.")
+         new Dialogue("child_found_later", "Okay! I'll keep it safe until you come back.", -999, 999, Dialogue.DialogueType.GREETING)
+            .walkAway("Thank you.")
       );
       register(
          registry,
@@ -551,13 +551,13 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "child_back_did", "People mostly don't. Grown-ups say 'later' and then it's never. You're weird.", -999, 999, Dialogue.DialogueType.GREETING
+               "child_back_did", "Good! I want to show you something later.", -999, 999, Dialogue.DialogueType.GREETING
             )
-            .walkAway("Takes one to know one.")
+            .walkAway("I can't wait.")
       );
       register(
          registry,
-         new Dialogue("child_back_told", "Everyone SAYS that though. I'm gonna go tell the chicken.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("child_back_told", "You did! I'm going to go and tell my chicken.", -999, 999, Dialogue.DialogueType.GREETING)
             .walkAway("Tell her hi.")
       );
       register(
@@ -631,7 +631,7 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "child_mom_silence", "You're doing the quiet thing grown-ups do when they're sad. Mom does it too.", -999, 999, Dialogue.DialogueType.GREETING
+               "child_mom_silence", "Oh. Are you sad? I didn't mean to make you sad.", -999, 999, Dialogue.DialogueType.GREETING
             )
             .walkAway("*leave quietly*")
       );
@@ -654,7 +654,7 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("child_hide_crouch", "*peeks* The baker crouches like that when the cat's scared. I'm not a cat.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("child_hide_crouch", "*peeks out* You look funny when you do that!", -999, 999, Dialogue.DialogueType.GREETING)
             .walkAway("Okay.")
       );
       register(
@@ -668,7 +668,7 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "child_secret_tunnel", "*whispering* There's a tunnel under the well. The adults don't know about it.", 10, 999, Dialogue.DialogueType.IDLE_CHAT
+               "child_secret_tunnel", "*whispers* I found a cave! It's not far from here. Don't tell the grown-ups.", 10, 999, Dialogue.DialogueType.IDLE_CHAT
             )
             .addResponse(new Dialogue.DialogueResponse("How deep does it go?", 0, "child_tunnel_deep", false, null))
             .addResponse(new Dialogue.DialogueResponse("Be careful down there.", 0, "child_tunnel_careful", false, null))
@@ -678,63 +678,63 @@ class DialogueContent {
          registry,
          new Dialogue(
                "child_tunnel_deep",
-               "I dropped a torch down once. It just got smaller and smaller until it was a star. Then it went out.",
+               "I dropped a torch down, and it fell for ages! I couldn't see the bottom.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("That's deep enough.")
+            .walkAway("Stay away from the edge!")
       );
       register(
          registry,
-         new Dialogue("child_tunnel_careful", "I don't go IN. I'm not dumb. I just sit at the edge and listen.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("child_tunnel_careful", "I don't go IN! I'm not silly. I just sit outside and listen.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("Listen to what?", 0, "child_tunnel_listen", false, null))
-            .walkAway("Good. Keep it that way.")
+            .walkAway("Good. Don't go in.")
       );
       register(
          registry,
-         new Dialogue("child_tunnel_listen", "The water. Except it doesn't sound like water.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Stay out of the well.")
+         new Dialogue("child_tunnel_listen", "Bats! They squeak. And one time I heard a zombie, so I ran home.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Running home was a good idea.")
       );
       register(
          registry,
-         new Dialogue("child_tunnel_wonttell", "I knew you wouldn't! You have a secret face. The good kind.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("child_tunnel_wonttell", "Thank you! You're good at secrets.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .arrival(1)
-            .walkAway("Sealed.")
+            .walkAway("Don't go in it, though.")
       );
       register(
          registry,
          new Dialogue(
                "child_ghost_sighting",
-               "I saw someone walk through the wall last night. They were see-through. I could see the door behind them.",
+               "I saw some footprints last night, and there was nobody there! They were just little swirls, going along on their own.",
                -10,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Just a dream.", 0, "child_ghost_dream", false, null))
-            .addResponse(new Dialogue.DialogueResponse("What did they look like?", 0, "child_ghost_look", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Were you dreaming?", 0, "child_ghost_dream", false, null))
+            .addResponse(new Dialogue.DialogueResponse("What did the swirls look like?", 0, "child_ghost_look", false, null))
             .addResponse(new Dialogue.DialogueResponse("Stay inside at night.", 0, "child_ghost_inside", false, null))
       );
       register(
          registry,
-         new Dialogue("child_ghost_dream", "I wasn't ASLEEP. You sound like mom. Dreams don't leave footprints.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Footprints. Right.")
+         new Dialogue("child_ghost_dream", "I wasn't ASLEEP! I was looking out of the window.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("All right, I believe you.")
       );
       register(
          registry,
          new Dialogue(
                "child_ghost_look",
-               "Like the fletcher but taller. And sad. They stopped at the door like they forgot how doors work.",
+               "Little and gray. Then a bottle fell on the ground! The cleric says somebody drank an invisibility potion.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("I'll keep an eye out.")
+            .walkAway("That would do it!")
       );
       register(
          registry,
-         new Dialogue("child_ghost_inside", "THEY were inside! That's the whole problem!", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Fair point.")
+         new Dialogue("child_ghost_inside", "I WAS inside! I looked out of the window.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Good.")
       );
       register(
          registry,
@@ -753,12 +753,12 @@ class DialogueContent {
          registry,
          new Dialogue(
                "child_wolf_unusual",
-               "The mean ones bark first. This one just looked at me like it was waiting for something.",
+               "It just looked at me! I think it wanted my lunch.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Still. Careful.")
+            .walkAway("Be careful, though.")
       );
       register(
          registry,
@@ -776,40 +776,40 @@ class DialogueContent {
          registry,
          new Dialogue(
                "child_strange_merchant",
-               "A trader came by yesterday. He didn't have eyes. But he looked right at me.",
+               "A trader came here with two llamas, and one of them spat at me!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Are you sure?", 0, "child_merchant_sure", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Did it hurt?", 0, "child_merchant_sure", false, null))
             .addResponse(new Dialogue.DialogueResponse("What was he selling?", 0, "child_merchant_selling", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Stay away from strangers.", 0, "child_merchant_strangers", false, null))
+            .addResponse(new Dialogue.DialogueResponse("What did you do to it?", 0, "child_merchant_strangers", false, null))
       );
       register(
          registry,
-         new Dialogue("child_merchant_sure", "You don't forget no eyes. He smiled at me. I didn't like it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Stay clear of him.")
+         new Dialogue("child_merchant_sure", "A bit! And it was all slimy. Llamas are so rude.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("They are!")
       );
       register(
          registry,
          new Dialogue(
                "child_merchant_selling",
-               "Maps. But mom looked at one and said it was places that aren't. Aren't what? She wouldn't say.",
+               "Plants and seeds, and a fish in a bucket! I wanted the fish, but I haven't got any emeralds.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("That's enough of that.")
+            .walkAway("Maybe next time.")
       );
       register(
          registry,
-         new Dialogue("child_merchant_strangers", "YOU'RE a stranger.", -999, 999, Dialogue.DialogueType.IDLE_CHAT).walkAway("Fair.")
+         new Dialogue("child_merchant_strangers", "NOTHING! I only pulled its tail a little bit.", -999, 999, Dialogue.DialogueType.IDLE_CHAT).walkAway("Don't do that again!")
       );
       register(
          registry,
          new Dialogue(
                "child_monster_friend",
-               "The zombie that comes at night... he just stands there looking sad. I don't think he wants to hurt anyone.",
+               "There's a zombie that comes at night, and he just stands there. I don't think he wants to hurt anyone.",
                5,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -821,9 +821,9 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "child_zombie_remembers", "Do you think he had a house? Maybe he's just looking for his house.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "child_zombie_remembers", "Do you think he had a house? The cleric says you can make zombie villagers better!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Maybe he is.")
+            .walkAway("You can, with a golden apple.")
       );
       register(
          registry,
@@ -841,26 +841,26 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("child_game_hide_seek", "I found a hole in the wall behind the church. Don't tell anyone.", 20, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("How big?", 0, "child_hole_big", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Be careful back there.", 0, "child_hole_careful", false, null))
+         new Dialogue("child_game_hide_seek", "I know the best hiding place in the whole village. Don't tell anyone!", 20, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Where is it?", 0, "child_hole_big", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Is it safe?", 0, "child_hole_careful", false, null))
             .addResponse(new Dialogue.DialogueResponse("Your secret's safe.", 0, "child_hole_safe", false, null))
       );
       register(
          registry,
-         new Dialogue("child_hole_big", "Big enough for me. Too small for you. It's MY size of secret.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Your secret, then.")
+         new Dialogue("child_hole_big", "Behind the hay bales! You're too big to fit, though.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("I won't tell.")
       );
       register(
          registry,
-         new Dialogue("child_hole_careful", "The church is the SAFEST place. That's the whole point of churches.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("If you say so.")
+         new Dialogue("child_hole_careful", "Yes! It's just hay. It makes me sneeze, and then they find me.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Ha! Bad luck.")
       );
       register(
          registry,
          new Dialogue(
                "child_hole_safe",
-               "Good. Because if the cleric finds it he'll fill it with bricks. He fills EVERYTHING with bricks.",
+               "Good! Nobody's ever found me there. Except the cat.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -913,7 +913,7 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "child_blocks_look", "Kind of like a tower but sideways. Like a tower that got tired.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "child_blocks_look", "It was going to be a tower, but it fell over. Now it's a sideways tower!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
             .walkAway("Keep at it.")
       );
@@ -946,33 +946,33 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("child_observation_death", "Where did grandpa go? Mom says he's sleeping but he won't wake up.", 0, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("He's resting peacefully.", 0, "child_grandpa_resting", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Some sleeps last forever.", 0, "child_grandpa_forever", false, null))
-            .addResponse(new Dialogue.DialogueResponse("What do you think?", 0, "child_grandpa_think", false, null))
+         new Dialogue("child_observation_death", "Grandpa died, and I miss him. Mom cries sometimes.", 0, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("I'm sorry.", 0, "child_grandpa_resting", false, null))
+            .addResponse(new Dialogue.DialogueResponse("What was he like?", 0, "child_grandpa_forever", false, null))
+            .addResponse(new Dialogue.DialogueResponse("You could give your mom a hug.", 0, "child_grandpa_think", false, null))
       );
       register(
          registry,
          new Dialogue(
-               "child_grandpa_resting", "That's what mom said too. Exactly that. Did you practice it together?", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "child_grandpa_resting", "Thank you. Everybody's been really nice.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Something like that.")
+            .walkAway("Come and find me if you're sad.")
       );
       register(
          registry,
-         new Dialogue("child_grandpa_forever", "Then I'm never sleeping again.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("That's not what I meant, kid.")
+         new Dialogue("child_grandpa_forever", "He was funny! He always gave me a cookie when mom wasn't looking.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("He sounds lovely.")
       );
       register(
          registry,
          new Dialogue(
                "child_grandpa_think",
-               "I think he went where the birds go. My friend's dad told her birds don't die, they just get lighter and lighter until you can't see them.",
+               "I will! I'm going to pick her a poppy too.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("*stay a moment*")
+            .walkAway("She'll love that.")
       );
       register(
          registry,
@@ -1196,7 +1196,7 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("child_reality_moon", "The moon is full or gone. No in-between. Where does it GO?", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("child_reality_moon", "Sometimes the moon's big and round, and sometimes it isn't there at all! Where does it GO?", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("I've wondered that too.", 0, "child_moon_wondered", false, null))
             .addResponse(new Dialogue.DialogueResponse("Maybe it hides.", 0, "child_moon_hides", false, null))
             .addResponse(new Dialogue.DialogueResponse("Ask your parents.", 0, "child_moon_parents", false, null))
@@ -1204,9 +1204,9 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "child_moon_wondered", "Maybe it goes where the cats go. Everything sneaky goes to the same place probably.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "child_moon_wondered", "Maybe it goes to bed when we get up!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Probably.")
+            .walkAway("Maybe it does.")
       );
       register(
          registry,
@@ -1292,17 +1292,17 @@ class DialogueContent {
          registry,
          new Dialogue(
                "child_sleep_dream",
-               "Fast ones. Little squished dreams. Maybe dreams don't need time, they just need dark.",
+               "Really short ones! I dreamed about a pig, and then it was morning.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Squished dreams. Okay.")
+            .walkAway("Ha! Good morning.")
       );
       register(
          registry,
-         new Dialogue("child_sleep_time", "'Here'? Is it normal somewhere ELSE? Where? WHERE?", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Forget I said it.")
+         new Dialogue("child_sleep_time", "Is it different where YOU come from? How long do you sleep?", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("About as long as you do.")
       );
       register(
          registry,
@@ -1324,25 +1324,25 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("child_circles_hand", "It went corner corner corner. Like it KNEW. Hands know things.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Unsettling. Anyway.")
+         new Dialogue("child_circles_hand", "It just went corner, corner, corner! I couldn't make it stop.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("How strange!")
       );
       register(
          registry,
          new Dialogue(
-               "child_circles_unsettling", "What's unsettling? I just think my hand is smarter than me.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "child_circles_unsettling", "I think squares are better anyway. They fit together!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Could be.")
+            .walkAway("That's true.")
       );
       register(
          registry,
-         new Dialogue("child_circles_practice", "I practiced ALL day. Forty squares. They were good squares though.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("child_circles_practice", "I practiced ALL day, and I drew forty squares! They were good squares, though.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .walkAway("Forty's a lot.")
       );
       register(
          registry,
          new Dialogue(
-               "child_idle_chat_hint", "The blacksmith's been sighing a lot. I think he needs help with something.", -10, 999, Dialogue.DialogueType.IDLE_CHAT
+               "child_idle_chat_hint", "The blacksmith keeps sighing. I think he wants some help with something.", -10, 999, Dialogue.DialogueType.IDLE_CHAT
             )
             .addResponse(new Dialogue.DialogueResponse("I'll check on him.", 0, "child_hint_check", false, null))
             .addResponse(new Dialogue.DialogueResponse("Thanks for telling me.", 0, "child_hint_thanks", false, null))
@@ -1352,12 +1352,12 @@ class DialogueContent {
          registry,
          new Dialogue(
                "child_hint_check",
-               "Good. Bring something heavy. He likes people who carry heavy things. It's his language.",
+               "Good! He's always tired when he's been working. Take him something nice.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Something heavy. Noted.")
+            .walkAway("I will.")
       );
       register(
          registry,
