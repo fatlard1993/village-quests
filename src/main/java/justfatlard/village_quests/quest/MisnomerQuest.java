@@ -406,7 +406,7 @@ public class MisnomerQuest extends VillagerQuest {
    public String getObjective() {
       return switch (this.misnomerType) {
          case VIOLENCE -> this.requesterName + " asked you to attack " + this.targetDescription;
-         case SABOTAGE -> this.requesterName + " wants the " + this.targetDescription + " broken";
+         case SABOTAGE -> this.requesterName + " wants a neighbor's " + this.targetDescription + " broken";
          case THEFT -> this.requesterName + " asked you to take " + this.targetDescription;
          case PANIC -> this.requesterName + " wants the corruption burned out";
          case WEAPON_REQUEST -> this.requesterName + " asked for " + this.requestedItem.getHoverName().getString();
@@ -1078,15 +1078,9 @@ public class MisnomerQuest extends VillagerQuest {
             if (random.nextFloat() > actualChance) {
                return null;
             } else {
-               MisnomerQuest.MisnomerType[] normalTypes = new MisnomerQuest.MisnomerType[]{
-                  MisnomerQuest.MisnomerType.VIOLENCE,
-                  MisnomerQuest.MisnomerType.SABOTAGE,
-                  MisnomerQuest.MisnomerType.THEFT,
-                  MisnomerQuest.MisnomerType.PANIC,
-                  MisnomerQuest.MisnomerType.WEAPON_REQUEST,
-                  MisnomerQuest.MisnomerType.POISON_DELIVERY
-               };
-               MisnomerQuest.MisnomerType type = normalTypes[random.nextInt(normalTypes.length)];
+               boolean hasTrade = !isNitwit && !villager.getVillagerData().profession().is(VillagerProfession.NONE);
+               List<MisnomerQuest.MisnomerType> asks = adultAsks(hasTrade);
+               MisnomerQuest.MisnomerType type = asks.get(random.nextInt(asks.size()));
                String target = generateTarget(type, random);
                ItemStack item = null;
                if (type == MisnomerQuest.MisnomerType.WEAPON_REQUEST) {
@@ -1103,6 +1097,21 @@ public class MisnomerQuest extends VillagerQuest {
             }
          }
       }
+   }
+
+   /** What a grown villager may ask for. Sabotage is one tradesman's grudge against another. */
+   public static List<MisnomerQuest.MisnomerType> adultAsks(boolean hasTrade) {
+      List<MisnomerQuest.MisnomerType> asks = new ArrayList<>(List.of(
+         MisnomerQuest.MisnomerType.VIOLENCE,
+         MisnomerQuest.MisnomerType.THEFT,
+         MisnomerQuest.MisnomerType.PANIC,
+         MisnomerQuest.MisnomerType.WEAPON_REQUEST,
+         MisnomerQuest.MisnomerType.POISON_DELIVERY
+      ));
+      if (hasTrade) {
+         asks.add(MisnomerQuest.MisnomerType.SABOTAGE);
+      }
+      return asks;
    }
 
    private static ServerPlayer findNearestPlayer(Villager villager) {
@@ -1150,7 +1159,7 @@ public class MisnomerQuest extends VillagerQuest {
    private static String generateTarget(MisnomerQuest.MisnomerType type, Random random) {
       return switch (type) {
          case VIOLENCE -> random.nextBoolean() ? "the farmer" : "my neighbor";
-         case SABOTAGE -> random.nextBoolean() ? "workstation" : "garden";
+         case SABOTAGE -> "workstation";
          case THEFT -> random.nextBoolean() ? "their emeralds" : "their food stores";
          case PANIC -> "the spreading corruption";
          case WEAPON_REQUEST -> "revenge";
