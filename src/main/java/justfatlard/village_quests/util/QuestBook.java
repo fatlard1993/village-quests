@@ -2,6 +2,7 @@ package justfatlard.village_quests.util;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import justfatlard.village_quests.manager.ActiveQuestManager;
@@ -18,6 +19,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.WrittenBookContent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * What you are carrying, as a book you can actually turn the pages of.
@@ -142,12 +144,21 @@ public final class QuestBook {
 	}
 
 	private static String whatAndWhere(ServerPlayer player, VillagerQuest quest) {
+		return whatAndWhere(player, quest, quest.whereabouts(player));
+	}
+
+	/** What the quest wants done, as its giver leaves the player with it: the book's words, less where to find the one who is speaking. */
+	public static String whatToDo(ServerPlayer player, VillagerQuest quest) {
+		String whereabouts = quest.whereabouts(player);
+		return whatAndWhere(player, quest, Objects.equals(quest.getVillagerUuid(), quest.sought().id()) ? null : whereabouts);
+	}
+
+	private static String whatAndWhere(ServerPlayer player, VillagerQuest quest, @Nullable String whereabouts) {
 		String objective = quest.getObjective();
 		if (objective != null && !objective.isBlank()) {
 			objective = Character.toUpperCase(objective.charAt(0)) + objective.substring(1);
 			if (endsWithTheAsker(quest, objective)) objective += (objective.endsWith(".") ? "" : ".") + " Then go and see " + quest.getRequesterName() + ".";
 		}
-		String whereabouts = quest.whereabouts(player);
 		String timeLeft = quest.timeLeft(player);
 		return Stream.of(objective, whereabouts, timeLeft == null ? null : "Time left: " + timeLeft)
 			.filter(line -> line != null && !line.isBlank()).collect(Collectors.joining("\n\n"));

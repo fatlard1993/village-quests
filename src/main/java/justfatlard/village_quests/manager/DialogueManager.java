@@ -1,5 +1,6 @@
 package justfatlard.village_quests.manager;
 
+import justfatlard.village_quests.util.QuestBook;
 import justfatlard.village_quests.util.Skies;
 import net.minecraft.resources.Identifier;
 import com.mojang.serialization.Codec;
@@ -2007,8 +2008,8 @@ public class DialogueManager {
             actionIds.add("mystery_inquiry");
          }
 
-         if (!isFirstEncounter && !hasActiveQuest) {
          String careText = null;
+         if (!isFirstEncounter && !hasActiveQuest) {
             careText = this.getCaretakingOpportunity(villager, player);
             if (careText != null) {
                Item careItem = this.pendingCareItem.get(player.getUUID());
@@ -2183,12 +2184,12 @@ public class DialogueManager {
             this.applyResponseReputation(player, villager, world, dialogueId, acceptIndex);
             VillagerQuest pendingQuest = this.pendingWorkQuests.remove(player.getUUID());
             Village village = VillageQuests.getVillageManager().findNearestVillage(world, villager.blockPosition());
-            if (pendingQuest != null && village != null) {
-               ActiveQuestManager.acceptQuest(player, pendingQuest, village);
-            }
-
             this.customDialogueOptions.remove(player.getUUID());
-            this.sendHeldClose(player, villager);
+            if (pendingQuest != null && village != null) {
+               this.takeOn(player, villager, pendingQuest, village);
+            } else {
+               this.sendHeldClose(player, villager);
+            }
             return;
          }
 
@@ -2595,8 +2596,7 @@ public class DialogueManager {
                      }
 
                      if (originalIndex == 0) {
-                        ActiveQuestManager.acceptQuest(player, misnomerQuest, village);
-                        this.sendHeldClose(player, villager);
+                        this.takeOn(player, villager, misnomerQuest, village);
                      } else if (originalIndex == 2
                         && (
                            misnomerQuest.getMisnomerType() == MisnomerQuest.MisnomerType.SUBSTANCE
@@ -2628,8 +2628,7 @@ public class DialogueManager {
                      int reputation = village != null ? VillageQuests.getReputationManager().getReputation(player, village) : 0;
                      VillagerQuest quest = VillagerQuest.generateQuest(villager, villagerName, reputation, ThreadLocalRandom.current());
                      if (quest != null && village != null) {
-                        ActiveQuestManager.acceptQuest(player, quest, village);
-                        this.sendHeldClose(player, villager);
+                        this.takeOn(player, villager, quest, village);
                      }
                   }
 
@@ -2660,8 +2659,7 @@ public class DialogueManager {
                   String vName = VillageQuests.getNameManager().getName(villager);
                   ThreadLocalRandom workRng = ThreadLocalRandom.current();
                   if (pendingQuest != null && originalIndex == 0) {
-                     ActiveQuestManager.acceptQuest(player, pendingQuest, village);
-                     this.sendHeldClose(player, villager);
+                     this.takeOn(player, villager, pendingQuest, village);
                   }
                }
             } else {
@@ -3172,6 +3170,24 @@ public class DialogueManager {
       return true;
    }
 
+   /**
+    * Takes the work on, and has its giver say what there is to do before the player goes: the same words
+    * the quest book keeps, on a screen that waits to be read. With no room for it, only what was held is said.
+    */
+   private void takeOn(ServerPlayer player, Villager villager, VillagerQuest quest, Village village) {
+      if (!ActiveQuestManager.acceptQuest(player, quest, village)) {
+         this.sendHeldClose(player, villager);
+         return;
+      }
+
+      List<String> beats = new ArrayList<>();
+      justfatlard.village_quests.util.VillagerVoice.drain(player, villager.getUUID()).forEach(beats::addAll);
+      String whatToDo = QuestBook.whatToDo(player, quest);
+      if (!whatToDo.isBlank()) beats.addAll(DialogueScreens.screensOf("Thank you!\n\n" + whatToDo));
+      if (!beats.isEmpty()) this.sendRichReply(player, villager, beatChain(beats, 0, whatToDo.isBlank() ? BEAT_CLOSE : TAKEN_CLOSE));
+   }
+
+   private static final String[] TAKEN_CLOSE = new String[]{"I'll see to it.", "Leave it to me.", "I'm on my way."};
    private static final String[] BEAT_CONTINUE = new String[]{"I'm listening.", "And then?", "Go on.", "What happened?"};
    private static final String[] BEAT_LEAVE_EARLY = new String[]{"I'm sorry, I have to go.", "I should go."};
    private static final String[] BEAT_CLOSE = new String[]{"Thank you for telling me.", "I see.", "I'm glad you told me.", "I'll let you get on.", "Look after yourself."};
@@ -3188,17 +3204,17 @@ public class DialogueManager {
          return;
       }
 
-      this.sendRichReply(player, villager, beatChain(beats, 0));
+      this.sendRichReply(player, villager, beatChain(beats, 0, BEAT_CLOSE));
    }
 
-   private static DialogueRegistry.Reply beatChain(List<String> beats, int index) {
+   private static DialogueRegistry.Reply beatChain(List<String> beats, int index, String[] close) {
       ThreadLocalRandom rng = ThreadLocalRandom.current();
       DialogueRegistry.Reply reply = DialogueRegistry.Reply.of(beats.get(index));
       if (index < beats.size() - 1) {
-         reply.option(BEAT_CONTINUE[rng.nextInt(BEAT_CONTINUE.length)], (v, p, id) -> beatChain(beats, index + 1));
+         reply.option(BEAT_CONTINUE[rng.nextInt(BEAT_CONTINUE.length)], (v, p, id) -> beatChain(beats, index + 1, close));
          reply.walkAway(BEAT_LEAVE_EARLY[rng.nextInt(BEAT_LEAVE_EARLY.length)]);
       } else {
-         reply.walkAway(BEAT_CLOSE[rng.nextInt(BEAT_CLOSE.length)]);
+         reply.walkAway(close[rng.nextInt(close.length)]);
       }
 
       return reply;
@@ -3338,6 +3354,8 @@ public class DialogueManager {
 
    private String getCaretakingOpportunity(Villager villager, ServerPlayer player) {
       UUID villagerUuid = villager.getUUID();
+      long clock = player.level().getOverworldClockTime();
+      if (giftDays.gaveToday(player.getUUID(), villagerUuid, clock)) return null;
       boolean isStruggling = false;
       if (VillagerMemory.getMemoryStrength(villagerUuid, VillagerMemory.MemoryType.GOLEM_LOST) > 0.5F) {
          isStruggling = true;
@@ -3354,8 +3372,6 @@ public class DialogueManager {
          VillagerMoodManager.Mood mood = VillagerMoodManager.getMood(villager, world, player);
          if (mood == VillagerMoodManager.Mood.WITHDRAWN || mood == VillagerMoodManager.Mood.ANXIOUS) {
             isStruggling = giftDays.today(player.getUUID(), villagerUuid, clock, CHEER_ONE_IN);
-      long clock = player.level().getOverworldClockTime();
-      if (giftDays.gaveToday(player.getUUID(), villagerUuid, clock)) return null;
          }
       }
 
@@ -3444,6 +3460,8 @@ public class DialogueManager {
             }
          }
 
+         giftDays.gave(player.getUUID(), villager.getUUID(), world.getOverworldClockTime());
+         this.markMetDirty();
          VillagerMemory.recordMemory(villager.getUUID(), VillagerMemory.MemoryType.CARETAKING_RECEIVED);
          String villagerName = VillageQuests.getNameManager().getName(villager);
          this.sendBeats(player, villager, List.of("Thank you."));
@@ -3460,8 +3478,6 @@ public class DialogueManager {
                "You noticed that I was sad, and you were kind to me. Thank you.\n\n- " + villagerName
             };
             String message = mailMessages[mailRng.nextInt(mailMessages.length)];
-         giftDays.gave(player.getUUID(), villager.getUUID(), world.getOverworldClockTime());
-         this.markMetDirty();
             MailSystemIntegration.sendLetterFromVillager(server, playerId, villagerName, "A note", message);
          });
       }
@@ -3497,6 +3513,8 @@ public class DialogueManager {
          }
       }
 
+      if (!giftDays.today(player.getUUID(), villager.getUUID(), clock, GIFT_ONE_IN)) return null;
+
       Item bestFlower = null;
       Item bestFood = null;
       Item bestSweet = null;
@@ -3513,8 +3531,6 @@ public class DialogueManager {
                bestFood = item;
             } else if (bestSweet == null && isGiftSweet(item)) {
                bestSweet = item;
-      if (!giftDays.today(player.getUUID(), villager.getUUID(), clock, GIFT_ONE_IN)) return null;
-
             } else if (bestCrafted == null && isGiftCrafted(item)) {
                bestCrafted = item;
             } else if (bestPrecious == null && isGiftPrecious(item)) {
@@ -4147,9 +4163,11 @@ public class DialogueManager {
       }
 
       nbt.put("metVillagers", playerList);
+      nbt.put("giftDays", giftDays.save());
    }
 
    void loadMetFromNbt(CompoundTag nbt) {
+      giftDays.load(nbt.getListOrEmpty("giftDays"));
       this.metVillagers.clear();
       if (nbt.contains("metVillagers")) {
          ListTag playerList = nbt.getList("metVillagers").orElse(new ListTag());
@@ -4163,11 +4181,9 @@ public class DialogueManager {
                } catch (IllegalArgumentException var12) {
                   LOGGER.warn("Skipping met-villagers entry with malformed player UUID");
                   continue;
-      nbt.put("giftDays", giftDays.save());
                }
 
                Set<UUID> villagers = ConcurrentHashMap.newKeySet();
-      giftDays.load(nbt.getListOrEmpty("giftDays"));
                ListTag villagerList = playerNbt.getList("villagers").orElse(new ListTag());
 
                for (int j = 0; j < villagerList.size(); j++) {

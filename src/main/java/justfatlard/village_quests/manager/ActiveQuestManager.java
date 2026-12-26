@@ -231,16 +231,13 @@ public class ActiveQuestManager {
          alreadyHadItems.put(player.getUUID(), true);
       }
 
-      showObjective(player, newQuest);
+      sayNoted(player);
       return true;
    }
 
-   private static void showObjective(ServerPlayer player, VillagerQuest quest) {
-      player.sendSystemMessage(Component.literal(quest.getObjective()).withStyle(ChatFormatting.YELLOW), true);
-      String whereabouts = quest.whereabouts(player);
-      if (whereabouts != null && !java.util.Objects.equals(quest.getVillagerUuid(), quest.sought().id())) {
-         player.sendSystemMessage(Component.literal(whereabouts).withStyle(ChatFormatting.YELLOW));
-      }
+   /** Above the hotbar there is one line, gone in seconds: enough to say where to look, never what the work is. */
+   private static void sayNoted(ServerPlayer player) {
+      player.sendSystemMessage(Component.literal("It's noted in your quest book.").withStyle(ChatFormatting.YELLOW), true);
    }
 
    /** Let each quest carried in this dimension see its player, for work done away from whoever asked. */
@@ -269,7 +266,7 @@ public class ActiveQuestManager {
       boolean any = false;
       for (VillagerQuest quest : getActiveQuests(player)) {
          if (quest.isCompleted() || !quest.isWorkedIn(player.level().dimension()) || !progresses.test(quest)) continue;
-         showObjective(player, quest);
+         sayNoted(player);
          any = true;
       }
       return any;

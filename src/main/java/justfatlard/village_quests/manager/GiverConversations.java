@@ -10,6 +10,8 @@ import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.api.QuestGivers;
 import justfatlard.village_quests.quest.ErrandQuest;
 import justfatlard.village_quests.quest.VillagerQuest;
+import justfatlard.village_quests.pandorical.DialogueScreens;
+import justfatlard.village_quests.util.QuestBook;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -128,9 +130,20 @@ public final class GiverConversations {
 				ServerLevel level = (ServerLevel) still.level();
 				Village village = VillageQuests.getVillageManager().findNearestVillage(level, still.blockPosition());
 				boolean firstTime = !ErrandsDone.of(level.getServer()).has(ErrandsDone.key(id, errand.key()), who.getUUID());
-				ActiveQuestManager.acceptQuest(who, new ErrandQuest(name, id, errand, village, firstTime, STANDING), village);
+				ErrandQuest quest = new ErrandQuest(name, id, errand, village, firstTime, STANDING);
+				boolean taken = ActiveQuestManager.acceptQuest(who, quest, village);
 				// Raised for a villager's "you had it all along", which this conversation does not say.
 				ActiveQuestManager.consumeAlreadyHadItems(who.getUUID());
+				if (taken) tell(who, name, DialogueScreens.screensOf("Thank you!\n\n" + QuestBook.whatToDo(who, quest)));
+			});
+	}
+
+	/** One screen after another, each waiting to be read. */
+	private static void tell(ServerPlayer player, String name, List<String> screens) {
+		boolean last = screens.size() == 1;
+		open(player, name, screens.getFirst(), null, null, null, List.of(DialogApi.Choice.of(last ? "I'll see to it" : "Go on.")),
+			(who, index) -> {
+				if (!last) tell(who, name, screens.subList(1, screens.size()));
 			});
 	}
 

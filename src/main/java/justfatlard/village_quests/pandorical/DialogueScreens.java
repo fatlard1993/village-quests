@@ -75,6 +75,28 @@ public final class DialogueScreens {
         };
     }
 
+    /** What fits above the buttons: ten lines of the screen's 280 pixels, most letters being 6. One is left for a word that wraps early. */
+    private static final int TEXT_LINES = 9, TEXT_LINE = 44;
+
+    /** Text in as many screens as it takes for none of it to run under the buttons, parted between paragraphs. */
+    public static List<String> screensOf(String text) {
+        List<String> screens = new java.util.ArrayList<>();
+        String current = "";
+        int used = 0;
+        for (String paragraph : text.split("\n\n")) {
+            int lines = (paragraph.length() + TEXT_LINE - 1) / TEXT_LINE;
+            if (!current.isEmpty() && used + 1 + lines > TEXT_LINES) {
+                screens.add(current);
+                current = "";
+                used = 0;
+            }
+            used += current.isEmpty() ? lines : lines + 1;
+            current = current.isEmpty() ? paragraph : current + "\n\n" + paragraph;
+        }
+        screens.add(current);
+        return screens;
+    }
+
     /** Item requirement shown below dialogue text. Null means no item display. */
     public record ItemHint(String itemId, int count, String label, boolean isGive) {
         public static ItemHint need(net.minecraft.world.item.Item item, int count) {
