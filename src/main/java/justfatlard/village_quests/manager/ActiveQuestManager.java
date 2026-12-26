@@ -585,7 +585,14 @@ public class ActiveQuestManager {
       activeQuests.forEach((playerId, mine) -> {
          for (VillagerQuest quest : mine) {
             if (quest.isCompleted() || !QuestSaver.keeps(quest)) continue;
-            CompoundTag tag = QuestSaver.write(quest, server.registryAccess());
+            CompoundTag tag;
+            try {
+               tag = QuestSaver.write(quest, server.registryAccess());
+            } catch (RuntimeException e) {
+               // One quest that will not be written must not cost everybody theirs.
+               org.slf4j.LoggerFactory.getLogger("village-quests").error("{} could not be saved", quest.getClass().getName(), e);
+               continue;
+            }
             tag.putString("player", playerId.toString());
             tag.putString("asker", quest.getRequesterName());
             tag.putString("kind", quest.getType().getDisplayName());
@@ -611,7 +618,7 @@ public class ActiveQuestManager {
             lapsed.setDirty();
             continue;
          }
-         if (quest instanceof justfatlard.village_quests.quest.TimeSensitiveQuest timed) timed.carryOver(saved.savedAtTick, server.getTickCount());
+         quest.carryOver(saved.savedAtTick, server.getTickCount());
          questsOf(playerId).add(quest);
       }
    }

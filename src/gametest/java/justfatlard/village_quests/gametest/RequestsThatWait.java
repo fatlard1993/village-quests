@@ -21,7 +21,8 @@ import net.minecraft.world.entity.npc.villager.VillagerProfession;
 
 /**
  * A request from another mod: made knowing which player is asking, waiting as long as it says it
- * will, and, when its mod keeps it, not counted as lapsed at a stop and put back once after.
+ * will, and, when its mod keeps it, not counted as lapsed at a stop and put back once after. One
+ * that cannot be written down is what a stop still ends.
  */
 public final class RequestsThatWait implements FabricClientGameTest {
 	private static final long HOUR = 60L * 60L * 1000L;
@@ -32,7 +33,7 @@ public final class RequestsThatWait implements FabricClientGameTest {
 		}
 	};
 
-	private static final class Request extends VillagerQuest {
+	private static class Request extends VillagerQuest {
 		private final boolean patient;
 
 		Request(String from, boolean patient) {
@@ -59,6 +60,14 @@ public final class RequestsThatWait implements FabricClientGameTest {
 		public boolean keptByItsMod() { return patient; }
 	}
 
+	private static final class Unwritten extends Request {
+		private final Runnable held = () -> {};
+
+		Unwritten(String from) {
+			super(from, false);
+		}
+	}
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "village-quests-justfatlard", session -> {
@@ -82,9 +91,9 @@ public final class RequestsThatWait implements FabricClientGameTest {
 				check(ActiveQuestManager.getActiveQuests(player).isEmpty(), "a stop left quests on the slate");
 				check(QuestRegistry.resume(player, patient), "a kept request did not go back on the slate");
 
-				check(ActiveQuestManager.acceptQuest(player, new Request("Ordinary", false), null), "the second ordinary request was not taken on");
+				check(ActiveQuestManager.acceptQuest(player, new Unwritten("Unwritten"), null), "the request that cannot be written down was not taken on");
 				ActiveQuestManager.saveInterruptedQuests(server);
-				check(lapsed(server).contains("Ordinary"), "an ordinary quest was not counted as lapsed at a stop: " + lapsed(server));
+				check(lapsed(server).contains("Unwritten"), "a quest that cannot be written down was not counted as lapsed at a stop: " + lapsed(server));
 				clear(player);
 
 				UUID[] asked = new UUID[1];

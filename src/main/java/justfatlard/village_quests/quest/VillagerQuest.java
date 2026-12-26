@@ -55,7 +55,7 @@ public abstract class VillagerQuest {
    protected UUID villagerUuid;
    protected final int reputationShift;
    protected boolean completed;
-   /** For quests in other mods that keep their own time; nothing here reads it. */
+   /** For quests in other mods that keep their own time, by the server's tick count; only carried over a restart here. */
    protected long startTick = -1L;
    protected boolean gracefulFailure;
    private static final Set<String> PROFESSION_FETCH_MECHANICS = Set.of("farmer", "cleric", "fisherman", "librarian", "toolsmith", "weaponsmith", "armorer");
@@ -102,6 +102,14 @@ public abstract class VillagerQuest {
 
    public void initStartTick(long tick) {
       if (this.startTick < 0L) this.startTick = tick;
+   }
+
+   /**
+    * The server counts its ticks from nothing each time it starts; as long has passed here as had
+    * before, or as long as the new count allows, below nothing being how this says it never started.
+    */
+   public void carryOver(long ticksThen, long ticksNow) {
+      if (this.startTick >= 0L) this.startTick = Math.max(0L, this.startTick + ticksNow - ticksThen);
    }
 
    public abstract String getDescription();
@@ -224,8 +232,9 @@ public abstract class VillagerQuest {
 
    /**
     * Whether the mod that gave this quest saves it and puts it back with
-    * {@link QuestRegistry#resume} when its player next joins. This mod keeps its own quests, fights
-    * apart; any other is counted as lapsed when the server stops, and a letter says so.
+    * {@link QuestRegistry#resume} when its player next joins. Every other quest is kept here, fights
+    * apart, if all it holds can be written down: see {@link QuestSaver}. One that cannot be is counted
+    * as lapsed when the server stops, and a letter says so.
     */
    public boolean keptByItsMod() {
       return false;

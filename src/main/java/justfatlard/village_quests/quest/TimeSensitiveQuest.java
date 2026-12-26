@@ -25,7 +25,9 @@ public abstract class TimeSensitiveQuest extends VillagerQuest {
    }
 
    /** The server counts its ticks from nothing each time it starts; as long has passed here as had before. */
+   @Override
    public void carryOver(long ticksThen, long ticksNow) {
+      super.carryOver(ticksThen, ticksNow);
       if (this.started()) this.questStartTick += ticksNow - ticksThen;
    }
 

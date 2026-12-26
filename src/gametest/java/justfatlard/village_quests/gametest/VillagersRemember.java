@@ -13,18 +13,22 @@ import java.util.UUID;
 import justfatlard.pandorical.api.PandoricalApi;
 import justfatlard.pandorical.gametest.Smoke;
 import justfatlard.village_quests.VillageQuests;
+import justfatlard.village_quests.manager.ActiveQuestManager;
 import justfatlard.village_quests.manager.DialogueManager;
 import justfatlard.village_quests.quest.QuestCompletionMailSystem;
 import justfatlard.village_quests.quest.VillagerMemory;
+import justfatlard.village_quests.quest.VillagerQuest;
 import justfatlard.village_quests.reputation.BehaviorReputationTracker;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -33,11 +37,56 @@ import net.minecraft.world.item.Items;
  * gave them something today. And a night spent in a village is one under a night sky.
  */
 public final class VillagersRemember implements FabricClientGameTest {
+	/** As another mod writes one: its own package, its own record, and the time by the server's count. */
+	private static class Pit extends VillagerQuest {
+		private record Dug(BlockPos at, String how, int deep) {}
+
+		private final Set<BlockPos> before;
+		private final Dug dug;
+		private final Item tool;
+		private boolean begun;
+
+		Pit(UUID asker, BlockPos at) {
+			super(QuestType.CREATION, "Ro", asker, 4);
+			this.before = Set.of(at, at.above());
+			this.dug = new Dug(at, "by hand", 3);
+			this.tool = Items.IRON_SHOVEL;
+		}
+
+		@Override
+		public String getDescription() { return "Dig me a pit."; }
+
+		@Override
+		public String getObjective() { return "dig " + dug + " with " + tool + " not at " + before.stream().sorted().toList() + (begun ? ", begun" : ""); }
+
+		@Override
+		public boolean checkCompletion(ServerPlayer player) { return false; }
+
+		@Override
+		public void onComplete(ServerPlayer player) {}
+
+		@Override
+		public void onAccept(ServerPlayer player) {
+			begun = true;
+			initStartTick(player.level().getServer().getTickCount());
+		}
+	}
+
+	/** Holds something there is no writing down. */
+	private static final class Whim extends Pit {
+		private final Runnable whim = () -> {};
+
+		Whim(UUID asker, BlockPos at) {
+			super(asker, at);
+		}
+	}
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		if (!"full".equals(System.getProperty("pandorical.test.level", "smoke"))) return;
 		TestWorldSave save;
 		UUID[] who = new UUID[1];
+		String[] pit = new String[1];
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			world.getConnection().waitForChunksRender();
 			world.getServer().runOnServer(server -> {
@@ -61,6 +110,10 @@ public final class VillagersRemember implements FabricClientGameTest {
 				}
 				check(given, "bread was never offered to somebody grieving");
 				check(met(player, who[0]), "having talked, they had not met");
+				Pit dig = Quests.take(player, new Pit(who[0], player.blockPosition()));
+				pit[0] = dig.getObjective();
+				check(pit[0].endsWith("begun"), "taking it on did not begin it");
+				Quests.take(player, new Whim(UUID.randomUUID(), player.blockPosition()));
 				QuestCompletionMailSystem.scheduleCreationAftermathLetter(player, "Ro", who[0], "The roof has not leaked since.");
 			});
 			save = world.getWorldSave();
@@ -77,6 +130,9 @@ public final class VillagersRemember implements FabricClientGameTest {
 				note(wrong, VillagerMemory.hasMemory(who[0], VillagerMemory.MemoryType.CARETAKING_RECEIVED), "after a restart the bread was forgotten");
 				note(wrong, letters(player).equals(List.of("The roof has not leaked since.")), "a letter on its way before a restart came to " + letters(player));
 				Villager villager = (Villager) player.level().getEntity(who[0]);
+				List<String> carried = ActiveQuestManager.getActiveQuests(player).stream().map(VillagerQuest::getObjective).toList();
+				note(wrong, carried.equals(List.of(pit[0])), "carried " + pit[0] + " and one that cannot be kept, and came back with " + carried);
+				for (VillagerQuest left : List.copyOf(ActiveQuestManager.getActiveQuests(player))) ActiveQuestManager.abandonByPlayer(player, left);
 				boolean offered = false;
 				for (int i = 0; i < 40; i++) {
 					offered |= open(player, villager).contains("caretaking_gift");

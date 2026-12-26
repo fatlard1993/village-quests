@@ -42,17 +42,18 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Any quest of this mod, written down field by field and put back the same, without a constructor
- * run. A transient field is one a quest has no more use for once taken on, and comes back null.
+ * Any quest, this mod's or another's, written down field by field and put back the same, without a
+ * constructor run. A transient field is one a quest has no more use for once taken on, and comes back
+ * null. A quest that holds what cannot be written down, or whose mod is gone, is not put back.
  */
 public final class QuestSaver {
    private static final String OURS = "justfatlard.village_quests.";
-   private static final String QUESTS = OURS + "quest.";
+   private static final Map<Class<?>, Boolean> KEPT = new ConcurrentHashMap<>();
 
    private QuestSaver() {}
 
    public static boolean keeps(VillagerQuest quest) {
-      return quest.getClass().getName().startsWith(QUESTS) && !(quest instanceof MobEventQuest) && !quest.keptByItsMod();
+      return !(quest instanceof MobEventQuest) && !quest.keptByItsMod() && KEPT.computeIfAbsent(quest.getClass(), type -> unsaveable(type).isEmpty());
    }
 
    public static CompoundTag write(VillagerQuest quest, HolderLookup.Provider registries) {
@@ -64,12 +65,10 @@ public final class QuestSaver {
    /** Empty when the quest was saved by a version that kept it differently. */
    public static Optional<VillagerQuest> read(CompoundTag tag, HolderLookup.Provider registries) {
       try {
-         String name = tag.getString("quest").orElse("");
-         if (!name.startsWith(QUESTS)) return Optional.empty();
-         Class<?> type = Class.forName(name);
+         Class<?> type = Class.forName(tag.getString("quest").orElse(""));
          if (!VillagerQuest.class.isAssignableFrom(type)) return Optional.empty();
          return Optional.of((VillagerQuest) readObject(type, tag, registries));
-      } catch (ClassNotFoundException | RuntimeException e) {
+      } catch (ClassNotFoundException | LinkageError | RuntimeException e) {
          org.slf4j.LoggerFactory.getLogger(QuestSaver.class).warn("A saved quest could not be put back: {}", e.toString());
          return Optional.empty();
       }
@@ -110,7 +109,7 @@ public final class QuestSaver {
    }
 
    private static boolean isStructure(Class<?> raw) {
-      return raw.getName().startsWith(OURS) && raw != Village.class && raw != LessonApi.Craft.class && !raw.isEnum() && !raw.isInterface() && !Modifier.isAbstract(raw.getModifiers());
+      return (raw.getName().startsWith(OURS) || raw.isRecord() && !raw.getName().startsWith("java.") && !raw.getName().startsWith("net.minecraft.")) && raw != Village.class && raw != LessonApi.Craft.class && !raw.isEnum() && !raw.isInterface() && !Modifier.isAbstract(raw.getModifiers());
    }
 
    private static boolean isCollection(Class<?> raw) {
