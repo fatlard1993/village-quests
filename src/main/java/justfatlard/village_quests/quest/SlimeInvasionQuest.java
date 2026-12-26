@@ -2,15 +2,12 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.monster.cubemob.Slime;
 import net.minecraft.world.level.entity.EntityTypeTest;
@@ -26,14 +23,14 @@ class SlimeInvasionQuest extends MobEventQuest {
       String[] descriptions = new String[]{
          this.requesterName + ": \"There's a... green thing. Bouncing. In the square. It knocked over my cart. It's huge and it won't stop bouncing.\"",
          this.requesterName + ": \"I don't know what it is. Green. Wet. Bigger than a cow. It ate my fence. I think it ate my fence.\"",
-         this.requesterName + ": \"Something green bounced onto my roof and now there's a hole. It's still up there. Bouncing.\""
+         this.requesterName + ": \"Something green bounced right over my roof. It's still out there. Bouncing.\""
       };
       return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
    }
 
    @Override
-   public String getObjective() {
-      return "something green and bouncy is wrecking the village, deal with it";
+   protected String task() {
+      return "a huge slime is wrecking the village: kill it";
    }
 
    @Override

@@ -1,6 +1,7 @@
 package justfatlard.village_quests.mixin;
 
 import java.util.UUID;
+import justfatlard.village_quests.manager.ActiveQuestManager;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.quest.VillagerMemory;
@@ -38,6 +39,7 @@ public abstract class ZombieVillagerCureMixin {
    )
    private void migrateOnConversion(ServerLevel world, CallbackInfo ci) {
       if (this.village_quests$oldUuid != null) {
+         ActiveQuestManager.onGone(world.getServer(), this.village_quests$oldUuid);
          BlockPos pos = ((ZombieVillager)(Object)this).blockPosition();
          AABB searchBox = new AABB(pos).inflate(2.0);
 

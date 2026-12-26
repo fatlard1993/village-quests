@@ -140,6 +140,11 @@ public abstract class VillagerQuest {
       return false;
    }
 
+   /** An entity died, or was turned into something else. True as for {@link #whileCarried}. */
+   public boolean onGone(ServerPlayer player, UUID entity) {
+      return false;
+   }
+
    /** The player used this entity. True when it was about this, and nothing else should come of it. */
    public boolean onUsed(ServerPlayer player, Entity entity) {
       return false;
@@ -838,10 +843,11 @@ public abstract class VillagerQuest {
       if (QuestRarityManager.canOfferTimeSensitive("fish_hat", timeOfDay, isRaining)) {
          Village village = VillageQuests.getVillageManager().findNearestVillage(world, villager.blockPosition());
          if (village != null) {
-            BlockPos waterPos = village.getCenter().offset(random.nextInt(30) - 15, 0, random.nextInt(30) - 15);
+            List<BlockPos> water = Spots.water(world, village.getCenter(), 32);
+            if (water.isEmpty()) return null;
+            BlockPos waterPos = water.get(random.nextInt(water.size()));
             String[] hatTypes = new String[]{"favorite cap", "straw hat", "leather helmet"};
-            FishHatQuest quest = new FishHatQuest(villagerName, villager.getUUID(), waterPos, hatTypes[random.nextInt(hatTypes.length)]);
-            quest.spawnHat(world);
+            FishHatQuest quest = new FishHatQuest(villagerName, villager.getUUID(), village.getCenter(), waterPos, hatTypes[random.nextInt(hatTypes.length)]);
             return quest;
          }
       }
@@ -853,7 +859,6 @@ public abstract class VillagerQuest {
             BlockPos hayPos = villager.blockPosition().offset(random.nextInt(10) - 5, 0, random.nextInt(10) - 5);
             int hayAmount = 2 + random.nextInt(3);
             DeliverHayQuest quest = new DeliverHayQuest(villagerName, villager.getUUID(), hayPos, recipientName, target.getUUID(), hayAmount);
-            quest.spawnHay(world);
             return quest;
          }
       }
@@ -956,7 +961,6 @@ public abstract class VillagerQuest {
                quest = new AnimalInHouseQuest(villagerName, villager.getUUID(), housePos, targetName, stuckType, stuckWord);
             }
 
-            quest.spawnMobs(world);
             QuestRarityManager.recordMobEvent(village);
             return quest;
          }

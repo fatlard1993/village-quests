@@ -1,18 +1,16 @@
 package justfatlard.village_quests.quest;
 
+import net.minecraft.world.item.Items;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 
 class BuildingAttackQuest extends MobEventQuest {
@@ -48,8 +46,8 @@ class BuildingAttackQuest extends MobEventQuest {
    }
 
    @Override
-   public String getObjective() {
-      return (this.useWitches ? "a witch" : "armed strangers") + " near " + this.targetName + "'s house, they need help";
+   protected String task() {
+      return (this.useWitches ? "witches are" : "vindicators with axes are") + " going after " + this.targetName + ": kill them, one or two in all";
    }
 
    @Override
@@ -71,6 +69,7 @@ class BuildingAttackQuest extends MobEventQuest {
                   spawnPos.getX() + 0.5, (double)spawnPos.getY(), spawnPos.getZ() + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F
                );
                setPersistent(mob);
+               if (!this.useWitches) arm(mob, Items.IRON_AXE);
                world.addFreshEntity(mob);
                this.spawnedMobUuids.add(mob.getUUID());
             }

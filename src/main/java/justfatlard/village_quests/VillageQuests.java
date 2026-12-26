@@ -350,6 +350,7 @@ public class VillageQuests implements ModInitializer {
       ServerLivingEntityEvents.AFTER_DEATH
          .register(
             (AfterDeath)(entity, source) -> {
+               if (entity.level() instanceof ServerLevel diedIn) ActiveQuestManager.onGone(diedIn.getServer(), entity.getUUID());
                if (entity instanceof Villager villager && source.getEntity() instanceof ServerPlayer player) {
                   Village village = getCachedVillage(player);
                   // Bounds-gated like everything else now; this branch used to

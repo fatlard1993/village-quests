@@ -19,13 +19,20 @@ import net.minecraft.world.level.levelgen.Heightmap.Types;
 
 class FishHatQuest extends TimeSensitiveQuest {
    private final BlockPos waterLocation;
+   private final Bearing bearing;
    private final String hatType;
    private UUID hatEntityId;
 
-   public FishHatQuest(String requesterName, UUID villagerUuid, BlockPos waterLocation, String hatType) {
+   public FishHatQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, BlockPos waterLocation, String hatType) {
       super(VillagerQuest.QuestType.TIME_SENSITIVE, requesterName, villagerUuid, 8);
       this.waterLocation = waterLocation;
+      this.bearing = Bearing.from(villageCenter, waterLocation);
       this.hatType = hatType;
+   }
+
+   @Override
+   public void onAccept(ServerPlayer player) {
+      this.spawnHat(player.level());
    }
 
    @Override
@@ -35,7 +42,7 @@ class FishHatQuest extends TimeSensitiveQuest {
 
    @Override
    public String getObjective() {
-      return this.requesterName + "'s " + this.hatType + " is in the water, the current won't wait";
+      return this.requesterName + "'s " + this.hatType + " is in the water " + this.bearing + " of the village bell: pick it up and bring it back before sunset";
    }
 
    @Override
@@ -92,7 +99,8 @@ class FishHatQuest extends TimeSensitiveQuest {
       double spawnY = Math.max(this.waterLocation.getY() + 0.5, (double)surfaceY);
       ItemEntity hatEntity = new ItemEntity(world, this.waterLocation.getX() + 0.5, spawnY, this.waterLocation.getZ() + 0.5, hat);
       hatEntity.setPickUpDelay(0);
-            world.addFreshEntity(hatEntity);
+      hatEntity.setUnlimitedLifetime();
+      world.addFreshEntity(hatEntity);
       this.hatEntityId = hatEntity.getUUID();
    }
 }

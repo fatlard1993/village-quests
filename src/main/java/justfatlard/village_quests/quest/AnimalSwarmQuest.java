@@ -2,9 +2,7 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
@@ -43,8 +41,8 @@ class AnimalSwarmQuest extends MobEventQuest {
    }
 
    @Override
-   public String getObjective() {
-      return this.animalWord + " have taken over the village, round them up or wait them out";
+   protected String task() {
+      return this.animalWord + " have taken over the village: get them at least 25 blocks from the bell or kill them, until no more than 2 are left";
    }
 
    @Override
@@ -73,8 +71,8 @@ class AnimalSwarmQuest extends MobEventQuest {
    }
 
    @Override
-   protected boolean hasExpired(ServerLevel world) {
-      return this.questStartTick >= 0L && world.getServer().getTickCount() - this.questStartTick > 18000L;
+   protected int minutes() {
+      return 15;
    }
 
    @Override

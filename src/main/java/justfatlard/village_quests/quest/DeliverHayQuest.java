@@ -1,5 +1,7 @@
 package justfatlard.village_quests.quest;
 
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.item.ItemEntity;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
@@ -30,13 +32,18 @@ public class DeliverHayQuest extends TimeSensitiveQuest {
    }
 
    @Override
+   public void onAccept(ServerPlayer player) {
+      this.spawnHay(player.level());
+   }
+
+   @Override
    public String getDescription() {
-      return this.requesterName + ": \"Help me deliver this hay to " + this.recipientName + " before it rains. Wet hay is useless.\"";
+      return this.requesterName + ": \"Would you take these " + this.hayAmount + " bales of hay over to " + this.recipientName + " before it rains? Wet hay is useless.\"";
    }
 
    @Override
    public String getObjective() {
-      return this.recipientName + " needs the hay before it rains, wet hay is useless";
+      return "take the " + this.hayAmount + " hay bales standing near " + this.requesterName + " to " + this.recipientName + " before it rains";
    }
 
    @Override
@@ -123,6 +130,12 @@ public class DeliverHayQuest extends TimeSensitiveQuest {
                world.setBlockAndUpdate(pos, Blocks.HAY_BLOCK.defaultBlockState());
                placed++;
             }
+         }
+
+         // Nowhere left to stand them: the rest go at the asker's feet.
+         if (placed < this.hayAmount) {
+            world.addFreshEntity(new ItemEntity(world, this.hayLocation.getX() + 0.5, this.hayLocation.getY() + 0.5,
+               this.hayLocation.getZ() + 0.5, new ItemStack(Items.HAY_BLOCK, this.hayAmount - placed)));
          }
 
          this.haySpawned = true;

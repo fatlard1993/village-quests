@@ -251,6 +251,11 @@ public class ActiveQuestManager {
       return tellEach(player, quest -> quest.onUsed(player, entity));
    }
 
+   /** An entity died, or was turned into something else, wherever the players who care about it are. */
+   public static void onGone(MinecraftServer server, UUID entity) {
+      for (ServerPlayer player : server.getPlayerList().getPlayers()) tellEach(player, quest -> quest.onGone(player, entity));
+   }
+
    private static boolean tellEach(ServerPlayer player, java.util.function.Predicate<VillagerQuest> progresses) {
       boolean any = false;
       for (VillagerQuest quest : getActiveQuests(player)) {

@@ -1,5 +1,14 @@
 package justfatlard.village_quests.quest;
 
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.state.BlockState;
+import java.util.Set;
+import java.util.HashSet;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.animal.feline.CatVariants;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.MonthDay;
@@ -37,11 +46,9 @@ import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 
 public class HolidayQuest {
@@ -190,7 +197,7 @@ public class HolidayQuest {
          }
 
          return new HolidayQuest.SecretGiftQuest(
-            villagerName, villager.getUUID(), targetName, target.getUUID(), giftItem, giftName, village.getCenter()
+            villagerName, villager.getUUID(), targetName, target.getUUID(), giftItem, giftName
          );
       }
    }
@@ -218,7 +225,7 @@ public class HolidayQuest {
    }
 
    private static VillagerQuest createHeadlessRiderQuest(String villagerName, UUID villagerUuid, Village village, ServerLevel world) {
-      return new HolidayQuest.HeadlessRiderQuest(villagerName, villagerUuid, village.getCenter(), world);
+      return new HolidayQuest.HeadlessRiderQuest(villagerName, villagerUuid, village.getCenter());
    }
 
    private static VillagerQuest createJebSheepQuest(String villagerName, UUID villagerUuid, Village village, ServerLevel world) {
@@ -237,20 +244,24 @@ public class HolidayQuest {
          }
       }
 
-      Sheep sheep = (Sheep)EntityTypes.SHEEP.create(world, EntitySpawnReason.MOB_SUMMONED);
-      UUID sheepUuid = null;
-      if (sheep != null) {
-         sheep.snapTo(
-            rooftopPos.getX() + 0.5, (double)rooftopPos.getY(), rooftopPos.getZ() + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F
-         );
-         sheep.setCustomName(Component.literal("jeb_"));
-         sheep.setCustomNameVisible(false);
-         sheep.setPersistenceRequired();
-         world.addFreshEntity(sheep);
-         sheepUuid = sheep.getUUID();
-      }
+      if (rooftopPos == center) return null;
+      BlockPos roof = rooftopPos;
+      Supplier<UUID> arrival = () -> {
+         Sheep sheep = (Sheep)EntityTypes.SHEEP.create(world, EntitySpawnReason.MOB_SUMMONED);
+         if (sheep != null) {
+            sheep.snapTo(
+               roof.getX() + 0.5, (double)roof.getY(), roof.getZ() + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F
+            );
+            sheep.setCustomName(Component.literal("jeb_"));
+            sheep.setCustomNameVisible(false);
+            sheep.setPersistenceRequired();
+            world.addFreshEntity(sheep);
+            return sheep.getUUID();
+         }
+         return null;
+      };
 
-      return new HolidayQuest.JebSheepQuest(villagerName, villagerUuid, sheepUuid, village.getCenter());
+      return new HolidayQuest.JebSheepQuest(villagerName, villagerUuid, arrival, village.getCenter());
    }
 
    private static VillagerQuest createDinnerboneQuest(String villagerName, UUID villagerUuid, Village village, ServerLevel world) {
@@ -259,42 +270,46 @@ public class HolidayQuest {
       ThreadLocalRandom rng = ThreadLocalRandom.current();
       EntityType<?> animalType = rng.nextBoolean() ? EntityTypes.COW : EntityTypes.PIG;
       String animalWord = animalType == EntityTypes.COW ? "cow" : "pig";
-      Entity animal = animalType.create(world, EntitySpawnReason.MOB_SUMMONED);
-      UUID animalUuid = null;
-      if (animal != null) {
-         animal.snapTo(
-            spawnPos.getX() + 0.5, (double)spawnPos.getY(), spawnPos.getZ() + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F
-         );
-         animal.setCustomName(Component.literal(rng.nextBoolean() ? "Dinnerbone" : "Grumm"));
-         animal.setCustomNameVisible(true);
-         if (animal instanceof Mob mob) {
-            mob.setPersistenceRequired();
+      Supplier<UUID> arrival = () -> {
+         Entity animal = animalType.create(world, EntitySpawnReason.MOB_SUMMONED);
+         if (animal != null) {
+            animal.snapTo(
+               spawnPos.getX() + 0.5, (double)spawnPos.getY(), spawnPos.getZ() + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F
+            );
+            animal.setCustomName(Component.literal(rng.nextBoolean() ? "Dinnerbone" : "Grumm"));
+            animal.setCustomNameVisible(true);
+            if (animal instanceof Mob mob) {
+               mob.setPersistenceRequired();
+            }
+   
+            world.addFreshEntity(animal);
+            return animal.getUUID();
          }
+         return null;
+      };
 
-         world.addFreshEntity(animal);
-         animalUuid = animal.getUUID();
-      }
-
-      return new HolidayQuest.DinnerboneQuest(villagerName, villagerUuid, animalUuid, animalWord);
+      return new HolidayQuest.DinnerboneQuest(villagerName, villagerUuid, arrival, animalWord);
    }
 
    private static VillagerQuest createToastBunnyQuest(String villagerName, UUID villagerUuid, Village village, ServerLevel world) {
       BlockPos center = village.getCenter();
-      BlockPos spawnPos = MobEventQuest.findSafeSpawnPos(world, center, 5, 20);
-      Rabbit rabbit = (Rabbit)EntityTypes.RABBIT.create(world, EntitySpawnReason.MOB_SUMMONED);
-      UUID rabbitUuid = null;
-      if (rabbit != null) {
-         rabbit.snapTo(
-            spawnPos.getX() + 0.5, (double)spawnPos.getY(), spawnPos.getZ() + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F
-         );
-         rabbit.setCustomName(Component.literal("Toast"));
-         rabbit.setCustomNameVisible(true);
-         rabbit.setPersistenceRequired();
-         world.addFreshEntity(rabbit);
-         rabbitUuid = rabbit.getUUID();
-      }
+      Supplier<UUID> arrival = () -> {
+         BlockPos spawnPos = MobEventQuest.findSafeSpawnPos(world, center, 5, 20);
+         Rabbit rabbit = (Rabbit)EntityTypes.RABBIT.create(world, EntitySpawnReason.MOB_SUMMONED);
+         if (rabbit != null) {
+            rabbit.snapTo(
+               spawnPos.getX() + 0.5, (double)spawnPos.getY(), spawnPos.getZ() + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F
+            );
+            rabbit.setCustomName(Component.literal("Toast"));
+            rabbit.setCustomNameVisible(true);
+            rabbit.setPersistenceRequired();
+            world.addFreshEntity(rabbit);
+            return rabbit.getUUID();
+         }
+         return null;
+      };
 
-      return new HolidayQuest.ToastBunnyQuest(villagerName, villagerUuid, rabbitUuid);
+      return new HolidayQuest.ToastBunnyQuest(villagerName, villagerUuid, arrival);
    }
 
    private static VillagerQuest createArborDayQuest(String villagerName, UUID villagerUuid, Village village, ServerLevel world) {
@@ -325,7 +340,7 @@ public class HolidayQuest {
             return null;
          } else {
             String targetName = VillageQuests.getNameManager().getName(target);
-            return new HolidayQuest.ZucchiniQuest(villagerName, villager.getUUID(), targetName, target.getUUID(), target.blockPosition());
+            return new HolidayQuest.ZucchiniQuest(villagerName, villager.getUUID(), targetName, target.getUUID());
          }
       }
    }
@@ -333,21 +348,25 @@ public class HolidayQuest {
    private static VillagerQuest createBlackCatQuest(String villagerName, UUID villagerUuid, Village village, ServerLevel world) {
       BlockPos center = village.getCenter();
       ThreadLocalRandom rng = ThreadLocalRandom.current();
-      BlockPos spawnPos = MobEventQuest.findSafeSpawnPos(world, center, 5, 30);
-      Cat cat = (Cat)EntityTypes.CAT.create(world, EntitySpawnReason.MOB_SUMMONED);
-      UUID catUuid = null;
-      if (cat != null) {
-         cat.snapTo(
-            spawnPos.getX() + 0.5, (double)spawnPos.getY(), spawnPos.getZ() + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F
-         );
-         cat.setCustomName(Component.literal("The Black Cat"));
-         cat.setCustomNameVisible(false);
-         cat.setPersistenceRequired();
-         world.addFreshEntity(cat);
-         catUuid = cat.getUUID();
-      }
+      Supplier<UUID> arrival = () -> {
+         BlockPos spawnPos = MobEventQuest.findSafeSpawnPos(world, center, 5, 30);
+         Cat cat = (Cat)EntityTypes.CAT.create(world, EntitySpawnReason.MOB_SUMMONED);
+         if (cat != null) {
+            cat.snapTo(
+               spawnPos.getX() + 0.5, (double)spawnPos.getY(), spawnPos.getZ() + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F
+            );
+            world.registryAccess().lookupOrThrow(Registries.CAT_VARIANT).get(CatVariants.ALL_BLACK)
+               .ifPresent(black -> cat.setComponent(DataComponents.CAT_VARIANT, black));
+            cat.setCustomName(Component.literal("The Black Cat"));
+            cat.setCustomNameVisible(false);
+            cat.setPersistenceRequired();
+            world.addFreshEntity(cat);
+            return cat.getUUID();
+         }
+         return null;
+      };
 
-      return new HolidayQuest.BlackCatQuest(villagerName, villagerUuid, catUuid, center);
+      return new HolidayQuest.BlackCatQuest(villagerName, villagerUuid, arrival, center);
    }
 
    private static VillagerQuest createSquidInvasionQuest(String villagerName, UUID villagerUuid, Village village, ServerLevel world) {
@@ -376,24 +395,12 @@ public class HolidayQuest {
          "Reginald",
          "The Uninvited"
       };
-      List<BlockPos> waterPositions = new ArrayList<>();
-
-      for (int x = -40; x <= 40; x += 2) {
-         for (int z = -40; z <= 40; z += 2) {
-            int surfaceY = world.getHeight(Types.MOTION_BLOCKING, center.getX() + x, center.getZ() + z);
-
-            for (int dy = -5; dy <= 2; dy++) {
-               BlockPos pos = new BlockPos(center.getX() + x, surfaceY + dy, center.getZ() + z);
-               if (world.getFluidState(pos).isSourceOfType(Fluids.WATER)) {
-                  waterPositions.add(pos);
-               }
-            }
-         }
-      }
+      List<BlockPos> waterPositions = Spots.water(world, center, 40);
 
       if (waterPositions.isEmpty()) {
          return null;
       } else {
+         Supplier<List<UUID>> arrival = () -> {
          List<UUID> squidUuids = new ArrayList<>();
 
          for (int i = 0; i < count; i++) {
@@ -409,7 +416,10 @@ public class HolidayQuest {
             }
          }
 
-         return new HolidayQuest.SquidInvasionQuest(villagerName, villagerUuid, squidUuids, center, count);
+            return squidUuids;
+         };
+
+         return new HolidayQuest.SquidInvasionQuest(villagerName, villagerUuid, arrival, center, count);
       }
    }
 
@@ -431,8 +441,9 @@ public class HolidayQuest {
 
    static class ArborDayQuest extends VillagerQuest {
       private final BlockPos villageCenter;
-      private int tickCounter = 0;
-      private boolean cachedResult = false;
+      private static final int WANTED = 64;
+      private static final int REACH = 80;
+      private final Set<BlockPos> planted = new HashSet<>();
 
       ArborDayQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter) {
          super(VillagerQuest.QuestType.CREATION, requesterName, villagerUuid, 20);
@@ -447,55 +458,30 @@ public class HolidayQuest {
             this.requesterName
                + ": \"My grandmother planted the oak by the well. I was three. It's taller than the church now. We should do that. Sixty-four times. Today feels right.\"",
             this.requesterName
-               + ": \"The hills used to be green. All of them. We cut them down and never put them back. I've got saplings. Well, I've got a few. We need a stack. Total.\""
+               + ": \"The hills used to be green. All of them. We cut them down and never put them back. A stack of saplings would start it. Sixty-four. Any kind you can find.\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
 
       @Override
       public String getObjective() {
-         return "plant a stack of saplings around the village: make the hills green again";
+         return "plant " + WANTED + " saplings within " + REACH + " blocks of the village bell. Planted so far: " + this.planted.size();
+      }
+
+      /** Counted as they go in, so one that has grown into a tree by the end still counts. */
+      @Override
+      public boolean onPlaced(ServerPlayer player, BlockPos pos, BlockState placed) {
+         return placed.is(BlockTags.SAPLINGS) && Bearing.within(this.villageCenter, pos, REACH) && this.planted.add(pos.immutable());
       }
 
       @Override
       public boolean checkCompletion(ServerPlayer player) {
-         this.tickCounter++;
-         if (this.tickCounter < 200) {
-            return this.cachedResult;
-         } else {
-            this.tickCounter = 0;
-            ServerLevel saplingCount = player.level();
-            if (!(saplingCount instanceof ServerLevel)) {
-               return false;
-            } else {
-               ServerLevel world = saplingCount;
-               int var9 = 0;
+         return this.planted.size() >= WANTED;
+      }
 
-               for (byte x = -80; x <= 80; x += 2) {
-                  for (int z = -80; z <= 80; z += 2) {
-                     int y = world.getHeight(Types.MOTION_BLOCKING, this.villageCenter.getX() + x, this.villageCenter.getZ() + z);
-                     BlockPos pos = new BlockPos(this.villageCenter.getX() + x, y, this.villageCenter.getZ() + z);
-                     Block block = world.getBlockState(pos).getBlock();
-                     if (block == Blocks.OAK_SAPLING
-                        || block == Blocks.SPRUCE_SAPLING
-                        || block == Blocks.BIRCH_SAPLING
-                        || block == Blocks.JUNGLE_SAPLING
-                        || block == Blocks.ACACIA_SAPLING
-                        || block == Blocks.DARK_OAK_SAPLING
-                        || block == Blocks.CHERRY_SAPLING
-                        || block == Blocks.MANGROVE_PROPAGULE) {
-                        if (++var9 >= 64) {
-                           this.cachedResult = true;
-                           return true;
-                        }
-                     }
-                  }
-               }
-
-               this.cachedResult = false;
-               return false;
-            }
-         }
+      @Override
+      public String getProgressHint(ServerPlayer player) {
+         return this.planted.isEmpty() ? "Nothing in the ground yet? Any kind of sapling will do." : this.planted.size() + " in the ground. We said a stack. Keep going.";
       }
 
       @Override
@@ -520,13 +506,20 @@ public class HolidayQuest {
    }
 
    static class BlackCatQuest extends VillagerQuest {
-      private final UUID catUuid;
+      private final Supplier<UUID> arrival;
+      private UUID catUuid;
+      private boolean seen = false;
       private final BlockPos villageCenter;
 
-      BlackCatQuest(String requesterName, UUID villagerUuid, UUID catUuid, BlockPos villageCenter) {
+      BlackCatQuest(String requesterName, UUID villagerUuid, Supplier<UUID> arrival, BlockPos villageCenter) {
          super(VillagerQuest.QuestType.MYSTERY, requesterName, villagerUuid, 6);
-         this.catUuid = catUuid;
+         this.arrival = arrival;
          this.villageCenter = villageCenter;
+      }
+
+      @Override
+      public void onAccept(ServerPlayer player) {
+         this.catUuid = this.arrival.get();
       }
 
       @Override
@@ -544,22 +537,25 @@ public class HolidayQuest {
 
       @Override
       public String getObjective() {
-         return "find the black cat somewhere in the village";
+         return this.seen ? "You found the black cat. Go back and tell " + this.requesterName : "find the black cat, somewhere within 30 blocks of the village bell, and get a close look at it";
+      }
+
+      @Override
+      public boolean whileCarried(ServerPlayer player) {
+         if (this.seen || this.catUuid == null) return false;
+         Entity it = player.level().getEntity(this.catUuid);
+         this.seen = it != null && player.distanceToSqr(it) < 36.0;
+         return this.seen;
       }
 
       @Override
       public boolean checkCompletion(ServerPlayer player) {
-         if (this.catUuid == null) {
-            return false;
-         } else {
-            ServerLevel cat = player.level();
-            if (cat instanceof ServerLevel) {
-               Entity catx = cat.getEntity(this.catUuid);
-               return catx == null ? true : player.distanceToSqr(catx) < 25.0;
-            } else {
-               return false;
-            }
-         }
+         return this.seen;
+      }
+
+      @Override
+      public String getProgressHint(ServerPlayer player) {
+         return "You haven't seen it? It's out there. Within 30 blocks of the bell, I'd swear to it.";
       }
 
       @Override
@@ -575,13 +571,19 @@ public class HolidayQuest {
    }
 
    static class DinnerboneQuest extends VillagerQuest {
-      private final UUID animalUuid;
+      private final Supplier<UUID> arrival;
+      private UUID animalUuid;
       private final String animalWord;
 
-      DinnerboneQuest(String requesterName, UUID villagerUuid, UUID animalUuid, String animalWord) {
+      DinnerboneQuest(String requesterName, UUID villagerUuid, Supplier<UUID> arrival, String animalWord) {
          super(VillagerQuest.QuestType.MYSTERY, requesterName, villagerUuid, 8);
-         this.animalUuid = animalUuid;
+         this.arrival = arrival;
          this.animalWord = animalWord;
+      }
+
+      @Override
+      public void onAccept(ServerPlayer player) {
+         this.animalUuid = this.arrival.get();
       }
 
       @Override
@@ -603,7 +605,7 @@ public class HolidayQuest {
 
       @Override
       public String getObjective() {
-         return "figure out how to flip the " + this.animalWord + " back over, maybe a name tag?";
+         return "flip the upside-down " + this.animalWord + " near the village bell back over: use a name tag on it with any other name";
       }
 
       @Override
@@ -617,9 +619,9 @@ public class HolidayQuest {
             } else {
                Entity animalx = animal.getEntity(this.animalUuid);
                if (animalx == null) {
-                  return true;
+                  return false;
                } else if (animalx.getCustomName() == null) {
-                  return animalx.getCustomName() == null;
+                  return true;
                } else {
                   String name = animalx.getCustomName().getString();
                   return !"Dinnerbone".equals(name) && !"Grumm".equals(name);
@@ -645,9 +647,10 @@ public class HolidayQuest {
    }
 
    static class HeadlessRiderQuest extends MobEventQuest {
-      HeadlessRiderQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, ServerLevel world) {
+      private BlockPos firstSeen;
+
+      HeadlessRiderQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter) {
          super(requesterName, villagerUuid, 12, villageCenter);
-         this.spawnMobs(world);
       }
 
       @Override
@@ -664,14 +667,17 @@ public class HolidayQuest {
       }
 
       @Override
-      public String getObjective() {
-         return "a skeleton horse rider is circling the village at night, deal with it";
+      protected String task() {
+         return "a skeleton is riding a skeleton horse"
+            + (this.firstSeen != null ? ", last seen " + Bearing.from(this.eventLocation, this.firstSeen) + " of the bell" : " outside the village")
+            + ": bring down the rider and the horse";
       }
 
       @Override
       public void spawnMobs(ServerLevel world) {
          if (!this.mobsSpawned) {
             BlockPos spawnPos = findSafeSpawnPos(world, this.eventLocation, 30, 50);
+            this.firstSeen = spawnPos;
             SkeletonHorse horse = (SkeletonHorse)EntityTypes.SKELETON_HORSE.create(world, EntitySpawnReason.MOB_SUMMONED);
             if (horse != null) {
                horse.snapTo(
@@ -684,7 +690,8 @@ public class HolidayQuest {
                Skeleton skeleton = (Skeleton)EntityTypes.SKELETON.create(world, EntitySpawnReason.MOB_SUMMONED);
                if (skeleton != null) {
                   skeleton.snapTo(spawnPos.getX() + 0.5, (double)spawnPos.getY(), spawnPos.getZ() + 0.5, 0.0F, 0.0F);
-                  skeleton.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.CARVED_PUMPKIN));
+                  arm(skeleton, Items.BOW);
+                  shade(skeleton, Items.CARVED_PUMPKIN);
                   setPersistent(skeleton);
                   world.addFreshEntity(skeleton);
                   skeleton.startRiding(horse);
@@ -729,13 +736,19 @@ public class HolidayQuest {
    }
 
    static class JebSheepQuest extends VillagerQuest {
-      private final UUID sheepUuid;
+      private final Supplier<UUID> arrival;
+      private UUID sheepUuid;
       private final BlockPos villageCenter;
 
-      JebSheepQuest(String requesterName, UUID villagerUuid, UUID sheepUuid, BlockPos villageCenter) {
+      JebSheepQuest(String requesterName, UUID villagerUuid, Supplier<UUID> arrival, BlockPos villageCenter) {
          super(VillagerQuest.QuestType.MYSTERY, requesterName, villagerUuid, 10);
-         this.sheepUuid = sheepUuid;
+         this.arrival = arrival;
          this.villageCenter = villageCenter;
+      }
+
+      @Override
+      public void onAccept(ServerPlayer player) {
+         this.sheepUuid = this.arrival.get();
       }
 
       @Override
@@ -753,29 +766,20 @@ public class HolidayQuest {
 
       @Override
       public String getObjective() {
-         return "find the sheep on the roof and lead it back to " + this.requesterName;
+         return "a sheep is stuck up on a roof near the village bell: put a lead on it and bring it to " + this.requesterName;
       }
 
       @Override
       public boolean checkCompletion(ServerPlayer player) {
-         if (this.sheepUuid == null) {
-            return false;
-         } else {
-            ServerLevel entity = player.level();
-            if (!(entity instanceof ServerLevel)) {
-               return false;
-            } else {
-               Entity entityx = entity.getEntity(this.sheepUuid);
-               if (entityx == null) {
-                  return true;
-               } else {
-                  boolean nearCenter = entityx.blockPosition().closerThan(this.villageCenter, 20.0);
-                  boolean nearGround = entityx.blockPosition().getY() <= this.villageCenter.getY() + 3;
-                  boolean nearPlayer = player.distanceToSqr(entityx) < 100.0;
-                  return nearCenter && nearGround && nearPlayer;
-               }
-            }
-         }
+         ServerLevel world = player.level();
+         return this.sheepUuid != null
+            && world.getEntity(this.sheepUuid) instanceof Sheep sheep && sheep.isAlive()
+            && world.getEntity(this.villagerUuid) instanceof Entity asker && sheep.distanceToSqr(asker) < 144.0;
+      }
+
+      @Override
+      public String getProgressHint(ServerPlayer player) {
+         return "Still up there? Put a lead on it and bring it right here to me.";
       }
 
       @Override
@@ -901,6 +905,10 @@ public class HolidayQuest {
    }
 
    static class ScareQuest extends VillagerQuest {
+      private static final Set<Item> SCARY = Set.of(Items.CARVED_PUMPKIN, Items.SKELETON_SKULL, Items.ZOMBIE_HEAD, Items.CREEPER_HEAD,
+         Items.WITHER_SKELETON_SKULL, Items.DRAGON_HEAD, Items.PIGLIN_HEAD);
+      private boolean scared = false;
+
       ScareQuest(String requesterName, UUID villagerUuid) {
          super(VillagerQuest.QuestType.DIALOGUE, requesterName, villagerUuid, 5);
       }
@@ -909,46 +917,36 @@ public class HolidayQuest {
       public String getDescription() {
          String[] descriptions = new String[]{
             this.requesterName
-               + ": \"Okay, hear me out. It's Friday the 13th. Everyone's already on edge. Put on a pumpkin head and go stand behind someone. Just... stand there. I want to see what happens.\"",
+               + ": \"Okay, hear me out. Everyone's already on edge today. Put on a pumpkin head and go stand behind someone. Just... stand there. I want to see what happens.\"",
             this.requesterName
-               + ": \"I dare you. Skull, pumpkin, whatever you've got. Put it on and walk up to someone. Slowly. Don't say anything. It's Friday the 13th, they'll lose it.\"",
+               + ": \"I dare you. Skull, pumpkin, whatever you've got. Put it on and walk up to someone. Slowly. Don't say anything. Today of all days, they'll lose it.\"",
             this.requesterName
-               + ": \"*whispering* I've got an idea. You got a carved pumpkin? Or a mob head? Put it on and sneak up on someone. It's the 13th. They're already jumpy. Come on. It'll be funny.\""
+               + ": \"*whispering* I've got an idea. You got a carved pumpkin? Or a mob head? Put it on and sneak up on someone. They're already jumpy today. Come on. It'll be funny.\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
 
       @Override
       public String getObjective() {
-         return "put on a scary head and get close to a villager, it's Friday the 13th";
+         return this.scared ? "Oh, that got them. Go back and tell " + this.requesterName : "wear a carved pumpkin or a mob head and walk right up to a villager, anyone but " + this.requesterName;
+      }
+
+      @Override
+      public boolean whileCarried(ServerPlayer player) {
+         if (this.scared || !SCARY.contains(player.getItemBySlot(EquipmentSlot.HEAD).getItem())) return false;
+         this.scared = !player.level().getEntities(EntityTypeTest.forClass(Villager.class), new AABB(player.blockPosition()).inflate(3.0),
+            v -> !v.isBaby() && !v.getUUID().equals(this.villagerUuid)).isEmpty();
+         return this.scared;
       }
 
       @Override
       public boolean checkCompletion(ServerPlayer player) {
-         ItemStack helmet = player.getItemBySlot(EquipmentSlot.MAINHAND);
-         if (helmet.isEmpty()) {
-            return false;
-         } else {
-            boolean wearingScaryHead = helmet.getItem() == Items.CARVED_PUMPKIN
-               || helmet.getItem() == Items.SKELETON_SKULL
-               || helmet.getItem() == Items.ZOMBIE_HEAD
-               || helmet.getItem() == Items.CREEPER_HEAD
-               || helmet.getItem() == Items.WITHER_SKELETON_SKULL
-               || helmet.getItem() == Items.DRAGON_HEAD
-               || helmet.getItem() == Items.PIGLIN_HEAD;
-            if (!wearingScaryHead) {
-               return false;
-            } else {
-               ServerLevel box = player.level();
-               if (box instanceof ServerLevel) {
-                  AABB var7 = new AABB(player.blockPosition()).inflate(3.0);
-                  List<Villager> nearby = box.getEntities(EntityTypeTest.forClass(Villager.class), var7, v -> !v.isBaby());
-                  return !nearby.isEmpty();
-               } else {
-                  return false;
-               }
-            }
-         }
+         return this.scared;
+      }
+
+      @Override
+      public String getProgressHint(ServerPlayer player) {
+         return "Not me! Somebody else. On your head, and right up close to them.";
       }
 
       @Override
@@ -968,16 +966,15 @@ public class HolidayQuest {
       private final UUID targetUuid;
       private final Item giftItem;
       private final String giftName;
-      private final BlockPos villageCenter;
-      private boolean giftGiven = false;
+      private static final double LEFT_WITHIN = 8.0;
+      private boolean left = false;
 
-      SecretGiftQuest(String requesterName, UUID villagerUuid, String targetName, UUID targetUuid, Item giftItem, String giftName, BlockPos villageCenter) {
+      SecretGiftQuest(String requesterName, UUID villagerUuid, String targetName, UUID targetUuid, Item giftItem, String giftName) {
          super(VillagerQuest.QuestType.DIALOGUE, requesterName, villagerUuid, 10);
          this.targetName = targetName;
          this.targetUuid = targetUuid;
          this.giftItem = giftItem;
          this.giftName = giftName;
-         this.villageCenter = villageCenter;
       }
 
       @Override
@@ -1001,35 +998,57 @@ public class HolidayQuest {
 
       @Override
       public String getObjective() {
-         return "get a " + this.giftItem.getName(this.giftItem.getDefaultInstance()).getString().toLowerCase() + " and leave it by " + this.targetName + "'s door after dark";
+         return this.left
+            ? "The gift is left. Go back and tell " + this.requesterName
+            : "after dark, drop the gift " + this.requesterName + " gave you, \"" + this.giftName + "\", within 8 blocks of " + this.targetName;
+      }
+
+      @Override
+      public boolean whileCarried(ServerPlayer player) {
+         if (this.left || !isDark(player.level())) return false;
+         Entity target = player.level().getEntity(this.targetUuid);
+         if (target == null) return false;
+         for (ItemEntity dropped : player.level().getEntities(EntityTypeTest.forClass(ItemEntity.class),
+               target.getBoundingBox().inflate(LEFT_WITHIN), item -> this.isGift(item.getItem()))) {
+            dropped.discard();
+            this.left = true;
+         }
+         return this.left;
+      }
+
+      /** Some of the gifts are blocks, and set down rather than dropped. */
+      @Override
+      public boolean onPlaced(ServerPlayer player, BlockPos pos, BlockState placed) {
+         Entity target = player.level().getEntity(this.targetUuid);
+         if (this.left || target == null || placed.getBlock().asItem() != this.giftItem || !isDark(player.level())) return false;
+         this.left = target.blockPosition().closerThan(pos, LEFT_WITHIN);
+         return this.left;
+      }
+
+      private static boolean isDark(ServerLevel world) {
+         long timeOfDay = world.getOverworldClockTime() % 24000L;
+         return timeOfDay >= 12000L && timeOfDay <= 23000L;
+      }
+
+      private boolean isGift(ItemStack stack) {
+         return stack.getItem() == this.giftItem && stack.has(DataComponents.CUSTOM_NAME) && stack.getHoverName().getString().equals(this.giftName);
       }
 
       @Override
       public boolean checkCompletion(ServerPlayer player) {
-         ServerLevel timeOfDay = player.level();
-         if (timeOfDay instanceof ServerLevel) {
-            long timeOfDayx = timeOfDay.getOverworldClockTime() % 24000L;
-            if (timeOfDayx >= 12000L && timeOfDayx <= 23000L) {
-               boolean hasGift = InventoryHelper.hasMatch(
-                  player.getInventory(),
-                  stack -> stack.getItem() == this.giftItem
-                     && stack.has(DataComponents.CUSTOM_NAME)
-                     && stack.getHoverName().getString().equals(this.giftName)
-               );
-               return !hasGift;
-            } else {
-               return false;
-            }
-         } else {
-            return false;
-         }
+         return this.left;
+      }
+
+      @Override
+      public String getProgressHint(ServerPlayer player) {
+         return "Not yet? After dark. Just drop it somewhere near " + this.targetName + " and walk away.";
       }
 
       @Override
       public void onAccept(ServerPlayer player) {
          ItemStack gift = new ItemStack(this.giftItem);
          gift.set(DataComponents.CUSTOM_NAME, Component.literal(this.giftName));
-         player.getInventory().add(gift);
+         InventoryHelper.give(player, gift);
       }
 
       @Override
@@ -1042,32 +1061,18 @@ public class HolidayQuest {
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, completions[ThreadLocalRandom.current().nextInt(completions.length)]);
          this.completed = true;
       }
-
-      public void markGiftGiven() {
-         this.giftGiven = true;
-      }
-
-      public String getGiftName() {
-         return this.giftName;
-      }
-
-      public UUID getTargetUuid() {
-         return this.targetUuid;
-      }
-
-      public String getTargetName() {
-         return this.targetName;
-      }
    }
 
    static class SquidInvasionQuest extends VillagerQuest {
-      private final List<UUID> squidUuids;
+      private final Supplier<List<UUID>> arrival;
+      private Set<UUID> squid = Set.of();
       private final BlockPos villageCenter;
       private final int originalCount;
+      private static final int ALLOWED = 2;
 
-      SquidInvasionQuest(String requesterName, UUID villagerUuid, List<UUID> squidUuids, BlockPos villageCenter, int originalCount) {
+      SquidInvasionQuest(String requesterName, UUID villagerUuid, Supplier<List<UUID>> arrival, BlockPos villageCenter, int originalCount) {
          super(VillagerQuest.QuestType.MOB_EVENT, requesterName, villagerUuid, 8);
-         this.squidUuids = squidUuids;
+         this.arrival = arrival;
          this.villageCenter = villageCenter;
          this.originalCount = originalCount;
       }
@@ -1075,31 +1080,41 @@ public class HolidayQuest {
       @Override
       public String getDescription() {
          String[] descriptions = new String[]{
-            this.requesterName + ": \"There are squids. In the village. On the ground. They have names. I don't know what's happening. Please make it stop.\"",
+            this.requesterName + ": \"There are squids. In the village water. They have names. I don't know what's happening. Please make it stop.\"",
             this.requesterName
-               + ": \"I opened my door this morning and there was a squid named Gerald on my step. There are more. They're everywhere. It's Friday the 13th and I am not okay.\"",
+               + ": \"I went to draw water this morning and there was a squid named Gerald in it. There are more. They're everywhere. It's Friday the 13th and I am not okay.\"",
             this.requesterName
                + ": \"I count "
                + this.originalCount
-               + " squids. On land. Flopping around the square. One of them is called 'The Professor.' I need an adult. Are you an adult?\""
+               + " squids. In our water. All of them with names. One of them is called 'The Professor.' I need an adult. Are you an adult?\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
 
       @Override
       public String getObjective() {
-         return "there are named squids flopping around the village: clear them out";
+         return this.checkCompletion(null) ? "That's enough of the squid. Go back and tell " + this.requesterName
+            : "kill the squid with names in the water within 40 blocks of the village bell, all but " + ALLOWED + ". Left: " + this.squid.size();
+      }
+
+      @Override
+      public void onAccept(ServerPlayer player) {
+         this.squid = new HashSet<>(this.arrival.get());
+      }
+
+      @Override
+      public boolean onGone(ServerPlayer player, UUID entity) {
+         return this.squid.remove(entity);
       }
 
       @Override
       public boolean checkCompletion(ServerPlayer player) {
-         ServerLevel alive = player.level();
-         if (alive instanceof ServerLevel) {
-            long alivex = this.squidUuids.stream().<Entity>map(alive::getEntity).filter(e -> e != null && e.isAlive()).count();
-            return alivex <= 2L;
-         } else {
-            return false;
-         }
+         return this.squid.size() <= ALLOWED;
+      }
+
+      @Override
+      public String getProgressHint(ServerPlayer player) {
+         return "There are still " + this.squid.size() + " of them. I could live with " + ALLOWED + ".";
       }
 
       @Override
@@ -1125,11 +1140,18 @@ public class HolidayQuest {
    }
 
    static class ToastBunnyQuest extends VillagerQuest {
-      private final UUID rabbitUuid;
+      private final Supplier<UUID> arrival;
+      private UUID rabbitUuid;
+      private boolean seen = false;
 
-      ToastBunnyQuest(String requesterName, UUID villagerUuid, UUID rabbitUuid) {
+      ToastBunnyQuest(String requesterName, UUID villagerUuid, Supplier<UUID> arrival) {
          super(VillagerQuest.QuestType.MYSTERY, requesterName, villagerUuid, 6);
-         this.rabbitUuid = rabbitUuid;
+         this.arrival = arrival;
+      }
+
+      @Override
+      public void onAccept(ServerPlayer player) {
+         this.rabbitUuid = this.arrival.get();
       }
 
       @Override
@@ -1140,29 +1162,32 @@ public class HolidayQuest {
             this.requesterName
                + ": \"One of the children found a rabbit. Won't stop talking about it. Says its markings are 'special.' Called it Toast. Would you go look? I want to know if it's just a rabbit or... something else.\"",
             this.requesterName
-               + ": \"Weird little rabbit showed up this morning. Black and white. The kids say it looks like toast. It's sitting by the well like it's waiting for someone.\""
+               + ": \"Weird little rabbit showed up this morning. Black and white. The kids say it looks like toast. It just sits out there like it's waiting for someone.\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
 
       @Override
       public String getObjective() {
-         return "find the rabbit the kids are calling Toast";
+         return this.seen ? "You found Toast. Go back and tell " + this.requesterName : "find the rabbit named Toast, somewhere near the village bell, and get a close look at it";
+      }
+
+      @Override
+      public boolean whileCarried(ServerPlayer player) {
+         if (this.seen || this.rabbitUuid == null) return false;
+         Entity it = player.level().getEntity(this.rabbitUuid);
+         this.seen = it != null && player.distanceToSqr(it) < 36.0;
+         return this.seen;
       }
 
       @Override
       public boolean checkCompletion(ServerPlayer player) {
-         if (this.rabbitUuid == null) {
-            return false;
-         } else {
-            ServerLevel rabbit = player.level();
-            if (rabbit instanceof ServerLevel) {
-               Entity rabbitx = rabbit.getEntity(this.rabbitUuid);
-               return rabbitx == null ? true : player.distanceToSqr(rabbitx) < 25.0;
-            } else {
-               return false;
-            }
-         }
+         return this.seen;
+      }
+
+      @Override
+      public String getProgressHint(ServerPlayer player) {
+         return "You haven't seen it? It's out there. Within 30 blocks of the bell, I'd swear to it.";
       }
 
       @Override
@@ -1181,7 +1206,9 @@ public class HolidayQuest {
 
    static class WarmTheStrangerQuest extends VillagerQuest {
       private final BlockPos villageCenter;
-      private int tickCounter = 0;
+      private static final int NEAREST = 25;
+      private static final int FURTHEST = 65;
+      private boolean lit = false;
 
       WarmTheStrangerQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter) {
          super(VillagerQuest.QuestType.CREATION, requesterName, villagerUuid, 8);
@@ -1192,60 +1219,44 @@ public class HolidayQuest {
       public String getDescription() {
          String[] descriptions = new String[]{
             this.requesterName
-               + ": \"There's someone at the edge of the village. Sitting in the cold. I don't know them. But nobody should sit in the cold alone. Could you bring them something warm? A fire. Bread. Just... something.\"",
+               + ": \"People go by on the road this time of year. Sometimes they just sit down out there, in the cold. Nobody should do that alone. Would you light a campfire past the last house, for whoever's next?\"",
             this.requesterName
-               + ": \"I saw someone by the road this morning. Not a trader. Just... sitting there. It's cold. Can you put a campfire near them? Maybe leave some food?\"",
+               + ": \"I saw a cold ring of ashes out by the road this morning. Somebody sat there all night. I'd like there to be a fire next time. A campfire, out at the edge of the village.\"",
             this.requesterName
-               + ": \"There's a stranger past the last house. Doesn't look like they have anywhere to go. This time of year... I don't know. I'd do it myself but I'm scared. Could you?\""
+               + ": \"You know who I think about, this time of year? Whoever's out past the last house with nowhere to go. I'd light them a fire myself but I'm scared of the dark. Could you?\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
 
       @Override
       public String getObjective() {
-         return "someone's cold at the edge of the village: bring warmth and bread";
+         return this.lit
+            ? "The fire is lit. Go back and tell " + this.requesterName
+            : "light a campfire at the edge of the village, " + NEAREST + " to " + FURTHEST + " blocks from the bell, for anyone passing in the cold";
+      }
+
+      @Override
+      public boolean onPlaced(ServerPlayer player, BlockPos pos, BlockState placed) {
+         if (this.lit || !placed.is(BlockTags.CAMPFIRES)) return false;
+         this.lit = Bearing.within(this.villageCenter, pos, FURTHEST) && !Bearing.within(this.villageCenter, pos, NEAREST);
+         return this.lit;
       }
 
       @Override
       public boolean checkCompletion(ServerPlayer player) {
-         this.tickCounter++;
-         if (this.tickCounter < 100) {
-            return false;
-         } else {
-            this.tickCounter = 0;
-            ServerLevel x = player.level();
-            if (!(x instanceof ServerLevel)) {
-               return false;
-            } else {
-               ServerLevel world = x;
+         return this.lit;
+      }
 
-               for (byte var11 = -60; var11 <= 60; var11 += 4) {
-                  for (int z = -60; z <= 60; z += 4) {
-                     BlockPos pos = this.villageCenter.offset(var11, 0, z);
-                     double dist = Math.sqrt(pos.distSqr(this.villageCenter));
-                     if (!(dist < 25.0) && !(dist > 65.0)) {
-                        int y = world.getHeight(Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
-
-                        for (int dy = -2; dy <= 2; dy++) {
-                           BlockPos check = new BlockPos(pos.getX(), y + dy, pos.getZ());
-                           if (world.getBlockState(check).getBlock() == Blocks.CAMPFIRE) {
-                              return true;
-                           }
-                        }
-                     }
-                  }
-               }
-
-               return false;
-            }
-         }
+      @Override
+      public String getProgressHint(ServerPlayer player) {
+         return "No fire out there yet. Past the last house, " + NEAREST + " blocks from the bell or more, where the road people would see it.";
       }
 
       @Override
       public void onComplete(ServerPlayer player) {
          String[] completions = new String[]{
-            this.requesterName + ": \"You did? ...Thank you. I don't even know their name. That's not the point, is it.\"",
-            this.requesterName + ": \"I could see the smoke from my window. Someone's warm tonight who wasn't before. That's enough.\"",
+            this.requesterName + ": \"You did? ...Thank you. We'll never know who sits down by it. That's not the point, is it.\"",
+            this.requesterName + ": \"I can see the smoke from my window. If anyone's out there tonight, they'll be warm. That's enough.\"",
             this.requesterName + ": \"*quiet for a long time* ...Yeah. That's what this time of year is supposed to be about.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, completions[ThreadLocalRandom.current().nextInt(completions.length)]);
@@ -1257,14 +1268,13 @@ public class HolidayQuest {
    static class ZucchiniQuest extends VillagerQuest {
       private final String targetName;
       private final UUID targetUuid;
-      private final BlockPos targetPos;
+      private static final int NEAR = 6;
       private boolean melonPlaced = false;
 
-      ZucchiniQuest(String requesterName, UUID villagerUuid, String targetName, UUID targetUuid, BlockPos targetPos) {
+      ZucchiniQuest(String requesterName, UUID villagerUuid, String targetName, UUID targetUuid) {
          super(VillagerQuest.QuestType.DIALOGUE, requesterName, villagerUuid, 5);
          this.targetName = targetName;
          this.targetUuid = targetUuid;
-         this.targetPos = targetPos;
       }
 
       @Override
@@ -1285,40 +1295,31 @@ public class HolidayQuest {
 
       @Override
       public String getObjective() {
-         return "sneak a melon onto " + this.targetName + "'s doorstep, don't get caught";
+         return this.melonPlaced ? "The melon is down. Go back and tell " + this.requesterName
+            : "set the melon down within " + NEAR + " blocks of " + this.targetName + " or their bed";
       }
 
       @Override
       public void onAccept(ServerPlayer player) {
-         player.getInventory().add(new ItemStack(Blocks.MELON.asItem()));
+         InventoryHelper.give(player, new ItemStack(Items.MELON));
+      }
+
+      @Override
+      public boolean onPlaced(ServerPlayer player, BlockPos pos, BlockState placed) {
+         if (this.melonPlaced || !placed.is(Blocks.MELON) || !(player.level().getEntity(this.targetUuid) instanceof Villager target)) return false;
+         this.melonPlaced = target.blockPosition().closerThan(pos, NEAR)
+            || target.getBrain().getMemory(MemoryModuleType.HOME).filter(bed -> bed.dimension() == player.level().dimension() && bed.pos().closerThan(pos, NEAR)).isPresent();
+         return this.melonPlaced;
       }
 
       @Override
       public boolean checkCompletion(ServerPlayer player) {
-         if (this.melonPlaced) {
-            return true;
-         } else {
-            ServerLevel x = player.level();
-            if (!(x instanceof ServerLevel)) {
-               return false;
-            } else {
-               ServerLevel world = x;
+         return this.melonPlaced;
+      }
 
-               for (int var7 = -3; var7 <= 3; var7++) {
-                  for (int y = -1; y <= 2; y++) {
-                     for (int z = -3; z <= 3; z++) {
-                        BlockPos check = this.targetPos.offset(var7, y, z);
-                        if (world.getBlockState(check).getBlock() == Blocks.MELON) {
-                           this.melonPlaced = true;
-                           return true;
-                        }
-                     }
-                  }
-               }
-
-               return false;
-            }
-         }
+      @Override
+      public String getProgressHint(ServerPlayer player) {
+         return "No melon yet? Set it down right by " + this.targetName + ", or by their bed. Go, go.";
       }
 
       @Override

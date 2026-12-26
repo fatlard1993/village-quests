@@ -1,20 +1,17 @@
 package justfatlard.village_quests.quest;
 
+import net.minecraft.world.item.Items;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.monster.spider.Spider;
@@ -38,8 +35,8 @@ class JockeyHarassmentQuest extends MobEventQuest {
    }
 
    @Override
-   public String getObjective() {
-      return "skeleton jockeys by the farm, the animals are panicking";
+   protected String task() {
+      return "skeletons riding spiders are loose near the village bell: kill every skeleton";
    }
 
    @Override
@@ -61,6 +58,8 @@ class JockeyHarassmentQuest extends MobEventQuest {
                   spawnPos.getX() + 0.5, (double)spawnPos.getY(), spawnPos.getZ() + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F
                );
                setPersistent(skeleton);
+               arm(skeleton, Items.BOW);
+               shade(skeleton, Items.LEATHER_HELMET);
                world.addFreshEntity(skeleton);
                skeleton.startRiding(spider);
                this.spawnedMobUuids.add(spider.getUUID());
@@ -75,11 +74,7 @@ class JockeyHarassmentQuest extends MobEventQuest {
 
    @Override
    protected boolean checkActualCompletion(ServerPlayer player) {
-      ServerLevel var3 = player.level();
-      return var3 instanceof ServerLevel ? this.skeletonUuids.stream().allMatch(uuid -> {
-         Entity e = var3.getEntity(uuid);
-         return e == null || !e.isAlive();
-      }) : false;
+      return this.skeletonUuids.stream().allMatch(this::isGone);
    }
 
    @Override

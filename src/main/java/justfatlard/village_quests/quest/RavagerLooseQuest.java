@@ -4,14 +4,11 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.monster.Ravager;
 
@@ -31,8 +28,8 @@ class RavagerLooseQuest extends MobEventQuest {
    }
 
    @Override
-   public String getObjective() {
-      return "something big is loose in the village. " + this.requesterName + " can't get home";
+   protected String task() {
+      return "a ravager is loose in the village: kill it so " + this.requesterName + " can get home";
    }
 
    @Override

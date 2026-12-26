@@ -1,12 +1,12 @@
 package justfatlard.village_quests.quest;
 
+import net.minecraft.world.item.Items;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -14,7 +14,6 @@ import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.decoration.LeashFenceKnotEntity;
@@ -26,6 +25,7 @@ class StolenAnimalQuest extends MobEventQuest {
    private final String animalName;
    private final List<UUID> pillagerUuids = new ArrayList<>();
    private UUID animalUuid;
+   private boolean animalDied = false;
    private BlockPos campLocation;
 
    public StolenAnimalQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String animalName) {
@@ -41,14 +41,17 @@ class StolenAnimalQuest extends MobEventQuest {
          this.requesterName
             + ": \"Son of a creeper. "
             + this.animalName
-            + "'s pen is empty. The gate wasn't opened, it was cut. There are tracks heading east.\""
+            + "'s pen is empty. The gate wasn't opened, it was cut. There are tracks leading out past the last house.\""
       };
       return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
    }
 
    @Override
-   public String getObjective() {
-      return this.animalName + " was taken: clear the camp and bring them home";
+   protected String task() {
+      return this.campLocation == null
+         ? this.animalName + " was taken: clear the pillager camp and bring them home"
+         : this.animalName + " was taken: kill the pillagers camped " + Bearing.from(this.eventLocation, this.campLocation)
+            + " of the bell, then lead " + this.animalName + " back to it";
    }
 
    @Override
@@ -103,6 +106,7 @@ class StolenAnimalQuest extends MobEventQuest {
                   pPos.getX() + 0.5, (double)pPos.getY(), pPos.getZ() + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F
                );
                setPersistent(pillager);
+               arm(pillager, Items.CROSSBOW);
                world.addFreshEntity(pillager);
                this.spawnedMobUuids.add(pillager.getUUID());
                this.pillagerUuids.add(pillager.getUUID());
@@ -115,28 +119,16 @@ class StolenAnimalQuest extends MobEventQuest {
 
    @Override
    protected boolean checkActualCompletion(ServerPlayer player) {
-      ServerLevel pillagersCleared = player.level();
-      if (!(pillagersCleared instanceof ServerLevel)) {
-         return false;
-      } else {
-         boolean pillagersClearedx = this.pillagerUuids.stream().allMatch(uuid -> {
-            Entity e = pillagersCleared.getEntity(uuid);
-            return e == null || !e.isAlive();
-         });
-         if (!pillagersClearedx) {
-            return false;
-         } else if (this.animalUuid == null) {
-            return false;
-         } else {
-            Entity animal = pillagersCleared.getEntity(this.animalUuid);
-            if (animal != null && animal.isAlive()) {
-               Village village = VillageQuests.getVillageManager().findNearestVillage(pillagersCleared, player.blockPosition());
-               return village != null && animal.blockPosition().closerThan(village.getCenter(), 30.0);
-            } else {
-               return pillagersClearedx;
-            }
-         }
-      }
+      if (this.animalUuid == null || !this.pillagerUuids.stream().allMatch(this::isGone)) return false;
+      if (this.animalDied) return true;
+      Entity animal = player.level().getEntity(this.animalUuid);
+      return animal != null && animal.blockPosition().closerThan(this.eventLocation, 30.0);
+   }
+
+   @Override
+   public boolean onGone(ServerPlayer player, UUID entity) {
+      if (entity.equals(this.animalUuid)) this.animalDied = true;
+      return super.onGone(player, entity);
    }
 
    @Override

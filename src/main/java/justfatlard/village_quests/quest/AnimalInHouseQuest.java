@@ -2,9 +2,7 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
@@ -62,8 +60,8 @@ class AnimalInHouseQuest extends MobEventQuest {
    }
 
    @Override
-   public String getObjective() {
-      return "a " + this.animalWord + " is stuck in " + this.homeOwnerName + "'s house, get it out";
+   protected String task() {
+      return "a " + this.animalWord + " is where " + this.homeOwnerName + " lives and won't leave: get it at least 10 blocks away";
    }
 
    @Override
@@ -93,17 +91,10 @@ class AnimalInHouseQuest extends MobEventQuest {
 
    @Override
    protected boolean checkActualCompletion(ServerPlayer player) {
-      ServerLevel animal = player.level();
-      if (animal instanceof ServerLevel) {
-         if (this.stuckAnimalUuid == null) {
-            return false;
-         } else {
-            Entity animalx = animal.getEntity(this.stuckAnimalUuid);
-            return animalx != null && animalx.isAlive() ? !animalx.blockPosition().closerThan(this.eventLocation, 10.0) : true;
-         }
-      } else {
-         return false;
-      }
+      if (this.stuckAnimalUuid == null) return false;
+      if (this.isGone(this.stuckAnimalUuid)) return true;
+      Entity animal = player.level().getEntity(this.stuckAnimalUuid);
+      return animal != null && !animal.blockPosition().closerThan(this.eventLocation, 10.0);
    }
 
    @Override
