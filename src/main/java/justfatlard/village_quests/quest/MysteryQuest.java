@@ -238,13 +238,13 @@ public class MysteryQuest extends VillagerQuest {
          }
          case MISSING_VILLAGER -> {
             String[] resolutions = new String[]{
-               this.targetDescription + " was at " + this.culpritName + " the whole time. Needed space. Didn't tell anyone.",
+               this.targetDescription + " was at " + this.culpritName + "'s the whole time. Needed space. Didn't tell anyone.",
                this.targetDescription + " came back this morning. Won't say where they were. I'm just glad they're here.",
-               "Found " + this.targetDescription + " at " + this.culpritName + ". Some project they kept to themselves.",
+               "Found " + this.targetDescription + " at " + this.culpritName + "'s. Some project they kept to themselves.",
                this.targetDescription + " was gathering something past the treeline. Lost track of the days, they said.",
-               this.targetDescription + " and someone from " + this.culpritName + " were working on something together. In secret, apparently.",
+               this.targetDescription + " and " + this.culpritName + " were working on something together. In secret, apparently.",
                "They're back. Tired. Wouldn't explain. " + this.culpritName + " seems to know more but isn't saying.",
-               this.targetDescription + " said they needed to think. Went to " + this.culpritName + " for quiet. I understand. I think.",
+               this.targetDescription + " said they needed to think. Went to " + this.culpritName + "'s for quiet. I understand. I think.",
                "Still gone. " + this.culpritName + " found a note, they'll be back. When they're ready, I suppose."
             };
             yield resolutions[rng.nextInt(resolutions.length)];
@@ -402,7 +402,8 @@ public class MysteryQuest extends VillagerQuest {
 
          for (Villager candidate : candidates) {
             String name = VillageQuests.getNameManager().getName(candidate);
-            if (!name.equals(this.culpritName) && !name.equals(this.requesterName)) {
+            boolean isTheMissing = this.mysteryType == MysteryQuest.MysteryType.MISSING_VILLAGER && name.equals(this.targetDescription);
+            if (!isTheMissing && !name.equals(this.culpritName) && !name.equals(this.requesterName)) {
                innocentNames.add(name);
             }
          }
@@ -503,7 +504,8 @@ public class MysteryQuest extends VillagerQuest {
       int offsetX = random.nextInt(40) - 20;
       int offsetZ = random.nextInt(40) - 20;
       BlockPos hiddenLocation = villageCenter.offset(offsetX, 0, offsetZ);
-      String culprit = findNearbyCulpritName(world, villageCenter, villagerUuid, random);
+      Villager suspect = findNearbyVillager(world, villageCenter, random, villagerUuid);
+      String culprit = nameOf(suspect);
       String biome = "plains";
       if (world != null) {
          Village biomeVillage = VillageQuests.getVillageManager().findNearestVillage(world, villageCenter);
@@ -594,7 +596,7 @@ public class MysteryQuest extends VillagerQuest {
       } else {
          type = MysteryQuest.MysteryType.MISSING_VILLAGER;
          target = culprit;
-         culprit = "the old mill";
+         culprit = suspect == null ? SOMEBODY : nameOf(findNearbyVillager(world, villageCenter, random, villagerUuid, suspect.getUUID()));
          String[] variant = pickVariant(MISSING_VILLAGER_BACKSTORIES, random);
          backstory = variant[0];
          reason = variant[1];
@@ -625,22 +627,27 @@ public class MysteryQuest extends VillagerQuest {
     * without that step even a real culprit is one of twenty identical figures. Where there is
     * genuinely nobody else, the mystery keeps its shape by naming nobody.
     */
-   private static String findNearbyCulpritName(ServerLevel world, BlockPos villageCenter, UUID questGiverUuid, Random random) {
-      if (world == null) return SOMEBODY;
+   private static Villager findNearbyVillager(ServerLevel world, BlockPos villageCenter, Random random, UUID... except) {
+      if (world == null) return null;
+      List<UUID> spokenFor = List.of(except);
 
       for (double radius : CULPRIT_SEARCH) {
          AABB searchBox = new AABB(villageCenter).inflate(radius);
          List<Villager> candidates = world.getEntities(EntityTypeTest.forClass(Villager.class), searchBox,
-            v -> !v.getUUID().equals(questGiverUuid) && !v.isBaby());
+            v -> !spokenFor.contains(v.getUUID()) && !v.isBaby());
          if (candidates.isEmpty()) continue;
 
-         Villager picked = candidates.get(random.nextInt(candidates.size()));
-         // Naming them is the half that makes them findable: it hangs the nameplate.
-         VillageQuests.getNameManager().assignNameIfNeeded(picked);
-         return VillageQuests.getNameManager().getName(picked);
+         return candidates.get(random.nextInt(candidates.size()));
       }
 
-      return SOMEBODY;
+      return null;
+   }
+
+   private static String nameOf(Villager villager) {
+      if (villager == null) return SOMEBODY;
+      // Naming them is the half that makes them findable: it hangs the nameplate.
+      VillageQuests.getNameManager().assignNameIfNeeded(villager);
+      return VillageQuests.getNameManager().getName(villager);
    }
 
    public MysteryQuest.MysteryType getMysteryType() {
@@ -767,7 +774,7 @@ public class MysteryQuest extends VillagerQuest {
                case 2:
                   yield alt
                      ? culpritName + " might know something. They've been... quiet about it."
-                     : "Someone saw them near " + culpritName + ". Late at night.";
+                     : "Someone saw them near " + culpritName + "'s place. Late at night.";
                default:
                   yield alt
                      ? "I think they're safe. I think " + culpritName + " knows where. But it's not my place."
