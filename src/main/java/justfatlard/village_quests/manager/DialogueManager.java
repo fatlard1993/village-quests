@@ -97,7 +97,9 @@ public class DialogueManager {
    private final Map<UUID, Set<UUID>> secondVisitUsed = new ConcurrentHashMap<>();
    private final Map<UUID, Item> pendingCareItem = new ConcurrentHashMap<>();
    private final Map<UUID, Item> pendingGiftItem = new ConcurrentHashMap<>();
-   private static final Map<String, Long> giftCooldowns = new ConcurrentHashMap<>();
+   /** One day in this many a player may offer a villager something, more often if it is what they love, or for no more than a low mood. */
+   private static final int GIFT_ONE_IN = 4, FAVOURITE_ONE_IN = 2, CHEER_ONE_IN = 3;
+   private static final GiftDays giftDays = new GiftDays();
    private final Map<UUID, Boolean> pendingSecretProbe = new ConcurrentHashMap<>();
    private final Map<UUID, Boolean> pendingSecretConfide = new ConcurrentHashMap<>();
    private final HeardLately heardLately = new HeardLately();
@@ -2006,7 +2008,8 @@ public class DialogueManager {
          }
 
          if (!isFirstEncounter && !hasActiveQuest) {
-            String careText = this.getCaretakingOpportunity(villager, player);
+         String careText = null;
+            careText = this.getCaretakingOpportunity(villager, player);
             if (careText != null) {
                Item careItem = this.pendingCareItem.get(player.getUUID());
                if (careItem != null) {
@@ -2019,7 +2022,7 @@ public class DialogueManager {
             }
          }
 
-         if (!isFirstEncounter && !villager.isBaby() && !hasActiveQuest && responseTexts.size() <= 2 && ThreadLocalRandom.current().nextFloat() < 0.3F) {
+         if (!isFirstEncounter && !villager.isBaby() && !hasActiveQuest && careText == null && responseTexts.size() <= 2) {
             String giftText = this.getGiftOpportunity(villager, player, world);
             if (giftText != null) {
                Item giftItem = this.pendingGiftItem.get(player.getUUID());
@@ -3350,7 +3353,9 @@ public class DialogueManager {
          ServerLevel world = player.level();
          VillagerMoodManager.Mood mood = VillagerMoodManager.getMood(villager, world, player);
          if (mood == VillagerMoodManager.Mood.WITHDRAWN || mood == VillagerMoodManager.Mood.ANXIOUS) {
-            isStruggling = true;
+            isStruggling = giftDays.today(player.getUUID(), villagerUuid, clock, CHEER_ONE_IN);
+      long clock = player.level().getOverworldClockTime();
+      if (giftDays.gaveToday(player.getUUID(), villagerUuid, clock)) return null;
          }
       }
 
@@ -3455,6 +3460,8 @@ public class DialogueManager {
                "You noticed that I was sad, and you were kind to me. Thank you.\n\n- " + villagerName
             };
             String message = mailMessages[mailRng.nextInt(mailMessages.length)];
+         giftDays.gave(player.getUUID(), villager.getUUID(), world.getOverworldClockTime());
+         this.markMetDirty();
             MailSystemIntegration.sendLetterFromVillager(server, playerId, villagerName, "A note", message);
          });
       }
@@ -3473,14 +3480,8 @@ public class DialogueManager {
    }
 
    private String getGiftOpportunity(Villager villager, ServerPlayer player, ServerLevel world) {
-      String cooldownKey = player.getUUID().toString() + ":" + villager.getUUID().toString();
-      Long lastGiftTime = giftCooldowns.get(cooldownKey);
-      if (lastGiftTime != null) {
-         long worldTime = world.getOverworldClockTime();
-         if (worldTime - lastGiftTime < 24000L) {
-            return null;
-         }
-      }
+      long clock = world.getOverworldClockTime();
+      if (!giftDays.today(player.getUUID(), villager.getUUID(), clock, FAVOURITE_ONE_IN)) return null;
 
       Inventory inventory = player.getInventory();
       String profId = professionName((VillagerProfession)villager.getVillagerData().profession().value());
@@ -3512,6 +3513,8 @@ public class DialogueManager {
                bestFood = item;
             } else if (bestSweet == null && isGiftSweet(item)) {
                bestSweet = item;
+      if (!giftDays.today(player.getUUID(), villager.getUUID(), clock, GIFT_ONE_IN)) return null;
+
             } else if (bestCrafted == null && isGiftCrafted(item)) {
                bestCrafted = item;
             } else if (bestPrecious == null && isGiftPrecious(item)) {
@@ -3553,8 +3556,8 @@ public class DialogueManager {
          ThreadLocalRandom rng = ThreadLocalRandom.current();
          UUID villagerUuid = villager.getUUID();
          removeOneFromInventory(player, giftItem);
-         String cooldownKey = player.getUUID() + ":" + villagerUuid;
-         giftCooldowns.put(cooldownKey, world.getGameTime());
+         giftDays.gave(player.getUUID(), villagerUuid, world.getOverworldClockTime());
+         this.markMetDirty();
          String profId = professionName((VillagerProfession)villager.getVillagerData().profession().value());
          Item affinityItem = getVillagerAffinity(villagerUuid, profId);
          boolean isAffinityMatch = giftItem == affinityItem;
@@ -4095,7 +4098,7 @@ public class DialogueManager {
    public static void clearStaticState() {
       PLAYER_SECRETS.clear();
       VILLAGE_OBSERVATIONS.clear();
-      giftCooldowns.clear();
+      giftDays.clear();
    }
 
    public void initFromWorld(ServerLevel world) {
@@ -4160,9 +4163,11 @@ public class DialogueManager {
                } catch (IllegalArgumentException var12) {
                   LOGGER.warn("Skipping met-villagers entry with malformed player UUID");
                   continue;
+      nbt.put("giftDays", giftDays.save());
                }
 
                Set<UUID> villagers = ConcurrentHashMap.newKeySet();
+      giftDays.load(nbt.getListOrEmpty("giftDays"));
                ListTag villagerList = playerNbt.getList("villagers").orElse(new ListTag());
 
                for (int j = 0; j < villagerList.size(); j++) {
