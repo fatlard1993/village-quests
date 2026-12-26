@@ -913,6 +913,13 @@ public class DialogueManager {
                   "It's quiet now. Did you do it?"
                };
                promptText = mobReadyLines[rng.nextInt(mobReadyLines.length)];
+            } else if (activeQuest.getSubmissionItem() == null) {
+               String[] doneLines = new String[]{
+                  "Is it done? Thank you so much!",
+                  "You've finished it! That's wonderful.",
+                  "You're back! Is it all done?"
+               };
+               promptText = doneLines[rng.nextInt(doneLines.length)];
             } else {
                String[] readyLines = new String[]{
                   "Did you get it? Let me see!",
@@ -933,6 +940,8 @@ public class DialogueManager {
                submitVariants = new String[]{"Tell them what happened.", "I talked to them.", "It's done."};
             } else if (activeQuest instanceof MobEventQuest) {
                submitVariants = new String[]{"I've dealt with it.", "It's done.", "You're safe now."};
+            } else if (activeQuest.getSubmissionItem() == null) {
+               submitVariants = new String[]{"It's done.", "Yes, it's all done!", "I've finished it."};
             } else {
                submitVariants = new String[]{"Here it is.", "Here you go.", "It's yours.", "Take it."};
             }
@@ -1014,6 +1023,11 @@ public class DialogueManager {
                   "I'm too scared to go outside. Please be careful!"
                };
                waitingText = mobWaitLines[rng.nextInt(mobWaitLines.length)];
+            } else if (activeQuest instanceof DialogueQuest lost && lost.lostOnTheWay(player)) {
+               lost.giveAgain(player);
+               waitingText = "Did you lose what I gave you for " + lost.getTargetVillagerName() + "? Never mind, here's another one!";
+            } else if (activeQuest instanceof DialogueQuest lost && lost.lostTheReply(player)) {
+               waitingText = "Did you lose the reply? Go and see " + lost.getTargetVillagerName() + " again, and they'll write you another one.";
             } else if (activeQuest instanceof DialogueQuest) {
                String[] dialogueWaitLines = new String[]{
                   "Have you talked to them yet? They're waiting for you.",
@@ -1023,12 +1037,14 @@ public class DialogueManager {
                };
                waitingText = dialogueWaitLines[rng.nextInt(dialogueWaitLines.length)];
             } else if (activeQuest.getProgressHint(player) instanceof String hint) {
-            } else if (activeQuest instanceof DialogueQuest lost && lost.lostOnTheWay(player)) {
-               lost.giveAgain(player);
-               waitingText = "Did you lose what I gave you for " + lost.getTargetVillagerName() + "? Never mind, here's another one!";
-            } else if (activeQuest instanceof DialogueQuest lost && lost.lostTheReply(player)) {
-               waitingText = "Did you lose the reply? Go and see " + lost.getTargetVillagerName() + " again, and they'll write you another one.";
                waitingText = hint;
+            } else if (activeQuest.getSubmissionItem() == null) {
+               String[] notDoneLines = new String[]{
+                  "It isn't done yet, but there's no rush.",
+                  "Is it done? No? That's all right, I'll wait.",
+                  "It's not quite finished yet. Keep going!"
+               };
+               waitingText = notDoneLines[rng.nextInt(notDoneLines.length)];
             } else {
                String[] waitingLines = new String[]{
                   "Haven't you got it yet? That's all right, I'll wait.",
@@ -2183,7 +2199,9 @@ public class DialogueManager {
          if ("work_inquiry".equals(actionId)) {
             InteractionLimiter.recordUsed(player.getUUID(), villager.getUUID(), "work");
             Village village = VillageQuests.getVillageManager().findNearestVillage(world, villager.blockPosition());
+            boolean sentHere = false;
             if (ActiveQuestManager.getQuestTo(player, villager.getUUID(), RedirectQuest.class, quest -> true) instanceof RedirectQuest rq) {
+               sentHere = true;
                rq.markAskedTarget();
                ActiveQuestManager.completeQuest(player, rq, village, rq.getReputationShift());
             }
@@ -2199,9 +2217,7 @@ public class DialogueManager {
             if (dq != null && dq.hasDeliveryItem(player)) {
 
                dq.consumeDeliveryItem(player);
-            boolean sentHere = false;
                dq.deliverMessage();
-               sentHere = true;
                // The reply is a thing, so the walk back is carrying something too
                // and the quest ends with a second handover rather than a proximity
                // check nobody sees.
