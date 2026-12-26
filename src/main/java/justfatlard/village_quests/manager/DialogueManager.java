@@ -82,6 +82,7 @@ import org.slf4j.LoggerFactory;
 public class DialogueManager {
    private static final Logger LOGGER = LoggerFactory.getLogger("VillageQuests");
    private final Map<String, Dialogue> dialogueRegistry = new HashMap<>();
+   private final Set<String> replies = new java.util.HashSet<>();
    private final Map<UUID, List<String>> customDialogueOptions = new ConcurrentHashMap<>();
    // Options of the rich reply currently on screen, indexed by the "rich:{i}"
    // action ids of its buttons. Overwritten by every rich reply; consulted only
@@ -171,6 +172,7 @@ public class DialogueManager {
 
    public DialogueManager() {
       DialogueContent.registerAll(this.dialogueRegistry);
+      this.dialogueRegistry.values().forEach(this::noteReplies);
    }
 
    public void onPlayerDisconnect(UUID playerId) {
@@ -190,6 +192,20 @@ public class DialogueManager {
 
    public void registerDialogue(Dialogue dialogue) {
       this.dialogueRegistry.put(dialogue.getId(), dialogue);
+      this.noteReplies(dialogue);
+   }
+
+   private void noteReplies(Dialogue dialogue) {
+      for (Dialogue.DialogueResponse response : dialogue.getResponses()) {
+         if (response.getNextDialogueId() != null) this.replies.add(response.getNextDialogueId());
+      }
+   }
+
+   /** A line that can start a conversation: not the answer to one, and not about an occasion something else checks. */
+   public boolean isOpener(Dialogue dialogue) {
+      String id = dialogue.getId();
+      return !this.replies.contains(id)
+         && !id.startsWith("first_encounter_") && !id.startsWith("gathering_") && !id.startsWith("emotional_") && !id.startsWith("plot_");
    }
 
    /**
@@ -216,7 +232,7 @@ public class DialogueManager {
             && reputation >= dialogue.getMinReputation()
             && reputation <= dialogue.getMaxReputation()
             && !dialogue.getId().startsWith("child_")
-            && !dialogue.getId().startsWith("plot_owner_")) {
+            && this.isOpener(dialogue)) {
             matchingDialogues.add(dialogue);
          }
       }
@@ -252,6 +268,7 @@ public class DialogueManager {
       for (Dialogue dialogue : this.dialogueRegistry.values()) {
          if (dialogue.getType() == Dialogue.DialogueType.GREETING
             && dialogue.getId().startsWith("child_")
+            && this.isOpener(dialogue)
             && reputation >= dialogue.getMinReputation()
             && reputation <= dialogue.getMaxReputation()) {
             matchingDialogues.add(dialogue);
@@ -271,6 +288,7 @@ public class DialogueManager {
 
       for (Dialogue dialogue : this.dialogueRegistry.values()) {
          if (dialogue.getType() == Dialogue.DialogueType.QUEST_COMPLETE
+            && this.isOpener(dialogue)
             && reputation >= dialogue.getMinReputation()
             && reputation <= dialogue.getMaxReputation()) {
             matchingDialogues.add(dialogue);
@@ -285,12 +303,14 @@ public class DialogueManager {
       }
    }
 
-   public Dialogue getNightSpecialDialogue(int reputation, boolean childOnly, UUID playerUuid, UUID villagerUuid) {
+   public Dialogue getNightSpecialDialogue(int reputation, boolean childOnly, String professionId, UUID playerUuid, UUID villagerUuid) {
       List<Dialogue> matchingDialogues = new ArrayList<>();
 
       for (Dialogue dialogue : this.dialogueRegistry.values()) {
          if (dialogue.getType() == Dialogue.DialogueType.NIGHT_SPECIAL
             && !dialogue.getId().endsWith("_echo")
+            && this.isOpener(dialogue)
+            && suitsTrade(dialogue, professionId)
             && reputation >= dialogue.getMinReputation()
             && reputation <= dialogue.getMaxReputation()) {
             boolean isChildDialogue = dialogue.getId().startsWith("child_");
@@ -421,18 +441,11 @@ public class DialogueManager {
             && !dialogue.getId().endsWith("_echo")
             && reputation >= dialogue.getMinReputation()
             && reputation <= dialogue.getMaxReputation()
+            && !this.replies.contains(dialogue.getId())
             && isFreeStandingIdleChat(dialogue.getId())) {
             boolean childDialogue = dialogue.getId().startsWith("child_") || "child".equals(dialogue.getProfession());
             if (childDialogue == isChild) {
-               String prof = dialogue.getProfession();
-               if (prof == null) {
-                  // Several profession idles (butcher_idle_*, fletcher_idle_*, ...)
-                  // never called setProfession; infer it from the id so a shepherd
-                  // doesn't deliver the butcher's philosophy.
-                  prof = inferProfessionFromDialogueId(dialogue.getId());
-               }
-
-               if (prof == null || "any".equals(prof) || "child".equals(prof) || prof.equals(professionId)) {
+               if (suitsTrade(dialogue, professionId)) {
                   Dialogue candidate = this.rememberedOrEcho(dialogue, playerUuid, villagerUuid);
                   if (candidate != null) {
                      matching.add(candidate);
@@ -498,6 +511,12 @@ public class DialogueManager {
          String prefix = id.substring(0, underscore);
          return PROFESSION_ID_PREFIXES.contains(prefix) ? prefix : null;
       }
+   }
+
+   /** The trade is told by the id where a line never named one, so a shepherd does not give the butcher's confession. */
+   private static boolean suitsTrade(Dialogue dialogue, String professionId) {
+      String trade = dialogue.getProfession() != null ? dialogue.getProfession() : inferProfessionFromDialogueId(dialogue.getId());
+      return trade == null || "any".equals(trade) || "child".equals(trade) || trade.equals(professionId);
    }
 
    private static boolean isFreeStandingIdleChat(String id) {
@@ -1137,7 +1156,7 @@ public class DialogueManager {
          }
 
          if (isNight && rng.nextDouble() < 0.3) {
-            Dialogue nightDialogue = this.getNightSpecialDialogue(reputation, true, player.getUUID(), villager.getUUID());
+            Dialogue nightDialogue = this.getNightSpecialDialogue(reputation, true, "child", player.getUUID(), villager.getUUID());
             greeting = nightDialogue != null ? nightDialogue : this.getChildGreetingDialogue(reputation);
          } else if (rng.nextDouble() < 0.3) {
             Dialogue childIdle = this.getIdleChatDialogue(reputation, true, "child", player.getUUID(), villager.getUUID());
@@ -1185,7 +1204,7 @@ public class DialogueManager {
             Dialogue weatherDialogue = this.getWeatherDialogue(world, villager.blockPosition(), false, reputation);
             greeting = weatherDialogue != null ? weatherDialogue : this.getGreetingDialogue(reputation);
          } else if (isNight && rng.nextDouble() < 0.25) {
-            Dialogue nightDialogue = this.getNightSpecialDialogue(reputation, false, player.getUUID(), villager.getUUID());
+            Dialogue nightDialogue = this.getNightSpecialDialogue(reputation, false, professionName((VillagerProfession)villager.getVillagerData().profession().value()), player.getUUID(), villager.getUUID());
             greeting = nightDialogue != null ? nightDialogue : this.getGreetingDialogue(reputation);
          } else {
             String impactId = village != null ? QuestImpactTracker.getEligibleImpactDialogue(village.getId()) : null;
