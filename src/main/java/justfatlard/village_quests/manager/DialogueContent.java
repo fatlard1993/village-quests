@@ -2803,43 +2803,43 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gossip_missing_cat",
-               "The fisherman's cat has been gone for days. He keeps leaving fish by the door for it.",
+               "Did you know that you can't open a chest when a cat's sitting on it? I had to wait all morning for mine to move!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("I'll keep an eye out.", 0, "gossip_cat_eye", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Cats wander.", 0, "gossip_cat_wander", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Hope it's okay.", 0, "gossip_cat_hope", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I didn't know that!", 0, "gossip_cat_eye", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Can't you just move it?", 0, "gossip_cat_wander", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Cats are lovely, though.", 0, "gossip_cat_hope", false, null))
       );
       register(
          registry,
          new Dialogue(
                "gossip_cat_eye",
-               "Would you? It's gray, and one of its ears is torn. He'd be so happy to have it back.",
+               "It's true! So if your chest won't open, look for a cat.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("I'll look for it.")
+            .walkAway("I'll remember that.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_cat_wander",
-               "This one never does! It's slept in his window for nine years.",
+               "You can try! Hold up some raw fish, and it might come down to you.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("I hope it comes back.")
+            .walkAway("That's a good idea!")
       );
       register(
          registry,
          new Dialogue(
-               "gossip_cat_hope", "So does everybody. Cats are clever, so I think it'll come home when it's hungry.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gossip_cat_hope", "They are! And creepers are scared of them, so it's good to have one at home.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("I'm sure it will.")
+            .walkAway("I should get a cat!")
       );
       register(
          registry,
