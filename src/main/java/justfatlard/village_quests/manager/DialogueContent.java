@@ -3820,7 +3820,7 @@ class DialogueContent {
    private static void registerReputationDialogues(Map<String, Dialogue> registry) {
       register(
          registry,
-         new Dialogue("greeting_excellent", "Quiet morning. I almost didn't notice you.", 50, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_excellent", "It's been so quiet this morning! It's nice to see you.", 50, 999, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("Let's see what you've got.", 0, "open_trade", false, null))
             .addResponse(new Dialogue.DialogueResponse("Need an extra hand today?", 0, "work_inquiry", false, null))
             .addResponse(new Dialogue.DialogueResponse("Quiet is good.", 0, "greet_exc_quiet", false, null))
@@ -3828,32 +3828,32 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "greet_exc_quiet", "It is. Most people fill it with talk. Stand there as long as you like.", -999, 999, Dialogue.DialogueType.GREETING
+               "greet_exc_quiet", "It is, isn't it? I've been listening to the birds.", -999, 999, Dialogue.DialogueType.GREETING
             )
             .walkAway("*stay a moment*")
       );
       register(
          registry,
-         new Dialogue("greeting_excellent_alt", "The fence needs mending again. *sighs* Always does.", 50, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_excellent_alt", "The fence is broken again! I only mended it last week.", 50, 999, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("Anything new in stock?", 0, "open_trade", false, null))
             .addResponse(new Dialogue.DialogueResponse("Got any work that needs doing?", 0, "work_inquiry", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Fences are like that.", 0, "greet_exc_fences", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Fences always break.", 0, "greet_exc_fences", false, null))
       );
       register(
          registry,
          new Dialogue(
                "greet_exc_fences",
-               "They are. Wood rots, posts lean, and somehow it's always the same three meters. Come lean on it with me sometime. Good thinking wood.",
+               "They do! And then the sheep get out, and I have to chase them all round the village.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("I'll take you up on that.")
+            .walkAway("I'd like to see that!")
       );
       register(
          registry,
          new Dialogue(
-               "greeting_excellent_alt2", "You're becoming part of the furniture around here. That's a compliment.", 50, 999, Dialogue.DialogueType.GREETING
+               "greeting_excellent_alt2", "I see you here so often now! I'm glad you like it here.", 50, 999, Dialogue.DialogueType.GREETING
             )
             .addResponse(new Dialogue.DialogueResponse("Figured I'd browse your wares.", 0, "open_trade", false, null))
             .addResponse(new Dialogue.DialogueResponse("Put me to work.", 0, "work_inquiry", false, null))
@@ -3861,21 +3861,21 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("greet_exc_furniture", "Then don't let me keep you. The furniture doesn't mind.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greet_exc_furniture", "I won't keep you, then. Have a good day!", -999, 999, Dialogue.DialogueType.GREETING)
             .walkAway("Ha. Later.")
       );
       register(
          registry,
-         new Dialogue("greeting_good", "Hey. How's the road been?", 10, 49, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_good", "Hello! Did you have a good journey?", 10, 49, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("Not bad. Mind if I trade?", 0, "open_trade", false, null))
             .addResponse(new Dialogue.DialogueResponse("Looking for work, actually.", 0, "work_inquiry", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Still standing.", 0, "greet_good_standing", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'm tired, but I'm alright.", 0, "greet_good_standing", false, null))
       );
       register(
          registry,
          new Dialogue(
                "greet_good_standing",
-               "That's all the road asks. Sit before you fall over. There's a bench right there that does nothing all day.",
+               "Sit down for a bit, then! You look like you need a rest.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
@@ -3884,44 +3884,44 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("greeting_good_alt", "Bees are late this year. Noticed that?", 10, 49, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_good_alt", "The bees have been busy this year! Have you seen them?", 10, 49, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("Thought I'd see what you have.", 0, "open_trade", false, null))
             .addResponse(new Dialogue.DialogueResponse("Anything need doing around here?", 0, "work_inquiry", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Hadn't, actually.", 0, "greet_good_bees", false, null))
+            .addResponse(new Dialogue.DialogueResponse("No, I haven't.", 0, "greet_good_bees", false, null))
       );
       register(
          registry,
          new Dialogue(
                "greet_good_bees",
-               "City ears. You'll learn to hear the small stuff. The bees usually beat the blossom by a week. Not this year.",
+               "Look by the flowers. They carry the pollen to the crops, and it helps them grow!",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("I'll listen for them.")
+            .walkAway("I'll look for them.")
       );
       register(
          registry,
-         new Dialogue("greeting_good_alt2", "I was just thinking about the harvest. Long season.", 10, 49, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_good_alt2", "I've been thinking about the harvest. There's so much to do!", 10, 49, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("Mind if I take a look at your goods?", 0, "open_trade", false, null))
             .addResponse(new Dialogue.DialogueResponse("Need any help today?", 0, "work_inquiry", false, null))
-            .addResponse(new Dialogue.DialogueResponse("They always are.", 0, "greet_good_harvest", false, null))
+            .addResponse(new Dialogue.DialogueResponse("There always is.", 0, "greet_good_harvest", false, null))
       );
       register(
          registry,
          new Dialogue(
                "greet_good_harvest",
-               "That they are. My father said short harvests only happen in stories. Never trusted stories after that.",
+               "That's true! I like it, though. I sleep so well at harvest time.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("Ha. Wise man.")
+            .walkAway("I bet you do.")
       );
       register(
          registry,
-         new Dialogue("greeting_neutral", "Crops are coming in late this year.", -10, 9, Dialogue.DialogueType.GREETING)
-            .addResponse(new Dialogue.DialogueResponse("Tough season?", 0, "greet_neutral_season", false, null))
+         new Dialogue("greeting_neutral", "The crops are growing slowly this year.", -10, 9, Dialogue.DialogueType.GREETING)
+            .addResponse(new Dialogue.DialogueResponse("Will there be enough?", 0, "greet_neutral_season", false, null))
             .addResponse(new Dialogue.DialogueResponse("Need a hand with anything?", 0, "work_inquiry", false, null))
             .addResponse(new Dialogue.DialogueResponse("I'd like to trade, if you have time.", 0, "open_trade", false, null))
       );
@@ -3929,12 +3929,12 @@ class DialogueContent {
          registry,
          new Dialogue(
                "greet_neutral_season",
-               "Late frost took the first planting. Second one's sulking. We'll eat, but nobody's boasting this year.",
+               "Yes, I think so! We'll just be eating a lot of potatoes.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("Here's to the second planting.")
+            .walkAway("I like potatoes.")
       );
       register(
          registry,
@@ -3945,42 +3945,42 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("greet_neutral_bother", "*looks up briefly* You didn't. Bothering is louder.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("*leave them to it*")
+         new Dialogue("greet_neutral_bother", "You didn't! I'm just trying to finish this.", -999, 999, Dialogue.DialogueType.GREETING)
+            .walkAway("I'll leave you to it.")
       );
       register(
          registry,
          new Dialogue("greeting_neutral_alt2", "Don't think I've seen you around much. You passing through?", -10, 9, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("Might stick around, actually.", 0, "greet_neutral_stick", false, null))
             .addResponse(new Dialogue.DialogueResponse("Depends. Anyone need help with something?", 0, "work_inquiry", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Still figuring that out.", 0, "greet_neutral_figuring", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I don't know yet.", 0, "greet_neutral_figuring", false, null))
       );
       register(
          registry,
-         new Dialogue("greet_neutral_stick", "Huh. Well. The empty plot by the mill's not spoken for. Just saying.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("Good to know.")
+         new Dialogue("greet_neutral_stick", "I hope you do! It's a good village to live in.", -999, 999, Dialogue.DialogueType.GREETING)
+            .walkAway("I'll think about it.")
       );
       register(
          registry,
-         new Dialogue("greet_neutral_figuring", "Take your time. The village doesn't move.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("Mostly. Ha.")
+         new Dialogue("greet_neutral_figuring", "There's no hurry. Have a look around!", -999, 999, Dialogue.DialogueType.GREETING)
+            .walkAway("I will.")
       );
       register(
          registry,
-         new Dialogue("greeting_neutral_alt3", "*glances up from work* Hm. Quiet day.", -10, 9, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_neutral_alt3", "*glances up from work* Hello. It's quiet today, isn't it?", -10, 9, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("Nice place you have here.", 0, "greet_neutral_nice", false, null))
             .addResponse(new Dialogue.DialogueResponse("Any work going spare?", 0, "work_inquiry", false, null))
             .addResponse(new Dialogue.DialogueResponse("Was hoping to trade.", 0, "open_trade", false, null))
       );
       register(
          registry,
-         new Dialogue("greet_neutral_nice", "It does the job. Rains inside the smithy, but don't tell him I said so.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("Secret's safe.")
+         new Dialogue("greet_neutral_nice", "Thank you! We work hard to keep it nice.", -999, 999, Dialogue.DialogueType.GREETING)
+            .walkAway("I can tell.")
       );
       register(
          registry,
-         new Dialogue("greeting_neutral_alt4", "We don't get many visitors. *looks you over*", -10, 9, Dialogue.DialogueType.GREETING)
-            .addResponse(new Dialogue.DialogueResponse("I come in peace.", 0, "greet_neutral_peace", false, null))
+         new Dialogue("greeting_neutral_alt4", "We don't get many visitors here.", -10, 9, Dialogue.DialogueType.GREETING)
+            .addResponse(new Dialogue.DialogueResponse("I'm friendly, I promise!", 0, "greet_neutral_peace", false, null))
             .addResponse(new Dialogue.DialogueResponse("Looking to make myself useful.", 0, "work_inquiry", false, null))
             .addResponse(new Dialogue.DialogueResponse("Mind if I see your goods?", 0, "open_trade", false, null))
       );
@@ -3988,16 +3988,16 @@ class DialogueContent {
          registry,
          new Dialogue(
                "greet_neutral_peace",
-               "*looks you over again* Peace is what everyone comes in. It's what they leave in that tells.",
+               "I'm glad to hear it! We've had trouble with pillagers.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("We'll see, then.")
+            .walkAway("I'm not one of those.")
       );
       register(
          registry,
-         new Dialogue("greeting_neutral_alt5", "The bell rang early today. Strange.", -10, 9, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_neutral_alt5", "Somebody was ringing the bell this morning. I ran all the way home!", -10, 9, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("Everything alright?", 0, "greet_neutral_bell", false, null))
             .addResponse(new Dialogue.DialogueResponse("I could help, if you need it.", 0, "work_inquiry", false, null))
             .addResponse(new Dialogue.DialogueResponse("I'm just passing through.", 0, "greet_neutral_passing", false, null))
@@ -4005,19 +4005,19 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "greet_neutral_bell", "Don't know yet. Early bell usually means a meeting nobody wanted. We'll hear by supper.", -999, 999, Dialogue.DialogueType.GREETING
+               "greet_neutral_bell", "It was only the children playing. I was so scared!", -999, 999, Dialogue.DialogueType.GREETING
             )
-            .walkAway("By supper, then.")
+            .walkAway("I'm glad it was nothing.")
       );
       register(
          registry,
-         new Dialogue("greet_neutral_passing", "Then you picked an interesting day for it.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("Apparently.")
+         new Dialogue("greet_neutral_passing", "Have a good journey, then!", -999, 999, Dialogue.DialogueType.GREETING)
+            .walkAway("Thank you.")
       );
       register(
          registry,
-         new Dialogue("greeting_neutral_alt6", "*looks at the sky* Long day ahead.", -10, 9, Dialogue.DialogueType.GREETING)
-            .addResponse(new Dialogue.DialogueResponse("Tell me about it.", 0, "greet_neutral_longday", false, null))
+         new Dialogue("greeting_neutral_alt6", "I've got such a long day ahead of me.", -10, 9, Dialogue.DialogueType.GREETING)
+            .addResponse(new Dialogue.DialogueResponse("Me too.", 0, "greet_neutral_longday", false, null))
             .addResponse(new Dialogue.DialogueResponse("Need an extra pair of hands?", 0, "work_inquiry", false, null))
             .addResponse(new Dialogue.DialogueResponse("Got anything for trade?", 0, "open_trade", false, null))
       );
@@ -4025,7 +4025,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "greet_neutral_longday",
-               "Fence posts, then the roof, then whatever the goats have ruined while I was fixing the first two. Same sermon, different day.",
+               "I've got a fence to mend, a roof to patch, and the goats to catch! They got out again.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
@@ -4034,8 +4034,8 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("greeting_neutral_alt7", "You smell like you've been travelling. Where from?", -10, 9, Dialogue.DialogueType.GREETING)
-            .addResponse(new Dialogue.DialogueResponse("Far enough that I'm glad to stop.", 0, "greet_neutral_farenough", false, null))
+         new Dialogue("greeting_neutral_alt7", "You look like you've walked a long way! Where have you come from?", -10, 9, Dialogue.DialogueType.GREETING)
+            .addResponse(new Dialogue.DialogueResponse("A long way away.", 0, "greet_neutral_farenough", false, null))
             .addResponse(new Dialogue.DialogueResponse("Around. Could use some work, though.", 0, "work_inquiry", false, null))
             .addResponse(new Dialogue.DialogueResponse("I'd rather trade than talk.", 0, "open_trade", false, null))
       );
@@ -4043,25 +4043,25 @@ class DialogueContent {
          registry,
          new Dialogue(
                "greet_neutral_farenough",
-               "Then stop. Water's free at the well. Rest is too, if you find a wall to lean on.",
+               "Then stay here for a while and have a rest.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("I'll take the water.")
+            .walkAway("Thank you, I will.")
       );
       register(
          registry,
-         new Dialogue("greeting_poor", "What do you want? I have nothing to say to you.", -49, -11, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_poor", "What do you want? I don't want to talk to you.", -49, -11, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("Just looking to trade. That's all.", 0, "open_trade", false, null))
             .addResponse(new Dialogue.DialogueResponse("I'm trying to make amends.", 0, "greet_poor_amends", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Fine, be that way.", 0, "greet_poor_fine", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Fine, then.", 0, "greet_poor_fine", false, null))
       );
       register(
          registry,
          new Dialogue(
                "greet_poor_amends",
-               "Words. ...Show me on a market day, when the whole square's watching. Amends are public around here.",
+               "Then help people. Saying it isn't enough.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
@@ -4071,13 +4071,13 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("greet_poor_fine", "I will. It's served me fine so far.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greet_poor_fine", "I will.", -999, 999, Dialogue.DialogueType.GREETING)
             .arrival(-2)
             .walkAway("*walk off*")
       );
       register(
          registry,
-         new Dialogue("greeting_poor_alt", "*quiet* Good day. *turns back to work*", -49, -11, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_poor_alt", "*turns away* Good day.", -49, -11, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("I need to trade. Nothing more.", 0, "open_trade", false, null))
             .addResponse(new Dialogue.DialogueResponse("I know I've earned this. I'm sorry.", 0, "greet_poor_earned", false, null))
             .addResponse(new Dialogue.DialogueResponse("Whatever.", 0, "greet_poor_whatever", false, null))
@@ -4086,7 +4086,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "greet_poor_earned",
-               "*doesn't turn around* ...That's the first true thing I've heard you say. Don't waste it.",
+               "I'm glad you said that. I'm still angry with you, though.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
@@ -4096,13 +4096,13 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("greet_poor_whatever", "Mm. That's the one I expected.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greet_poor_whatever", "I thought you'd say that.", -999, 999, Dialogue.DialogueType.GREETING)
             .arrival(-1)
             .walkAway("*go*")
       );
       register(
          registry,
-         new Dialogue("greeting_poor_disappointed", "I thought you'd be different. Guess not.", -49, -11, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_poor_disappointed", "I thought you were nice. I was wrong.", -49, -11, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("I'm trying.", 0, "greet_poor_trying", false, null))
             .addResponse(new Dialogue.DialogueResponse("I'd like to trade, if you'll let me.", 0, "open_trade", false, null))
             .walkAway("*nod and look down*")
@@ -4111,30 +4111,30 @@ class DialogueContent {
          registry,
          new Dialogue(
                "greet_poor_trying",
-               "Trying's a word people use about themselves. Different is a word other people use about you. Get the second one.",
+               "Then try harder! You hurt people here.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
             .arrival(1)
-            .walkAway("Working on it.")
+            .walkAway("I will.")
       );
       register(
          registry,
-         new Dialogue("greeting_poor_wary", "*steps back slightly* Didn't expect to see you here.", -49, -11, Dialogue.DialogueType.GREETING)
-            .addResponse(new Dialogue.DialogueResponse("I'm not looking for trouble.", 0, "greet_poor_notrouble", false, null))
+         new Dialogue("greeting_poor_wary", "*steps back* I didn't think you'd come back here.", -49, -11, Dialogue.DialogueType.GREETING)
+            .addResponse(new Dialogue.DialogueResponse("I don't want any trouble.", 0, "greet_poor_notrouble", false, null))
             .addResponse(new Dialogue.DialogueResponse("Can we trade?", 0, "open_trade", false, null))
             .walkAway("I'll go.")
       );
       register(
          registry,
-         new Dialogue("greet_poor_notrouble", "Then we want the same thing for once. Keep wanting it.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greet_poor_notrouble", "Good. Neither do I.", -999, 999, Dialogue.DialogueType.GREETING)
             .walkAway("I will.")
       );
       register(
          registry,
-         new Dialogue("greeting_poor_suspicious", "*narrows eyes* What are you after this time.", -49, -11, Dialogue.DialogueType.GREETING)
-            .addResponse(new Dialogue.DialogueResponse("Nothing. Just trading.", 0, "open_trade", false, null))
+         new Dialogue("greeting_poor_suspicious", "What do you want this time?", -49, -11, Dialogue.DialogueType.GREETING)
+            .addResponse(new Dialogue.DialogueResponse("I only want to trade.", 0, "open_trade", false, null))
             .addResponse(new Dialogue.DialogueResponse("I want to make things right.", 0, "greet_poor_right", false, null))
             .addResponse(new Dialogue.DialogueResponse("Forget it.", 0, "greet_poor_forget", false, null))
       );
@@ -4142,46 +4142,46 @@ class DialogueContent {
          registry,
          new Dialogue(
                "greet_poor_right",
-               "Right's a tall order around here. Start small and don't announce it. Announcing ruins it.",
+               "Then help somebody. Do some work for people here, and they might trust you again.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("Small. Quiet. Got it.")
+            .walkAway("I'll do that.")
       );
       register(
          registry,
-         new Dialogue("greet_poor_forget", "Already have.", -999, 999, Dialogue.DialogueType.GREETING).arrival(-1).walkAway("*walk off*")
+         new Dialogue("greet_poor_forget", "Good. Go away.", -999, 999, Dialogue.DialogueType.GREETING).arrival(-1).walkAway("*walk off*")
       );
       register(
          registry,
-         new Dialogue("greeting_poor_cold", "*doesn't look up* Hm.", -49, -11, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_poor_cold", "*doesn't look up* Oh, it's you.", -49, -11, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("I deserve that.", 0, "greet_poor_deserve", false, null))
             .addResponse(new Dialogue.DialogueResponse("I'd like to trade.", 0, "open_trade", false, null))
             .addResponse(new Dialogue.DialogueResponse("*stand there*", 0, "greet_poor_stand", false, null))
       );
       register(
          registry,
-         new Dialogue("greet_poor_deserve", "*looks up* ...At least you're keeping count too.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greet_poor_deserve", "At least you know it.", -999, 999, Dialogue.DialogueType.GREETING)
             .arrival(1)
             .walkAway("*nod and go*")
       );
       register(
          registry,
-         new Dialogue("greet_poor_stand", "*works on. After a while:* You're still there. Stubborn. ...Fine. What.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greet_poor_stand", "You're still here? What do you want?", -999, 999, Dialogue.DialogueType.GREETING)
             .arrival(1)
             .walkAway("Nothing. Never mind.")
       );
       register(
          registry,
-         new Dialogue("greeting_poor_bitter", "Funny how you only show up when you need something.", -49, -11, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_poor_bitter", "You only talk to me when you want something.", -49, -11, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("That's fair.", 0, "greet_bitter_fair", false, null))
             .addResponse(new Dialogue.DialogueResponse("I need to trade.", 0, "open_trade", false, null))
             .addResponse(new Dialogue.DialogueResponse("I came to help, actually.", 0, "greet_bitter_help", false, null))
       );
       register(
          registry,
-         new Dialogue("greet_bitter_fair", "It is. ...At least you know it. That's new.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greet_bitter_fair", "Yes, it is. I'm glad you can see that.", -999, 999, Dialogue.DialogueType.GREETING)
             .arrival(1)
             .walkAway("*nod and go*")
       );
@@ -4189,17 +4189,17 @@ class DialogueContent {
          registry,
          new Dialogue(
                "greet_bitter_help",
-               "Then help. Helping's quiet work. If I hear about it from you again, it wasn't help.",
+               "Then ask people what they need, and do it. We'll see.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
             .arrival(1)
-            .walkAway("Understood.")
+            .walkAway("Alright.")
       );
       register(
          registry,
-         new Dialogue("greeting_very_poor", "Please... please don't hurt me. Go away. Leave us alone.", -999, -50, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_very_poor", "Please don't hurt me! Go away!", -999, -50, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("I just want to trade. Peacefully.", 0, "open_trade", false, null))
             .addResponse(new Dialogue.DialogueResponse("I'm sorry. I want to change.", 0, "greet_vpoor_change", false, null))
             .addResponse(new Dialogue.DialogueResponse("*stay very still*", 0, "greet_vpoor_still", false, null))
@@ -4207,32 +4207,32 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "greet_vpoor_change", "*still backing away* Then change somewhere I can't see you. ...Please.", -999, 999, Dialogue.DialogueType.GREETING
+               "greet_vpoor_change", "I don't believe you yet. Please stay away from me.", -999, 999, Dialogue.DialogueType.GREETING
             )
             .walkAway("*back away slowly*")
       );
       register(
          registry,
-         new Dialogue("greet_vpoor_still", "*watches you, breathing hard* Just... don't come closer.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greet_vpoor_still", "Please don't come any closer!", -999, 999, Dialogue.DialogueType.GREETING)
             .walkAway("*leave slowly*")
       );
       register(
          registry,
-         new Dialogue("greeting_very_poor_alt", "I remember when you were different.", -999, -50, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_very_poor_alt", "You used to be so nice to us.", -999, -50, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("I need to trade.", 0, "open_trade", false, null))
-            .addResponse(new Dialogue.DialogueResponse("So do I.", 0, "greet_vpoor_sodoi", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I want to be like that again.", 0, "greet_vpoor_sodoi", false, null))
             .addResponse(new Dialogue.DialogueResponse("*hold their gaze*", 0, "greet_vpoor_gaze", false, null))
       );
       register(
          registry,
-         new Dialogue("greet_vpoor_sodoi", "...Then bring them back. We kept a place.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greet_vpoor_sodoi", "I'd like that. I miss how you used to be.", -999, 999, Dialogue.DialogueType.GREETING)
             .arrival(2)
             .walkAway("*nod and go*")
       );
       register(
          registry,
          new Dialogue(
-               "greet_vpoor_gaze", "*doesn't blink* The old you would've looked away. Odd, what changes first.", -999, 999, Dialogue.DialogueType.GREETING
+               "greet_vpoor_gaze", "Don't stare at me like that. It's scary.", -999, 999, Dialogue.DialogueType.GREETING
             )
             .arrival(1)
             .walkAway("*look away now*")
@@ -4248,7 +4248,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "greet_anger_deserve",
-               "You do. And you standing there agreeing with me somehow makes it worse. Go.",
+               "Yes, you do! Go away.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
@@ -4259,14 +4259,14 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "greet_anger_wait", "*stares* ...Persistent. The nerve of it. *turns away* Do what you came for and leave.", -999, 999, Dialogue.DialogueType.GREETING
+               "greet_anger_wait", "Fine. Trade, and then leave.", -999, 999, Dialogue.DialogueType.GREETING
             )
             .arrival(1)
             .walkAway("*leave*")
       );
       register(
          registry,
-         new Dialogue("greeting_very_poor_contempt", "*turns to someone else* Were you saying something?", -999, -50, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_very_poor_contempt", "I'm not talking to you.", -999, -50, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("I know what I've done.", 0, "greet_contempt_know", false, null))
             .addResponse(new Dialogue.DialogueResponse("I need to trade. That's all.", 0, "open_trade", false, null))
             .addResponse(new Dialogue.DialogueResponse("*look away*", 0, "greet_contempt_lookaway", false, null))
@@ -4275,7 +4275,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "greet_contempt_know",
-               "*still not looking at you* Knowing's cheap. Everyone here knows what you've done. You're just the last to feel it.",
+               "So does everybody else. It'll take a long time to make up for it.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
@@ -4285,7 +4285,7 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("greet_contempt_lookaway", "Mm. That's what I thought.", -999, 999, Dialogue.DialogueType.GREETING).walkAway("*walk away*")
+         new Dialogue("greet_contempt_lookaway", "Good. Go away.", -999, 999, Dialogue.DialogueType.GREETING).walkAway("*walk away*")
       );
       register(
          registry,
@@ -4298,61 +4298,61 @@ class DialogueContent {
          registry,
          new Dialogue(
                "greet_protect_nohurt",
-               "Maybe. The children don't know that. Their nightmares don't check your intentions.",
+               "You frightened them! They had bad dreams about you.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
             .arrival(2)
-            .walkAway("*give them space*")
+            .walkAway("I'll stay away.")
       );
       register(
          registry,
-         new Dialogue("greet_protect_understand", "Good. Understanding is staying on that side of the fence.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greet_protect_understand", "Good. Please remember it.", -999, 999, Dialogue.DialogueType.GREETING)
             .arrival(1)
             .walkAway("*stay that side*")
       );
       register(
          registry,
-         new Dialogue("greeting_very_poor_resigned", "What now.", -999, -50, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_very_poor_resigned", "What do you want now?", -999, -50, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("I just want to trade.", 0, "open_trade", false, null))
             .addResponse(new Dialogue.DialogueResponse("I'm trying to do better.", 0, "greet_resigned_better", false, null))
             .addResponse(new Dialogue.DialogueResponse("Nothing. Sorry.", 0, "greet_resigned_nothing", false, null))
       );
       register(
          registry,
-         new Dialogue("greet_resigned_better", "So's the weather. I'll believe both in season.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greet_resigned_better", "I hope so. I'll believe it when I see it.", -999, 999, Dialogue.DialogueType.GREETING)
             .arrival(2)
-            .walkAway("In season. Alright.")
+            .walkAway("That's fair.")
       );
       register(
          registry,
-         new Dialogue("greet_resigned_nothing", "Nothing's the best thing you've brought in a while.", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greet_resigned_nothing", "Then go away, please.", -999, 999, Dialogue.DialogueType.GREETING)
             .arrival(1)
             .walkAway("*go*")
       );
       register(
          registry,
-         new Dialogue("greeting_very_poor_silence", "*stares through you*", -999, -50, Dialogue.DialogueType.GREETING)
+         new Dialogue("greeting_very_poor_silence", "*looks away from you*", -999, -50, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("I know.", 0, "greet_silence_know", false, null))
             .addResponse(new Dialogue.DialogueResponse("*nod slowly*", 0, "greet_silence_nod", false, null))
             .walkAway("I'll go.")
       );
       register(
          registry,
-         new Dialogue("greet_silence_know", "*keeps staring. But sees you now.*", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greet_silence_know", "I'm still angry with you. But I can see you're sorry.", -999, 999, Dialogue.DialogueType.GREETING)
             .arrival(1)
             .walkAway("*go quietly*")
       );
       register(
          registry,
-         new Dialogue("greet_silence_nod", "*after a long moment, the smallest nod back*", -999, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("greet_silence_nod", "*nods back at you*", -999, 999, Dialogue.DialogueType.GREETING)
             .arrival(1)
             .walkAway("*leave it there*")
       );
       register(
          registry,
-         new Dialogue("idle_chat_high", "My daughter asked where birds go when they die. I didn't know what to say.", 25, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("idle_chat_high", "My daughter asked me where birds go when they die, and I didn't know what to say.", 25, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("That's a hard question.", 0, "idle_birds_hard", false, null))
             .addResponse(new Dialogue.DialogueResponse("What did you tell her?", 0, "idle_birds_told", false, null))
             .addResponse(new Dialogue.DialogueResponse("Kids ask the hardest questions.", 0, "idle_birds_kids", false, null))
@@ -4361,68 +4361,68 @@ class DialogueContent {
          registry,
          new Dialogue(
                "idle_birds_hard",
-               "Hardest one she's asked. And she asks daily. Yesterday it was 'do golems sleep'. I said yes. Lied straight to her face about golems.",
+               "She's always asking me things! Yesterday she wanted to know if iron golems sleep.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Golems sleep. Got it.")
+            .walkAway("I don't think they do.")
       );
       register(
          registry,
          new Dialogue(
                "idle_birds_told",
-               "Told her they fly somewhere the winter can't follow. She looked at me like she knew I'd made it up. Then she said 'good' and went back to playing. I think she was being kind to me.",
+               "I said they fly somewhere warm. She said that was good, and went off to play.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Kids are kind like that.")
+            .walkAway("That was a nice answer.")
       );
       register(
          registry,
          new Dialogue(
                "idle_birds_kids",
-               "They haven't learned which questions you're not supposed to say out loud yet. I hope she never does.",
+               "They do! I hope she never stops asking.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Same.")
+            .walkAway("So do I.")
       );
       register(
          registry,
-         new Dialogue("idle_chat_neutral", "The well's getting low. Been a dry season.", -10, 24, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("How much water's left?", 0, "idle_well_left", false, null))
-            .addResponse(new Dialogue.DialogueResponse("That's concerning.", 0, "idle_well_concern", false, null))
+         new Dialogue("idle_chat_neutral", "It hasn't rained for days! My crops are getting thirsty.", -10, 24, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Is there any water nearby?", 0, "idle_well_left", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That's bad.", 0, "idle_well_concern", false, null))
             .walkAway("*nod*")
       );
       register(
          registry,
          new Dialogue(
                "idle_well_left",
-               "Rope's out another arm's length past summer. If the snow's thin this year we'll be carting from the river by planting.",
+               "Yes, I've dug a ditch from the pond. The crops grow faster if there's water close to them.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Hope for thick snow.")
+            .walkAway("That's clever.")
       );
       register(
          registry,
          new Dialogue(
                "idle_well_concern",
-               "It's a dry season. They come and go. Worry when the priest starts praying for rain twice a day. That's the real gauge.",
+               "They'll be alright. I just wish it would rain, so I could have a day off!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("I'll watch the priest.")
+            .walkAway("I hope it does.")
       );
       register(
          registry,
-         new Dialogue("idle_chat_low", "*looks away* Storm coming. Can feel it in my bones.", -999, -11, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Your bones know things?", 0, "idle_bones_know", false, null))
+         new Dialogue("idle_chat_low", "I think there's going to be a storm. My bones ache!", -999, -11, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Your bones can tell?", 0, "idle_bones_know", false, null))
             .addResponse(new Dialogue.DialogueResponse("*also look at the sky*", 0, "idle_bones_sky", false, null))
             .walkAway("*say nothing and move on*")
       );
@@ -4430,154 +4430,154 @@ class DialogueContent {
          registry,
          new Dialogue(
                "idle_bones_know",
-               "Thirty years of weather in these knees. Laugh if you want. My knees are never wrong and my neighbors always are.",
+               "They're right every time! My neighbor thinks I'm making it up.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Trusting the knees.")
+            .walkAway("I believe you.")
       );
       register(
          registry,
-         new Dialogue("idle_bones_sky", "*glances at you sideways, then back at the clouds* ...Hm.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("idle_bones_sky", "*looks up at the clouds too* Do you see how dark they are?", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .arrival(1)
             .walkAway("*move along*")
       );
       register(
          registry,
-         new Dialogue("quest_complete_high", "That's done then. The children will eat tonight because of this.", 25, 999, Dialogue.DialogueType.QUEST_COMPLETE)
-            .addResponse(new Dialogue.DialogueResponse("They need to eat. Simple as that.", 0, "qc_high_simple", false, null))
+         new Dialogue("quest_complete_high", "You did it! The children will have a good dinner tonight, thanks to you.", 25, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+            .addResponse(new Dialogue.DialogueResponse("I'm glad I could help.", 0, "qc_high_simple", false, null))
             .addResponse(new Dialogue.DialogueResponse("Save some for yourself too.", 0, "qc_high_save", false, null))
             .walkAway("*nod and head out*")
       );
       register(
          registry,
-         new Dialogue("qc_high_simple", "Simple as that. Wish more things were.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("qc_high_simple", "So am I! Thank you.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
             .walkAway("*head out*")
       );
       register(
          registry,
          new Dialogue(
-               "qc_high_save", "*small laugh* Maybe. The cook eats last. That's the rule that keeps cooks honest.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE
+               "qc_high_save", "I will! There's plenty for everybody.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE
             )
             .walkAway("See you.")
       );
       register(
          registry,
-         new Dialogue("quest_complete_high_2", "*exhales* Good. That's one less thing.", 25, 999, Dialogue.DialogueType.QUEST_COMPLETE)
-            .addResponse(new Dialogue.DialogueResponse("Rest. You've earned it.", 0, "qc_high_rest", false, null))
+         new Dialogue("quest_complete_high_2", "Thank you! That's one less thing for me to worry about.", 25, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+            .addResponse(new Dialogue.DialogueResponse("You should have a rest.", 0, "qc_high_rest", false, null))
             .addResponse(new Dialogue.DialogueResponse("What's the next thing?", 0, "qc_high_next", false, null))
             .walkAway("*nod*")
       );
       register(
          registry,
-         new Dialogue("qc_high_rest", "Earned. Ha. ...I'll sit a while. Just a while.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("qc_high_rest", "I think I will! I've been on my feet all day.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
             .walkAway("Do that.")
       );
       register(
          registry,
          new Dialogue(
-               "qc_high_next", "Tomorrow's thing. It'll keep. Even the goats respect a finished day. Mostly.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE
+               "qc_high_next", "The goats! They've got out again. I'll do it tomorrow, though.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE
             )
-            .walkAway("Then tomorrow.")
+            .walkAway("Good luck!")
       );
       register(
          registry,
-         new Dialogue("quest_complete_high_3", "Mm. *already looking at the next task* Thanks.", 25, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("quest_complete_high_3", "Thank you! I've got so much to do today.", 25, 999, Dialogue.DialogueType.QUEST_COMPLETE)
             .addResponse(new Dialogue.DialogueResponse("Need anything else?", 0, "qc_high_else", false, null))
             .walkAway("I'll let you get back to it.")
       );
       register(
          registry,
          new Dialogue(
-               "qc_high_else", "Always. But nothing today that's yours. Go on before I invent something.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE
+               "qc_high_else", "No, that was everything. You've been a big help!", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE
             )
             .walkAway("Go on then.")
       );
       register(
          registry,
-         new Dialogue("quest_complete_high_4", "I wasn't sure anyone would help. Thank you.", 25, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("quest_complete_high_4", "I didn't think anybody would help me. Thank you!", 25, 999, Dialogue.DialogueType.QUEST_COMPLETE)
             .addResponse(new Dialogue.DialogueResponse("Of course.", 0, "qc_high_ofcourse", false, null))
             .addResponse(new Dialogue.DialogueResponse("You'd have managed.", 0, "qc_high_managed", false, null))
             .walkAway("*nod*")
       );
       register(
          registry,
-         new Dialogue("qc_high_ofcourse", "Not 'of course'. Not around here lately. That's why it counts.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("qc_high_ofcourse", "You're very kind. Not everybody would have done that.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
             .walkAway("Take care.")
       );
       register(
          registry,
-         new Dialogue("qc_high_managed", "Maybe. Managing alone gets old. ...Anyway. Thank you.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("qc_high_managed", "Maybe, but it would have taken me all week!", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
             .walkAway("Anytime.")
       );
       register(
          registry,
-         new Dialogue("quest_complete", "It's done? Good. This helps more than you know.", -10, 24, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("quest_complete", "You've done it already? That helps me so much!", -10, 24, Dialogue.DialogueType.QUEST_COMPLETE)
             .addResponse(new Dialogue.DialogueResponse("Glad it helps.", 0, "qc_mid_glad", false, null))
             .walkAway("Take care.")
       );
       register(
          registry,
-         new Dialogue("qc_mid_glad", "It does. You'll see how much by autumn, if you're still around.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
-            .walkAway("I plan to be.")
+         new Dialogue("qc_mid_glad", "It really does! Come and see me again soon.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+            .walkAway("I will.")
       );
       register(
          registry,
-         new Dialogue("quest_complete_2", "Hm. Done already. *goes back to work*", -10, 24, Dialogue.DialogueType.QUEST_COMPLETE)
-            .addResponse(new Dialogue.DialogueResponse("That's it then.", 0, "qc_mid_thatsit", false, null))
+         new Dialogue("quest_complete_2", "You've finished already? That was quick!", -10, 24, Dialogue.DialogueType.QUEST_COMPLETE)
+            .addResponse(new Dialogue.DialogueResponse("That's everything.", 0, "qc_mid_thatsit", false, null))
             .walkAway("I'll let you get back to it.")
       );
       register(
          registry,
-         new Dialogue("qc_mid_thatsit", "That's it. Best kind of ending. The kind where nothing's owed.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("qc_mid_thatsit", "Then we're done! Thank you.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
             .walkAway("*head off*")
       );
       register(
          registry,
-         new Dialogue("quest_complete_3", "Right. I owe you one, I suppose.", -10, 24, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("quest_complete_3", "Thank you. I'll have to do something for you one day!", -10, 24, Dialogue.DialogueType.QUEST_COMPLETE)
             .addResponse(new Dialogue.DialogueResponse("Don't mention it.", 0, "qc_mid_dontmention", false, null))
             .addResponse(new Dialogue.DialogueResponse("I'll remember that.", 0, "qc_mid_remember", false, null))
             .walkAway("*nod and go*")
       );
       register(
          registry,
-         new Dialogue("qc_mid_dontmention", "Wasn't going to twice.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("qc_mid_dontmention", "Alright, I won't! But thank you.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
             .walkAway("Ha. Bye.")
       );
       register(
          registry,
          new Dialogue(
-               "qc_mid_remember", "Figured you would. Your kind keeps ledgers. ...So do I, to be fair.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE
+               "qc_mid_remember", "Ha! Good. I won't forget it either.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE
             )
-            .walkAway("Even, then.")
+            .walkAway("See you soon.")
       );
       register(
          registry,
-         new Dialogue("quest_complete_4", "Appreciate it. ...Really do.", -10, 24, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("quest_complete_4", "Thank you. I really mean it.", -10, 24, Dialogue.DialogueType.QUEST_COMPLETE)
             .addResponse(new Dialogue.DialogueResponse("Anytime.", 0, "qc_mid_anytime", false, null))
             .walkAway("I should go.")
       );
       register(
          registry,
-         new Dialogue("qc_mid_anytime", "Careful with 'anytime'. Around here people collect on it.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
-            .walkAway("So I've learned.")
+         new Dialogue("qc_mid_anytime", "I might ask you again, then!", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+            .walkAway("Please do.")
       );
       register(
          registry,
-         new Dialogue("quest_complete_low", "*blinks* You actually did it. Didn't think you would.", -999, -11, Dialogue.DialogueType.QUEST_COMPLETE)
-            .addResponse(new Dialogue.DialogueResponse("People can change.", 0, "qc_low_change", false, null))
+         new Dialogue("quest_complete_low", "You really did it! I didn't think you would.", -999, -11, Dialogue.DialogueType.QUEST_COMPLETE)
+            .addResponse(new Dialogue.DialogueResponse("I want to do better.", 0, "qc_low_change", false, null))
             .walkAway("*leave quietly*")
       );
       register(
          registry,
-         new Dialogue("qc_low_change", "So I'm told. ...Check back in a season. Words are cheap in autumn.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("qc_low_change", "I'm glad. Keep it up, and people will start to trust you again.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
             .arrival(2)
-            .walkAway("In a season, then.")
+            .walkAway("I will.")
       );
       register(
          registry,
-         new Dialogue("quest_complete_low_2", "Hm. *looks away* Fine.", -999, -11, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("quest_complete_low_2", "Well. Thank you, I suppose.", -999, -11, Dialogue.DialogueType.QUEST_COMPLETE)
             .addResponse(new Dialogue.DialogueResponse("*wait*", 0, "qc_low_wait", false, null))
             .addResponse(new Dialogue.DialogueResponse("You're welcome.", 0, "qc_low_welcome", false, null))
             .walkAway("I'll go.")
@@ -4586,44 +4586,44 @@ class DialogueContent {
          registry,
          new Dialogue(
                "qc_low_wait",
-               "*long silence* ...The fence gate sticks. If you're going to keep doing things. *goes back inside*",
+               "If you really want to help, my gate's broken too. I'm only saying.",
                -999,
                999,
                Dialogue.DialogueType.QUEST_COMPLETE
             )
             .arrival(1)
-            .walkAway("The gate. Alright.")
+            .walkAway("I'll remember.")
       );
       register(
          registry,
          new Dialogue(
-               "qc_low_welcome", "*sharp look* Don't. Doing a thing doesn't buy the words that go with it. Not yet.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE
+               "qc_low_welcome", "One good deed doesn't fix everything, you know.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE
             )
             .arrival(-1)
             .walkAway("*leave*")
       );
       register(
          registry,
-         new Dialogue("quest_complete_low_3", "*takes it without a word*", -999, -11, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("quest_complete_low_3", "*takes it and says nothing*", -999, -11, Dialogue.DialogueType.QUEST_COMPLETE)
             .addResponse(new Dialogue.DialogueResponse("*stand there a moment*", 0, "qc_low_stand", false, null))
             .addResponse(new Dialogue.DialogueResponse("I'm trying.", 0, "qc_low_trying", false, null))
             .walkAway("*nod and leave*")
       );
       register(
          registry,
-         new Dialogue("qc_low_stand", "*they don't turn around. But they don't close the door either.*", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("qc_low_stand", "I'm still angry with you. But thank you for this.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
             .arrival(1)
             .walkAway("*leave*")
       );
       register(
          registry,
-         new Dialogue("qc_low_trying", "*pauses at the door* ...Keep trying somewhere I can see it, then.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("qc_low_trying", "I can see that. Keep trying.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
             .arrival(1)
             .walkAway("*nod and go*")
       );
       register(
          registry,
-         new Dialogue("quest_complete_low_4", "Doesn't fix everything. But it's something.", -999, -11, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("quest_complete_low_4", "It doesn't make up for everything you did, but it helps.", -999, -11, Dialogue.DialogueType.QUEST_COMPLETE)
             .addResponse(new Dialogue.DialogueResponse("I know.", 0, "qc_low_iknow", false, null))
             .addResponse(new Dialogue.DialogueResponse("It's a start.", 0, "qc_low_start", false, null))
             .walkAway("*nod*")
@@ -4632,7 +4632,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "qc_low_iknow",
-               "Good. The ones who think one deed squares it are the ones who never change. You knowing is... something.",
+               "I'm glad you know that. Thank you.",
                -999,
                999,
                Dialogue.DialogueType.QUEST_COMPLETE
@@ -4642,31 +4642,31 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("qc_low_start", "It's a start. Starts are cheap. Middles are what I'm watching for.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
+         new Dialogue("qc_low_start", "It is. I hope you'll keep going.", -999, 999, Dialogue.DialogueType.QUEST_COMPLETE)
             .arrival(1)
-            .walkAway("Then watch.")
+            .walkAway("I will.")
       );
    }
 
    private static void registerWeatherDialogues(Map<String, Dialogue> registry) {
       register(
          registry,
-         new Dialogue("weather_snow", "Snow's early this year. The crops weren't ready.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Will there be enough food?", 0, "weather_snow_food", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Can't rush the weather.", 0, "weather_snow_rush", false, null))
+         new Dialogue("weather_snow", "Look at all this snow! I'll have to dig a path to my own door.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Will the crops be alright?", 0, "weather_snow_food", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I like the snow.", 0, "weather_snow_rush", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
-               "weather_snow_food", "Enough. Not plenty. There's a difference and this year we'll learn it again.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weather_snow_food", "Yes, as long as the water by them doesn't freeze. I put a torch next to it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Here's to enough.")
+            .walkAway("That's a good trick.")
       );
       register(
          registry,
-         new Dialogue("weather_snow_rush", "No. But you can be ready for it, and we weren't.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Next year.")
+         new Dialogue("weather_snow_rush", "So do I! It's only the shoveling that I don't like.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("I'll help you, if you like.")
       );
       register(
          registry,
@@ -4680,29 +4680,29 @@ class DialogueContent {
          registry,
          new Dialogue(
                "weather_golem_ambitious",
-               "The blacksmith said I can't. That's how I KNOW I can. He said that about the fort too.",
+               "The blacksmith said I can't! You only need two snow blocks and a pumpkin. I've got LOTS of snow.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Show him.")
+            .walkAway("Show him!")
       );
       register(
          registry,
-         new Dialogue("weather_clear_morning", "Clear morning like this. Almost makes you forget the hard parts.", 25, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("It's peaceful.", 0, "weather_clear_peaceful", false, null))
+         new Dialogue("weather_clear_morning", "What a beautiful morning! There isn't a cloud in the sky.", 25, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("It's lovely.", 0, "weather_clear_peaceful", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
-               "weather_clear_peaceful", "It is. Days like this are why the hard parts get another chance tomorrow.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weather_clear_peaceful", "I wish every day was like this! I'm going to have my lunch outside.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("*enjoy it a moment*")
+            .walkAway("Enjoy it!")
       );
       register(
          registry,
-         new Dialogue("weather_fog", "Can't see three feet in this fog. Stay close to the village.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("weather_fog", "It's so gray and dark today! Be careful if you leave the village.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("Is it dangerous?", 0, "weather_fog_danger", false, null))
             .addResponse(new Dialogue.DialogueResponse("I'll be careful.", 0, "weather_fog_careful", false, null))
             .setProfession("any")
@@ -4711,53 +4711,53 @@ class DialogueContent {
          registry,
          new Dialogue(
                "weather_fog_danger",
-               "The fog isn't. What walks in it doesn't announce itself. Stay where you can hear the bell.",
+               "It can be! Monsters can come out in the day when there's a thunderstorm.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Within the bell. Right.")
+            .walkAway("I'll stay close by.")
       );
       register(
          registry,
          new Dialogue(
-               "weather_fog_careful", "That's what careful people say. So do the other kind. Stay close anyway.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weather_fog_careful", "Good! Take a sword with you, too.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Close it is.")
+            .walkAway("I will.")
       );
       register(
          registry,
-         new Dialogue("weather_after_storm", "That storm took half my roof. But we're all still here.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("weather_after_storm", "That storm made a hole in my roof! Nobody was hurt, though.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("Need help with repairs?", 0, "weather_storm_repairs", false, null))
-            .addResponse(new Dialogue.DialogueResponse("That's what matters.", 0, "weather_storm_matters", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That's the main thing.", 0, "weather_storm_matters", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
-               "weather_storm_repairs", "...Yeah. Yeah, alright. The ladder's around back. Mind the third rung.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weather_storm_repairs", "That's kind of you! I've nearly finished it, though.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("On my way.")
+            .walkAway("Well done.")
       );
       register(
          registry,
-         new Dialogue("weather_storm_matters", "It is. Roofs are just hats. People are harder to replace.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("That they are.")
+         new Dialogue("weather_storm_matters", "You're right. I can always mend a roof.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("You can.")
       );
       register(
          registry,
-         new Dialogue("weather_hot_day", "Too hot to work. Even the chickens are hiding in shade.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("weather_hot_day", "It's too hot to work! Even the chickens are hiding in the shade.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("Smart chickens.", 0, "weather_hot_chickens", false, null))
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("weather_hot_chickens", "Blaze of a day. The farmer's still out there without a hat, the fool.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Ha. Hatless.")
+         new Dialogue("weather_hot_chickens", "I know! I'm going to sit down with them.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Ha! Enjoy it.")
       );
       register(
          registry,
-         new Dialogue("weather_first_frost", "First frost last night. Winter's knocking.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("weather_first_frost", "It was so cold last night! I had to put on two pairs of socks.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("Time to prepare.", 0, "weather_frost_prepare", false, null))
             .setProfession("any")
       );
@@ -4765,110 +4765,110 @@ class DialogueContent {
          registry,
          new Dialogue(
                "weather_frost_prepare",
-               "Past time. The wood's not split and the shutters don't shut. Every year I swear I'll start in summer.",
+               "I know. I need to chop a lot more wood for the fire.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Every year. Ha.")
+            .walkAway("Good luck!")
       );
       register(
          registry,
-         new Dialogue("weather_windy", "Wind's strong enough to carry off a child today. Keep them inside.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("weather_windy", "It's so windy today! My hat blew off twice.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("Thanks for the warning.", 0, "weather_wind_thanks", false, null))
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("weather_wind_thanks", "Warn the children, not you. Just keep a hand on your hat.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Probably. Bye.")
+         new Dialogue("weather_wind_thanks", "Hold on to yours!", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("I will. Goodbye.")
       );
       register(
          registry,
-         new Dialogue("weather_rainbow", "Saw a rainbow over the eastern hills after the last rain. My grandmother said they bring luck.", 50, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("We could use some.", 0, "weather_rainbow_luck", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Beautiful.", 0, "weather_rainbow_beautiful", false, null))
+         new Dialogue("weather_rainbow", "I love it when the rain stops! Everything smells so nice.", 50, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("I like it too.", 0, "weather_rainbow_luck", false, null))
+            .addResponse(new Dialogue.DialogueResponse("It's beautiful.", 0, "weather_rainbow_beautiful", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "weather_rainbow_luck",
-               "We could. Though grandmother also said luck listens for who claims it. So hush about needing it.",
+               "Everybody comes out again, and the children jump in all the puddles.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Hushing.")
+            .walkAway("Ha! That sounds fun.")
       );
       register(
          registry,
          new Dialogue(
-               "weather_rainbow_beautiful", "It was. Stood there long enough that the bread burned. Worth it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weather_rainbow_beautiful", "It is! I stood looking at it for so long that I burned the potatoes.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Worth it. Yeah.")
+            .walkAway("Oh no! Goodbye.")
       );
       register(
          registry,
-         new Dialogue("weather_drought", "Feels like weeks since a real rain. The well's showing bottom.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Should we ration water?", 0, "weather_drought_ration", false, null))
+         new Dialogue("weather_drought", "It hasn't rained for so long! I miss it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Do you need more water?", 0, "weather_drought_ration", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "weather_drought_ration",
-               "Already are, quietly. Nobody calls it that. We just all started taking half-buckets at the same time.",
+               "No, I've got plenty. Did you know that two buckets of water in a square hole will never run out?",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Half-buckets, then.")
+            .walkAway("That's useful!")
       );
       register(
          registry,
-         new Dialogue("weather_rain_1", "The well's overflowing. First time this season.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("At least we won't go thirsty.", 0, "weather_rain_thirsty", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Better than drought.", 0, "weather_rain_drought", false, null))
+         new Dialogue("weather_rain_1", "It's rained so much that there's a puddle in my kitchen!", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("At least the crops will like it.", 0, "weather_rain_thirsty", false, null))
+            .addResponse(new Dialogue.DialogueResponse("It'll stop soon.", 0, "weather_rain_drought", false, null))
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("weather_rain_thirsty", "Small blessings. I'll take them in any weather.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("weather_rain_thirsty", "They do! I've never seen the carrots look so happy.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .walkAway("*nod and move on*")
       );
       register(
          registry,
          new Dialogue(
                "weather_rain_drought",
-               "Ask me again when the cellar floods. Weather only ever trades one problem for another.",
+               "I hope so. I've run out of buckets!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Ha. Fair trade.")
+            .walkAway("Ha! Good luck.")
       );
       register(
          registry,
-         new Dialogue("weather_rain_2", "Mud season. Watch your step near the south path.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("weather_rain_2", "It's so muddy out there today! Watch your step.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("Thanks for the heads up.", 0, "weather_mud_thanks", false, null))
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("weather_mud_thanks", "Mind the south path especially. It took a boot off the mason last week.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Boots on tight, then.")
+         new Dialogue("weather_mud_thanks", "The mason fell right over in it last week! I tried not to laugh.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Ha! I'll be careful.")
       );
       register(
          registry,
          new Dialogue(
                "weather_rain_3",
-               "Rain got into the grain store overnight. Had to move everything to higher shelves.",
+               "The rain got into my storage last night, and all my wheat got wet!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Did you save most of it?", 0, "weather_grain_saved", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Did you save it?", 0, "weather_grain_saved", false, null))
             .addResponse(new Dialogue.DialogueResponse("Need a hand?", 0, "weather_grain_hand", false, null))
             .setProfession("any")
       );
@@ -4876,298 +4876,298 @@ class DialogueContent {
          registry,
          new Dialogue(
                "weather_grain_saved",
-               "Most. The bottom sacks are porridge now. Porridge for weeks. Tell no one you heard me complain about having food.",
+               "Yes, most of it! I've hung it all up to dry. My house looks very silly.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Not a word.")
+            .walkAway("I'd like to see it!")
       );
       register(
          registry,
          new Dialogue(
                "weather_grain_hand",
-               "The heavy lifting's done. But if you're offering, the shelf that failed needs a bracket. I never get to it.",
+               "Thank you, but it's all moved now. I need to mend that roof, though!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("A bracket. On it.")
+            .walkAway("Good luck with it.")
       );
       register(
          registry,
-         new Dialogue("weather_rain_4", "Blaze it all, fourth day of rain. The river's up past the footbridge.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("weather_rain_4", "It's been raining for ages! The river's getting so high.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("Should we worry?", 0, "weather_river_worry", false, null))
-            .addResponse(new Dialogue.DialogueResponse("I'll take the long way around.", 0, "weather_river_longway", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'll stay away from it.", 0, "weather_river_longway", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "weather_river_worry",
-               "Not yet. Worry starts when the miller moves his flour upstairs. Watch his window, not the river.",
+               "No, it'll go down again when the rain stops.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("The miller's window. Got it.")
+            .walkAway("That's good.")
       );
       register(
          registry,
          new Dialogue(
-               "weather_river_longway", "Good. The bridge will hold, but 'will hold' isn't a thing you test in boots.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weather_river_longway", "Good idea! Take a boat if you have to cross it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Long way it is.")
+            .walkAway("I will.")
       );
       register(
          registry,
-         new Dialogue("weather_storm_1", "Lightning hit the old oak. Split it clean down the middle.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Anyone hurt?", 0, "weather_oak_hurt", false, null))
-            .addResponse(new Dialogue.DialogueResponse("That tree's been here longer than the village.", 0, "weather_oak_old", false, null))
+         new Dialogue("weather_storm_1", "Lightning hit a tree right next to my house! It was so loud!", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Was anybody hurt?", 0, "weather_oak_hurt", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That sounds scary.", 0, "weather_oak_old", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "weather_oak_hurt",
-               "No. The oak took it for us, the way I see it. Standing there being tall so nothing else had to be.",
+               "No, we were all indoors. I'm going to put up a lightning rod.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Good tree.")
+            .walkAway("That's a good idea.")
       );
       register(
          registry,
          new Dialogue(
                "weather_oak_old",
-               "Longer than anyone's grandmother. There'll be a gap in the sky where it stood. Take a while to stop looking at it.",
+               "It was! I hid under the table. Don't tell anybody.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("It will.")
+            .walkAway("I won't tell.")
       );
       register(
          registry,
          new Dialogue(
                "weather_storm_2",
-               "Brought the animals inside last night. They knew before we did. Wouldn't stop pacing.",
+               "I brought all the animals inside before the storm. The pigs weren't happy about it!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Animals always know.", 0, "weather_animals_know", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Smart move.", 0, "weather_animals_smart", false, null))
+            .addResponse(new Dialogue.DialogueResponse("They'll be safer inside.", 0, "weather_animals_know", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That was a good idea.", 0, "weather_animals_smart", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
-               "weather_animals_know", "They do. I've started watching them instead of the sky.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weather_animals_know", "I know. If lightning hits a pig, it turns into a zombified piglin!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("The sky lies. Ha.")
+            .walkAway("That's horrible!")
       );
       register(
          registry,
          new Dialogue(
-               "weather_animals_smart", "The animals' move. I just opened the door they were already staring at.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weather_animals_smart", "Thank you! It took me an hour. You can't tell a pig what to do.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Credit where due.")
+            .walkAway("Ha! No, you can't.")
       );
       register(
          registry,
          new Dialogue(
                "weather_storm_3",
-               "Silverfish! Lost two fence posts in the wind. Found one of them in the neighbor's garden.",
+               "The wind blew my fence down! Now the sheep are everywhere.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Could have been worse.", 0, "weather_fence_worse", false, null))
-            .addResponse(new Dialogue.DialogueResponse("I can help fix that.", 0, "weather_fence_help", false, null))
+            .addResponse(new Dialogue.DialogueResponse("At least they aren't hurt.", 0, "weather_fence_worse", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I can help you fix that.", 0, "weather_fence_help", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "weather_fence_worse",
-               "It HAS been worse. That's how I know it could. The neighbor kept the fence post, by the way. Says it's his now. Garden law.",
+               "That's true. I've found all but one of them.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Garden law. Ha.")
+            .walkAway("I hope you find it.")
       );
       register(
          registry,
-         new Dialogue("weather_fence_help", "Then grab the post maul from the shed. Loser buys the bread.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("You're on.")
+         new Dialogue("weather_fence_help", "Thank you, but I've got it all under control. I think.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Good luck!")
       );
       register(
          registry,
-         new Dialogue("weather_clear_1", "Good drying weather. Hung the blankets out finally.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Long overdue.", 0, "weather_blankets_overdue", false, null))
+         new Dialogue("weather_clear_1", "It's a good day for drying the washing!", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("It is.", 0, "weather_blankets_overdue", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
-               "weather_blankets_overdue", "Three weeks of damp blankets overdue. Tonight we sleep like people again.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weather_blankets_overdue", "I've waited all week for it! Everything I own is wet.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Sleep well.")
+            .walkAway("Not for long!")
       );
       register(
          registry,
-         new Dialogue("weather_clear_2", "Can see all the way to the mountain pass today. Air's sharp.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Days like this don't last.", 0, "weather_pass_dontlast", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Best kind of morning.", 0, "weather_pass_best", false, null))
+         new Dialogue("weather_clear_2", "It's so clear today! You can see for miles.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("I hope it stays like this.", 0, "weather_pass_dontlast", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I love mornings like this.", 0, "weather_pass_best", false, null))
             .setProfession("any")
       );
       register(
          registry,
-         new Dialogue("weather_pass_dontlast", "No. They don't.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("*look at the pass a moment*")
+         new Dialogue("weather_pass_dontlast", "So do I! It never does, though.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Enjoy it, then!")
       );
       register(
          registry,
          new Dialogue(
                "weather_pass_best",
-               "The kind you don't notice you're in until it's over. Notice it now, that's my advice.",
+               "Me too! I got up early just to look at it.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Noticing. Thanks.")
+            .walkAway("Have a good day!")
       );
       register(
          registry,
-         new Dialogue("weather_clear_3", "No wind, no clouds. Perfect day to patch the roof while it holds.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Need any supplies?", 0, "weather_roof_supplies", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Make the most of it.", 0, "weather_roof_most", false, null))
+         new Dialogue("weather_clear_3", "There's no wind and no rain. I can mend my roof at last!", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Do you need anything?", 0, "weather_roof_supplies", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Good luck!", 0, "weather_roof_most", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "weather_roof_supplies",
-               "Got the shingles. Lost my nerve on the ladder though, if I'm honest. Turns out the roof got taller since I was young.",
+               "No, I've got everything. I'm just a bit scared of ladders!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Mind the ladder.")
+            .walkAway("Don't look down!")
       );
       register(
          registry,
          new Dialogue(
-               "weather_roof_most", "Planning to. If you hear swearing from the rooftops, that's the most being made.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weather_roof_most", "Thank you! If I'm not down by dinner, please come and get me.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Ha. Good luck.")
+            .walkAway("Ha! I will.")
       );
       register(
          registry,
          new Dialogue(
                "weather_dusk_1",
-               "The light's different this time of year. Everything looks gold for about ten minutes.",
+               "Look at that light! Everything turns gold just before the sun goes down.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Best part of the day.", 0, "weather_gold_best", false, null))
+            .addResponse(new Dialogue.DialogueResponse("It's the best part of the day.", 0, "weather_gold_best", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "weather_gold_best",
-               "My wife used to call it the forgiving light. Everything looks like it's been taken care of, for ten minutes.",
+               "I think so too! My wife and I always come out to watch it.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("The forgiving light. Huh.")
+            .walkAway("That's lovely.")
       );
       register(
          registry,
-         new Dialogue("weather_dusk_2", "Getting dark earlier now. I keep losing track and staying out too long.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("The mobs come out fast this time of year.", 0, "weather_dark_mobs", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Same here.", 0, "weather_dark_same", false, null))
+         new Dialogue("weather_dusk_2", "It's getting dark! I always stay out too late.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Be careful of the monsters.", 0, "weather_dark_mobs", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Me too.", 0, "weather_dark_same", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "weather_dark_mobs",
-               "Faster than my knees get me home, some nights. Walk with me to the square if you're heading that way.",
+               "I will! I'm going straight home, and I'm locking the door.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Stay ahead of the dark.")
+            .walkAway("Good. Goodnight!")
       );
       register(
          registry,
-         new Dialogue("weather_dark_same", "Pair of fools, then. ...Get home safe.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Ha. Off I go.")
+         new Dialogue("weather_dark_same", "We're both silly, then! Get home safely.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("You too!")
       );
       register(
          registry,
          new Dialogue(
                "weather_dawn_1",
-               "Woke up before the sun. Watched the frost melt off the fences. Quiet like that is rare.",
+               "I got up early to watch the sun come up. It was beautiful!",
                25,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Sounds peaceful.", 0, "weather_dawn_peaceful", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That sounds lovely.", 0, "weather_dawn_peaceful", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "weather_dawn_peaceful",
-               "It was. My father used to wake for it too. ...Anyway. Day's started.",
+               "It was! You should try it. All the zombies burn up, too.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Keep it unsold.")
+            .walkAway("Ha! I will.")
       );
       register(
          registry,
          new Dialogue(
                "weather_dawn_2",
-               "Roosters started before first light. Whole village was up whether they wanted to be or not.",
+               "The chickens woke me up before it was even light!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("I heard them.", 0, "weather_rooster_heard", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Someone should talk to those roosters.", 0, "weather_rooster_talk", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I heard them too.", 0, "weather_rooster_heard", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Somebody should talk to those chickens.", 0, "weather_rooster_talk", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "weather_rooster_heard",
-               "Son of a creeper birds. The fletcher's threatening a chicken dinner. Again.",
+               "I'm so tired! They did it yesterday, too.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Bold roosters.")
+            .walkAway("I hope you sleep tonight.")
       );
       register(
          registry,
          new Dialogue(
                "weather_rooster_talk",
-               "The butcher offered. Nobody's taken him up on it yet.",
+               "I've tried! They don't listen.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Ha. Warn them.")
+            .walkAway("Ha! Chickens never do.")
       );
       register(
          registry,
@@ -5197,7 +5197,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "weather_puddle_nope",
-               "You don't KNOW though. The librarian says nobody's tried it properly. Well, she said 'go away', but that's what she meant.",
+               "You don't KNOW that! The librarian says nobody's ever tried it.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -5220,13 +5220,13 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "weather_lightning_inside", "I WILL. After the next one. There's always an after-the-next-one.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weather_lightning_inside", "I WILL! After the next one.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
             .walkAway("One more. Then in.")
       );
       register(
          registry,
-         new Dialogue("weather_lightning_ontop", "I KNOW! Isn't it GREAT? The sky is doing its best work today.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("weather_lightning_ontop", "I KNOW! Isn't it GREAT?", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .walkAway("Great. Now inside.")
       );
       register(
@@ -5239,74 +5239,74 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "weather_cold_warmup", "Okay okay! ...Can you check if the golem's cold too? He never says.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weather_cold_warmup", "Okay, okay! Can you check if the iron golem's cold too?", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
             .walkAway("I'll check on him.")
       );
       register(
          registry,
-         new Dialogue("weather_cold_inside", "Five more minutes? The snow squeaks today. It doesn't always squeak.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("weather_cold_inside", "Five more minutes? The snow squeaks when I walk on it!", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .walkAway("Five. I'm counting.")
       );
       register(
          registry,
-         new Dialogue("weather_turning_cold", "The geese are flying south. Earlier than usual.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("Going to be a long winter?", 0, "weather_geese_winter", false, null))
-            .addResponse(new Dialogue.DialogueResponse("They know something we don't.", 0, "weather_geese_know", false, null))
+         new Dialogue("weather_turning_cold", "My fingers are freezing! I should have worn gloves.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Is it always this cold here?", 0, "weather_geese_winter", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'm cold too.", 0, "weather_geese_know", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
-               "weather_geese_winter", "The geese think so, and geese don't gamble. Split more wood than you think you need.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weather_geese_winter", "At this time of year, yes! Sit by a campfire if you can find one.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("More wood. Right.")
+            .walkAway("I'll do that.")
       );
       register(
          registry,
          new Dialogue(
                "weather_geese_know",
-               "They always do. Wish they'd say.",
+               "Then go and warm up! I've got soup on, so I'm going home.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Ha. Our secret.")
+            .walkAway("Enjoy your soup!")
       );
       register(
          registry,
          new Dialogue(
                "weather_turning_warm",
-               "Saw the first buds on the apple tree. Ground's thawing too. You can smell it.",
+               "I saw so many flowers today! I picked some for my table.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("About time.", 0, "weather_thaw_time", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Spring always sneaks up.", 0, "weather_thaw_sneaks", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That's lovely.", 0, "weather_thaw_time", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I like flowers too.", 0, "weather_thaw_sneaks", false, null))
             .setProfession("any")
       );
       register(
          registry,
          new Dialogue(
                "weather_thaw_time",
-               "Say that to the ground, not me. ...My knees say another two weeks.",
+               "They make the whole house smell nice! My cat keeps eating them, though.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Spring, then.")
+            .walkAway("Ha! Naughty cat.")
       );
       register(
          registry,
          new Dialogue(
                "weather_thaw_sneaks",
-               "It does. One day it's mud, next day the mud smells like things want to grow. Today's the smelling day.",
+               "Do you? The bees like them best of all, so I always leave some.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("The smelling day. Ha.")
+            .walkAway("That's kind of you.")
       );
    }
 
