@@ -5,12 +5,12 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class VillagerPersonality {
    private static final String[][] PREFIXES = new String[][]{
-      {"Good to see you.", "Always nice when you come around.", "Ah, a friendly face."},
-      {"Mm.", "...What.", "You again."},
-      {"What have you been up to?", "Interesting day?", "Anything new out there?"},
-      {"...It's quiet today.", "*sighs softly*", "The days blur together, don't they?"},
-      {"Make it quick.", "I'm busy.", "What do you need?"},
-      {"Oh look, trouble's here.", "You look like you've been rolling in dirt.", "Try not to break anything this time."}
+      {"It's good to see you!", "I'm always glad when you come by!", "Hello, my friend!"},
+      {"Oh, it's you.", "What do you want?", "You again."},
+      {"What have you been up to?", "Have you had a good day?", "Have you seen anything new?"},
+      {"It's quiet today.", "I feel a bit sad today.", "It's been a long week."},
+      {"Be quick, please.", "I'm busy.", "What do you need?"},
+      {"Oh look, here comes trouble!", "You look like you've been rolling in the mud!", "Try not to break anything this time!"}
    };
    private static final VillagerPersonality.Trait[] TRAITS = VillagerPersonality.Trait.values();
 

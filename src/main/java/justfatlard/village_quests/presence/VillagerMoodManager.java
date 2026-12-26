@@ -15,16 +15,16 @@ import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 
 public class VillagerMoodManager {
-   private static final String[] TIRED_PREFIXES = new String[]{"*yawns*", "Mm... early.", "Long day."};
-   private static final String[] ANXIOUS_PREFIXES = new String[]{"*glances around nervously*", "Did you hear that?", "I don't like this weather."};
-   private static final String[] MOONLIT_PREFIXES = new String[]{"Nobody sleeps on this one.", "*nods up at the moon*", "You heard the bell, then.", "Bright enough to read by."};
-   private static final String[] FESTIVE_PREFIXES = new String[]{"Last one of the year.", "*lifts a cup*", "Mind the sparks.", "Everyone's out. Even the ones who said they wouldn't be."};
-   private static final String[] SOCIAL_PREFIXES = new String[]{"Nice day for company.", "Everyone's out today.", "Oh, hello.", "*lowers voice*"};
-   private static final String[] WITHDRAWN_PREFIXES = new String[]{"...", "*steps back*", "I'd rather not."};
-   private static final String[] BUSY_PREFIXES = new String[]{"I'm working.", "Make it quick.", "Can this wait?"};
-   private static final String[] WITHDRAWN_REFUSALS = new String[]{"*turns away*", "*won't look at you*", "*shakes head slowly*"};
-   private static final String[] TIRED_REFUSALS = new String[]{"*yawns, shakes head*", "*turns away, yawning*"};
-   private static final String[] BUSY_REFUSALS = new String[]{"*turns away*", "*nods at their work*", "*doesn't look up*"};
+   private static final String[] TIRED_PREFIXES = new String[]{"*yawns*", "I'm still sleepy.", "It's been a long day."};
+   private static final String[] ANXIOUS_PREFIXES = new String[]{"I'm a bit nervous today.", "Did you hear that?", "I don't like this weather."};
+   private static final String[] MOONLIT_PREFIXES = new String[]{"Isn't the moon bright tonight?", "We're all staying up tonight!", "Did you hear the bell?", "It's nearly as bright as day!"};
+   private static final String[] FESTIVE_PREFIXES = new String[]{"It's the last day of the year!", "Happy New Year!", "Mind the fireworks!", "Everybody's come out tonight!"};
+   private static final String[] SOCIAL_PREFIXES = new String[]{"It's a nice day, isn't it?", "Everybody's out today!", "Oh, hello!", "Have you heard the news?"};
+   private static final String[] WITHDRAWN_PREFIXES = new String[]{"...", "I'm not feeling very chatty.", "I'd rather be on my own today."};
+   private static final String[] BUSY_PREFIXES = new String[]{"I'm working.", "Be quick, please.", "Can this wait?"};
+   private static final String[] WITHDRAWN_REFUSALS = new String[]{"I don't feel like talking today.", "Not today, sorry.", "I'd rather be on my own."};
+   private static final String[] TIRED_REFUSALS = new String[]{"I'm too tired to talk. Sorry!", "I need to go to bed."};
+   private static final String[] BUSY_REFUSALS = new String[]{"I'm busy. Come back later!", "I've got work to do.", "Not now, I'm working."};
 
    public static VillagerMoodManager.Mood getMood(Villager villager, ServerLevel world, ServerPlayer player) {
       if (DarkActionTracker.hasRecentVillagerAttack(player)) {
@@ -94,7 +94,7 @@ public class VillagerMoodManager {
    public static String getTopicAvoidance(UUID villagerUuid) {
       ThreadLocalRandom rng = ThreadLocalRandom.current();
       if (VillagerMemory.hasMemory(villagerUuid, VillagerMemory.MemoryType.HOME_DESTROYED) && rng.nextDouble() < 0.3) {
-         String[] avoidances = new String[]{"*changes the subject*", "*looks away briefly*", "..."};
+         String[] avoidances = new String[]{"Can we talk about something else?", "I'd rather not say.", "..."};
          return avoidances[rng.nextInt(avoidances.length)];
       } else if (VillagerMemory.hasMemory(villagerUuid, VillagerMemory.MemoryType.TRUST_BETRAYED) && rng.nextDouble() < 0.25) {
          String[] guardedness = new String[]{"...Hm.", "...", "*pauses*"};

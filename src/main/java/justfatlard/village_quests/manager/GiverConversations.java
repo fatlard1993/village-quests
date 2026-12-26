@@ -109,8 +109,8 @@ public final class GiverConversations {
 
 	private static void offer(ServerPlayer player, Entity giver, String name, @Nullable String said, QuestGivers.Errand errand) {
 		if (ActiveQuestManager.isFull(player)) {
-			open(player, name, join(said, "You've got enough on your plate already. Come back when one of them's done."),
-				null, null, null, List.of(DialogApi.Choice.of("Fair enough")), (who, index) -> {});
+			open(player, name, join(said, "You're already helping enough people. Come back when you've finished one of your quests!"),
+				null, null, null, List.of(DialogApi.Choice.of("All right")), (who, index) -> {});
 			return;
 		}
 		DialogApi.Hint hint = switch (errand.kind()) {
@@ -156,8 +156,8 @@ public final class GiverConversations {
 	private static void waiting(ServerPlayer player, Entity giver, String name, @Nullable String said, ErrandQuest quest) {
 		String target = quest.errand().target() == null ? "They" : quest.errand().target().name();
 		String text = quest.errand().kind() == QuestGivers.Kind.DELIVER && !quest.checkCompletion(player)
-			? "You've lost what I gave you for " + target + "? Then let it go, and ask me again."
-			: target + " is waiting on you.";
+			? "Have you lost what I gave you for " + target + "? Then give up on this, and ask me again."
+			: target + " is waiting for you.";
 		open(player, name, join(said, text), null, null, null, stillOn(), (who, index) -> {
 			if (index == 1) letGo(who, quest);
 		});
@@ -168,7 +168,7 @@ public final class GiverConversations {
 		String from = quest.getRequesterName();
 		if (deliver && !quest.checkCompletion(player)) {
 			open(player, name, join(said, from + " sent you? You don't seem to have anything for me."),
-				null, null, null, List.of(DialogApi.Choice.of("I'll find it")), (who, index) -> {});
+				null, null, null, List.of(DialogApi.Choice.of("I'll go and find it")), (who, index) -> {});
 			return;
 		}
 		ItemStack carried = quest.errand().items();
@@ -192,7 +192,7 @@ public final class GiverConversations {
 		ActiveQuestManager.completeQuest(player, quest, quest.village(), standing);
 		String thanks = quest.errand().thanks();
 		ItemStack reward = quest.errand().reward();
-		open(player, speaker, thanks != null && !thanks.isBlank() ? thanks : "Thank you. That's a weight off.",
+		open(player, speaker, thanks != null && !thanks.isBlank() ? thanks : "Thank you so much!",
 			reward.isEmpty() ? null : hint(reward, "» Receive:"), null, null,
 			List.of(DialogApi.Choice.of("You're welcome")), (who, index) -> {});
 	}
@@ -204,7 +204,7 @@ public final class GiverConversations {
 	// ---- Pieces ----
 
 	private static List<DialogApi.Choice> stillOn() {
-		return List.of(DialogApi.Choice.of("I'm on it"), new DialogApi.Choice("Let it go", ACCENT_LEAVE, "minecraft:barrier"));
+		return List.of(DialogApi.Choice.of("I'm working on it"), new DialogApi.Choice("Give up on it", ACCENT_LEAVE, "minecraft:barrier"));
 	}
 
 	/** What the giver was holding for this player, said before anything else, as a villager's held lines are. */

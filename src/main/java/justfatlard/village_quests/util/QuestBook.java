@@ -44,7 +44,7 @@ public final class QuestBook {
 
 		List<Filterable<Component>> pages = new ArrayList<>();
 		if (carrying.isEmpty()) {
-			pages.add(Filterable.passThrough(Component.literal("Nothing pressing.\n\nNobody is waiting on you.")
+			pages.add(Filterable.passThrough(Component.literal("You haven't got any quests.\n\nAsk a villager if they need any help.")
 				.withStyle(ChatFormatting.DARK_GRAY)));
 		} else {
 			for (VillagerQuest quest : carrying) {
@@ -56,7 +56,7 @@ public final class QuestBook {
 
 		ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
 		book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
-			Filterable.passThrough("Your Word"), player.getName().getString(), 0, pages, true));
+			Filterable.passThrough("Quest Book"), player.getName().getString(), 0, pages, true));
 
 		show(player, book);
 	}

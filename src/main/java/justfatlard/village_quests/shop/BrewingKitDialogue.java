@@ -44,8 +44,8 @@ public final class BrewingKitDialogue {
 	private static Component sell(net.minecraft.world.entity.npc.villager.Villager villager,
 			ServerPlayer player, String optionId) {
 		if (countEmeralds(player) < PRICE) {
-			return Component.literal("I can do better than teach you. I can set you up. A stand, and enough to start. "
-				+ PRICE + " emeralds.");
+			return Component.literal("I can sell you everything you need to start! You get a brewing stand, blaze powder, "
+				+ "nether wart and bottles. It costs " + PRICE + " emeralds.");
 		}
 
 		takeEmeralds(player);
@@ -55,9 +55,9 @@ public final class BrewingKitDialogue {
 		give(player, new ItemStack(Items.GLASS_BOTTLE, 3));
 
 		// The one fact nothing in the game states, and the one everybody gets wrong.
-		return Component.literal("The powder is not an ingredient. It is the fire: it goes in the side and it burns while you work. "
-			+ "The wart goes in first, every time, and turns water into something that can become anything. "
-			+ "Everything after that is just deciding what.");
+		return Component.literal("Put the blaze powder in the slot on the left. That's the fuel. Then put your water bottles "
+			+ "at the bottom, and nether wart at the top. Always start with nether wart! After that, you can add "
+			+ "whatever makes the potion you want.");
 	}
 
 	private static void give(ServerPlayer player, ItemStack stack) {

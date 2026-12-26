@@ -38,7 +38,7 @@ public class VillageQuestsCommands {
                            ServerPlayer player = ((CommandSourceStack)context.getSource()).getPlayerOrException();
                            if (!ActiveQuestManager.hasActiveQuest(player)) {
                               player.sendSystemMessage(
-                                 Component.literal("Nothing to walk away from.")
+                                 Component.literal("You haven't got a quest to give up.")
                                     .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
                                  false
                               );
@@ -50,9 +50,9 @@ public class VillageQuestsCommands {
                               // it is confirming.
                               PandoricalApi.notices().offer(player, new NoticeApi.Notice(
                                  "abandon", NOTICE_KIND, "minecraft:written_book",
-                                 "Walk away from " + quest.getRequesterName() + "'s task? They will remember this",
+                                 "Give up on " + quest.getRequesterName() + "'s quest? They will like you a little less",
                                  java.util.List.of(
-                                    new NoticeApi.Choice("yes", "minecraft:barrier", "Walk away"),
+                                    new NoticeApi.Choice("yes", "minecraft:barrier", "Give up"),
                                     new NoticeApi.Choice("no", "minecraft:emerald", "Keep it")),
                                  120));
                               return 1;
@@ -66,7 +66,7 @@ public class VillageQuestsCommands {
                               ServerPlayer player = ((CommandSourceStack)context.getSource()).getPlayerOrException();
                               if (!ActiveQuestManager.hasActiveQuest(player)) {
                                  player.sendSystemMessage(
-                                    Component.literal("Nothing to walk away from.")
+                                    Component.literal("You haven't got a quest to give up.")
                                        .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
                                     false
                                  );

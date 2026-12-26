@@ -8,10 +8,10 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class InteractionLimiter {
    private static final Map<UUID, Map<UUID, Set<String>>> DAILY_USED_OPTIONS = new ConcurrentHashMap<>();
-   private static final String[] SHUNNED_REFUSALS = new String[]{"*turns away*", "*won't look at you*", "Go away."};
-   private static final String[] HOSTILE_REFUSALS = new String[]{"*hesitates*", "I have nothing to say to you.", "Not now."};
-   private static final String[] DISTRUSTED_REFUSALS = new String[]{"*looks uncomfortable*"};
-   private static final String[] EXHAUSTED_MESSAGES = new String[]{"I already said what I had to say.", "*busy*", "We've talked enough for today."};
+   private static final String[] SHUNNED_REFUSALS = new String[]{"I'm not talking to you.", "Leave me alone!", "Go away."};
+   private static final String[] HOSTILE_REFUSALS = new String[]{"I don't want to talk to you.", "I have nothing to say to you.", "Not now."};
+   private static final String[] DISTRUSTED_REFUSALS = new String[]{"I'd rather not talk to you."};
+   private static final String[] EXHAUSTED_MESSAGES = new String[]{"We've talked enough for now!", "I'm busy. Come back later!", "We've talked enough for today."};
 
    public static String checkReputationRefusal(int reputation) {
       ReputationBand band = ReputationBand.getBand(reputation);

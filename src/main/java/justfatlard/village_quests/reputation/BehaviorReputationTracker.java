@@ -117,7 +117,7 @@ public class BehaviorReputationTracker {
          }
 
          String villagerName = VillageQuests.getNameManager().getName(villager);
-         String[] spamRefusalsx = new String[]{villagerName + " turns away.", villagerName + " has nothing more to say.", villagerName + " looks past you."};
+         String[] spamRefusalsx = new String[]{villagerName + " turns away.", villagerName + " has nothing more to say.", villagerName + " doesn't want to talk."};
          String refusal = spamRefusalsx[ThreadLocalRandom.current().nextInt(spamRefusalsx.length)];
          player.sendSystemMessage(Component.literal(refusal).withStyle(ChatFormatting.GRAY), true);
          return true;

@@ -112,15 +112,15 @@ public class PresenceTracker {
 
       return switch (density) {
          case 0 -> {
-            String[] stranger = new String[]{"Don't think we've met. ", "You're new. ", "*looks you over* "};
+            String[] stranger = new String[]{"I don't think we've met. ", "You're new here! ", "Hello, stranger! "};
             yield stranger[rng.nextInt(stranger.length)];
          }
          case 1 -> {
-            String[] rare = new String[]{"Haven't seen you in a while. ", "Oh. You're back. ", "Been a while. "};
+            String[] rare = new String[]{"I haven't seen you for a while! ", "Oh, you're back! ", "It's been ages! "};
             yield rare[rng.nextInt(rare.length)];
          }
          case 2 -> {
-            String[] regular = new String[]{"Oh, you're back. ", "There you are. ", "Thought I'd see you today. "};
+            String[] regular = new String[]{"Oh, you're back! ", "There you are! ", "I thought I'd see you today! "};
             yield regular[rng.nextInt(regular.length)];
          }
          case 3 -> "";

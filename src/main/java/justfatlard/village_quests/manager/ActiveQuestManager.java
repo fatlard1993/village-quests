@@ -174,7 +174,7 @@ public class ActiveQuestManager {
          quest.onDropped(player);
          // Said to your face next time, not announced. No blame in it.
          justfatlard.village_quests.util.VillagerVoice.queue(player, quest.getVillagerUuid(), quest.getRequesterName(),
-            "I stopped expecting you on that thing I asked, by the way. No harm done.");
+            "You didn't get round to that job I asked you about, so I've sorted it out. Never mind!");
       }
    }
 
@@ -213,7 +213,7 @@ public class ActiveQuestManager {
       // truer than quietly dropping whatever was oldest.
       if (isFull(player)) {
          justfatlard.village_quests.util.VillagerVoice.queue(player, newQuest.getVillagerUuid(), newQuest.getRequesterName(),
-            "You've got enough on your plate already. Come back when one of them's done.");
+            "You're already helping enough people. Come back when you've finished one of your quests!");
          return false;
       }
 
@@ -340,7 +340,7 @@ public class ActiveQuestManager {
          }
 
          quest.onDropped(player);
-         justfatlard.village_quests.util.VillagerVoice.queue(player, quest.getVillagerUuid(), quest.getRequesterName(), "*watches you go*");
+         justfatlard.village_quests.util.VillagerVoice.queue(player, quest.getVillagerUuid(), quest.getRequesterName(), "Oh. All right, then.");
          if (quest instanceof MobEventQuest mobQuest) {
             ServerLevel var5 = player.level();
             if (var5 instanceof ServerLevel) {

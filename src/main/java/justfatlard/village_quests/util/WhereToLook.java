@@ -27,35 +27,35 @@ public final class WhereToLook {
 
 	static {
 		// Underground
-		PLACES.put(Items.IRON_INGOT, "iron turns up in most caves, once you are under the grass");
-		PLACES.put(Items.COAL, "coal sits shallow, in almost any hillside");
-		PLACES.put(Items.DIAMOND, "deep. Deeper than feels sensible");
-		PLACES.put(Items.FLINT, "gravel gives up flint if you dig enough of it");
-		PLACES.put(Items.STONE, "any cave mouth, or a hillside you do not mind spoiling");
-		PLACES.put(Items.CLAY_BALL, "riverbanks, in the shallows where the water goes cloudy");
+		PLACES.put(Items.IRON_INGOT, "in most caves");
+		PLACES.put(Items.COAL, "in hillsides and caves");
+		PLACES.put(Items.DIAMOND, "very deep underground, near the bottom of the world");
+		PLACES.put(Items.FLINT, "dig gravel, and you'll get some now and then");
+		PLACES.put(Items.STONE, "dig into a hillside or a cave");
+		PLACES.put(Items.CLAY_BALL, "in shallow water, in rivers and swamps");
 
 		// Animals
-		PLACES.put(Items.LEATHER, "cows, and there are usually some in the fields");
+		PLACES.put(Items.LEATHER, "from cows");
 		PLACES.put(Items.FEATHER, "chickens");
-		PLACES.put(Items.RABBIT_HIDE, "rabbits, if you can catch them");
-		PLACES.put(Items.STRING, "spiders after dark, or the cobwebs in an old mineshaft");
-		PLACES.put(Items.SPIDER_EYE, "spiders after dark");
-		PLACES.put(Items.INK_SAC, "squid, out where the water goes deep");
-		PLACES.put(Items.TROPICAL_FISH, "the warm oceans, with a bucket or a rod");
+		PLACES.put(Items.RABBIT_HIDE, "from rabbits");
+		PLACES.put(Items.STRING, "from spiders at night, or from cobwebs in old mineshafts");
+		PLACES.put(Items.SPIDER_EYE, "from spiders, at night");
+		PLACES.put(Items.INK_SAC, "from squid, in deep water");
+		PLACES.put(Items.TROPICAL_FISH, "in warm oceans. Use a fishing rod or a water bucket");
 
 		// Growing things
-		PLACES.put(Items.SWEET_BERRIES, "berry bushes, thick in the taiga");
-		PLACES.put(Items.BAMBOO, "the jungle, if the pandas have left any");
-		PLACES.put(Items.HONEYCOMB, "a bee nest, and light a fire under it first unless you like stinging");
-		PLACES.put(Items.HONEY_BOTTLE, "a bee nest, and light a fire under it first unless you like stinging");
-		PLACES.put(Items.WHEAT, "the fields, or someone else's fields");
-		PLACES.put(Items.HAY_BLOCK, "wheat, nine at a time");
+		PLACES.put(Items.SWEET_BERRIES, "on berry bushes in the taiga");
+		PLACES.put(Items.BAMBOO, "in the jungle");
+		PLACES.put(Items.HONEYCOMB, "from a full bee nest, with shears. Light a campfire under it first, so the bees don't sting");
+		PLACES.put(Items.HONEY_BOTTLE, "from a full bee nest, with a glass bottle. Light a campfire under it first, so the bees don't sting");
+		PLACES.put(Items.WHEAT, "grow it from seeds, or look in the village's fields");
+		PLACES.put(Items.HAY_BLOCK, "made from nine wheat");
 
 		// Somewhere worse
-		PLACES.put(Items.NETHER_WART, "the nether, growing in the soul sand of a fortress");
-		PLACES.put(Items.BLAZE_POWDER, "a nether fortress, and the blazes there will not simply hand it over");
-		PLACES.put(Items.GHAST_TEAR, "the nether, and a ghast has to be crying to give one up");
-		PLACES.put(Items.BONE_MEAL, "skeletons, and their bones grind down");
+		PLACES.put(Items.NETHER_WART, "in the soul sand of a Nether fortress");
+		PLACES.put(Items.BLAZE_POWDER, "from blazes, in a Nether fortress");
+		PLACES.put(Items.GHAST_TEAR, "from ghasts, in the Nether");
+		PLACES.put(Items.BONE_MEAL, "made from bones, which skeletons drop");
 	}
 
 	/** Where to go for this, or null when it is something you make rather than find. */
