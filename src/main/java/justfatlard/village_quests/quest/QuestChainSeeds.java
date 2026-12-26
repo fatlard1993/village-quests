@@ -268,12 +268,8 @@ public class QuestChainSeeds {
             removeSeed(village.getId(), "honey_recovery", player.getUUID());
             ThreadLocalRandom rng = ThreadLocalRandom.current();
             String[] greetings = new String[]{
-               villagerName
-                  + ": 'She's better. The coughing stopped three days ago. She asked who brought the honey. I told her.' *pause* 'She made you something. It's on the windowsill. Take it when you pass by.'",
-               villagerName
-                  + ": '*stops what they're doing* The honey worked. My wife, she's breathing easy again. First time in weeks.' *quiet* 'She wanted to thank you herself but she's resting. She left something for you.'",
-               villagerName
-                  + ": '*looks up, and for the first time you see something other than worry* She's okay. She's going to be okay. The honey... it helped. She baked something. For you. Said it was the least she could do.'"
+               "My wife is better! The honey you brought cured her cough. She baked you some cookies to say thank you.",
+               "The honey worked! My wife hasn't coughed for three days. She made you some cookies."
             };
             VillagerVoice.queue(player, villager.getUUID(), villagerName, greetings[rng.nextInt(greetings.length)]);
             ScheduledActions.schedule(player, 40, () -> {
@@ -420,26 +416,12 @@ public class QuestChainSeeds {
 
       @Override
       public String getDescription() {
-         String[] descriptions = new String[]{
-            this.childName
-               + ": '*runs up* My "
-               + this.getParentWord()
-               + " told me about you. About the bread. I want to help people too. Can you show me how?'",
-            this.childName
-               + ": '*standing in front of you, barely tall enough to see over the fence* You brought food. When nobody else did. "
-               + this.parentName
-               + " told me. Can I come with you next time?'",
-            this.childName
-               + ": '"
-               + this.parentName
-               + " said you didn't have to help. But you did. I want to do that. I want to be the kind of person who does that.'"
-         };
-         return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
+         return this.childName + ": \"" + this.parentName + " told me you brought us bread when we were hungry! I want to help people too. Will you talk to me about it?\"";
       }
 
       @Override
       public String getObjective() {
-         return this.childName + " wants to learn how you help people";
+         return "talk to " + this.childName + ", who wants to help people like you do";
       }
 
       @Override
@@ -450,9 +432,11 @@ public class QuestChainSeeds {
       @Override
       public void onComplete(ServerPlayer player) {
          ThreadLocalRandom rng = ThreadLocalRandom.current();
-         VillagerVoice.queue(player, this.villagerUuid, this.childName, this.childName + ": '*walks beside you a while, then* Do you get scared? When you go out there?'");
-         VillagerVoice.queue(player, this.villagerUuid, this.childName, this.childName + ": '*quiet* " + this.parentName + " cried that night. I heard. But it was the good kind. I think.'");
-         int mailDelay = (int)((2 + rng.nextInt(2)) * 24000L);
+         VillagerVoice.queueBeats(player, this.villagerUuid, this.childName, List.of(
+            "Do you get scared when you go out there?",
+            this.parentName + " cried when you brought the bread. They said it was because they were happy.",
+            "When I grow up, I'm going to help people too!"
+         ));
          this.completed = true;
       }
 
@@ -490,15 +474,12 @@ public class QuestChainSeeds {
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": 'The animals on the east side are fine. The fence over there was just repaired. But the west side... "
-            + this.originalRequester
-            + " counted. Three missing from the west pen.'";
+         return this.requesterName + ": \"Do you remember the fence you mended? I want to tell you what happened to the animals.\"";
       }
 
       @Override
       public String getObjective() {
-         return "something happened to the animals on the unfixed side of the village";
+         return "talk to " + this.requesterName + " about the fence you mended";
       }
 
       @Override
@@ -508,9 +489,10 @@ public class QuestChainSeeds {
 
       @Override
       public void onComplete(ServerPlayer player) {
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": 'The fence you mended held. The one nobody else touched didn't.'");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": '*counting under breath* Three missing from the west pen. All safe on your side. Every one.'");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": 'You fixed a fence. That's what you did. And that was enough.'");
+         VillagerVoice.queueBeats(player, this.villagerUuid, this.requesterName, List.of(
+            "Something tried to get at the animals in the night, and your fence kept it out.",
+            "Every one of them is safe. Thank you!"
+         ));
          this.completed = true;
       }
    }
@@ -526,15 +508,12 @@ public class QuestChainSeeds {
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": '*holding something* "
-            + this.senderName
-            + " is gone. You knew that. But did you know what you carried? That message. *voice cracks* That was ten years of silence breaking. And you carried it. Without even knowing.'";
+         return this.requesterName + ": \"" + this.senderName + " has died. I want to tell you about the message you brought me from them.\"";
       }
 
       @Override
       public String getObjective() {
-         return this.requesterName + " has something to tell you about " + this.senderName;
+         return "talk to " + this.requesterName + " about " + this.senderName;
       }
 
       @Override
@@ -544,9 +523,10 @@ public class QuestChainSeeds {
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": '*holds the message to their chest*'");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName
-                     + ": 'They couldn't come themselves. All those years. And then they sent you. A stranger. With the only words that mattered.'");
+         VillagerVoice.queueBeats(player, this.villagerUuid, this.requesterName, List.of(
+            "We'd had an argument, and we hadn't spoken for years.",
+            "Your message was the last thing " + this.senderName + " ever said to me. I'm so glad you brought it."
+         ));
       }
    }
 
@@ -558,13 +538,12 @@ public class QuestChainSeeds {
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": 'The hill. East of here. You planted something there, didn't you? *long pause* My daughter used to sit there. Before she got sick. She'd watch the clouds. *quieter* She's buried there. You planted flowers on her grave and you didn't even know.'";
+         return this.requesterName + ": \"I want to talk to you about the flowers you planted near the village. My daughter is buried close to there.\"";
       }
 
       @Override
       public String getObjective() {
-         return this.requesterName + " recognized what you planted";
+         return "talk to " + this.requesterName + " about the flowers you planted";
       }
 
       @Override
@@ -574,9 +553,10 @@ public class QuestChainSeeds {
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": 'I go up there now. To see what you planted. It's growing.'");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": '*voice breaks* She would have liked that.'");
-         int mailDelay = (int)((3 + ThreadLocalRandom.current().nextInt(3)) * 24000L);
+         VillagerVoice.queueBeats(player, this.villagerUuid, this.requesterName, List.of(
+            "She got ill, and she died very young. She loved flowers.",
+            "I visit her every day, and now there are flowers there. Thank you."
+         ));
       }
    }
 
@@ -587,13 +567,12 @@ public class QuestChainSeeds {
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": 'Remember those tools you brought? The wooden ones? The kid took them. Been practicing ever since. Hitting rocks with a wooden pickaxe for weeks. *shakes head* They're ready for real tools now.'";
+         return this.requesterName + ": \"Do you remember the wooden tools you brought me? One of the children has been using them. I want to tell you about it!\"";
       }
 
       @Override
       public String getObjective() {
-         return "the child who took the wooden tools is ready for something more";
+         return "talk to " + this.requesterName + " about the wooden tools you brought";
       }
 
       @Override
@@ -603,9 +582,11 @@ public class QuestChainSeeds {
 
       @Override
       public void onComplete(ServerPlayer player) {
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": 'I watched them every morning. Same rock. Same pickaxe. Didn't miss a day.'");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": 'The handle broke twice. They fixed it both times. Didn't ask for help. Didn't complain.'");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": '*quiet* You gave them something to reach for. They don't know that. But I do.'");
+         VillagerVoice.queueBeats(player, this.villagerUuid, this.requesterName, List.of(
+            "They practise with them every single morning.",
+            "They're getting good at it! They want to be a toolsmith when they grow up.",
+            "You gave them something they love doing. Thank you."
+         ));
          this.completed = true;
       }
    }

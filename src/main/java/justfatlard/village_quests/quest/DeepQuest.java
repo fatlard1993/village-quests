@@ -59,20 +59,21 @@ public abstract class DeepQuest extends VillagerQuest {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"Can we talk? About that day. When you saved them but I lost everything else. Bring some bread. We'll sit.\"";
+         return this.requesterName + ": \"You saved my child that day, and I never thanked you, because I'd lost my home. Would you bring me a bread, so we can sit and talk?\"";
       }
 
       @Override
       public String getObjective() {
-         return this.requesterName + " wants to sit and talk: bring bread";
+         return "bring a bread to " + this.requesterName + ", who wants to thank you";
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"I never thanked you properly.\"");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"I was angry. At you. At myself. At the world.\"");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"The house can be rebuilt. They can't be.\"");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"I needed to say that. To someone.\"");
+         VillagerVoice.queueBeats(player, this.villagerUuid, this.requesterName, java.util.List.of(
+            "I should have thanked you a long time ago.",
+            "I'd lost my house, and I was angry with everybody.",
+            "A house can be built again. My child can't. Thank you."
+         ));
       }
    }
 
@@ -106,10 +107,10 @@ public abstract class DeepQuest extends VillagerQuest {
          String var1 = this.topic;
 
          return switch (var1) {
-            case "loneliness" -> this.requesterName + ": \"I need to talk to someone. Not ask for help. Just... talk. Bring a flower. Something alive.\"";
-            case "regret" -> this.requesterName + ": \"I need to write something down. Before I forget what I should have said. Bring paper.\"";
-            case "fear" -> this.requesterName + ": \"I'm scared. I can't be in the dark right now. Bring torches. Please.\"";
-            default -> this.requesterName + ": \"I need to talk to someone. Bring bread. We'll sit.\"";
+            case "loneliness" -> this.requesterName + ": \"I've been lonely lately. Would you come and talk to me? Bring a dandelion, if you can. They cheer me up.\"";
+            case "regret" -> this.requesterName + ": \"I was unkind to a friend, and I want to write and say sorry. Would you bring me some paper?\"";
+            case "fear" -> this.requesterName + ": \"I'm scared of the dark. Would you bring me 4 torches for my house?\"";
+            default -> this.requesterName + ": \"I'd like some company. Would you bring me a bread, and sit with me for a while?\"";
          };
       }
 
@@ -118,38 +119,22 @@ public abstract class DeepQuest extends VillagerQuest {
          String var1 = this.topic;
 
          return switch (var1) {
-            case "loneliness" -> this.requesterName + " is lonely: bring a flower";
-            case "regret" -> this.requesterName + " needs to write something: bring paper";
-            case "fear" -> this.requesterName + " is afraid of the dark: bring torches";
-            default -> this.requesterName + " wants to sit and talk: bring bread";
+            case "loneliness" -> this.requesterName + " is lonely: bring them a dandelion";
+            case "regret" -> this.requesterName + " wants to write a letter: bring a piece of paper";
+            case "fear" -> this.requesterName + " is scared of the dark: bring 4 torches";
+            default -> this.requesterName + " wants some company: bring a bread";
          };
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String var2 = this.topic;
-         switch (var2) {
-            case "loneliness":
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"Sometimes the village feels empty even when it's full.\"");
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"Everyone has their work. Their trades. I just stand in the square.\"");
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"...That's why I asked you here.\"");
-               break;
-            case "regret":
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"I should have been kinder.\"");
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"There was a moment. I knew what to say. I didn't say it.\"");
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"They moved to the other side of the village after that.\"");
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"It's too late now. ...I just wanted someone to know.\"");
-               break;
-            case "fear":
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"I'm scared.\"");
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"Every night. The window. I count.\"");
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"The walls are thick. I know. I know that.\"");
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"I know.\"");
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"...Saying it helps. I think.\"");
-               break;
-            default:
-               VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"I don't even know what I wanted to say.\"");
-         }
+         String[] lines = switch (this.topic) {
+            case "loneliness" -> new String[]{"Thank you. It's lovely.", "Everybody is so busy with their work, and I don't have many friends here.", "It was nice of you to come. I feel better already."};
+            case "regret" -> new String[]{"Thank you. I'll write to them tonight.", "I said something unkind to a friend, and we haven't spoken since.", "I should have said sorry straight away. I hope they'll read it."};
+            case "fear" -> new String[]{"Thank you. I'll put these up right now.", "I lie awake at night and listen to the zombies outside.", "It helps to have told somebody."};
+            default -> new String[]{"Thank you. Sit down, there's plenty of room.", "I didn't want to talk about anything in particular. I only wanted some company."};
+         };
+         VillagerVoice.queueBeats(player, this.villagerUuid, this.requesterName, java.util.List.of(lines));
       }
    }
 
@@ -162,21 +147,21 @@ public abstract class DeepQuest extends VillagerQuest {
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": \"I still think about what I asked you to do. And what you didn't do. Bring a torch. I don't want to have this conversation in the dark.\"";
+         return this.requesterName + ": \"I keep thinking about what I asked you to do, and how you said no. Would you bring me a torch? I'd like to talk, and it's dark in here.\"";
       }
 
       @Override
       public String getObjective() {
-         return this.requesterName + " wants to talk about what happened: bring a torch";
+         return "bring a torch to " + this.requesterName + ", who wants to talk about what they asked you to do";
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"Was I wrong to ask?\"");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"I keep going over it. What I said. What you did.\"");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"I don't know anymore.\"");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"...I still don't know. I don't think I will.\"");
+         VillagerVoice.queueBeats(player, this.villagerUuid, this.requesterName, java.util.List.of(
+            "I shouldn't have asked you to hurt anybody.",
+            "I was so angry that it seemed like a good idea.",
+            "I'm glad you said no. Thank you."
+         ));
       }
    }
 
@@ -189,13 +174,12 @@ public abstract class DeepQuest extends VillagerQuest {
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": \"You broke your promise. Then you saved my life. Bring something that means something to you. I need to see if you understand what that costs.\"";
+         return this.requesterName + ": \"You broke a promise to me, and then you saved my life. I don't know what to think of you. If you're sorry, bring me an emerald, and we'll start again.\"";
       }
 
       @Override
       public String getObjective() {
-         return this.requesterName + " wants proof you understand what trust costs: bring an emerald";
+         return "bring an emerald to " + this.requesterName + ", to say sorry for breaking your promise";
       }
 
       @Override
@@ -208,10 +192,11 @@ public abstract class DeepQuest extends VillagerQuest {
             }
          }
 
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"I keep going back and forth.\"");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"One minute I hate you. The next I remember what you did.\"");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"I'm not forgiving you.\"");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"But I'm not forgetting the good either.\"");
+         VillagerVoice.queueBeats(player, this.villagerUuid, this.requesterName, java.util.List.of(
+            "You really are sorry, then.",
+            "I was angry with you for a long time. You did save my life, though.",
+            "I haven't forgiven you yet, but I'm going to try."
+         ));
       }
    }
 
@@ -224,19 +209,20 @@ public abstract class DeepQuest extends VillagerQuest {
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": \"The tool still works perfectly. Like he's still here. Could you bring me some iron? I want to make something. For him.\"";
+         return this.requesterName + ": \"My grandfather's tool still works perfectly since you mended it. Would you bring me an iron ingot? I want to make a tool of my own, like he did.\"";
       }
 
       @Override
       public String getObjective() {
-         return this.requesterName + " wants to make something in their grandfather's memory: bring iron";
+         return "bring an iron ingot to " + this.requesterName + ", who wants to make a tool like their grandfather's";
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"He would have liked you.\"");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"Always said tools outlive their makers. Guess he was right.\"");
+         VillagerVoice.queueBeats(player, this.villagerUuid, this.requesterName, java.util.List.of(
+            "Thank you. I'm going to start on it tonight.",
+            "My grandfather would have liked you."
+         ));
       }
    }
 }
