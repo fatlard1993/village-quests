@@ -26,9 +26,9 @@ class HealGolemQuest extends CreationQuest {
    @Override
    public String getDescription() {
       String[] descriptions = new String[]{
-         "The golem's hurt. You can see the cracks from here. It won't let me close enough to help. It lets you close.",
-         "It's been limping since the last raid. I tried to bring iron but it swung at me. I don't think it meant to. It's in pain.",
-         "There's rust in the cracks now. Every morning more. It still patrols but slower. Much slower. It trusts you more than us."
+         "Our golem is hurt. It won't let me near it, but it might let you. Would you use some iron ingots on it?",
+         "The golem has cracks all over it. Iron ingots will fix them. Would you do it? I'm scared of it.",
+         "The golem is badly hurt, and it keeps us safe. Would you take it some iron ingots?"
       };
       return this.requesterName + ": \"" + descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)] + "\"";
    }
@@ -72,8 +72,9 @@ class HealGolemQuest extends CreationQuest {
    @Override
    public String getAnticipationLine() {
       String[] lines = new String[]{
-         "I'll keep an eye on it. Check back sometime. Want to make sure it holds.", "Come by again. I want to see if it starts giving flowers out again."
-      };
+            "I'll keep an eye on it. Come back and see how it's doing.",
+            "Come by again. It gives out flowers when it's feeling well."
+         };
       return lines[ThreadLocalRandom.current().nextInt(lines.length)];
    }
 
@@ -82,12 +83,12 @@ class HealGolemQuest extends CreationQuest {
       if (ThreadLocalRandom.current().nextFloat() < 0.15F) {
          this.gracefulFailure = true;
          VillagerQuest.recordGracefulFailure(this.villagerUuid, CreationQuest.CreationType.HEAL_GOLEM);
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"You tried. We both did. ...It's not holding. The cracks came back overnight.\"");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"The cracks came back overnight. Thank you for trying, though.\"");
       } else {
          String[] responses = new String[]{
-            "It's standing straighter. I can see it from here. The cracks are closed.",
-            "*watching from a distance* It turned its head toward me just now. First time in days.",
-            "The children ran up to it this morning. It let them. *voice catches* It let them."
+            "The cracks are gone! Thank you.",
+            "It looks so much better. We're all safer now.",
+            "The children ran up to it this morning, and it let them. It must be feeling better."
          };
          String response = responses[ThreadLocalRandom.current().nextInt(responses.length)];
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, response);
@@ -110,9 +111,9 @@ class HealGolemQuest extends CreationQuest {
          this.scheduleAftermathLetter(
             player,
             new String[]{
-               "It gave a flower to the baker's kid today. First time since the raid. I watched from my window.",
-               "I walked past it last night. It turned to look at me. Not a flinch. Just a look. That's enough."
-            }
+            "The golem gave a flower to one of the children today. It must be feeling better.",
+            "I walked past the golem last night and it's still doing well. Thank you."
+         }
          );
       }
 

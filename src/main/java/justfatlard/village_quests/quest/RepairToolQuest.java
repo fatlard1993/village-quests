@@ -31,12 +31,12 @@ class RepairToolQuest extends CreationQuest {
 
    @Override
    public String getDescription() {
-      return this.requesterName + ": \"This is " + this.toolName + ", my grandfather's tool. It's nearly broken. Can you fix it?\"";
+      return this.requesterName + ": \"This is " + this.toolName + ", my grandfather's old tool. It's nearly broken. Would you repair it on an anvil and bring it back?\"";
    }
 
    @Override
    public String getObjective() {
-      return this.toolName + " is falling apart. " + this.requesterName + " needs it whole again";
+      return this.toolName + ": repair it, then take it back to " + this.requesterName;
    }
 
    @Override
@@ -58,7 +58,8 @@ class RepairToolQuest extends CreationQuest {
       this.scheduleAftermathLetter(
          player,
          new String[]{
-            "I used it today. For the first time since he passed. It felt right.", "My daughter asked about the tool. I told her the story. She listened."
+            "I used my grandfather's tool today. It works like new. Thank you.",
+            "My daughter asked about the tool, so I told her about my grandfather. Thank you for mending it."
          }
       );
       this.completed = true;

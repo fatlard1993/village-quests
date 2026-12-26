@@ -18,12 +18,11 @@ class VillageDevelopmentQuest extends VillagerQuest {
    @Override
    public String getDescription() {
       String[] descriptions = new String[]{
-         this.requesterName + ": \"My daughter's getting married. There's nowhere for them to live. Could you help make room?\"",
-         this.requesterName + ": \"The family from the east road finally arrived. Three children. They're sleeping in the church.\"",
-         this.requesterName + ": \"I've watched two families leave this year. Not enough space. Not enough beds. That has to change.\"",
-         this.requesterName + ": \"My son wants to stay. Start his own trade. But there's no room. There hasn't been room for a long time.\""
+         "My daughter's getting married and they have nowhere to live. Would you build somewhere near the bell, with 2 beds in it?",
+         "A new family has just arrived and we have no beds for them. Could you build somewhere near the bell, with 2 beds in it?",
+         "My son wants to stay here and learn a trade, but we have no room. Would you build somewhere near the bell, with 2 beds in it?"
       };
-      return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
+      return this.requesterName + ": \"" + descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)] + "\"";
    }
 
    @Override
@@ -51,11 +50,10 @@ class VillageDevelopmentQuest extends VillagerQuest {
    @Override
    public void onComplete(ServerPlayer player) {
       String[] responses = new String[]{
-         "There's room now. That's what matters.",
-         "I can hear them moving in already. The walls aren't even dry.",
-         "More people means more noise. I've missed noise.",
-         "She came by to look at it. Didn't say anything. Just stood in the doorway. That was enough."
-      };
+            "Now there's room for them. Thank you!",
+            "They're moving in already.",
+            "It'll be good to have more people around. Thank you."
+         };
       String response = responses[ThreadLocalRandom.current().nextInt(responses.length)];
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, response);
       this.completed = true;

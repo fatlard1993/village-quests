@@ -2,9 +2,7 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
@@ -23,7 +21,6 @@ class LightTownQuest extends CreationQuest {
 
    private final BlockPos villageCenter;
    private final int villageRadius = 48;
-   private final String biome;
 
    /** Lights already standing when the job was offered, so only new ones count. */
    private int lightsAtOffer = -1;
@@ -31,56 +28,15 @@ class LightTownQuest extends CreationQuest {
    public LightTownQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String biome) {
       super(CreationQuest.CreationType.LIGHT_TOWN, requesterName, villagerUuid, 10);
       this.villageCenter = villageCenter;
-      this.biome = biome;
    }
 
    @Override
    public String getDescription() {
-      String var2 = this.biome;
-
-      String[] descriptions = switch (var2) {
-         case "desert" -> new String[]{
-            "The sand swallows every shadow at night. You can't see the scorpions until you've stepped on one. We need lights.",
-            "The children won't walk to the well after dark. Something moves out there in the dunes.",
-            "Desert nights are blinding dark. No trees, no cover, nothing between you and whatever's out there.",
-            "The shepherd's kid fell in the dark last week. Split their chin open. We can't keep pretending the paths are safe.",
-            "The shepherd lost two animals to the dark. Walked right off the path."
-         };
-         case "taiga", "snowy" -> new String[]{
-            "I walked home through the snow last night. Couldn't see the path. Nearly walked off it into the drifts.",
-            "The dark comes early here. By midafternoon the spruce shadows swallow everything. We need lights before someone gets lost.",
-            "The wolves circle closer when they can't see the village edge. Light keeps them honest.",
-            "The farmer's kid fell in the dark last week. Split their chin open. We can't keep pretending the paths are safe.",
-            "The shepherd lost two animals to the dark. Walked right off the path."
-         };
-         case "jungle" -> new String[]{
-            "The canopy blocks the moon. Under the trees it's so dark you can't see your own hands. We need lights.",
-            "Things move in the undergrowth at night. I can hear them. Can't see them. That's worse.",
-            "The children won't go out after sundown. The jungle is loud enough in daylight. In the dark it's terrifying.",
-            "The butcher's kid fell in the dark last week. Split their chin open. We can't keep pretending the paths are safe.",
-            "The shepherd lost two animals to the dark. Walked right off the path."
-         };
-         case "swamp" -> new String[]{
-            "The fog rolls in every night and the dark is thick as mud. I tripped into the water last night. We need lights.",
-            "You can't tell path from bog in the dark here. Someone's going to drown walking home.",
-            "The children won't go out after sundown. The swamp swallows sound and light both.",
-            "The cleric's kid fell in the dark last week. Split their chin open. We can't keep pretending the paths are safe.",
-            "The shepherd lost two animals to the dark. Walked right off the path."
-         };
-         case "savanna" -> new String[]{
-            "The open ground goes dark all at once out here. No trees to break the horizon. We need lights along the paths.",
-            "The children won't go out after sundown. The grass hides everything at night, mobs, holes, all of it.",
-            "Used to be the stars were enough. They're not. Not with what comes out at night.",
-            "The farmer's kid fell in the dark last week. Split their chin open. We can't keep pretending the paths are safe.",
-            "The shepherd lost two animals to the dark. Walked right off the path."
-         };
-         default -> new String[]{
-            "I walked home in the dark last night. Tripped on... I don't even know what. We need lights.",
-            "The children won't go out after sundown anymore. Can't blame them.",
-            "Used to be you could see the path home. Not anymore.",
-            "The farmer's kid fell in the dark last week. Split their chin open. We can't keep pretending the paths are safe.",
-            "The shepherd lost two animals to the dark. Walked right off the path."
-         };
+      String[] descriptions = new String[]{
+         "Monsters keep turning up between the houses at night because it's too dark. Would you put " + TORCHES_WANTED + " torches up?",
+         "I can't see the path when I walk home at night. Would you put " + TORCHES_WANTED + " torches up around the village?",
+         "My children are too scared to go out after dark. Would you put up " + TORCHES_WANTED + " torches near the houses?",
+         "I tripped over in the dark last night and hurt my knee. Could you put up " + TORCHES_WANTED + " torches along the paths?"
       };
       return this.requesterName + ": \"" + descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)] + "\"";
    }
@@ -165,18 +121,17 @@ class LightTownQuest extends CreationQuest {
    @Override
    public void onComplete(ServerPlayer player) {
       String[] responses = new String[]{
-         "I can see the path from my door now. That's all I wanted.",
-         "I can see my door from the square. That's enough.",
-         "Walked home tonight without tripping. First time in a while.",
-         "I walked the whole village tonight. Every path. I could see my feet the whole way."
-      };
+            "I can see the path from my door now. Thank you.",
+            "I walked home last night and didn't trip once!",
+            "It's so much brighter. I feel safer already."
+         };
       String response = responses[ThreadLocalRandom.current().nextInt(responses.length)];
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, response);
       this.scheduleAftermathLetter(
          player,
          new String[]{
-            "I left the curtain open last night. Just to see the light on the path.",
-            "The children play outside after dark now. I can hear them from my window."
+            "I haven't seen a monster near the houses since you put the torches up.",
+            "The children play outside in the evenings now. Thank you."
          }
       );
       this.completed = true;

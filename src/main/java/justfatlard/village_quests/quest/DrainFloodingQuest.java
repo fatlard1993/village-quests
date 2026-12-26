@@ -23,42 +23,15 @@ class DrainFloodingQuest extends PlacingQuest {
    public void onAccept(ServerPlayer player) {
       super.onAccept(player);
       InventoryHelper.give(player, new ItemStack(Items.SPONGE, this.needed));
-      VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"Here. I've been saving these. Set all four down round the village, where it's wettest.\"");
+      VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"Here are four sponges. Put them all down near the bell, wherever it's wettest.\"");
    }
 
    @Override
    public String getDescription() {
-      String var2 = this.biome;
-
-      String[] descriptions = switch (var2) {
-         case "taiga", "snowy" -> new String[]{
-            "The snowmelt came fast this year. Water up past the roots. If it stays, the whole season's gone.",
-            "The ice thawed overnight and the field filled up. I just stood there watching it pool.",
-            "The seeds are floating. Planted them after the thaw and now the meltwater's taken everything.",
-            "The water's creeping toward my fields. I planted late already. If the seedlings drown, we don't eat this season.",
-            "I was out there at dawn with buckets. By hand. It's not enough."
-         };
-         case "jungle" -> new String[]{
-            "The rain doesn't stop here. Water's pooling under every house. The roots are drowning.",
-            "I watched the field fill up. The jungle floor can't take any more water.",
-            "The seeds are rotting. Too much water, too much humidity. Everything's waterlogged.",
-            "The water's creeping toward my fields. I planted late already. If the seedlings drown, we don't eat this season.",
-            "I was out there at dawn with buckets. By hand. It's not enough."
-         };
-         case "swamp" -> new String[]{
-            "The water's higher than usual. The bog is creeping into the fields. If it stays, everything rots.",
-            "I watched the field go under. Murky water, slow and thick. I don't know how to push a swamp back.",
-            "The seeds are floating in brown water. I planted them two weeks ago. The swamp wants them more than I do.",
-            "The water's creeping toward my fields. I planted late already. If the seedlings drown, we don't eat this season.",
-            "I was out there at dawn with buckets. By hand. It's not enough."
-         };
-         default -> new String[]{
-            "The water came up past the roots last night. If it stays, the whole season's gone.",
-            "I watched the field fill up. Just stood there. I don't know what to do about water.",
-            "The seeds are floating. I planted them two weeks ago and now they're floating.",
-            "The water's creeping toward my fields. I planted late already. If the seedlings drown, we don't eat this season.",
-            "I was out there at dawn with buckets. By hand. It's not enough."
-         };
+      String[] descriptions = new String[]{
+         "It won't stop raining and the ground is soaked. I have four sponges. Would you put them down near the bell for me?",
+         "There's water all over the fields and my seeds are floating away. I'll give you four sponges. Would you put them down near the bell?",
+         "I've been carrying water out in buckets since sunrise. I have four sponges, if you'll put them down around the village for me."
       };
       return this.requesterName + ": \"" + descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)] + "\"";
    }
@@ -88,19 +61,20 @@ class DrainFloodingQuest extends PlacingQuest {
          this.gracefulFailure = true;
          VillagerQuest.recordGracefulFailure(this.villagerUuid, CreationQuest.CreationType.DRAIN_FLOODING);
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName
-                     + ": \"The water came back. I watched it fill up again this morning. But we bought the seedlings two more days. Some of them might make it.\"");
+                     + ": \"It rained again and the water came back. Some of the seeds will still grow, though. Thank you.\"");
       } else {
          String[] responses = new String[]{
-            "Mud instead of water. That's progress.",
-            "I can see the dirt again. Might not be too late.",
-            "The water's going. Slowly, but it's going.",
-            "It's not pretty. But the water's going the right direction now and that's all I can ask.",
-            "Blaze it all, I thought the whole field was done for. But it's draining. It's actually draining."
+            "It's working! The water's going down already.",
+            "That's much better. I think my seeds will be alright.",
+            "Thank you. I was sure I'd lose the whole field."
          };
          String response = responses[ThreadLocalRandom.current().nextInt(responses.length)];
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, response);
          this.scheduleAftermathLetter(
-            player, new String[]{"The seedlings are still alive. Barely, but alive.", "Mud everywhere. But it's drying. That's something."}
+            player, new String[]{
+            "The fields have dried out and my seeds are growing. Thank you for your help.",
+            "It's muddy, but the water's gone. We'll have a harvest after all."
+         }
          );
       }
 

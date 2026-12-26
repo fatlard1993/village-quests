@@ -24,11 +24,9 @@ class SignalFireQuest extends PlacingQuest {
    @Override
    public String getDescription() {
       String[] descriptions = new String[]{
-         "Light blue fire on the hill. Soul sand and wood. They'll see it from " + this.targetVillageName + ". They'll know we're still here.",
-         "We haven't heard from "
-            + this.targetVillageName
-            + " since the storm. Light a soul campfire on the ridge. Blue smoke carries further. If they see it, they'll answer.",
-         "The old way. Before roads. Blue fire on high ground. " + this.targetVillageName + " knows what it means. If anyone's still there to see it."
+         "I want " + this.targetVillageName + " to know we're alright. Would you light a soul campfire up high, on a hill or a roof, where they can see it?",
+         "We haven't heard from " + this.targetVillageName + " since the storm. If you light a soul campfire up high, they'll see the blue flames and answer.",
+         "Blue fire up high is how we say hello to " + this.targetVillageName + ". Would you light a soul campfire on a hill or a roof?"
       };
       return this.requesterName + ": \"" + descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)] + "\"";
    }
@@ -51,10 +49,9 @@ class SignalFireQuest extends PlacingQuest {
    @Override
    public void onComplete(ServerPlayer player) {
       String[] responses = new String[]{
-         "Blue smoke. *looks at the horizon* Can you see it from here? I think I can.",
-         "The old way still works. If they're watching, they'll know.",
-         "*stares at the smoke for a long time* I hope someone's there to see it."
-      };
+            "I can see it from here! They'll see it too.",
+            "Thank you. If they're watching, they'll know we're alright."
+         };
       String response = responses[ThreadLocalRandom.current().nextInt(responses.length)];
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, response);
       ServerLevel village = player.level();
@@ -68,8 +65,8 @@ class SignalFireQuest extends PlacingQuest {
       this.scheduleAftermathLetter(
          player,
          new String[]{
-            "Smoke on the eastern ridge this morning. Theirs. They answered. *the handwriting is shaky*",
-            "No answer yet. But the fire's still burning. That's something."
+            "They answered! There was blue smoke on the horizon this morning.",
+            "No answer yet, but I'm keeping the fire lit."
          }
       );
       this.completed = true;

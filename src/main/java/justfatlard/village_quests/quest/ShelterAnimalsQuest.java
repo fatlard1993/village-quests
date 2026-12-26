@@ -18,39 +18,10 @@ class ShelterAnimalsQuest extends PlacingQuest {
 
    @Override
    public String getDescription() {
-      String var2 = this.biome;
-
-      String[] descriptions = switch (var2) {
-         case "desert" -> new String[]{
-            "I can hear them from here. The chickens, the sheep, just baking in it. No shade anywhere.",
-            "They're pressed against the wall where the shadow falls. By noon there's no shadow left.",
-            "The goats won't drink. Too hot. They need shade before the heat takes them."
-         };
-         case "taiga", "snowy" -> new String[]{
-            "I can hear them from here. The chickens, the sheep, just standing in the snow. Shivering.",
-            "They're huddled together for warmth. No pen, no windbreak. The frost will take the young ones first.",
-            "The goats keep pressing against the wall. The wind cuts through everything out in the open."
-         };
-         case "swamp" -> new String[]{
-            "I can hear them from here. The chickens, the sheep, standing in the mud up to their knees.",
-            "They need dry ground. The damp rots their hooves. A raised pen would save them.",
-            "The goats keep climbing on anything above the waterline. There's not enough dry ground for all of them."
-         };
-         case "jungle" -> new String[]{
-            "I can hear them from here. The chickens, the sheep, the humidity is hard on them. Insects everywhere.",
-            "They're huddled under the leaves but it's not enough. The damp gets into everything.",
-            "The goats keep trying to get under the overhang. The jungle floor is no place for livestock."
-         };
-         case "savanna" -> new String[]{
-            "I can hear them from here. The chickens, the sheep, just standing in the open heat. No shade for miles.",
-            "They're pressed against the one tree we have. The dry wind is wearing them down.",
-            "The goats stopped eating. Too hot. They need cover from the sun before we lose them."
-         };
-         default -> new String[]{
-            "I can hear them from here. The chickens, the sheep -- just standing in it.",
-            "They're huddled against the wall. No cover, no pen. Just rain.",
-            "The goats keep trying to get under the overhang. There's not enough room for all of them."
-         };
+      String[] descriptions = new String[]{
+         "The animals are standing out in this weather with nowhere to go. Would you put up 9 fences or gates near the bell, so I can make them a pen?",
+         "My sheep and chickens need a pen. Could you put up 9 fences or gates near the bell?",
+         "The animals keep wandering off to get out of the weather. If you put up 9 fences or gates near the bell, I can keep them together."
       };
       return this.requesterName + ": \"" + descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)] + "\"";
    }
@@ -80,17 +51,17 @@ class ShelterAnimalsQuest extends PlacingQuest {
    @Override
    public void onComplete(ServerPlayer player) {
       String[] responses = new String[]{
-         "They went in on their own. Didn't even have to lead them.",
-         "The chickens stopped pacing. That's something.",
-         "A fence all round them. They know what that means.",
-         "I don't know why I'm getting worked up about chickens. But look at them in there."
-      };
+            "They walked straight in. Thank you!",
+            "The chickens have settled down already.",
+            "That's a good pen. They'll be safe in there."
+         };
       String response = responses[ThreadLocalRandom.current().nextInt(responses.length)];
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, response);
       this.scheduleAftermathLetter(
          player,
          new String[]{
-            "The chickens won't come out now. They like it too much in there.", "Found the sheep sleeping in a pile this morning. All of them. Together."
+            "The chickens like the pen so much they won't come out.",
+            "I found all the sheep asleep in one pile this morning. They like their pen."
          }
       );
       this.completed = true;
