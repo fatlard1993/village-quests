@@ -32,7 +32,7 @@ A villager who holds you in esteem may take you on, like the cleric's brewing le
 ### Errands
 
 - **[Conductive Copper](https://github.com/fatlard1993/conductive-copper)**: a toolsmith or armorer who trusts you raises a copper mast in front of you, switch at the bottom and lamp at the top, and the lamp stays dark until you work out why.
-- **[Hopper Upper](https://github.com/fatlard1993/hopper-upper)**: a farmer or librarian tired of carrying goods upstairs asks for a hopper near them that lifts instead of drops.
+- **[Hopper Upper](https://github.com/fatlard1993/hopper-upper)**: a farmer or librarian with things in a chest or barrel on the ground asks for them to be lifted by hopper into a chest above.
 - **[Piston Extension](https://github.com/fatlard1993/piston-extension)**: a mason or toolsmith wants a gate that opens properly, which means a piston near them set to push three blocks.
 - **[Magic Egg](https://github.com/fatlard1993/magic-egg)**: a cleric who trusts you describes the recipe and asks for the pieces, and later asks you to throw one and come back and say what happened.
 - **[Festering Portal](https://github.com/fatlard1993/festering-portal)**: a cleric who trusts you a great deal hands over the stones to finish a frame they abandoned far out of town, and would like to hear what it does.
