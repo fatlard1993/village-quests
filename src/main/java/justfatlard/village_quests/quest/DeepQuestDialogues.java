@@ -49,6 +49,12 @@ public class DeepQuestDialogues {
       VillagerVoice.queueBeats(player, quest.villagerUuid, quest.requesterName, List.of(lines));
    }
 
+   /** Where the player stands, when a villager lives with no bell and too few beds to be a village. */
+   private static BlockPos middleOfVillage(ServerPlayer player) {
+      Village village = VillageQuests.getVillageManager().findNearestVillage(player.level(), player.blockPosition());
+      return village != null ? village.getCenter() : player.blockPosition();
+   }
+
    public static boolean isContrarian(Villager villager) {
       if (villager.level() instanceof ServerLevel sw) {
          Village village = VillageQuests.getVillageManager().findNearestVillage(sw, villager.blockPosition());
@@ -418,14 +424,8 @@ public class DeepQuestDialogues {
 
       @Override
       public void onAccept(ServerPlayer player) {
-         ServerLevel village = player.level();
-         if (village instanceof ServerLevel) {
-            Village villagex = VillageQuests.getVillageManager().findNearestVillage(village, player.blockPosition());
-            if (villagex != null) {
-               this.beds = new Standing(villagex.getCenter(), Standing.BEDS);
-               this.beds.startFrom(village);
-            }
-         }
+         this.beds = new Standing(DeepQuestDialogues.middleOfVillage(player), Standing.BEDS);
+         this.beds.startFrom(player.level());
       }
 
       @Override
@@ -629,13 +629,7 @@ public class DeepQuestDialogues {
 
       @Override
       public void onAccept(ServerPlayer player) {
-         ServerLevel village = player.level();
-         if (village instanceof ServerLevel) {
-            Village villagex = VillageQuests.getVillageManager().findNearestVillage(village, player.blockPosition());
-            if (villagex != null) {
-               this.villageCenter = villagex.getCenter();
-            }
-         }
+         this.villageCenter = DeepQuestDialogues.middleOfVillage(player);
 
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName
                      + ": \"Don't hand it to me, or I'll only lose it. Hang up an item frame near the bell and put the pearl in that.\"");
@@ -967,8 +961,7 @@ public class DeepQuestDialogues {
 
       @Override
       public void onAccept(ServerPlayer player) {
-         Village village = VillageQuests.getVillageManager().findNearestVillage(player.level(), player.blockPosition());
-         this.villageCenter = village != null ? village.getCenter() : player.blockPosition();
+         this.villageCenter = DeepQuestDialogues.middleOfVillage(player);
          ItemStack sapling = new ItemStack(Items.OAK_SAPLING);
          sapling.set(
             DataComponents.CUSTOM_NAME,
@@ -1052,13 +1045,7 @@ public class DeepQuestDialogues {
 
       @Override
       public void onAccept(ServerPlayer player) {
-         ServerLevel village = player.level();
-         if (village instanceof ServerLevel) {
-            Village villagex = VillageQuests.getVillageManager().findNearestVillage(village, player.blockPosition());
-            if (villagex != null) {
-               this.villageCenter = villagex.getCenter();
-            }
-         }
+         this.villageCenter = DeepQuestDialogues.middleOfVillage(player);
       }
 
       @Override
