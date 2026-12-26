@@ -24,10 +24,8 @@ import justfatlard.village_quests.data.Dialogue;
 import justfatlard.village_quests.gathering.VillagerGatheringSystem;
 import justfatlard.village_quests.integration.MailSystemIntegration;
 import justfatlard.village_quests.lore.ContextualLoreManager;
-import justfatlard.pandorical.api.PandoricalApi;
 import justfatlard.village_quests.pandorical.DialogueScreens;
 import justfatlard.village_quests.presence.AbsenceEventGenerator;
-import justfatlard.village_quests.presence.FirstEncounterTracker;
 import justfatlard.village_quests.presence.PresenceTracker;
 import justfatlard.village_quests.presence.VillagerMoodManager;
 import justfatlard.village_quests.quest.LessonQuest;
@@ -48,11 +46,9 @@ import justfatlard.village_quests.reputation.InteractionLimiter;
 import justfatlard.village_quests.reputation.ReputationBand;
 import justfatlard.village_quests.util.RandomKindnessHandler;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction.Plane;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -64,8 +60,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.datafix.DataFixTypes;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -74,7 +68,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.entity.EntityTypeTest;
@@ -3393,7 +3386,7 @@ public class DialogueManager {
          String itemDesc = getItemDescription(careItem);
          MinecraftServer server = world.getServer();
          UUID playerId = player.getUUID();
-         justfatlard.village_quests.util.ScheduledMessages.scheduleServerAction(server, delayMinutes * 60L * 20L, () -> {
+         justfatlard.village_quests.util.ScheduledActions.scheduleServerAction(server, delayMinutes * 60L * 20L, () -> {
             ThreadLocalRandom mailRng = ThreadLocalRandom.current();
             String[] mailMessages = new String[]{
                "I didn't ask for that. I'm glad you brought it anyway.\n\n- " + villagerName,

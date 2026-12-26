@@ -193,8 +193,9 @@ public final class LessonApi {
 		/** Put in the player's hands now. */
 		void give(ItemStack stack);
 
-		/** A line of narration delivered later, in the mod's own aftermath voice. */
-		void laterInTheVillage(String narration, int delayTicks);
+		/** Does nothing: narration is no longer shown. Kept for mods that still call it. */
+		@Deprecated
+		default void laterInTheVillage(String narration, int delayTicks) {}
 	}
 
 	/** Convenience for a craft whose lists are all fixed. */

@@ -11,7 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
-import justfatlard.village_quests.util.ScheduledMessages;
+import justfatlard.village_quests.util.ScheduledActions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -272,11 +272,7 @@ public class QuestChainSeeds {
                   + ": '*looks up, and for the first time you see something other than worry* She's okay. She's going to be okay. The honey... it helped. She baked something. For you. Said it was the least she could do.'"
             };
             VillagerVoice.queue(player, villager.getUUID(), villagerName, greetings[rng.nextInt(greetings.length)]);
-            ScheduledMessages.schedule(
-               player,
-               Component.literal(""),
-               40,
-               () -> {
+            ScheduledActions.schedule(player, 40, () -> {
                   ItemStack gift = new ItemStack(Items.COOKIE, 3);
                   gift.set(
                      DataComponents.CUSTOM_NAME,
@@ -289,8 +285,7 @@ public class QuestChainSeeds {
                         .withStyle(new ChatFormatting[]{ChatFormatting.GOLD, ChatFormatting.ITALIC}),
                      true
                   );
-               }
-            );
+               });
             return true;
          }
       }
@@ -452,23 +447,8 @@ public class QuestChainSeeds {
       public void onComplete(ServerPlayer player) {
          ThreadLocalRandom rng = ThreadLocalRandom.current();
          VillagerVoice.queue(player, this.villagerUuid, this.childName, this.childName + ": '*walks beside you a while, then* Do you get scared? When you go out there?'");
-         ScheduledMessages.schedule(
-            player,
-            Component.literal("*" + this.childName + " picks up a stick and holds it like a sword. Then puts it down and picks up a flower instead.*")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            80
-         );
          VillagerVoice.queue(player, this.villagerUuid, this.childName, this.childName + ": '*quiet* " + this.parentName + " cried that night. I heard. But it was the good kind. I think.'");
          int mailDelay = (int)((2 + rng.nextInt(2)) * 24000L);
-         ScheduledMessages.schedule(
-            player,
-            Component.literal(
-                  this.parentName
-                     + ": 'My kid won't stop talking about you. They said you fed us when nobody else would. I don't know what to say. So I'll just say: the bread was enough. But you gave us more than bread.'"
-               )
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            mailDelay
-         );
          this.completed = true;
       }
 
@@ -525,19 +505,8 @@ public class QuestChainSeeds {
       @Override
       public void onComplete(ServerPlayer player) {
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": 'The fence you mended held. The one nobody else touched didn't.'");
-         ScheduledMessages.schedule(
-            player,
-            Component.literal(this.requesterName + ": '*counting under breath* Three missing from the west pen. All safe on your side. Every one.'")
-               .withStyle(ChatFormatting.GREEN),
-            60
-         );
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": '*counting under breath* Three missing from the west pen. All safe on your side. Every one.'");
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": 'You fixed a fence. That's what you did. And that was enough.'");
-         ScheduledMessages.schedule(
-            player,
-            Component.literal("*" + this.originalRequester + " is standing by the repaired fence. They don't say anything. They don't need to.*")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            220
-         );
          this.completed = true;
       }
    }
@@ -574,12 +543,6 @@ public class QuestChainSeeds {
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": '*holds the message to their chest*'");
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName
                      + ": 'They couldn't come themselves. All those years. And then they sent you. A stranger. With the only words that mattered.'");
-         ScheduledMessages.schedule(
-            player,
-            Component.literal("*" + this.requesterName + " doesn't say anything else. Neither do you.*")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            140
-         );
       }
    }
 
@@ -609,19 +572,7 @@ public class QuestChainSeeds {
       protected void deliverDialogue(ServerPlayer player) {
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": 'I go up there now. To see what you planted. It's growing.'");
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": '*voice breaks* She would have liked that.'");
-         ScheduledMessages.schedule(
-            player,
-            Component.literal("*Neither of you says anything for a long time.*")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            160
-         );
          int mailDelay = (int)((3 + ThreadLocalRandom.current().nextInt(3)) * 24000L);
-         ScheduledMessages.schedule(
-            player,
-            Component.literal("The flowers are taller now. I sit with them sometimes. Thank you for something you didn't know you did.")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            mailDelay
-         );
       }
    }
 
@@ -649,19 +600,8 @@ public class QuestChainSeeds {
       @Override
       public void onComplete(ServerPlayer player) {
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": 'I watched them every morning. Same rock. Same pickaxe. Didn't miss a day.'");
-         ScheduledMessages.schedule(
-            player,
-            Component.literal(this.requesterName + ": 'The handle broke twice. They fixed it both times. Didn't ask for help. Didn't complain.'")
-               .withStyle(ChatFormatting.GREEN),
-            60
-         );
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": 'The handle broke twice. They fixed it both times. Didn't ask for help. Didn't complain.'");
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": '*quiet* You gave them something to reach for. They don't know that. But I do.'");
-         ScheduledMessages.schedule(
-            player,
-            Component.literal("*In the distance, a child is carefully chipping at stone with an iron pickaxe. Their tongue is out in concentration.*")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            220
-         );
          this.completed = true;
       }
    }

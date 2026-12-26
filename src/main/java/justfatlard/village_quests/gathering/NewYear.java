@@ -158,20 +158,20 @@ public final class NewYear {
 	}
 
 	private static final String[] FOR_ONE_WHO_HELPED = {
-		"hands you a cup. \"I asked you for help once, and you came. I'll drink to that.\"",
-		"fills a cup to the brim, and it's yours. \"You've done right by me. Don't think I lost count.\"",
-		"holds out a cup. \"There's things of mine that got done because of you. Here.\""
+		"I asked you for help once, and you came. I'll drink to that.",
+		"You've done right by me. Don't think I lost count.",
+		"There's things of mine that got done because of you. Here."
 	};
 	private static final String[] FOR_A_FRIEND = {
-		"presses a warm cup on you. \"This place was better for having you about.\"",
-		"hands you a cup and knocks theirs against it. \"To the old year. You were in the good parts.\""
+		"This place was better for having you about.",
+		"To the old year. You were in the good parts."
 	};
 	private static final String[] FOR_ANYBODY = {
-		"hands you a cup of something hot. \"Old year's nearly out. Drink up.\"",
-		"gives you a cup without asking who you are. \"Nobody goes dry tonight.\""
+		"Old year's nearly out. Drink up.",
+		"Nobody goes dry tonight."
 	};
 
-	/** What a villager does and says with the cup, by what this player has been to them and to the village. */
+	/** What a villager says about the year, by what this player has been to them and to the village. */
 	static String offer(ServerPlayer player, Village village, Villager host) {
 		String[] lines = FOR_ANYBODY;
 		if (VillagerMemory.getQuestCompletionCount(player.getUUID(), host.getUUID()) > 0) lines = FOR_ONE_WHO_HELPED;

@@ -43,7 +43,7 @@ All dialogue is hardcoded in Java inside `DialogueContent.java` and individual q
 | `Fireworks.java` | Rockets told to clients in packets and never added to the world |
 | `Crowd.java` | Villagers called to a spot and let go again, used by both |
 | `LightsDownQuest.java`, `PutOutLights.java` | The full moon's quest, and the lights hung back after |
-| `ScheduledMessages.java` | Delayed message delivery |
+| `ScheduledActions.java` | Things that happen later: a gift, a letter. Never text on screen |
 | `VillageQuestsConfig.java` | The tunable values in `config/village-quests.properties` |
 | `VillageQuestsCommands.java` | `/quest` |
 

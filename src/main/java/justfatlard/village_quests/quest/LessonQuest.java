@@ -8,10 +8,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
 import justfatlard.village_quests.api.LessonApi;
 import justfatlard.village_quests.util.InventoryHelper;
-import justfatlard.village_quests.util.ScheduledMessages;
 import justfatlard.village_quests.util.VillagerVoice;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -38,7 +35,6 @@ import net.minecraft.world.item.ItemStack;
  * supplying a villager who is teaching a village child.
  */
 public final class LessonQuest extends VillagerQuest {
-	private static final int AFTERMATH_DELAY_TICKS = 72000;
 
 	private final LessonApi.Craft craft;
 	private final UUID mentorUuid;
@@ -269,14 +265,6 @@ public final class LessonQuest extends VillagerQuest {
 				if (!player.getInventory().add(stack)) {
 					player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
 				}
-			}
-
-			@Override
-			public void laterInTheVillage(String narration, int delayTicks) {
-				ScheduledMessages.schedule(
-					player,
-					Component.literal(narration).withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-					delayTicks <= 0 ? AFTERMATH_DELAY_TICKS : delayTicks);
 			}
 		};
 	}

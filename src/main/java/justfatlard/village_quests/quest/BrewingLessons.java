@@ -78,8 +78,6 @@ public final class BrewingLessons {
 					// line, a dropped delivery costs the player the wart.
 					teacher.give(new ItemStack(Items.NETHER_WART, WART_AT_THE_END));
 					teacher.says("Take the wart, while you're here. I've more than I'll get through.");
-					teacher.laterInTheVillage("Someone left water bottles on " + teacher.name() + "'s step overnight. "
-						+ teacher.name() + " put a nether wart on top of them and went back inside.", 0);
 				}
 			}));
 	}

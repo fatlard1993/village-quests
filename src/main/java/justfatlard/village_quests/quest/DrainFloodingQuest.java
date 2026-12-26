@@ -2,9 +2,7 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
@@ -142,11 +140,6 @@ class DrainFloodingQuest extends CreationQuest {
       }
 
       this.completed = true;
-   }
-
-   @Override
-   public String getFailureAftermathText() {
-      return "Three seedlings survived. Out of everything we planted. Three. That's more than zero. I'm holding onto that.";
    }
 
    @Override

@@ -8,7 +8,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -72,11 +71,6 @@ public class SulfurSpringQuest extends VillagerQuest {
             double distSq = player.blockPosition().distSqr(villageCenter);
             if (distSq >= TRAVEL_DISTANCE_SQ) {
                 exploredFar = true;
-                player.sendSystemMessage(
-                    Component.literal("The air smells strange out here. Something sulfurous.")
-                        .withStyle(ChatFormatting.GRAY),
-                    true
-                );
             }
             return false;
         }
@@ -85,8 +79,7 @@ public class SulfurSpringQuest extends VillagerQuest {
             if (isNearSulfurBlock(player)) {
                 foundSpring = true;
                 player.sendSystemMessage(
-                    Component.literal("You find it, yellow and bubbling, the ground warm underfoot."
-                        + " The smell is overwhelming. This is a sulfur spring.")
+                    Component.literal("Sulfur spring found.")
                         .withStyle(ChatFormatting.YELLOW),
                     true
                 );

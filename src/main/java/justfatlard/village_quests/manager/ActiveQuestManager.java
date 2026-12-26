@@ -30,7 +30,7 @@ import justfatlard.village_quests.quest.VillagerMemory;
 import justfatlard.village_quests.quest.VillagerQuest;
 import justfatlard.village_quests.reputation.BehaviorReputationTracker;
 import justfatlard.village_quests.reputation.ReputationEvent;
-import justfatlard.village_quests.util.ScheduledMessages;
+import justfatlard.village_quests.util.ScheduledActions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup.Provider;
@@ -243,14 +243,6 @@ public class ActiveQuestManager {
          // advancement has to be told about.
          VillageQuests.QUEST_COMPLETE.trigger(player);
          quest.onComplete(player);
-         if (quest.isGracefulFailure()) {
-            String aftermathText = quest.getFailureAftermathText();
-            if (aftermathText != null) {
-               ScheduledMessages.schedule(
-                  player, Component.literal(aftermathText).withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}), 1200
-               );
-            }
-         }
 
          recordQuestMemory(quest);
          boolean isExpired = quest instanceof TimeSensitiveQuest ts && ts.isExpired();
@@ -258,9 +250,7 @@ public class ActiveQuestManager {
          // a quest let go gracefully or run out of time, which is over but not won.
          justfatlard.village_quests.util.QuestJingle.play(player, !quest.isGracefulFailure() && !isExpired);
          if (!isExpired && reputationReward > 0) {
-            ScheduledMessages.schedule(
-               player, Component.empty(), 20, () -> VillageQuests.getReputationManager().modifyReputation(player, villageCenter, reputationReward)
-            );
+            ScheduledActions.schedule(player, 20, () -> VillageQuests.getReputationManager().modifyReputation(player, villageCenter, reputationReward));
          }
 
          RecentActionsMemory.recordAction(
@@ -288,23 +278,6 @@ public class ActiveQuestManager {
          boolean hasPlot = checkPlayerHasPlot(player, villageCenter);
          if (quest.sendsThankYouLetter()) {
             QuestCompletionMailSystem.scheduleThankYouLetter(player, quest, hasPlot);
-         }
-         if (quest instanceof DeepQuest) {
-            ThreadLocalRandom rng = ThreadLocalRandom.current();
-            if (rng.nextFloat() < 0.4F) {
-               String vName = quest.getRequesterName();
-               String[] regretLetters = new String[]{
-                  "I shouldn't have told you that. I don't know why I did. Forget it. " + vName,
-                  "I said too much. I know I did. I'm not used to... this. Just pretend it didn't happen. " + vName,
-                  "I keep thinking about what I told you. It's too late to take it back. But I wish I could. Some of it.\n\n- " + vName
-               };
-               ScheduledMessages.schedule(
-                  player,
-                  Component.literal(regretLetters[rng.nextInt(regretLetters.length)])
-                     .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-                  40000 + rng.nextInt(20000)
-               );
-            }
          }
 
          DarkActionTracker.clearPlayerActions(player.getUUID());
@@ -392,72 +365,37 @@ public class ActiveQuestManager {
                   }
 
                   drop(playerId, quest);
-                  if (player != null) {
-                     ThreadLocalRandom rng = ThreadLocalRandom.current();
-                     String[] msgs = new String[]{
-                        villagerName + " is gone. What they asked of you doesn't matter anymore.",
-                        "Word came back. " + villagerName + " didn't make it. The errand's off.",
-                        villagerName + "'s gone. Nobody's expecting that delivery now."
-                     };
-                     player.sendSystemMessage(
-                        Component.literal(msgs[rng.nextInt(msgs.length)])
-                           .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-                        false
-                     );
-                  }
+                  tellCalledOff(player, villagerName, quest);
                }
 
                if (!(quest instanceof DialogueQuest) && !(quest instanceof RedirectQuest) && villagerUuid.equals(quest.sendsTo())) {
                   drop(playerId, quest);
-                  if (player != null) {
-                     player.sendSystemMessage(
-                        Component.literal("Word came back. " + villagerName + " didn't make it. " + quest.getRequesterName() + "'s errand is off.")
-                           .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-                        false
-                     );
-                  }
+                  tellCalledOff(player, villagerName, quest);
                }
 
                if (quest instanceof DialogueQuest dialogueQuest && villagerUuid.equals(dialogueQuest.getTargetVillagerUuid())) {
                   drop(playerId, quest);
-                  if (player != null) {
-                     ThreadLocalRandom rng = ThreadLocalRandom.current();
-                     String targetName = dialogueQuest.getTargetVillagerName();
-                     String[] msgs = new String[]{
-                        quest.getRequesterName() + " heard about " + targetName + ". The message doesn't need delivering anymore.",
-                        "There's no point now. " + targetName + " is gone. " + quest.getRequesterName() + " already knows.",
-                        quest.getRequesterName() + ": \"Forget what I asked. About " + targetName + ". It's too late.\""
-                     };
-                     player.sendSystemMessage(
-                        Component.literal(msgs[rng.nextInt(msgs.length)])
-                           .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-                        false
-                     );
-                  }
+                  tellCalledOff(player, villagerName, quest);
                }
 
                if (quest instanceof RedirectQuest redirectQuest && villagerUuid.equals(redirectQuest.getTargetUuid())) {
                   drop(playerId, quest);
-                  if (player != null) {
-                     ThreadLocalRandom rng = ThreadLocalRandom.current();
-                     String targetName = redirectQuest.getTargetName();
-                     String[] msgs = new String[]{
-                        quest.getRequesterName() + ": \"Never mind about " + targetName + ". Forget I said anything.\"",
-                        "No point heading to " + targetName + " now. " + quest.getRequesterName() + " already heard.",
-                        quest.getRequesterName() + " shakes their head. \"" + targetName + " won't be needing help anymore.\""
-                     };
-                     player.sendSystemMessage(
-                        Component.literal(msgs[rng.nextInt(msgs.length)])
-                           .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-                        false
-                     );
-                  }
+                  tellCalledOff(player, villagerName, quest);
                }
             }
          }
       }
    }
             }
+
+   private static void tellCalledOff(@org.jspecify.annotations.Nullable ServerPlayer player, String whoDied, VillagerQuest quest) {
+      if (player == null) return;
+      String asked = quest.getRequesterName();
+      player.sendSystemMessage(
+         Component.literal(whoDied + " has died. " + (whoDied.equals(asked) ? "Their" : asked + "'s") + " quest is off.").withStyle(ChatFormatting.GRAY),
+         false
+      );
+   }
 
    public static void migrateVillagerUuid(UUID oldUuid, UUID newUuid) {
       for (List<VillagerQuest> mine : activeQuests.values()) {

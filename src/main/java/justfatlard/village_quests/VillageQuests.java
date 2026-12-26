@@ -1,6 +1,5 @@
 package justfatlard.village_quests;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -46,13 +45,12 @@ import justfatlard.village_quests.reputation.BehaviorReputationTracker;
 import justfatlard.village_quests.reputation.InteractionLimiter;
 import justfatlard.village_quests.reputation.ReputationEvent;
 import justfatlard.village_quests.util.JobBlockHelper;
-import justfatlard.village_quests.util.MessagePacer;
 import justfatlard.village_quests.util.VillageChestSkins;
 import justfatlard.village_quests.util.VillageContainers;
 import justfatlard.village_quests.util.ChestTheftWatch;
 import justfatlard.village_quests.util.VillageLootChests;
 import justfatlard.village_quests.util.ReputationHelper;
-import justfatlard.village_quests.util.ScheduledMessages;
+import justfatlard.village_quests.util.ScheduledActions;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
@@ -75,9 +73,7 @@ import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.Disconnect;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -93,14 +89,11 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.phys.AABB;
 import org.slf4j.Logger;
@@ -368,7 +361,6 @@ public class VillageQuests implements ModInitializer {
                         ReputationHelper.getPercentagePenalty("villager_kill"), currentRep, ReputationHelper.getMinimumPenalty("villager_kill")
                      );
                      reputationManager.modifyReputation(player, village, penalty);
-                     player.sendSystemMessage(Component.literal("The village mourns their loss.").withStyle(ChatFormatting.DARK_RED), true);
                   }
                }
 
@@ -391,7 +383,6 @@ public class VillageQuests implements ModInitializer {
                         golem.blockPosition(),
                         village.getName() != null ? village.getName() : "the village"
                      );
-                     playerx.sendSystemMessage(Component.literal("The ground shakes. Something heavy falls.").withStyle(ChatFormatting.DARK_RED), true);
                   }
                } else if (entity instanceof Zombie zombie && source.getEntity() instanceof ServerPlayer playerxx) {
                   Village village = getCachedVillage(playerxx);
@@ -625,8 +616,7 @@ public class VillageQuests implements ModInitializer {
    private void registerTickEvents() {
       ServerTickEvents.END_SERVER_TICK.register((EndTick)server -> {
          long tick = server.getTickCount();
-         safeTick(() -> ScheduledMessages.tick(server), "scheduled-messages");
-         safeTick(() -> MessagePacer.processMessageQueues(server), "message-pacer");
+         safeTick(() -> ScheduledActions.tick(server), "scheduled-actions");
          safeTick(() -> Midnight.tick(server), "midnight");
          if (tick % VillageQuestsConfig.getPresenceTrackingIntervalTicks() == 0L) {
             safeTick(() -> this.processPresenceTicks(server), "presence");
@@ -791,7 +781,6 @@ public class VillageQuests implements ModInitializer {
             village.setConsecutiveEmptyDays(village.getConsecutiveEmptyDays() + 1);
             if (village.getConsecutiveEmptyDays() >= 3 && !village.isDepopulated()) {
                village.setDepopulated(true);
-               this.notifyDepopulation(server, village);
             }
          } else {
             if (village.isDepopulated()) {
@@ -799,19 +788,6 @@ public class VillageQuests implements ModInitializer {
             }
 
             village.setConsecutiveEmptyDays(0);
-         }
-      }
-   }
-
-   private void notifyDepopulation(MinecraftServer server, Village village) {
-      for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-         int reputation = reputationManager.getReputation(player, village);
-         if (reputation > 50) {
-            player.sendSystemMessage(
-               Component.literal("You haven't heard from anyone in " + village.getName() + " in a while.")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-               true
-            );
          }
       }
    }
@@ -907,8 +883,7 @@ public class VillageQuests implements ModInitializer {
          FirstEncounterTracker.onPlayerDisconnect(playerId);
          AbsenceEventGenerator.onPlayerDisconnect(playerId);
          ConversationMemory.onPlayerDisconnect(playerId);
-         ScheduledMessages.onPlayerDisconnect(playerId);
-         MessagePacer.onPlayerDisconnect(playerId);
+         ScheduledActions.onPlayerDisconnect(playerId);
          VillagerVoice.clear(playerId);
       });
       ServerPlayerEvents.AFTER_RESPAWN
@@ -965,8 +940,7 @@ public class VillageQuests implements ModInitializer {
          FirstEncounterTracker.onServerStopping();
          AbsenceEventGenerator.onServerStopping();
          ConversationMemory.onServerStopping();
-         ScheduledMessages.onServerStopping();
-         MessagePacer.onServerStopping();
+         ScheduledActions.onServerStopping();
          WitnessedDeathTracker.onServerStopping();
          ApprenticeQuest.onServerStopping();
          QuestChainSeeds.clearAll();
@@ -1015,12 +989,6 @@ public class VillageQuests implements ModInitializer {
          List<PlotManager.Plot> existingPlots = plotManager.getVillagePlots(world, villageCenter);
          if (existingPlots.isEmpty()) {
             plotManager.generatePlotsForVillage(world, villageCenter);
-
-            for (ServerPlayer player : world.players()) {
-               if (player.blockPosition().closerThan(villageCenter, 100.0)) {
-                  player.sendSystemMessage(Component.literal("There's talk of new homes. More room, they say.").withStyle(ChatFormatting.GRAY), true);
-               }
-            }
          }
       }
    }

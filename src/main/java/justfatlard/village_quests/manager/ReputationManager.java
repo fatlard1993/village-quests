@@ -12,14 +12,12 @@ import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.VillageQuestsConfig;
 import justfatlard.village_quests.reputation.ReputationBand;
 import justfatlard.village_quests.reputation.ReputationEvent;
-import justfatlard.village_quests.util.MessagePacer;
 import justfatlard.village_quests.util.ReputationFeedback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.datafix.DataFixTypes;
@@ -72,19 +70,11 @@ public class ReputationManager {
       if (village != null) {
          ReputationManager.ReputationData data = this.getReputationData(player.level());
          int currentRep = data.getReputation(player.getUUID(), village.getId());
-         ReputationBand oldBand = ReputationBand.getBand(currentRep);
          int change = event.calculateChange(currentRep);
          int newRep = currentRep + change;
          data.setReputation(player.getUUID(), village.getId(), newRep);
          data.setDirty();
          ReputationFeedback.show(player, change);
-         ReputationBand newBand = ReputationBand.getBand(newRep);
-         if (oldBand != newBand) {
-            Component transitionMsg = ReputationBand.getTransitionMessage(currentRep, newRep);
-            if (transitionMsg != null) {
-               MessagePacer.queueMessage(player, transitionMsg, MessagePacer.MessagePriority.NARRATIVE);
-            }
-         }
       }
    }
 

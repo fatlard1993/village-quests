@@ -10,7 +10,7 @@ import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.manager.PlotManager;
 import justfatlard.village_quests.manager.ReputationManager;
-import justfatlard.village_quests.util.ScheduledMessages;
+import justfatlard.village_quests.util.ScheduledActions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -161,7 +161,7 @@ public class ReputationMailSystem {
 
    public static void sendDelayedGratitude(MinecraftServer server, UUID playerId, String villagerName, String villagerUuidStr, String reason) {
       long delayMinutes = 24 + ThreadLocalRandom.current().nextInt(48);
-      ScheduledMessages.scheduleServerAction(server, delayMinutes * 60L * 20L, () -> {
+      ScheduledActions.scheduleServerAction(server, delayMinutes * 60L * 20L, () -> {
          String message = switch (ThreadLocalRandom.current().nextInt(5)) {
             case 0 -> "Been thinking about what you did.\n\n" + reason + "\n\nFound this. Thought you might like it.\n\n" + villagerName;
             case 1 -> "Thank you.\n\nThat's all. Just... thank you.\n\n(Found this in my storage)\n\n" + villagerName;

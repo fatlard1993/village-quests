@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.manager.ConversationMemory;
-import justfatlard.village_quests.util.ScheduledMessages;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -96,9 +95,6 @@ class AskTraderQuest extends TimeSensitiveQuest {
 
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, completion);
          ConversationMemory.recordTopic(player.getUUID(), this.villagerUuid, ConversationMemory.ConversationTopic.QUEST_GIVEN);
-         ScheduledMessages.schedule(
-            player, Component.literal(this.requesterName + " has been quiet since you told them.").withStyle(ChatFormatting.GRAY), 600
-         );
       }
 
       this.completed = true;

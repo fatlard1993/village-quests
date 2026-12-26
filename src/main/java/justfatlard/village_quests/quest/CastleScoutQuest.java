@@ -2,9 +2,7 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
@@ -128,11 +126,7 @@ public class CastleScoutQuest extends VillagerQuest {
             case 1 -> requesterName + ": \"*quiet for a moment* I always wondered. Thank you for going.\"";
             default -> requesterName + ": \"Keep this between us for now. Not everyone needs to know what's out there.\"";
         };
-        justfatlard.village_quests.util.ScheduledMessages.schedule(
-            player,
-            Component.literal(followup).withStyle(ChatFormatting.GREEN),
-            80
-        );
+        VillagerVoice.queue(player, this.villagerUuid, this.requesterName, followup);
 
         this.completed = true;
     }

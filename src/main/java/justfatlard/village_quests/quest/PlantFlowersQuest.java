@@ -2,9 +2,7 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
@@ -157,10 +155,5 @@ class PlantFlowersQuest extends CreationQuest {
       }
 
       this.completed = true;
-   }
-
-   @Override
-   public String getFailureAftermathText() {
-      return "One bee came back this morning. Just one. Landed on the sunflower and stayed. I watched it for an hour.";
    }
 }

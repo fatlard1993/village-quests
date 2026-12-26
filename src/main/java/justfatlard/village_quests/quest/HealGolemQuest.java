@@ -7,9 +7,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.reputation.ReputationEvent;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
@@ -135,11 +133,6 @@ class HealGolemQuest extends CreationQuest {
       }
 
       this.completed = true;
-   }
-
-   @Override
-   public String getFailureAftermathText() {
-      return "The golem stopped patrolling yesterday. It just stands there now. But it turned to look at me this morning. I think it knows we tried.";
    }
 
 

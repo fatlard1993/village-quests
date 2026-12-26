@@ -7,25 +7,20 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class ScheduledMessages {
-   private static final Map<UUID, List<ScheduledMessage>> pendingMessages = new ConcurrentHashMap<>();
+public class ScheduledActions {
+   private static final Map<UUID, List<ScheduledAction>> playerActions = new ConcurrentHashMap<>();
    private static final List<ScheduledAction> pendingActions = new ArrayList<>();
    private static final Logger LOGGER = LoggerFactory.getLogger("VillageQuests");
 
-   public static void schedule(ServerPlayer player, Component text, int delayTicks) {
-      schedule(player, text, delayTicks, null);
-   }
-
-   public static void schedule(ServerPlayer player, Component text, int delayTicks, Runnable onDeliver) {
-      long currentTick = player.level().getServer().getTickCount();
-      long deliverAt = currentTick + Math.max(0, delayTicks);
-      pendingMessages.computeIfAbsent(player.getUUID(), k -> new ArrayList<>()).add(new ScheduledMessage(text, deliverAt, onDeliver));
+   /** Runs once the delay is up, and not at all if the player has left by then. */
+   public static void schedule(ServerPlayer player, int delayTicks, Runnable action) {
+      long executeAt = player.level().getServer().getTickCount() + Math.max(0, delayTicks);
+      playerActions.computeIfAbsent(player.getUUID(), k -> new ArrayList<>()).add(new ScheduledAction(executeAt, action));
    }
 
    public static void scheduleServerAction(MinecraftServer server, long delayTicks, Runnable action) {
@@ -54,44 +49,38 @@ public class ScheduledMessages {
          }
       }
 
-      if (!pendingMessages.isEmpty()) {
+      if (!playerActions.isEmpty()) {
          long currentTick = server.getTickCount();
-         for (Entry<UUID, List<ScheduledMessage>> entry : pendingMessages.entrySet()) {
-            UUID playerId = entry.getKey();
-            List<ScheduledMessage> messages = entry.getValue();
-            ServerPlayer player = server.getPlayerList().getPlayer(playerId);
+         for (Entry<UUID, List<ScheduledAction>> entry : playerActions.entrySet()) {
+            List<ScheduledAction> actions = entry.getValue();
+            ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
             if (player != null && !player.hasDisconnected()) {
-               Iterator<ScheduledMessage> it = messages.iterator();
+               Iterator<ScheduledAction> it = actions.iterator();
                while (it.hasNext()) {
-                  ScheduledMessage msg = it.next();
-                  if (currentTick >= msg.deliverAtTick) {
+                  ScheduledAction sa = it.next();
+                  if (currentTick >= sa.executeAtTick) {
                      try {
-                        if (msg.text != null && !msg.text.getString().isEmpty()) {
-                           player.sendSystemMessage(msg.text, true);
-                        }
-                        if (msg.onDeliver != null) {
-                           msg.onDeliver.run();
-                        }
+                        sa.action.run();
                      } catch (Exception e) {
-                        LOGGER.error("[village-quests-justfatlard] Failed to deliver scheduled message", e);
+                        LOGGER.error("[village-quests-justfatlard] Failed to execute scheduled action", e);
                      }
                      it.remove();
                   }
                }
             } else {
-               messages.clear();
+               actions.clear();
             }
          }
-         pendingMessages.entrySet().removeIf(e -> e.getValue().isEmpty());
+         playerActions.entrySet().removeIf(e -> e.getValue().isEmpty());
       }
    }
 
    public static void onPlayerDisconnect(UUID playerId) {
-      pendingMessages.remove(playerId);
+      playerActions.remove(playerId);
    }
 
    public static void onServerStopping() {
-      pendingMessages.clear();
+      playerActions.clear();
       synchronized (pendingActions) {
          pendingActions.clear();
       }
@@ -104,18 +93,6 @@ public class ScheduledMessages {
       ScheduledAction(long executeAtTick, Runnable action) {
          this.executeAtTick = executeAtTick;
          this.action = action;
-      }
-   }
-
-   private static class ScheduledMessage {
-      final Component text;
-      final long deliverAtTick;
-      final Runnable onDeliver;
-
-      ScheduledMessage(Component text, long deliverAtTick, Runnable onDeliver) {
-         this.text = text;
-         this.deliverAtTick = deliverAtTick;
-         this.onDeliver = onDeliver;
       }
    }
 }

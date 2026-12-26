@@ -6,8 +6,6 @@ import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.manager.ConversationMemory;
 import justfatlard.village_quests.util.InventoryHelper;
-import justfatlard.village_quests.util.ScheduledMessages;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;

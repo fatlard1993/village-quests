@@ -20,8 +20,7 @@ import justfatlard.village_quests.integration.MailSystemIntegration;
 import justfatlard.village_quests.manager.RecentActionsMemory;
 import justfatlard.village_quests.reputation.ReputationEvent;
 import justfatlard.village_quests.util.InventoryHelper;
-import justfatlard.village_quests.util.MessagePacer;
-import justfatlard.village_quests.util.ScheduledMessages;
+import justfatlard.village_quests.util.ScheduledActions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup.Provider;
@@ -830,14 +829,6 @@ public class MisnomerQuest extends VillagerQuest {
                      this.requesterName + ": \"*voice breaks* The kids can eat tonight. Without me doing something I can't take back. Thank you.\""
                   };
                   VillagerVoice.queue(player, this.villagerUuid, this.requesterName, feedMsgs[feedRng.nextInt(feedMsgs.length)]);
-                  ScheduledMessages.schedule(
-                     player,
-                     Component.literal(
-                           this.requesterName + " left bread on " + this.targetDescription + "'s step this morning. Nobody said anything. But everyone saw."
-                        )
-                        .withStyle(new ChatFormatting[]{ChatFormatting.GREEN, ChatFormatting.ITALIC}),
-                     1200
-                  );
                } else {
                   if (this.stolenItemName != null) {
                      InventoryHelper.removeFirst(
@@ -876,12 +867,6 @@ public class MisnomerQuest extends VillagerQuest {
                   "The yellow powder catches the light as " + this.requesterName + " holds it up. Their hands have stopped shaking. Everything else is worse."
                };
                VillagerVoice.queue(player, this.villagerUuid, this.requesterName, substanceMsgs[ThreadLocalRandom.current().nextInt(substanceMsgs.length)]);
-               ScheduledMessages.schedule(
-                  player,
-                  Component.literal(this.requesterName + " is sitting by the wall. Rocking. The glow fades from their eyes.")
-                     .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC}),
-                  120
-               );
                break;
             case CHILD_TNT:
                if (this.taughtSafely) {
@@ -903,14 +888,6 @@ public class MisnomerQuest extends VillagerQuest {
                      }
                   }
 
-                  ScheduledMessages.schedule(
-                     player,
-                     Component.literal(
-                           this.requesterName + " has been telling everyone about the sky boom. The other kids are jealous. Nobody's been hurt."
-                        )
-                        .withStyle(new ChatFormatting[]{ChatFormatting.GREEN, ChatFormatting.ITALIC}),
-                     1200
-                  );
                } else {
                   InventoryHelper.removeItem(player.getInventory(), Items.TNT, 1);
                   int childPenalty = -Math.max(30, (int)(currentRep * 0.5));
@@ -930,14 +907,6 @@ public class MisnomerQuest extends VillagerQuest {
                      this.requesterName + ": \"*looks at the campfire* It's warm. I made it warm. *looks up* Thank you for not just saying no.\""
                   };
                   VillagerVoice.queue(player, this.villagerUuid, this.requesterName, safeMsgs[safeRng.nextInt(safeMsgs.length)]);
-                  ScheduledMessages.schedule(
-                     player,
-                     Component.literal(
-                           this.requesterName + " has been tending the campfire every day. The other kids gather around it at dusk. Nobody's gotten hurt."
-                        )
-                        .withStyle(new ChatFormatting[]{ChatFormatting.GREEN, ChatFormatting.ITALIC}),
-                     1200
-                  );
                } else {
                   InventoryHelper.removeItem(player.getInventory(), Items.FLINT_AND_STEEL, 1);
                   int firePenalty = -Math.max(30, (int)(currentRep * 0.5));
@@ -956,15 +925,6 @@ public class MisnomerQuest extends VillagerQuest {
                   "The potato changes hands. " + this.requesterName + " is already walking away. They don't look back."
                };
                VillagerVoice.queue(player, this.villagerUuid, this.requesterName, poisonMsgs[ThreadLocalRandom.current().nextInt(poisonMsgs.length)]);
-               ScheduledMessages.schedule(
-                  player,
-                  Component.literal(
-                        this.targetDescription
-                           + " was found on the ground this morning. Vomiting. Green. They're alive. The cleric says it was something they ate."
-                     )
-                     .withStyle(new ChatFormatting[]{ChatFormatting.AQUA, ChatFormatting.ITALIC}),
-                  600
-               );
                if (MailSystemIntegration.isMailSystemAvailable()) {
                   ServerLevel fwRng = player.level();
                   if (fwRng instanceof ServerLevel) {
@@ -1261,7 +1221,7 @@ public class MisnomerQuest extends VillagerQuest {
       String childName = this.requesterName;
       BlockPos villageCenter = village != null ? village.getCenter() : giver.blockPosition();
       UUID villageId = village != null ? village.getId() : null;
-      ScheduledMessages.scheduleServerAction(
+      ScheduledActions.scheduleServerAction(
          world.getServer(),
          ticksUntilDawn,
          () -> {
@@ -1303,15 +1263,9 @@ public class MisnomerQuest extends VillagerQuest {
             for (ServerPlayer player : sw.players()) {
                if (player.blockPosition().closerThan(villageCenter, 128.0)) {
                   player.sendSystemMessage(
-                     Component.literal("Smoke. The smell hits you before you see it. Something's burning near the village.")
+                     Component.literal("Something's burning near the village.")
                         .withStyle(ChatFormatting.DARK_RED),
                      true
-                  );
-                  ScheduledMessages.schedule(
-                     player,
-                     Component.literal(childName + " is sitting by the well. Crying. Their hands are bandaged. They won't say what happened.")
-                        .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-                     100
                   );
                }
             }
@@ -1360,7 +1314,7 @@ public class MisnomerQuest extends VillagerQuest {
       String childName = this.requesterName;
       UUID villageId = village != null ? village.getId() : null;
       BlockPos villageCenter = village != null ? village.getCenter() : giver.blockPosition();
-      ScheduledMessages.scheduleServerAction(
+      ScheduledActions.scheduleServerAction(
          world.getServer(),
          ticksUntilDawn,
          () -> {
@@ -1401,16 +1355,6 @@ public class MisnomerQuest extends VillagerQuest {
                   1.0,
                   0.0
                );
-
-               for (ServerPlayer player : swx.players()) {
-                  if (player.blockPosition().closerThan(villageCenter, 128.0)) {
-                     ScheduledMessages.schedule(
-                        player,
-                        Component.literal("The ground shook. Smoke rises from beyond the village edge.").withStyle(ChatFormatting.DARK_RED),
-                        40
-                     );
-                  }
-               }
             }
 
             if (child != null) {
@@ -1442,9 +1386,6 @@ public class MisnomerQuest extends VillagerQuest {
                         MailSystemIntegration.sendLetterFromVillager(
                            world.getServer(), playerx.getUUID(), "The Village Elder", "About " + childName, letter
                         );
-                     } else {
-                        playerx.sendSystemMessage(
-                           Component.literal(letter).withStyle(new ChatFormatting[]{ChatFormatting.DARK_RED, ChatFormatting.ITALIC}), true                        );
                      }
                   }
                }

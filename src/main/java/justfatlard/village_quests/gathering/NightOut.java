@@ -17,11 +17,10 @@ import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.VillageQuestsConfig;
 import justfatlard.village_quests.reputation.ReputationEvent;
-import net.minecraft.ChatFormatting;
+import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.UUIDUtil;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEventPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
@@ -195,13 +194,6 @@ public final class NightOut {
 			new ClientboundBlockEventPacket(bell, level.getBlockState(bell).getBlock(), 1, Direction.NORTH.get3DDataValue()));
 	}
 
-	private static final String[] OFFERS = {
-		"presses something wrapped in cloth into your hands. \"Eat. There's plenty.\"",
-		"has been watching you stand there. \"You'll want something warm.\"",
-		"holds out a plate without looking away from the moon. \"Go on.\"",
-		"counts who has eaten, gets to you, and frowns. \"Here.\""
-	};
-
 	private static boolean offer(ServerPlayer player, Village village, Evening evening) {
 		Villager host = evening.crowd.members().stream()
 			.filter(villager -> !villager.isBaby() && evening.crowd.isHere(villager) && villager.distanceTo(player) < AT_THE_BELL)
@@ -215,9 +207,10 @@ public final class NightOut {
 			default -> new ItemStack(Items.MUSHROOM_STEW);
 		};
 		host.getLookControl().setLookAt(player);
-		player.sendSystemMessage(Component.literal(VillageQuests.getNameManager().getName(host) + " "
-			+ (evening.newYear ? NewYear.offer(player, village, host) : OFFERS[random.nextInt(OFFERS.length)]))
-			.withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+		host.playSound(SoundEvents.VILLAGER_YES, 0.6F, 1.0F);
+		if (evening.newYear) {
+			VillagerVoice.queue(player, host.getUUID(), VillageQuests.getNameManager().getName(host), NewYear.offer(player, village, host));
+		}
 		player.getInventory().placeItemBackInInventory(treat, Prediction.SERVER_ONLY);
 		return true;
 	}

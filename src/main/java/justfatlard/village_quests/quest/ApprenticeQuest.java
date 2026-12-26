@@ -8,7 +8,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.util.InventoryHelper;
-import justfatlard.village_quests.util.ScheduledMessages;
+import justfatlard.village_quests.util.ScheduledActions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -32,7 +32,6 @@ public class ApprenticeQuest extends VillagerQuest {
    private static final long MAX_PHASE_2_DELAY = 360000L;
    private static final long MIN_PHASE_3_DELAY = 240000L;
    private static final long MAX_PHASE_3_DELAY = 480000L;
-   private static final int AFTERMATH_DELAY_TICKS = 72000;
    private static final String[] CHILD_NAMES = new String[]{"Pip", "Wren", "Kit", "Nell", "Tam", "Lark", "Ash", "Rue"};
    private final Item requiredItem;
    private final Block placeBlock;
@@ -145,18 +144,6 @@ public class ApprenticeQuest extends VillagerQuest {
          this.requesterName + ": \"*steps back, looks at both stations* Side by side. That's how my master taught me. Same way.\""
       };
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgsx[rng.nextInt(msgsx.length)]);
-      ScheduledMessages.schedule(
-         player,
-         Component.literal(
-               "There's a child standing at the new "
-                  + this.requiredItem.getName(this.requiredItem.getDefaultInstance()).getString().toLowerCase()
-                  + ". "
-                  + this.requesterName
-                  + " is showing them how to hold the tools."
-            )
-            .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-         1200
-      );
       this.completed = true;
    }
 
@@ -491,11 +478,7 @@ public class ApprenticeQuest extends VillagerQuest {
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": 'They made this. Their first one. *holds it out*'");
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": '*looks it over* It's rough. The " + detail + " is wrong. But it holds.'");
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": '*quiet* They said to give it to you. Said you're the reason they got to try.'");
-         ScheduledMessages.schedule(
-            player,
-            Component.literal(""),
-            160,
-            () -> {
+         ScheduledActions.schedule(player, 160, () -> {
                ItemStack gift = createFirstCreation(this.professionName, this.childName);
                player.getInventory().add(gift);
                player.sendSystemMessage(
@@ -503,29 +486,13 @@ public class ApprenticeQuest extends VillagerQuest {
                      .withStyle(new ChatFormatting[]{ChatFormatting.GOLD, ChatFormatting.ITALIC}),
                   true
                );
-            }
-         );
+            });
          ServerLevel worldTime = player.level();
          if (worldTime instanceof ServerLevel) {
             long worldTimex = worldTime.getGameTime();
             ApprenticeQuest.APPRENTICE_PROGRESS
                .put(this.villagerUuid, new ApprenticeQuest.ApprenticePhaseData(this.professionName, 3, worldTimex, this.childName));
             VillagerMemory.recordMemory(this.villagerUuid, VillagerMemory.MemoryType.APPRENTICE_GRADUATED);
-            String workstationName = getWorkstationName(this.professionName);
-            String mentorName = this.requesterName;
-            ScheduledMessages.schedule(
-               player,
-               Component.literal(
-                     this.childName
-                        + " set up their own "
-                        + workstationName
-                        + " this morning. Didn't ask for help. Didn't need it. "
-                        + mentorName
-                        + " watched from the doorway. Didn't say anything. Didn't need to."
-                  )
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-               72000
-            );
          }
 
          this.completed = true;
@@ -619,25 +586,6 @@ public class ApprenticeQuest extends VillagerQuest {
             Component.literal(itemLabel).withStyle(new ChatFormatting[]{ChatFormatting.GOLD, ChatFormatting.ITALIC})
          );
          return stack;
-      }
-
-      private static String getWorkstationName(String profession) {
-         return switch (profession) {
-            case "farmer" -> "composter";
-            case "librarian" -> "lectern";
-            case "cleric" -> "brewing stand";
-            case "weaponsmith" -> "grindstone";
-            case "armorer" -> "blast furnace";
-            case "toolsmith" -> "smithing table";
-            case "butcher" -> "smoker";
-            case "leatherworker" -> "cauldron";
-            case "fletcher" -> "fletching table";
-            case "cartographer" -> "cartography table";
-            case "mason" -> "stonecutter";
-            case "shepherd" -> "loom";
-            case "fisherman" -> "barrel";
-            default -> "workstation";
-         };
       }
    }
 

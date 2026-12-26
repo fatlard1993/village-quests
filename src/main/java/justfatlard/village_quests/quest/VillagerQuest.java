@@ -200,10 +200,6 @@ public abstract class VillagerQuest {
       return this.gracefulFailure;
    }
 
-   public String getFailureAftermathText() {
-      return null;
-   }
-
    /** When this promise was made, in real time, for the slate to age it out. */
    private long acceptedAtMs = System.currentTimeMillis();
 

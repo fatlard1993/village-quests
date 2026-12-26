@@ -9,10 +9,8 @@ import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.integration.MailSystemIntegration;
 import justfatlard.village_quests.manager.DialogueManager;
-import justfatlard.village_quests.util.ScheduledMessages;
-import net.minecraft.ChatFormatting;
+import justfatlard.village_quests.util.ScheduledActions;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
@@ -258,14 +256,7 @@ public class MysteryQuest extends VillagerQuest {
             this.handleSecretBetrayalOutcome(player);
          }
       } else if (this.accusationMade && !this.accusedCorrectly) {
-         String wrongName = this.accusationOptions[this.correctAccusationIndex == 0 ? 1 : 0];
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, resolution);
-         player.sendSystemMessage(
-            Component.literal("*" + wrongName + " hasn't spoken to you since.*")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            true
-         );
-         this.scheduleGuiltLetter(player, wrongName);
       } else {
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, resolution);
       }
@@ -307,12 +298,6 @@ public class MysteryQuest extends VillagerQuest {
          VillageQuests.getReputationManager().modifyReputation(player, village, -10);
       }
 
-      ScheduledMessages.schedule(
-         player,
-         Component.literal("*You feel a weight settle. Somewhere in the village, someone just found out what you did with what they told you.*")
-            .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-         200
-      );
       this.scheduleConfiderBetrayalMail(player, confiderName);
    }
 
@@ -320,53 +305,21 @@ public class MysteryQuest extends VillagerQuest {
       String body = "I keep thinking about your face when I asked who did it. You knew. I could tell. And you said nothing. I don't know if that makes you loyal or cruel. But I respect it.";
       ServerLevel world = player.level();
       MinecraftServer server = world.getServer();
-      ScheduledMessages.schedule(
-         player,
-         Component.empty(),
-         48000,
-         () -> MailSystemIntegration.sendQuestThankYouLetter(server, player.getUUID(), this.requesterName, this.villagerUuid, body, ItemStack.EMPTY)
-      );
+      ScheduledActions.schedule(player, 48000, () -> MailSystemIntegration.sendQuestThankYouLetter(server, player.getUUID(), this.requesterName, this.villagerUuid, body, ItemStack.EMPTY));
    }
 
    private void scheduleConfiderGratitudeMail(ServerPlayer player, String confiderName) {
       String body = "Someone told me about the mystery. And how you didn't say a word. *the handwriting is unsteady* Thank you.";
       ServerLevel world = player.level();
       MinecraftServer server = world.getServer();
-      ScheduledMessages.schedule(
-         player,
-         Component.empty(),
-         72000,
-         () -> MailSystemIntegration.sendQuestThankYouLetter(server, player.getUUID(), confiderName, this.secretConfiderUuid, body, ItemStack.EMPTY)
-      );
+      ScheduledActions.schedule(player, 72000, () -> MailSystemIntegration.sendQuestThankYouLetter(server, player.getUUID(), confiderName, this.secretConfiderUuid, body, ItemStack.EMPTY));
    }
 
    private void scheduleConfiderBetrayalMail(ServerPlayer player, String confiderName) {
       String body = "You solved their mystery. With what I told you. *quiet* I hope it was worth it.";
       ServerLevel world = player.level();
       MinecraftServer server = world.getServer();
-      ScheduledMessages.schedule(
-         player,
-         Component.empty(),
-         48000,
-         () -> MailSystemIntegration.sendQuestThankYouLetter(server, player.getUUID(), confiderName, this.secretConfiderUuid, body, ItemStack.EMPTY)
-      );
-   }
-
-   private void scheduleGuiltLetter(ServerPlayer player, String wronglyAccusedName) {
-      String[] guiltLetters = new String[]{
-         "I accused " + wronglyAccusedName + ". They haven't spoken to me since.",
-         "I keep thinking about " + wronglyAccusedName + "'s face when I said it was them. I was wrong.",
-         wronglyAccusedName + " moved their workbench to the other side of the village. Away from me.",
-         "I saw " + wronglyAccusedName + " today. They looked through me like I wasn't there."
-      };
-      ThreadLocalRandom rng = ThreadLocalRandom.current();
-      String letter = guiltLetters[rng.nextInt(guiltLetters.length)];
-      ScheduledMessages.schedule(
-         player,
-         Component.literal("*A thought you can't shake: \"" + letter + "\"*")
-            .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-         72000
-      );
+      ScheduledActions.schedule(player, 48000, () -> MailSystemIntegration.sendQuestThankYouLetter(server, player.getUUID(), confiderName, this.secretConfiderUuid, body, ItemStack.EMPTY));
    }
 
    public void investigateClue() {

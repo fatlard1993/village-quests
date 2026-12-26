@@ -6,7 +6,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.integration.MailSystemIntegration;
-import justfatlard.village_quests.util.ScheduledMessages;
+import justfatlard.village_quests.util.ScheduledActions;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -16,7 +16,7 @@ public class QuestExpirationMailSystem {
    public static void onQuestExpired(MinecraftServer server, UUID playerId, String villagerName, String questType) {
       recentlyExpiredQuests.put(UUID.randomUUID(), new QuestExpirationMailSystem.ExpiredQuestData(villagerName, questType));
       long delayMinutes = 6 + ThreadLocalRandom.current().nextInt(18);
-      ScheduledMessages.scheduleServerAction(server, delayMinutes * 60L * 20L, () -> {
+      ScheduledActions.scheduleServerAction(server, delayMinutes * 60L * 20L, () -> {
          ServerPlayer player = server.getPlayerList().getPlayer(playerId);
          if (player != null) {
             String letter = generateExpirationLetter(villagerName, questType);

@@ -14,7 +14,6 @@ import justfatlard.village_quests.manager.DialogueManager;
 import justfatlard.village_quests.manager.QuestImpactTracker;
 import justfatlard.village_quests.manager.RecentActionsMemory;
 import justfatlard.village_quests.util.InventoryHelper;
-import justfatlard.village_quests.util.ScheduledMessages;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction.Plane;
@@ -31,7 +30,6 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -449,70 +447,6 @@ public class DeepQuestDialogues {
       }
    }
 
-   public static Component getOverheardMemoryFragment(ServerPlayer player, ServerLevel world) {
-      if (player == null || world == null) {
-         return null;
-      }
-
-      List<Villager> nearby = world.getEntities(
-         EntityTypeTest.forClass(Villager.class), new AABB(player.blockPosition()).inflate(16.0), v -> !v.isBaby()
-      );
-      if (nearby.size() < 2) {
-         return null;
-      }
-
-      Villager speaker = null;
-      Villager listener = null;
-
-      outer:
-      for (int i = 0; i < nearby.size() - 1; i++) {
-         for (int j = i + 1; j < nearby.size(); j++) {
-            if (nearby.get(i).distanceToSqr(nearby.get(j)) <= 64.0) {
-               speaker = nearby.get(i);
-               listener = nearby.get(j);
-               break outer;
-            }
-         }
-      }
-
-      if (speaker == null) {
-         return null;
-      }
-
-      Set<VillagerMemory.MemoryType> memories = collectNearbyMemories(nearby);
-      String name1 = VillageQuests.getNameManager().getName(speaker);
-      String name2 = VillageQuests.getNameManager().getName(listener);
-      List<String> pool = new ArrayList<>();
-
-      if (memories.contains(VillagerMemory.MemoryType.GOLEM_LOST) || memories.contains(VillagerMemory.MemoryType.LIFE_SAVED)) {
-         pool.add(name1 + ": '...saw them at the marker this morning.' " + name2 + ": '...*quiet*'");
-         pool.add(name1 + ": '...someone left flowers again.' " + name2 + ": 'I know. I saw.'");
-         pool.add(name1 + ": '...the spot looks different now.' " + name2 + ": 'Better. It looks better.'");
-      }
-
-      if (memories.contains(VillagerMemory.MemoryType.VIOLENCE_REFUSED)
-         || memories.contains(VillagerMemory.MemoryType.SABOTAGE_REFUSED)
-         || memories.contains(VillagerMemory.MemoryType.THEFT_REFUSED)) {
-         pool.add(name1 + ": '...said no. Just like that.' " + name2 + ": 'Good.'");
-         pool.add(name1 + ": '...wouldn't do it.' " + name2 + ": 'I heard. Takes spine.'");
-         pool.add(name1 + ": '...someone actually said no to that.' " + name2 + ": 'About time.'");
-      }
-
-      if (memories.contains(VillagerMemory.MemoryType.VULNERABILITY_HANGOVER)) {
-         pool.add(name1 + ": '...seems different lately.' " + name2 + ": 'I heard someone talked to them. Really talked.'");
-         pool.add(name1 + ": '...quieter than usual.' " + name2 + ": 'Something happened. I don't ask.'");
-         pool.add(name1 + ": '...won't look anyone in the eye.' " + name2 + ": 'Give it a few days.'");
-      }
-
-      if (pool.isEmpty()) {
-         return null;
-      }
-
-      String fragment = pool.get(ThreadLocalRandom.current().nextInt(pool.size()));
-      return Component.literal("You overhear: " + fragment)
-         .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC});
-   }
-
    private static Set<VillagerMemory.MemoryType> collectNearbyMemories(List<Villager> villagers) {
       Set<VillagerMemory.MemoryType> all = new HashSet<>();
 
@@ -653,17 +587,12 @@ public class DeepQuestDialogues {
                Component.literal(this.requesterName + ": \"*looks at the birds* My wife used to do this. Count them. She knew every one by sight.\"")
                   .withStyle(ChatFormatting.GRAY),
                Component.literal(this.requesterName + ": \"*long pause* I don't actually care how many chickens I have.\"")
-                  .withStyle(ChatFormatting.GRAY)
+                  .withStyle(ChatFormatting.GRAY),
+               Component.literal(this.requesterName + ": \"I just miss having someone who knew which one was which.\"")
+                  .withStyle(ChatFormatting.RED)
             },
             null
          );
-         ScheduledMessages.schedule(
-            player,
-            Component.literal(this.requesterName + ": \"I just miss having someone who knew which one was which.\"")
-               .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC}),
-            240
-         );
-         int beatDelay = 300 + ThreadLocalRandom.current().nextInt(21);
       }
    }
 
@@ -748,17 +677,12 @@ public class DeepQuestDialogues {
                      this.requesterName
                         + ": \"But I liked having something to argue about. It was nice. Having someone to talk to about something that doesn't matter.\""
                   )
-                  .withStyle(ChatFormatting.GRAY)
+                  .withStyle(ChatFormatting.GRAY),
+               Component.literal(this.requesterName + ": \"*quiet* Everything else here matters too much.\"")
+                  .withStyle(ChatFormatting.RED)
             },
             null
          );
-         ScheduledMessages.schedule(
-            player,
-            Component.literal(this.requesterName + ": \"*quiet* Everything else here matters too much.\"")
-               .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC}),
-            240
-         );
-         int beatDelay = 300 + ThreadLocalRandom.current().nextInt(21);
       }
    }
 
@@ -1276,12 +1200,6 @@ public class DeepQuestDialogues {
                         .withStyle(ChatFormatting.GRAY)
                   },
                   null
-               );
-               ScheduledMessages.schedule(
-                  player,
-                  Component.literal(this.requesterName + ": \"Thank you. For taking someone who likes flowers seriously.\"")
-                     .withStyle(new ChatFormatting[]{ChatFormatting.GREEN, ChatFormatting.ITALIC}),
-                  240
                );
                DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
          }

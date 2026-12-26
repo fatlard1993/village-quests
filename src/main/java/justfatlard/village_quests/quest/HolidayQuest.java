@@ -13,8 +13,6 @@ import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.reputation.ReputationEvent;
 import justfatlard.village_quests.util.InventoryHelper;
-import justfatlard.village_quests.util.ScheduledMessages;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -517,12 +515,6 @@ public class HolidayQuest {
             }
          }
 
-         ScheduledMessages.schedule(
-            player,
-            Component.literal("Some of the saplings are already taller. Or maybe you're imagining it. Either way, the hills look different.")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GREEN, ChatFormatting.ITALIC}),
-            2400
-         );
          this.completed = true;
       }
    }
@@ -578,12 +570,6 @@ public class HolidayQuest {
             this.requesterName + ": \"Did it look at you? It looked at me. Like it knew something. *shakes head* It's a cat. I'm being ridiculous.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
-         ScheduledMessages.schedule(
-            player,
-            Component.literal("The black cat is sitting on " + this.requesterName + "'s windowsill. It lives there now, apparently.")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            1200
-         );
          this.completed = true;
       }
    }
@@ -654,18 +640,6 @@ public class HolidayQuest {
                + " looks confused. Everyone's confused. But at least gravity works again.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
-         ScheduledMessages.schedule(
-            player,
-            Component.literal(
-                  "The upside-down "
-                     + this.animalWord
-                     + " has attracted a crowd. Someone is selling tickets. "
-                     + this.requesterName
-                     + " is charging admission."
-               )
-               .withStyle(new ChatFormatting[]{ChatFormatting.GOLD, ChatFormatting.ITALIC}),
-            1200
-         );
          this.completed = true;
       }
    }
@@ -820,12 +794,6 @@ public class HolidayQuest {
             }
          }
 
-         ScheduledMessages.schedule(
-            player,
-            Component.literal(this.requesterName + "'s rainbow sheep pen is open for visitors. There's a sign. It says \"DO NOT FEED.\" Someone fed it.")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            1200
-         );
          this.completed = true;
       }
 
@@ -928,12 +896,6 @@ public class HolidayQuest {
             "It was the shepherd's daughter. She's been saving pumpkin seeds all season. I'm not even mad. They look good, actually."
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"" + resolutions[rng.nextInt(resolutions.length)] + "\"");
-         ScheduledMessages.schedule(
-            player,
-            Component.literal("There are even more pumpkins today. The adults have started carving them too.")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GOLD, ChatFormatting.ITALIC}),
-            1200
-         );
          this.completed = true;
       }
    }
@@ -997,12 +959,6 @@ public class HolidayQuest {
             this.requesterName + ": \"*still laughing* They're going to be so mad. That was awful. That was the best thing I've seen all year.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
-         ScheduledMessages.schedule(
-            player,
-            Component.literal("Word got around. Half the village thinks it's hilarious. The other half isn't speaking to you. Worth it.")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            600
-         );
          this.completed = true;
       }
    }
@@ -1084,12 +1040,6 @@ public class HolidayQuest {
             this.requesterName + ": \"Was it weird? Standing at their door? ...Yeah, it would've been worse if I did it. Thanks.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, completions[ThreadLocalRandom.current().nextInt(completions.length)]);
-         ScheduledMessages.schedule(
-            player,
-            Component.literal(this.targetName + " is holding something. Turning it over in their hands. They keep looking around.")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            600
-         );
          this.completed = true;
       }
 
@@ -1170,12 +1120,6 @@ public class HolidayQuest {
             }
          }
 
-         ScheduledMessages.schedule(
-            player,
-            Component.literal("There's still a squid behind the church. It has made no attempt to leave. The children bring it water.")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            1200
-         );
          this.completed = true;
       }
    }
@@ -1231,12 +1175,6 @@ public class HolidayQuest {
             this.requesterName + ": \"The kids are feeding it carrots. It won't eat from anyone else. Just them. *quiet* It's a good rabbit.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
-         ScheduledMessages.schedule(
-            player,
-            Component.literal("Toast is still by the well. The children bring it flowers. It seems happy.")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            1200
-         );
          this.completed = true;
       }
    }
@@ -1312,12 +1250,6 @@ public class HolidayQuest {
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, completions[ThreadLocalRandom.current().nextInt(completions.length)]);
          VillagerMemory.recordMemory(this.villagerUuid, VillagerMemory.MemoryType.STRANGER_WARMED);
-         ScheduledMessages.schedule(
-            player,
-            Component.literal("The campfire at the edge of the village is still burning. Someone added more wood.")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            1200
-         );
          this.completed = true;
       }
    }
@@ -1397,20 +1329,6 @@ public class HolidayQuest {
             this.requesterName + ": \"*whispering* Beautiful. Just sitting there on the step. They're going to be so confused. Best day of the year.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
-         ScheduledMessages.schedule(
-            player,
-            Component.literal(
-                  this.targetName + " found the melon. They've been standing on their porch holding it for ten minutes. They look so confused."
-               )
-               .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-            800
-         );
-         ScheduledMessages.schedule(
-            player,
-            Component.literal(this.targetName + " put the melon on someone else's porch. It's spreading.")
-               .withStyle(new ChatFormatting[]{ChatFormatting.GOLD, ChatFormatting.ITALIC}),
-            2400
-         );
          this.completed = true;
       }
    }

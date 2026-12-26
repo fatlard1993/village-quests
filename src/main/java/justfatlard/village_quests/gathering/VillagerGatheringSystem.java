@@ -237,8 +237,7 @@ public class VillagerGatheringSystem {
             && PresenceTracker.getBehavior(player, village).invitedToGatherings) {
             data.invitedPlayers.add(player.getUUID());
             player.sendSystemMessage(
-               Component.literal("A villager catches your eye. \"We're gathering " + where + " today, if you're around.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
+               Component.literal(village.getName() + " is gathering " + where + " this afternoon.").withStyle(ChatFormatting.GRAY),
                false
             );
          }

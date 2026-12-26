@@ -4,8 +4,6 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
-import justfatlard.village_quests.util.ScheduledMessages;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -190,13 +188,6 @@ public class TraderRouteQuest extends VillagerQuest {
                 + " *looks at you* Your friend in the village must have sent you. Thank them for me.\""
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
-
-        ScheduledMessages.schedule(
-            player,
-            Component.literal(traderName + ": \"Take this. My route map, marked with what I found. Things others should know about.\"")
-                .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC),
-            60
-        );
 
         // Give the route map as reward
         ItemStack map = new ItemStack(Items.MAP);
