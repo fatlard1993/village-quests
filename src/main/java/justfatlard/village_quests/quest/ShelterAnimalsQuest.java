@@ -5,14 +5,12 @@ import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.core.BlockPos;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.FenceBlock;
-import net.minecraft.world.level.block.FenceGateBlock;
 
 class ShelterAnimalsQuest extends PlacingQuest {
    private final String biome;
 
    public ShelterAnimalsQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String biome) {
-      super(CreationQuest.CreationType.SHELTER_ANIMALS, requesterName, villagerUuid, 10, new Standing(villageCenter, state -> state.getBlock() instanceof FenceBlock || state.getBlock() instanceof FenceGateBlock), 9);
+      super(CreationQuest.CreationType.SHELTER_ANIMALS, requesterName, villagerUuid, 10, new Standing(villageCenter, Standing.Kind.FENCES), 9);
       this.biome = biome;
    }
 

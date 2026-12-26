@@ -502,7 +502,7 @@ public class HolidayQuest {
    }
 
    static class BlackCatQuest extends VillagerQuest {
-      private final Supplier<UUID> arrival;
+      private final transient Supplier<UUID> arrival;
       private UUID catUuid;
       private boolean seen = false;
       private final BlockPos villageCenter;
@@ -564,7 +564,7 @@ public class HolidayQuest {
    }
 
    static class DinnerboneQuest extends VillagerQuest {
-      private final Supplier<UUID> arrival;
+      private final transient Supplier<UUID> arrival;
       private UUID animalUuid;
       private final String animalWord;
 
@@ -713,7 +713,7 @@ public class HolidayQuest {
    }
 
    static class JebSheepQuest extends VillagerQuest {
-      private final Supplier<UUID> arrival;
+      private final transient Supplier<UUID> arrival;
       private UUID sheepUuid;
       private final BlockPos villageCenter;
 
@@ -1030,7 +1030,7 @@ public class HolidayQuest {
    }
 
    static class SquidInvasionQuest extends VillagerQuest {
-      private final Supplier<List<UUID>> arrival;
+      private final transient Supplier<List<UUID>> arrival;
       private Set<UUID> squid = Set.of();
       private final BlockPos villageCenter;
       private final int originalCount;
@@ -1101,7 +1101,7 @@ public class HolidayQuest {
    }
 
    static class ToastBunnyQuest extends VillagerQuest {
-      private final Supplier<UUID> arrival;
+      private final transient Supplier<UUID> arrival;
       private UUID rabbitUuid;
       private boolean seen = false;
 

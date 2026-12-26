@@ -11,7 +11,7 @@ class PlantFlowersQuest extends PlacingQuest {
    private final String biome;
 
    public PlantFlowersQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String biome) {
-      super(CreationQuest.CreationType.PLANT_FLOWERS, requesterName, villagerUuid, 8, new Standing(villageCenter, Standing.FLOWERS), 12);
+      super(CreationQuest.CreationType.PLANT_FLOWERS, requesterName, villagerUuid, 8, new Standing(villageCenter, Standing.Kind.FLOWERS), 12);
       this.biome = biome;
    }
 

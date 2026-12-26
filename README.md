@@ -12,7 +12,7 @@ Villagers with lives of their own: they talk, they remember, they ask for real h
 
 - **Right-click a villager to talk**; sneak + right-click to go straight to vanilla trading. Small talk with a given villager is offered once per day.
 - **Reputation as trust**: each village has its own sense of each player, earned through presence, restraint, and behavior, not grinding. Never displayed as a number.
-- **You can carry three quests, not thirty.** A small errand still unfinished half an hour after you took it goes quiet on its own, no reputation lost; building work and journeys have a week. The quest book says how long is left.
+- **You can carry three quests, not thirty.** A small errand still unfinished half an hour after you took it goes quiet on its own, no reputation lost; building work and journeys have a week. The quest book says how long is left, and quests carry on after a server restart.
 - **Misnomer quests**: a villager asks you to do something harmful out of fear or anger. Refusal is the right choice. Recognition comes days later, if at all.
 - **What the village notices**: breaking beds, destroying job blocks, taking from a village's own chests, hitting villagers, and killing iron golems all affect reputation. Building beds, placing job blocks, crafting golems, and spending time in the village improve it.
 - **One night in eight they stay up**: under a full moon the bell goes at dusk and the village comes out to it, and is home in bed before midnight. Keep them company a while and somebody feeds you.

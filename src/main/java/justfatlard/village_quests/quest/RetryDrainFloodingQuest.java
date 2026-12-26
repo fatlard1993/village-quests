@@ -9,14 +9,13 @@ import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.core.BlockPos;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.Blocks;
 
 class RetryDrainFloodingQuest extends PlacingQuest {
    private final String biome;
    private final int attempt;
 
    public RetryDrainFloodingQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String biome, int failureCount) {
-      super(CreationQuest.CreationType.DRAIN_FLOODING, requesterName, villagerUuid, 10, new Standing(villageCenter, state -> state.is(Blocks.SPONGE) || state.is(Blocks.WET_SPONGE)), 4);
+      super(CreationQuest.CreationType.DRAIN_FLOODING, requesterName, villagerUuid, 10, new Standing(villageCenter, Standing.Kind.SPONGES), 4);
       this.biome = biome;
       this.attempt = failureCount;
    }

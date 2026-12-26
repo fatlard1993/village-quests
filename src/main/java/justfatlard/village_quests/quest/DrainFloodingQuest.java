@@ -9,13 +9,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
 
 class DrainFloodingQuest extends PlacingQuest {
    private final String biome;
 
    public DrainFloodingQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String biome) {
-      super(CreationQuest.CreationType.DRAIN_FLOODING, requesterName, villagerUuid, 12, new Standing(villageCenter, state -> state.is(Blocks.SPONGE) || state.is(Blocks.WET_SPONGE)), 4);
+      super(CreationQuest.CreationType.DRAIN_FLOODING, requesterName, villagerUuid, 12, new Standing(villageCenter, Standing.Kind.SPONGES), 4);
       this.biome = biome;
    }
 

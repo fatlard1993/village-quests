@@ -11,7 +11,7 @@ class RetryPlantFlowersQuest extends PlacingQuest {
    private final int attempt;
 
    public RetryPlantFlowersQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String biome, int failureCount) {
-      super(CreationQuest.CreationType.PLANT_FLOWERS, requesterName, villagerUuid, 10, new Standing(villageCenter, Standing.FLOWERS), 12);
+      super(CreationQuest.CreationType.PLANT_FLOWERS, requesterName, villagerUuid, 10, new Standing(villageCenter, Standing.Kind.FLOWERS), 12);
       this.biome = biome;
       this.attempt = failureCount;
    }

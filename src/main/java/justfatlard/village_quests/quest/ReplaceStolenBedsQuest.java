@@ -9,7 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 class ReplaceStolenBedsQuest extends PlacingQuest {
 
    public ReplaceStolenBedsQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, int bedsNeeded) {
-      super(CreationQuest.CreationType.REPLACE_BEDS, requesterName, villagerUuid, 15, new Standing(villageCenter, Standing.BEDS), bedsNeeded);
+      super(CreationQuest.CreationType.REPLACE_BEDS, requesterName, villagerUuid, 15, new Standing(villageCenter, Standing.Kind.BEDS), bedsNeeded);
    }
 
    @Override

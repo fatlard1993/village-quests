@@ -12,7 +12,7 @@ class VillageDevelopmentQuest extends VillagerQuest {
 
    public VillageDevelopmentQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, int reputationShift) {
       super(VillagerQuest.QuestType.VILLAGE_DEVELOPMENT, requesterName, villagerUuid, reputationShift);
-      this.beds = new Standing(villageCenter, Standing.BEDS);
+      this.beds = new Standing(villageCenter, Standing.Kind.BEDS);
    }
 
    @Override

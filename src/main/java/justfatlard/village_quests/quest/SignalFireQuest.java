@@ -1,6 +1,5 @@
 package justfatlard.village_quests.quest;
 
-import net.minecraft.world.level.block.CampfireBlock;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
@@ -10,14 +9,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.Blocks;
 
 class SignalFireQuest extends PlacingQuest {
    private static final int ABOVE_THE_BELL = 6;
    private final String targetVillageName;
 
    public SignalFireQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String targetVillageName) {
-      super(CreationQuest.CreationType.SIGNAL_FIRE, requesterName, villagerUuid, 15, new Standing(villageCenter, ABOVE_THE_BELL, state -> state.is(Blocks.SOUL_CAMPFIRE) && CampfireBlock.isLitCampfire(state)), 1);
+      super(CreationQuest.CreationType.SIGNAL_FIRE, requesterName, villagerUuid, 15, new Standing(villageCenter, ABOVE_THE_BELL, Standing.Kind.LIT_SOUL_CAMPFIRES), 1);
       this.targetVillageName = targetVillageName;
    }
 

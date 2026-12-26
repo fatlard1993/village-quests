@@ -9,7 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 class WarmTheVillageQuest extends PlacingQuest {
 
    public WarmTheVillageQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String biome) {
-      super(CreationQuest.CreationType.WARM_THE_VILLAGE, requesterName, villagerUuid, 10, new Standing(villageCenter, Standing.LIT_CAMPFIRES), 4);
+      super(CreationQuest.CreationType.WARM_THE_VILLAGE, requesterName, villagerUuid, 10, new Standing(villageCenter, Standing.Kind.LIT_CAMPFIRES), 4);
    }
 
    @Override

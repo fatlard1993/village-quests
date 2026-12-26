@@ -44,6 +44,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
+import justfatlard.village_quests.quest.QuestSaver;
 import org.slf4j.LoggerFactory;
 
 public class ActiveQuestManager {
@@ -560,11 +561,11 @@ public class ActiveQuestManager {
       ServerLevel world = server.overworld();
       if (world != null) {
          ActiveQuestManager.InterruptedQuestState state = (ActiveQuestManager.InterruptedQuestState)world.getDataStorage().computeIfAbsent(INTERRUPTED_STATE_TYPE);
-         state.interrupted.clear();
+         saveCarried(server);
 
          for (Entry<UUID, List<VillagerQuest>> entry : activeQuests.entrySet()) {
             for (VillagerQuest quest : entry.getValue()) {
-            if (!quest.isCompleted() && !quest.keptByItsMod()) {
+            if (!quest.isCompleted() && !quest.keptByItsMod() && !QuestSaver.keeps(quest)) {
                if (quest instanceof MobEventQuest mobQuest) {
                   mobQuest.cleanupMobs(world);
                }
@@ -577,6 +578,63 @@ public class ActiveQuestManager {
          state.setDirty();
          activeQuests.clear();
       }
+   }
+
+   /** Write down what everybody is carrying, to go out with the world's next save. */
+   public static void saveCarried(MinecraftServer server) {
+      CarriedQuests saved = server.overworld().getDataStorage().computeIfAbsent(CarriedQuests.TYPE);
+      ListTag quests = new ListTag();
+      activeQuests.forEach((playerId, mine) -> {
+         for (VillagerQuest quest : mine) {
+            if (quest.isCompleted() || !QuestSaver.keeps(quest)) continue;
+            CompoundTag tag = QuestSaver.write(quest, server.registryAccess());
+            tag.putString("player", playerId.toString());
+            tag.putString("asker", quest.getRequesterName());
+            tag.putString("kind", quest.getType().getDisplayName());
+            quests.add(tag);
+         }
+      });
+      if (quests.isEmpty() && saved.quests.isEmpty()) return;
+      saved.quests = quests;
+      saved.savedAtTick = server.getTickCount();
+      saved.setDirty();
+   }
+
+   /** Everybody's quests back on their slates. One that cannot be read back has lapsed, and a letter says so. */
+   public static void loadCarried(MinecraftServer server) {
+      CarriedQuests saved = server.overworld().getDataStorage().computeIfAbsent(CarriedQuests.TYPE);
+      InterruptedQuestState lapsed = (InterruptedQuestState) server.overworld().getDataStorage().computeIfAbsent(INTERRUPTED_STATE_TYPE);
+      for (int i = 0; i < saved.quests.size(); i++) {
+         CompoundTag tag = saved.quests.getCompoundOrEmpty(i);
+         UUID playerId = UUID.fromString(tag.getStringOr("player", ""));
+         VillagerQuest quest = QuestSaver.read(tag, server.registryAccess()).orElse(null);
+         if (quest == null) {
+            lapsed.interrupted.put(playerId, new InterruptedQuestInfo(tag.getStringOr("asker", "A villager"), tag.getStringOr("kind", "")));
+            lapsed.setDirty();
+            continue;
+         }
+         if (quest instanceof justfatlard.village_quests.quest.TimeSensitiveQuest timed) timed.carryOver(saved.savedAtTick, server.getTickCount());
+         questsOf(playerId).add(quest);
+      }
+   }
+
+   private static final class CarriedQuests extends SavedData {
+      private static final Codec<CarriedQuests> CODEC = CompoundTag.CODEC.xmap(tag -> {
+         CarriedQuests carried = new CarriedQuests();
+         carried.quests = tag.getListOrEmpty("quests");
+         carried.savedAtTick = tag.getLongOr("tick", 0L);
+         return carried;
+      }, carried -> {
+         CompoundTag tag = new CompoundTag();
+         tag.put("quests", carried.quests);
+         tag.putLong("tick", carried.savedAtTick);
+         return tag;
+      });
+      private static final SavedDataType<CarriedQuests> TYPE = new SavedDataType<>(
+         Identifier.parse("village_quests_carried"), CarriedQuests::new, CODEC, DataFixTypes.LEVEL);
+
+      private ListTag quests = new ListTag();
+      private long savedAtTick;
    }
 
    public static void processInterruptedQuests(MinecraftServer server) {

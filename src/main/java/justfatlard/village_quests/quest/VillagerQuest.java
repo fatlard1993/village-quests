@@ -224,8 +224,8 @@ public abstract class VillagerQuest {
 
    /**
     * Whether the mod that gave this quest saves it and puts it back with
-    * {@link QuestRegistry#resume} when its player next joins. No quest here outlives a restart, so
-    * any other is counted as lapsed when the server stops, and a letter says so.
+    * {@link QuestRegistry#resume} when its player next joins. This mod keeps its own quests, fights
+    * apart; any other is counted as lapsed when the server stops, and a letter says so.
     */
    public boolean keptByItsMod() {
       return false;

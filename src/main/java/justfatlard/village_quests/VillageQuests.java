@@ -635,6 +635,9 @@ public class VillageQuests implements ModInitializer {
          if (tick % 20L == 5L) {
             safeTick(() -> server.getPlayerList().getPlayers().forEach(ActiveQuestManager::watchCarried), "carried-quests");
          }
+         if (tick % 1200L == 10L) {
+            safeTick(() -> ActiveQuestManager.saveCarried(server), "save-quests");
+         }
          if (tick % 200L == 0L) {
             safeTick(() -> {
                for (ServerPlayer online : server.getPlayerList().getPlayers()) {
@@ -908,6 +911,7 @@ public class VillageQuests implements ModInitializer {
          QuestRarityManager.initFromWorld(server.overworld());
          dialogueManager.initFromWorld(server.overworld());
          ConversationMemory.initFromWorld(server.overworld());
+         ActiveQuestManager.loadCarried(server);
          ActiveQuestManager.processInterruptedQuests(server);
          MisnomerQuest.loadDelayedRecognitions(server);
          VillagerGatheringSystem.loadGatheringSchedules(server);

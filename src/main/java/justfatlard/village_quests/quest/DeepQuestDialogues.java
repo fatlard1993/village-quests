@@ -424,7 +424,7 @@ public class DeepQuestDialogues {
 
       @Override
       public void onAccept(ServerPlayer player) {
-         this.beds = new Standing(DeepQuestDialogues.middleOfVillage(player), Standing.BEDS);
+         this.beds = new Standing(DeepQuestDialogues.middleOfVillage(player), Standing.Kind.BEDS);
          this.beds.startFrom(player.level());
       }
 
