@@ -6,13 +6,10 @@ import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.AirBlock;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
@@ -29,130 +26,56 @@ import net.minecraft.world.level.block.state.BlockState;
 class BuildHomeQuest extends CreationQuest {
    private final BlockPos plotCenter;
    private final int plotRadius = 8;
-   private final String biome;
 
    public BuildHomeQuest(String requesterName, UUID villagerUuid, BlockPos plotCenter, String biome) {
       super(CreationQuest.CreationType.BUILD_HOME, requesterName, villagerUuid, 12);
       this.plotCenter = plotCenter;
-      this.biome = biome;
    }
 
    @Override
    public String getDescription() {
-      String var2 = this.biome;
-
-      String[] descriptions = switch (var2) {
-         case "desert" -> new String[]{
-            "There's a family sleeping against the well wall. Sand blows in all night. They need thick walls and shade.",
-            "The new arrivals have nowhere. Sandstone and a roof to block the sun. That's all they need.",
-            "Nobody can sleep in the open here. The heat during the day, the cold at night. Someone needs to build."
-         };
-         case "taiga", "snowy" -> new String[]{
-            "There's a family huddled by the furnace. Frost on their blankets every morning. They need walls that hold the cold out.",
-            "The new arrivals have nowhere. Spruce walls, a door that seals tight, a bed off the frozen ground. That's all they need.",
-            "Nobody wants to say it, but we're out of room. Another winter like this and someone won't make it."
-         };
-         case "jungle" -> new String[]{
-            "There's a family sleeping under leaves. The rot gets into everything without real walls. They need a dry place off the ground.",
-            "The new arrivals have nowhere. The humidity ruins anything that isn't sheltered. Door, bed, roof, raised if you can.",
-            "Nobody can stay healthy sleeping in the open here. The damp and the insects. Someone needs to build."
-         };
-         case "swamp" -> new String[]{
-            "There's a family on a mud bank. The damp is in their bones already. They need a floor above the waterline.",
-            "The new arrivals have nowhere. Everything here sinks or rots. They need solid walls and dry ground underfoot.",
-            "Nobody should sleep on the mud. The decay, the smell. Someone needs to build and I can't do it alone."
-         };
-         case "savanna" -> new String[]{
-            "There's a family sleeping in the open. Wind all night, sun all day, no shade anywhere. They need walls.",
-            "The new arrivals have nowhere. The dry wind strips everything. Door, bed, roof, something to break the wind.",
-            "Nobody wants to say it, but we're out of room. The heat takes people if they can't get out of it."
-         };
-         default -> new String[]{
-            "There's a family sleeping in the church. Has been for a week. I keep meaning to do something about it but...",
-            "The new arrivals have nowhere. I said I'd ask around. Door, bed, roof. That's all they need.",
-            "Nobody wants to say it, but we're out of room. Someone needs to build and I can't do it alone."
-         };
+      String[] descriptions = new String[]{
+         "There's a family here with nowhere to live. Would you build them a house, with a door, a bed and a roof?",
+         "Some new people have arrived and we have no houses left. Could you build one, with a door, a bed and a roof?",
+         "We've run out of room. I need somebody to build a house, with a door, a bed and a roof. Would you do it?"
       };
       return this.requesterName + ": \"" + descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)] + "\"";
    }
 
    @Override
    public String getObjective() {
-      return "someone needs a place to live, door, bed, roof, nothing fancy";
+      return "build a house with a door, and a bed under a roof, within " + this.plotRadius + " blocks of x " + this.plotCenter.getX()
+         + ", z " + this.plotCenter.getZ() + ", then tell " + this.requesterName;
+   }
+
+   /** What stands on the plot so far. A roof is whatever keeps the sky off a bed. */
+   private record Built(boolean bed, boolean door, boolean roof) {}
+
+   private Built look(ServerLevel world) {
+      boolean bed = false, door = false, roof = false;
+      int r = this.plotRadius;
+      for (BlockPos pos : BlockPos.betweenClosed(this.plotCenter.offset(-r, -3, -r), this.plotCenter.offset(r, 10, r))) {
+         Block block = world.getBlockState(pos).getBlock();
+         door |= block instanceof DoorBlock;
+         if (block instanceof BedBlock) {
+            bed = true;
+            roof |= !world.canSeeSky(pos);
+         }
+      }
+      return new Built(bed, door, roof);
    }
 
    @Override
    public boolean checkCompletion(ServerPlayer player) {
-      ServerLevel hasBed = player.level();
-      if (!(hasBed instanceof ServerLevel)) {
-         return false;
-      } else {
-         ServerLevel world = hasBed;
-         boolean var12 = false;
-         boolean hasDoor = false;
-         boolean hasRoof = false;
-
-         for (int x = -8; x <= 8; x++) {
-            for (int y = 0; y <= 10; y++) {
-               for (int z = -8; z <= 8; z++) {
-                  BlockPos pos = this.plotCenter.offset(x, y, z);
-                  BlockState state = world.getBlockState(pos);
-                  if (state.getBlock() instanceof BedBlock) {
-                     var12 = true;
-                  }
-
-                  if (state.getBlock() instanceof DoorBlock) {
-                     hasDoor = true;
-                  }
-
-                  if (y > 2 && !state.isAir()) {
-                     int skyLight = world.getMaxLocalRawBrightness(pos.below());
-                     if (skyLight < 15) {
-                        hasRoof = true;
-                     }
-                  }
-               }
-            }
-         }
-
-         return var12 && hasDoor && hasRoof;
-      }
+      Built built = this.look(player.level());
+      return built.bed() && built.door() && built.roof();
    }
 
    @Override
    public String getProgressHint(ServerPlayer player) {
-      ServerLevel hasBed = player.level();
-      if (!(hasBed instanceof ServerLevel)) {
-         return null;
-      } else {
-         ServerLevel world = hasBed;
-         boolean var12 = false;
-         boolean hasDoor = false;
-         boolean hasRoof = false;
-
-         for (int done = -8; done <= 8; done++) {
-            for (int y = 0; y <= 10; y++) {
-               for (int z = -8; z <= 8; z++) {
-                  BlockPos pos = this.plotCenter.offset(done, y, z);
-                  BlockState state = world.getBlockState(pos);
-                  if (state.getBlock() instanceof BedBlock) {
-                     var12 = true;
-                  }
-
-                  if (state.getBlock() instanceof DoorBlock) {
-                     hasDoor = true;
-                  }
-
-                  if (y > 2 && !state.isAir()) {
-                     int skyLight = world.getMaxLocalRawBrightness(pos.below());
-                     if (skyLight < 15) {
-                        hasRoof = true;
-                     }
-                  }
-               }
-            }
-         }
-
+      {
+         Built built = this.look(player.level());
+         boolean var12 = built.bed(), hasDoor = built.door(), hasRoof = built.roof();
          if (!var12 && !hasDoor && !hasRoof) {
             return null;
          } else {
@@ -171,28 +94,28 @@ class BuildHomeQuest extends CreationQuest {
             }
 
             if (hasRoof) {
-               done.add("a roof");
+               done.add("a roof over the bed");
             } else {
-               missing.add("a roof");
+               missing.add("a roof over the bed");
             }
 
             ThreadLocalRandom rng = ThreadLocalRandom.current();
             if (missing.isEmpty()) {
-               return "Looks done to me. Let me take another look.";
+               return "It looks finished to me. Let me check again.";
             } else if (done.size() == 1) {
                String doneStr = done.get(0);
                String missingStr = String.join(" and ", missing);
                String[] templates = new String[]{
-                  "I saw someone put " + doneStr + " down. Still needs " + missingStr + ", though.",
-                  "There's " + doneStr + " there now. That's something. Still needs " + missingStr + "."
+                  "It has " + doneStr + " now. It still needs " + missingStr + ".",
+                  "There's " + doneStr + " there now. It still needs " + missingStr + "."
                };
                return templates[rng.nextInt(templates.length)];
             } else {
                String missingStr = missing.get(0);
                String[] templates = new String[]{
-                  "The walls are going up. Just needs " + missingStr + " inside.",
-                  "Getting there. Still missing " + missingStr + ".",
-                  "Almost. " + missingStr + " and they can move in."
+                  "It's coming along. It just needs " + missingStr + ".",
+                  "You're nearly there. It still needs " + missingStr + ".",
+                  "Add " + missingStr + " and they can move in."
                };
                return templates[rng.nextInt(templates.length)];
             }
@@ -278,19 +201,19 @@ class BuildHomeQuest extends CreationQuest {
          }
 
          if (hasGlass) {
-            var16.add("They can see the sun now. That was thoughtful.");
+            var16.add("You put windows in, too. That was thoughtful.");
          }
 
          if (hasLightSource) {
-            var16.add("And you lit the place up. They won't be fumbling in the dark.");
+            var16.add("And it has lights, so they'll be able to see at night.");
          }
 
          if (hasMultipleLevels) {
-            var16.add("A second floor? Nobody asked for a second floor. *shakes head slowly*");
+            var16.add("You even built a second floor! They'll have so much room.");
          }
 
          if (hasFlowersOrDecor) {
-            var16.add("You even made it nice. Not just livable. Nice.");
+            var16.add("And you've made it look nice.");
          }
 
          if (var16.size() > 2) {
@@ -305,13 +228,10 @@ class BuildHomeQuest extends CreationQuest {
    @Override
    public void onComplete(ServerPlayer player) {
       String[] responses = new String[]{
-         "It'll do.",
-         "It's warm.",
-         "They'll sleep.",
-         "Good enough.",
-         "Someone will use it.",
-         "I don't know what to say. It's... it's a house. They have a house now."
-      };
+            "They'll sleep well tonight.",
+            "That will do nicely. Thank you.",
+            "Now they have a house of their own. Thank you."
+         };
       String response = responses[ThreadLocalRandom.current().nextInt(responses.length)];
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, response);
 
@@ -327,9 +247,9 @@ class BuildHomeQuest extends CreationQuest {
       this.scheduleAftermathLetter(
          player,
          new String[]{
-            "The children drew on the walls already. I hope you don't mind.",
-            "It's small. But it's theirs. They left the door open all day, just because they could.",
-            "Someone put flowers by the door. I don't know who."
+            "The children have already drawn on the walls. I hope you don't mind.",
+            "They love the house. They left the door open all day to show everybody.",
+            "They've put flowers by the front door. It looks lived in now."
          }
       );
       this.completed = true;
