@@ -666,7 +666,7 @@ public class MisnomerQuest extends VillagerQuest {
          case SABOTAGE -> VillagerMemory.MemoryType.SABOTAGE_REFUSED;
          case THEFT -> VillagerMemory.MemoryType.THEFT_REFUSED;
          default -> null;
-         case SUBSTANCE -> VillagerMemory.MemoryType.THEFT_REFUSED;
+         case SUBSTANCE -> VillagerMemory.MemoryType.SUBSTANCE_REFUSED;
       };
       if (memoryType != null) {
          VillagerMemory.recordMemory(this.villagerUuid, memoryType);

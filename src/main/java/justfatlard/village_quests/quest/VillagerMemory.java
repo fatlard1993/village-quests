@@ -78,6 +78,7 @@ public class VillagerMemory {
             return 365;
          case SABOTAGE_REFUSED:
          case THEFT_REFUSED:
+         case SUBSTANCE_REFUSED:
          case HOME_REBUILT:
          case GOLEM_LOST:
          case CARETAKING_RECEIVED:
@@ -490,11 +491,11 @@ public class VillagerMemory {
                }
 
                if (hasStrongMemory(villagerUuid, VillagerMemory.MemoryType.THEFT_REFUSED)) {
-                  if (ThreadLocalRandom.current().nextBoolean()) {
-                     return new DeepQuestDialogues.SubstanceDignityQuest(villagerName, villagerUuid);
-                  }
-
                   return new DeepQuestDialogues.TheftDignityQuest(villagerName, villagerUuid);
+               }
+
+               if (hasStrongMemory(villagerUuid, VillagerMemory.MemoryType.SUBSTANCE_REFUSED)) {
+                  return new DeepQuestDialogues.SubstanceDignityQuest(villagerName, villagerUuid);
                }
             }
 
@@ -784,6 +785,7 @@ public class VillagerMemory {
       VIOLENCE_REFUSED("violence_refused"),
       SABOTAGE_REFUSED("sabotage_refused"),
       THEFT_REFUSED("theft_refused"),
+      SUBSTANCE_REFUSED("substance_refused"),
       HOME_DESTROYED("home_destroyed"),
       HOME_REBUILT("home_rebuilt"),
       MYSTERY_RESOLVED("mystery_resolved"),

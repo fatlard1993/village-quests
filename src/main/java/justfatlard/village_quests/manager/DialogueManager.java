@@ -3267,6 +3267,7 @@ public class DialogueManager {
                case VIOLENCE_REFUSED:
                case SABOTAGE_REFUSED:
                case THEFT_REFUSED:
+               case SUBSTANCE_REFUSED:
                   String[] refusalLines = new String[]{
                      "What you did... what you didn't do. I've been thinking about it.", "I asked you to do something wrong. And you said no."
                   };
