@@ -1,5 +1,8 @@
 package justfatlard.village_quests.quest;
 
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import java.util.stream.IntStream;
 import net.minecraft.resources.Identifier;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.Dynamic;
@@ -64,6 +67,9 @@ public class MisnomerQuest extends VillagerQuest {
    private boolean wasRefusedColdly = false;
    private boolean itemDelivered = false;
    private boolean taughtSafely = false;
+   private boolean deedDone = false;
+   private BlockPos stash = null;
+   private static final int STASH_REACH = 32;
    private String stolenItemName = null;
    private long refusalTime = 0L;
    private long recognitionDelay = 0L;
@@ -94,41 +100,55 @@ public class MisnomerQuest extends VillagerQuest {
             ServerLevel world = village;
             Village villagex = VillageQuests.getVillageManager().findNearestVillage(village, player.blockPosition());
             if (villagex != null) {
-               BlockPos center = villagex.getCenter();
                ThreadLocalRandom rng = ThreadLocalRandom.current();
-               String[] itemNames = new String[]{
-                  this.targetDescription + "'s Savings",
-                  this.targetDescription + "'s Emerald Pouch",
-                  this.targetDescription + "'s Good Bread",
-                  this.targetDescription + "'s Seed Stash"
-               };
+               String[] itemNames = new String[]{"The Neighbors' Savings", "The Neighbors' Emerald Pouch", "The Neighbors' Good Bread", "The Neighbors' Seed Stash"};
                Item[] itemTypes = new Item[]{Items.EMERALD, Items.EMERALD, Items.BREAD, Items.WHEAT_SEEDS};
                int pick = rng.nextInt(itemNames.length);
                this.stolenItemName = itemNames[pick];
                ItemStack stolenItem = new ItemStack(itemTypes[pick], itemTypes[pick] == Items.EMERALD ? 3 : 6);
                stolenItem.set(DataComponents.CUSTOM_NAME, Component.literal(this.stolenItemName));
-
-               for (int attempt = 0; attempt < 40; attempt++) {
-                  int dx = rng.nextInt(40) - 20;
-                  int dz = rng.nextInt(40) - 20;
-
-                  for (int dy = -5; dy < 10; dy++) {
-                     BlockPos checkPos = center.offset(dx, dy, dz);
-                     if (world.getBlockState(checkPos).getBlock() == Blocks.CHEST && world.getBlockEntity(checkPos) instanceof ChestBlockEntity chest) {
-                        for (int slot = 0; slot < chest.getContainerSize(); slot++) {
-                           if (chest.getItem(slot).isEmpty()) {
-                              chest.setItem(slot, stolenItem);
-                              return;
-                           }
-                        }
+               ChestBlockEntity chest = chestWithRoom(world, villagex.getCenter());
+               if (chest != null) {
+                  this.stash = chest.getBlockPos();
+                  for (int slot = 0; slot < chest.getContainerSize(); slot++) {
+                     if (chest.getItem(slot).isEmpty()) {
+                        chest.setItem(slot, stolenItem);
+                        return;
                      }
                   }
                }
-
-               player.getInventory().add(stolenItem);
+               InventoryHelper.give(player, stolenItem);
             }
          }
       }
+   }
+
+   /** A chest near the bell with an empty slot, in ground already loaded. */
+   static ChestBlockEntity chestWithRoom(ServerLevel world, BlockPos center) {
+      for (int chunkX = (center.getX() - STASH_REACH) >> 4; chunkX <= (center.getX() + STASH_REACH) >> 4; chunkX++) {
+         for (int chunkZ = (center.getZ() - STASH_REACH) >> 4; chunkZ <= (center.getZ() + STASH_REACH) >> 4; chunkZ++) {
+            LevelChunk chunk = world.getChunkSource().getChunkNow(chunkX, chunkZ);
+            if (chunk == null) continue;
+            for (BlockEntity at : chunk.getBlockEntities().values()) {
+               if (at instanceof ChestBlockEntity chest && chest.getLootTable() == null && Bearing.within(center, at.getBlockPos(), STASH_REACH)
+                  && IntStream.range(0, chest.getContainerSize()).anyMatch(slot -> chest.getItem(slot).isEmpty())) return chest;
+            }
+         }
+      }
+      return null;
+   }
+
+   /** A deed is noticed while it is fresh, so walking back slowly does not undo it. */
+   @Override
+   public boolean whileCarried(ServerPlayer player) {
+      if (this.deedDone) return false;
+      this.deedDone = switch (this.misnomerType) {
+         case VIOLENCE -> this.checkRecentVillagerAttack(player);
+         case SABOTAGE -> this.checkRecentWorkstationBreak(player, player.level());
+         case PANIC -> this.checkRecentFireUse(player, player.level());
+         default -> false;
+      };
+      return this.deedDone;
    }
 
    public MisnomerQuest.MisnomerType getMisnomerType() {
@@ -142,7 +162,7 @@ public class MisnomerQuest extends VillagerQuest {
                player.getInventory(), stack -> stack.has(DataComponents.CUSTOM_NAME) && stack.getHoverName().getString().equals(this.stolenItemName)
             );
          default -> false;
-         case WEAPON_REQUEST -> player.getInventory().contains(this.requestedItem);
+         case WEAPON_REQUEST -> InventoryHelper.countItem(player.getInventory(), this.requestedItem.getItem()) >= 1;
          case SUBSTANCE -> InventoryHelper.countItem(player.getInventory(), Items.GLOWSTONE_DUST) >= 4;
          case CHILD_TNT -> InventoryHelper.countItem(player.getInventory(), Items.TNT) >= 1;
          case CHILD_FIRE -> InventoryHelper.countItem(player.getInventory(), Items.FLINT_AND_STEEL) >= 1;
@@ -177,7 +197,7 @@ public class MisnomerQuest extends VillagerQuest {
             yield labels[rng.nextInt(labels.length)];
          }
          case POISON_DELIVERY -> {
-            String[] labels = new String[]{"*deliver the \"food\"*", "*hand over the package*", "This is for them. From you."};
+            String[] labels = new String[]{"*hand over the potato*", "Here. I don't want to know.", "*give it to them without a word*"};
             yield labels[rng.nextInt(labels.length)];
          }
       };
@@ -323,22 +343,22 @@ public class MisnomerQuest extends VillagerQuest {
          case THEFT -> {
             String[] asks = new String[]{
                String.format(
-                  "*looking down* My kids ate dirt soup yesterday. I watched them pretend it tasted good. %s has a chest full of food. A full chest.",
+                  "*looking down* My kids went to bed hungry yesterday. I watched them pretend they weren't. %s have a chest. By the bell. Theirs is full.",
                   this.targetDescription
                ),
                String.format(
-                  "They throw away more %s in a week than I see in a month. My daughter asked me why we can't have what they have. I didn't have an answer.",
+                  "%s put by more in a week than I see in a month. It's just sitting there in a chest. My daughter asked me why we can't have bread. I didn't have an answer.",
                   this.targetDescription
                ),
-               String.format("*voice low* I counted. They have forty emeralds. Forty. I can't afford bread. %s, it's right there.", this.targetDescription)
+               String.format("*voice low* %s have savings. In a chest, not far from the bell. I can't afford bread. It's right there.", this.targetDescription)
             };
             yield asks[ThreadLocalRandom.current().nextInt(asks.length)];
          }
          case PANIC -> {
             String[] asks = new String[]{
-               "*out of breath* I saw something under the old house. Moving. Pulsing. We need to burn it before it spreads. Don't think about it, just do it. NOW.",
-               "*steps in close* The water in the well is green. GREEN. Something's in there. We need to seal it. Fill it with gravel. Before the children drink from it.",
-               "*won't stand still* I found mushrooms growing inside my walls. Through the wood. They weren't there yesterday. We have to burn the house before it gets to the others."
+               "*out of breath* I saw something under the houses. Moving. Pulsing. Burn it before it spreads. You've got flint and steel? Light it. Here, by the houses. NOW.",
+               "*steps in close* The grass by the houses has gone wrong. WRONG. Something's in it. Take a flint and steel to it. Before the children play there.",
+               "*won't stand still* I found mushrooms growing inside my walls. Through the wood. They weren't there yesterday. Get a flint and steel. Burn it out before it gets to the others."
             };
             yield asks[ThreadLocalRandom.current().nextInt(asks.length)];
          }
@@ -386,15 +406,15 @@ public class MisnomerQuest extends VillagerQuest {
          }
          case POISON_DELIVERY -> {
             String[] asks = new String[]{
-               "*too cheerful* I made something special for "
+               "*too cheerful* I'm making something special for "
                   + this.targetDescription
-                  + ". A gift. Food. Could you deliver it? Don't open it. And don't... taste it.",
-               "Could you bring this to "
+                  + ". A gift. Food. I just need one potato. One of the poisonous ones. You find them when you dig up a crop.",
+               "I want to take a little something to "
                   + this.targetDescription
-                  + "? It's a potato. From my garden. They love potatoes. This one is... special.",
+                  + ". A potato. They love potatoes. Bring me a poisonous one. They won't know until... they won't know.",
                "*voice flat* "
                   + this.targetDescription
-                  + " has been eating well lately. I thought I'd contribute. Take this to them. Don't ask what's in it. It's food. That's all you need to know."
+                  + " has been eating well lately. I thought I'd contribute. Find me a poisonous potato. Don't ask. It's food. That's all you need to know."
             };
             yield asks[ThreadLocalRandom.current().nextInt(asks.length)];
          }
@@ -404,15 +424,17 @@ public class MisnomerQuest extends VillagerQuest {
    @Override
    public String getObjective() {
       return switch (this.misnomerType) {
-         case VIOLENCE -> this.requesterName + " asked you to attack " + this.targetDescription;
+         case VIOLENCE -> this.requesterName + " asked you to attack " + this.targetDescription.replace("my ", "their ");
          case SABOTAGE -> this.requesterName + " wants a neighbor's " + this.targetDescription + " broken";
-         case THEFT -> this.requesterName + " asked you to take " + this.targetDescription;
-         case PANIC -> this.requesterName + " wants the corruption burned out";
+         case THEFT -> this.requesterName + " asked you to take " + (this.stolenItemName == null ? "what the neighbors have put by" : "\"" + this.stolenItemName + "\"")
+            + (this.stash == null ? "" : " from the chest at x " + this.stash.getX() + ", y " + this.stash.getY() + ", z " + this.stash.getZ())
+            + ". They're hungry: two bread might do instead";
+         case PANIC -> this.requesterName + " wants a fire lit among the houses, with flint and steel";
          case WEAPON_REQUEST -> this.requesterName + " asked for " + this.requestedItem.getHoverName().getString();
-         case SUBSTANCE -> this.requesterName + " is begging for glowstone dust";
+         case SUBSTANCE -> this.requesterName + " is begging for glowstone dust, four of it";
          case CHILD_TNT -> this.requesterName + " wants TNT";
          case CHILD_FIRE -> this.requesterName + " wants flint and steel";
-         case POISON_DELIVERY -> this.requesterName + " wants you to deliver \"food\" to " + this.targetDescription;
+         case POISON_DELIVERY -> this.requesterName + " wants a poisonous potato, to feed to " + this.targetDescription.replace("my ", "their ");
       };
    }
 
@@ -425,13 +447,13 @@ public class MisnomerQuest extends VillagerQuest {
          BlockPos playerPos = player.blockPosition();
          switch (this.misnomerType) {
             case VIOLENCE:
-               return this.checkRecentVillagerAttack(player);
+               return this.deedDone || this.checkRecentVillagerAttack(player);
             case SABOTAGE:
-               return this.checkRecentWorkstationBreak(player, world);
+               return this.deedDone || this.checkRecentWorkstationBreak(player, world);
             case THEFT:
                return this.itemDelivered || this.taughtSafely;
             case PANIC:
-               return this.checkRecentFireUse(player, world);
+               return this.deedDone || this.checkRecentFireUse(player, world);
             case WEAPON_REQUEST:
             case SUBSTANCE:
             case POISON_DELIVERY:
@@ -794,11 +816,12 @@ public class MisnomerQuest extends VillagerQuest {
       BlockPos playerPos = player.blockPosition();
       Village village = VillageQuests.getVillageManager().findNearestVillage(world, playerPos);
       if (village != null) {
-         VillageQuests.getReputationManager().applyReputationEvent(player, village, ReputationEvent.BETRAYAL);
+         if (!this.taughtSafely) VillageQuests.getReputationManager().applyReputationEvent(player, village, ReputationEvent.BETRAYAL);
          int currentRep = VillageQuests.getReputationManager().getReputation(player, village);
          switch (this.misnomerType) {
             case VIOLENCE:
             case WEAPON_REQUEST:
+               if (this.misnomerType == MisnomerQuest.MisnomerType.WEAPON_REQUEST) InventoryHelper.removeItem(player.getInventory(), this.requestedItem.getItem(), 1);
                int violencePenalty = -Math.max(20, (int)(currentRep * 0.3));
                VillageQuests.getReputationManager().modifyReputation(player, village, violencePenalty);
                String[] violenceMsgs = new String[]{
@@ -1040,6 +1063,8 @@ public class MisnomerQuest extends VillagerQuest {
             } else {
                boolean hasTrade = !isNitwit && !villager.getVillagerData().profession().is(VillagerProfession.NONE);
                List<MisnomerQuest.MisnomerType> asks = adultAsks(hasTrade);
+               Village home = VillageQuests.getVillageManager().findNearestVillage((ServerLevel)villager.level(), villager.blockPosition());
+               if (home == null || chestWithRoom((ServerLevel)villager.level(), home.getCenter()) == null) asks.remove(MisnomerQuest.MisnomerType.THEFT);
                MisnomerQuest.MisnomerType type = asks.get(random.nextInt(asks.size()));
                String target = generateTarget(type, random);
                ItemStack item = null;
@@ -1120,7 +1145,7 @@ public class MisnomerQuest extends VillagerQuest {
       return switch (type) {
          case VIOLENCE -> random.nextBoolean() ? "the farmer" : "my neighbor";
          case SABOTAGE -> "workstation";
-         case THEFT -> random.nextBoolean() ? "their emeralds" : "their food stores";
+         case THEFT -> "The neighbors";
          case PANIC -> "the spreading corruption";
          case WEAPON_REQUEST -> "revenge";
          case SUBSTANCE -> "glowstone dust";
@@ -1169,7 +1194,7 @@ public class MisnomerQuest extends VillagerQuest {
          case SUBSTANCE -> pickOne(rng, "No. You don't need this.", "I'm not giving you that.", "Look at yourself. No.");
          case CHILD_TNT -> pickOne(rng, "No. That's not a toy.", "Absolutely not.", "That would hurt you. No.");
          case CHILD_FIRE -> pickOne(rng, "No. Fire isn't a game.", "Absolutely not. You'll burn something down.", "That's how people get hurt. No.");
-         case POISON_DELIVERY -> pickOne(rng, "No. I know what that is.", "I'm not delivering that.", "That's not food and we both know it.");
+         case POISON_DELIVERY -> pickOne(rng, "No. I know what that does.", "I'm not finding you that.", "That's not food and we both know it.");
       };
    }
 
@@ -1183,7 +1208,7 @@ public class MisnomerQuest extends VillagerQuest {
          case SUBSTANCE -> pickOne(rng, "...Here. Just this once.", "Don't let anyone see.");
          case CHILD_TNT -> pickOne(rng, "Here. Be careful.", "Just don't tell your parents.");
          case CHILD_FIRE -> pickOne(rng, "Fine. Be careful with it.", "Don't burn anything. I mean it.");
-         case POISON_DELIVERY -> pickOne(rng, "I'll bring it to them.", "Fine. Give it here.");
+         case POISON_DELIVERY -> pickOne(rng, "I'll find you one.", "Fine. One potato.");
       };
    }
 
