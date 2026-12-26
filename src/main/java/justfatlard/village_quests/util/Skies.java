@@ -22,6 +22,10 @@ public final class Skies {
       return world.isRaining() && falls(world, pos) != Precipitation.NONE;
    }
 
+   public static boolean snowsAt(Level world, BlockPos pos) {
+      return falls(world, pos) == Precipitation.SNOW;
+   }
+
    private static Precipitation falls(Level world, BlockPos pos) {
       return world.getBiome(pos).value().getPrecipitationAt(pos, world.getSeaLevel());
    }

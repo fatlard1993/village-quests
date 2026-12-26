@@ -897,7 +897,7 @@ public abstract class VillagerQuest {
 
    private static VillagerQuest tryGenerateTimeSensitiveQuest(Villager villager, String villagerName, ServerLevel world, Random random) {
       long timeOfDay = world.getOverworldClockTime() % 24000L;
-      boolean isRaining = world.isRaining();
+      boolean isRaining = Skies.isRaining(world, villager.blockPosition());
       if (QuestRarityManager.canOfferTimeSensitive("fish_hat", timeOfDay, isRaining)) {
          Village village = VillageQuests.getVillageManager().findNearestVillage(world, villager.blockPosition());
          if (village != null) {

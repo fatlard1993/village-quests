@@ -553,7 +553,7 @@ public class DialogueManager {
          "neighbor_market_day",
          "neighbor_suspicious"
       ));
-      if (world.isRaining() || world.isThundering()) {
+      if (Skies.isWet(world, villager.blockPosition()) || world.isThundering()) {
          neighborIds.add("neighbor_storm_damage");
       }
 
@@ -1467,7 +1467,7 @@ public class DialogueManager {
          return Openings.Opening.event(moodNode, moodNode.getText());
       }
 
-      String weatherLine = this.unheard(playerId, Openings.Kind.WEATHER) ? DialogueContent.getWeatherGreeting(world) : null;
+      String weatherLine = this.unheard(playerId, Openings.Kind.WEATHER) ? DialogueContent.getWeatherGreeting(world, villager.blockPosition()) : null;
       if (weatherLine != null) {
          return Openings.of(Openings.Kind.WEATHER, weatherLine);
       }
@@ -2712,7 +2712,7 @@ public class DialogueManager {
          return empathetic[rng.nextInt(empathetic.length)];
       } else {
          long timeOfDay = world.getOverworldClockTime() % 24000L;
-         boolean isRaining = world.isRaining();
+         boolean isRaining = Skies.isRaining(world, villager.blockPosition());
          boolean isThundering = world.isThundering();
          boolean isNight = timeOfDay >= 13000L && timeOfDay < 23000L;
          boolean isMorning = timeOfDay < 4000L;
@@ -3028,7 +3028,7 @@ public class DialogueManager {
          if (isNight) {
             String[] nightDecline = new String[]{"Not tonight.", "It's too dark for that.", "Maybe in the morning."};
             declineText = nightDecline[rng.nextInt(nightDecline.length)];
-         } else if (world.isRaining()) {
+         } else if (Skies.isRaining(world, villager.blockPosition())) {
             String[] rainDecline = new String[]{"Not in this weather.", "Maybe when the rain stops.", "I'd rather stay dry."};
             declineText = rainDecline[rng.nextInt(rainDecline.length)];
          } else {

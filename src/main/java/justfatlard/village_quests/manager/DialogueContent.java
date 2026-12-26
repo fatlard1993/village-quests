@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
+import justfatlard.village_quests.util.Skies;
 import justfatlard.village_quests.data.Dialogue;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -6303,7 +6305,7 @@ class DialogueContent {
 
       boolean isEvening = timeOfDay >= 12000L && timeOfDay < 18000L;
       boolean isNight = timeOfDay >= 18000L;
-      boolean isRaining = world.isRaining();
+      boolean isRaining = Skies.isRaining(world, villager.blockPosition());
       boolean isThundering = world.isThundering();
       ThreadLocalRandom random = ThreadLocalRandom.current();
       List<String> options = new ArrayList<>();
@@ -6456,7 +6458,7 @@ class DialogueContent {
       boolean isMorning = timeOfDay < 6000L;
       boolean isEvening = timeOfDay >= 12000L && timeOfDay < 18000L;
       boolean isNight = timeOfDay >= 18000L;
-      boolean isRaining = world.isRaining();
+      boolean isRaining = Skies.isRaining(world, villager.blockPosition());
       ThreadLocalRandom random = ThreadLocalRandom.current();
       List<String> options = new ArrayList<>();
       if (isOnCooldown) {
@@ -6703,7 +6705,7 @@ class DialogueContent {
       return lines[random.nextInt(lines.length)];
    }
 
-   static String getWeatherGreeting(ServerLevel world) {
+   static String getWeatherGreeting(ServerLevel world, BlockPos here) {
       ThreadLocalRandom rng = ThreadLocalRandom.current();
       if (world.isThundering() && rng.nextDouble() < 0.35) {
          String[] stormGreetings = new String[]{
@@ -6714,7 +6716,7 @@ class DialogueContent {
             "I don't like this storm at all. Stay away from the trees!"
          };
          return stormGreetings[rng.nextInt(stormGreetings.length)];
-      } else if (world.isRaining() && rng.nextDouble() < 0.25) {
+      } else if (Skies.isRaining(world, here) && rng.nextDouble() < 0.25) {
          String[] rainGreetings = new String[]{
             "This rain's good for the crops.",
             "I like the smell of the rain.",
@@ -6724,7 +6726,7 @@ class DialogueContent {
          return rainGreetings[rng.nextInt(rainGreetings.length)];
       } else {
          long timeOfDay = world.getOverworldClockTime() % 24000L;
-         if (!world.isRaining() && timeOfDay >= 6000L && timeOfDay < 8000L && rng.nextDouble() < 0.15) {
+         if (!world.isRaining() && !Skies.snowsAt(world, here) && timeOfDay >= 6000L && timeOfDay < 8000L && rng.nextDouble() < 0.15) {
             String[] heatGreetings = new String[]{"It's so hot today!", "I'm staying in the shade.", "It's a good day for a swim!"};
             return heatGreetings[rng.nextInt(heatGreetings.length)];
          } else {

@@ -796,7 +796,7 @@ public class ContextualLoreManager {
          };
          return rainMood[world.getRandom().nextInt(rainMood.length)];
       } else if (!world.isRaining() && world.getRandom().nextFloat() < 0.1F) {
-         String[] clearMood = new String[]{"The rain's stopped at last!", "I can see for miles now that the rain's stopped!", "Everybody's come outside now that it's dry!", "I love how everything smells after the rain."};
+         String[] clearMood = new String[]{"What a lovely day!", "I can see for miles today!", "Everybody's outside in this nice weather!", "It's a good day for a walk!"};
          return clearMood[world.getRandom().nextInt(clearMood.length)];
       } else {
          return null;

@@ -29,7 +29,7 @@ public class VillagerMoodManager {
    public static VillagerMoodManager.Mood getMood(Villager villager, ServerLevel world, ServerPlayer player) {
       if (DarkActionTracker.hasRecentVillagerAttack(player)) {
          return VillagerMoodManager.Mood.WITHDRAWN;
-      } else if (!world.isThundering() && !world.isRaining()) {
+      } else if (!world.isThundering() && !justfatlard.village_quests.util.Skies.isRaining(world, villager.blockPosition())) {
          long timeOfDay = world.getOverworldClockTime() % 24000L;
          boolean justWokeUp = timeOfDay >= 0L && timeOfDay < 2000L;
          boolean lateNight = timeOfDay >= 20000L;
