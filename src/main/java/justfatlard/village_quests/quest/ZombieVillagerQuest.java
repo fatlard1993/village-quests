@@ -28,15 +28,8 @@ class ZombieVillagerQuest extends MobEventQuest {
    @Override
    public String getDescription() {
       String[] descriptions = new String[]{
-         this.requesterName
-            + ": \"I saw them. By the wall. Green skin, torn clothes. It's "
-            + this.deceasedName
-            + ". I know it is. I know the way they walk.\"",
-         this.requesterName
-            + ": \""
-            + this.deceasedName
-            + " is back. But not right. Not right at all. They're outside, shambling. They looked at me and I don't think they saw me.\"",
-         this.requesterName + ": \"There's a zombie out there. *voice breaking* It's wearing " + this.deceasedName + "'s cap.\""
+         requesterName + ": \"There's a zombie outside, and it's " + this.deceasedName + "! Would you help them? A splash potion of weakness and a golden apple can turn them back.\"",
+         requesterName + ": \"" + this.deceasedName + " has turned into a zombie. Would you cure them, if you can? If you can't, please don't let them stay like that.\""
       };
       return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
    }
@@ -81,31 +74,31 @@ class ZombieVillagerQuest extends MobEventQuest {
       ServerLevel world = player.level();
       if (this.expired) {
          this.cleanupMobs(world);
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.deceasedName + " wandered back into the dark. I stood at the edge watching until I couldn't see them anymore.");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.deceasedName + " wandered off, and I don't know where they went.");
       } else if (this.wasCured) {
          String[] msgs = new String[]{
-            this.requesterName + ": \"" + this.deceasedName + "? Is it really...?\"",
-            this.requesterName + ": \"Their eyes. Their eyes are clear. *starts crying* It's them.\""
+            requesterName + ": \"" + this.deceasedName + "! You're you again!\"",
+            requesterName + ": \"You cured " + this.deceasedName + "! I never thought I'd see them again. Thank you!\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          this.scheduleAftermathLetter(
             player,
             new String[]{
-               this.deceasedName + " doesn't remember much. But they remembered my name. That was enough.",
-               this.deceasedName + " sleeps with the light on now. Nobody says anything about it."
+               this.deceasedName + " is getting better every day, and they remember all of us.",
+               this.deceasedName + " sleeps with the light on now. They say thank you for saving them."
             }
          );
       } else {
          String[] msgs = new String[]{
-            this.requesterName + ": \"It's done. *won't look at the spot* That wasn't them anymore. I know that.\"",
-            this.requesterName + ": \"Thank you. I couldn't have... *long pause* I'm going to go sit down.\""
+            requesterName + ": \"They're dead? Thank you. " + this.deceasedName + " wouldn't have wanted to be a zombie.\"",
+            requesterName + ": \"It's over, then. Thank you. I'm going to go and sit down.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          this.scheduleAftermathLetter(
             player,
             new String[]{
-               "I put flowers where it happened. I don't know why. It wasn't them. But the cap was.",
-               this.requesterName + " hasn't spoken about it since. Nobody brings it up."
+               "I planted some flowers for " + this.deceasedName + " today.",
+               "I miss " + this.deceasedName + ". Thank you for doing what I couldn't."
             }
          );
       }

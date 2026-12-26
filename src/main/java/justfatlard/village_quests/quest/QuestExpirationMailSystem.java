@@ -32,49 +32,49 @@ public class QuestExpirationMailSystem {
          case "fish_hat", "retrieve_item" -> {
             switch (ThreadLocalRandom.current().nextInt(3)) {
                case 0:
-                  yield "About that thing I lost...\n\nTurned up this morning. Strange how things work out.\n\n" + villagerName;
+                  yield "I found the thing I lost! It turned up this morning. Don't worry about looking for it.\n\n" + villagerName;
                case 1:
-                  yield "Never mind about before.\n\nA child found it and brought it back. They're getting extra cookies tonight.\n\n" + villagerName;
+                  yield "One of the children found the thing I lost and brought it back. Thank you anyway!\n\n" + villagerName;
                default:
-                  yield "You know that favor I asked?\n\nSorted itself out. Always does, eventually.\n\n" + villagerName;
+                  yield "You don't need to help me any more. I've sorted it out. Thank you anyway!\n\n" + villagerName;
             }
          }
          case "wandering_trader", "escort" -> {
             switch (ThreadLocalRandom.current().nextInt(2)) {
                case 0:
-                  yield "The trader came through on their own.\n\nTough as nails, those ones. Didn't need an escort after all.\n\n" + villagerName;
+                  yield "The trader got here safely by themselves. Thank you anyway!\n\n" + villagerName;
                default:
-                  yield "That visitor I mentioned?\n\nThey know these paths better than we thought. Made it fine.\n\n" + villagerName;
+                  yield "My visitor got here safely. Thank you anyway!\n\n" + villagerName;
             }
          }
-         case "night_watch", "patrol" -> "Quiet night last night.\n\nNothing happened. Maybe that's for the best.\n\nThe iron golem kept watch instead.\n\n"
+         case "night_watch", "patrol" -> "It was a quiet night, and the iron golem kept watch. Thank you anyway!\n\n"
             + villagerName;
          case "delivery", "message" -> {
             switch (ThreadLocalRandom.current().nextInt(3)) {
                case 0:
-                  yield "About that delivery...\n\nMy nephew was heading that way anyway. All sorted.\n\n" + villagerName;
+                  yield "Somebody else took my delivery, so you don't need to any more. Thank you anyway!\n\n" + villagerName;
                case 1:
-                  yield "Remember that package?\n\nFound someone else to take it. No worries.\n\n" + villagerName;
+                  yield "Somebody else took my package. Thank you anyway!\n\n" + villagerName;
                default:
-                  yield "That thing I needed delivered?\n\nTurns out it wasn't as urgent as I thought.\n\nWent myself this morning.\n\n" + villagerName;
+                  yield "I took my package there myself this morning. Thank you anyway!\n\n" + villagerName;
             }
          }
-         case "harvest", "farming" -> "The crops I was worried about?\n\nThe whole village pitched in. Beautiful thing to see.\n\nWe managed.\n\n"
+         case "harvest", "farming" -> "Everybody helped me with the crops, and we got them all in. Thank you anyway!\n\n"
             + villagerName;
          case "repair", "fix" -> {
             switch (ThreadLocalRandom.current().nextInt(2)) {
                case 0:
-                  yield "That broken thing?\n\nThe apprentice fixed it. Took them all night, but they did it.\n\nPretty proud of them.\n\n" + villagerName;
+                  yield "Somebody mended it for me. Thank you anyway!\n\n" + villagerName;
                default:
-                  yield "About those repairs...\n\nWe made do without it. Sometimes that's the answer.\n\n" + villagerName;
+                  yield "We're managing without it for now. Thank you anyway!\n\n" + villagerName;
             }
          }
          default -> switch (ThreadLocalRandom.current().nextInt(5)) {
-               case 0 -> "You know that thing I asked about?\n\nFigured it out. We always do, eventually.\n\n" + villagerName;
-               case 1 -> "Remember yesterday?\n\nHandled. Don't worry about it.\n\nVillage takes care of its own.\n\n" + villagerName;
-               case 2 -> "About before...\n\nWasn't as bad as I thought. We managed.\n\n" + villagerName;
-               case 3 -> "That problem I mentioned?\n\nSolved itself. They sometimes do.\n\nThanks for listening, though.\n\n" + villagerName;
-               default -> "Never mind about that thing.\n\nLife goes on.\n\n" + villagerName;
+               case 0 -> "I've sorted out what I asked you about. Thank you anyway!\n\n" + villagerName;
+               case 1 -> "You don't need to help me any more. A neighbor did it. Thank you anyway!\n\n" + villagerName;
+               case 2 -> "I managed without help in the end. Ask me another time if you'd like something to do!\n\n" + villagerName;
+               case 3 -> "I don't need help with that any more. Thank you for listening to me!\n\n" + villagerName;
+               default -> "Don't worry about what I asked you for. I don't need it now.\n\n" + villagerName;
          };
       };
    }
@@ -86,15 +86,15 @@ public class QuestExpirationMailSystem {
             String villagerName = VillageQuests.getNameManager().getRandomName(ThreadLocalRandom.current());
 
             String letter = switch (ThreadLocalRandom.current().nextInt(6)) {
-               case 0 -> "Thought you should know.\n\nWe handled the raiders ourselves yesterday. Lost some fences, but everyone's fine.\n\nJust wanted you to know we're okay.\n\n"
+               case 0 -> "Some raiders came yesterday, and we chased them off ourselves! Everybody's fine.\n\n"
                   + villagerName;
-               case 1 -> "Big storm last week.\n\nRoof came off the library. We all pitched in to fix it.\n\nLooks better than before, actually.\n\n"
+               case 1 -> "We had a big storm last week, and it blew somebody's roof off. We all helped to put it back.\n\n"
                   + villagerName;
-               case 2 -> "The harvest came in.\n\nBest one in years. Didn't need any help.\n\n" + villagerName;
-               case 3 -> "Remember that problem I mentioned months ago?\n\nYeah, we fixed it. Took a while, but we did.\n\nVillage is stubborn like that.\n\n"
+               case 2 -> "It's been our best harvest in years! We thought you'd like to know.\n\n" + villagerName;
+               case 3 -> "Everything's going well here. Come and see us soon!\n\n"
                   + villagerName;
-               case 4 -> "Zombie siege last night.\n\nThe golem handled it. We helped a little.\n\n" + villagerName;
-               default -> "Just writing to say we're fine.\n\nDon't need anything. Don't want anything.\n\nJust... we're fine.\n\n" + villagerName;
+               case 4 -> "There were zombies everywhere last night. The iron golem fought them off, and we're all safe.\n\n" + villagerName;
+               default -> "We're all well here. I only wanted to say hello!\n\n" + villagerName;
             };
             MailSystemIntegration.sendLetterFromVillager(server, playerId, villagerName, "Update from the village", letter);
          }

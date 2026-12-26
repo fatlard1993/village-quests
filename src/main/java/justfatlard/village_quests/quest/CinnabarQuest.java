@@ -3,8 +3,6 @@ package justfatlard.village_quests.quest;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.util.InventoryHelper;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
@@ -28,19 +26,9 @@ public class CinnabarQuest extends VillagerQuest {
     public String getDescription() {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] lines = {
-            requesterName + ": \"The miners who've been going deep have been talking about a red stone."
-                + " Cinnabar, they call it. Polishes like marble but it's red as iron ore."
-                + " I want six blocks for the new hearth. The color would be remarkable."
-                + " It comes from the yellow caves, the sulfur ones, deep down."
-                + " Dangerous, from what they say. But the stone is beautiful.\"",
-            requesterName + ": \"I've only heard of cinnabar from miners. None of them will bring it up."
-                + " Deep red. From the sulfur caves underground. The yellow ones that smell wrong."
-                + " I want to work with it, stonework, finishing, that kind of thing."
-                + " Six pieces would be enough to start. Six, if you're willing to go that far down.\"",
-            requesterName + ": \"There's a red stone being found in the sulfur caves."
-                + " Cinnabar. The miners won't go near those caves if they can help it, something about the gas."
-                + " But the stone. Six pieces of it and I can do something worth seeing."
-                + " Polishes beautifully. It's deep down, below the sulfur springs. Worth the trouble.\""
+           requesterName + ": \"I'm building a fireplace, and I want it to be red. Would you bring me 6 cinnabar? It's a red stone from the sulfur caves, deep underground.\"",
+           requesterName + ": \"I've heard about a red stone called cinnabar. It comes from the sulfur caves deep underground. Would you bring me 6 blocks to build with?\"",
+           requesterName + ": \"The miners found a beautiful red stone in the sulfur caves, called cinnabar. Would you bring me 6 blocks? Be careful of the gas down there.\""
         };
         return lines[rng.nextInt(lines.length)];
     }
@@ -71,18 +59,9 @@ public class CinnabarQuest extends VillagerQuest {
 
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = {
-            requesterName + ": \"*looks one over slowly*"
-                + " Look at that. The color goes all the way through."
-                + " I've been building walls for twenty years. This is something different."
-                + " Thank you for going down there. I know it wasn't easy.\"",
-            requesterName + ": \"*sets them on the work table*"
-                + " Six. Good. The hearth is going to look like something."
-                + " I'll start cutting tomorrow. People are going to ask where it came from."
-                + " I'll tell them. Maybe they'll understand why I sent you.\"",
-            requesterName + ": \"*quiet for a moment*"
-                + " The miners said it was worth seeing. They were right."
-                + " Red as embers. It'll outlast everything I've built."
-                + " Good work getting down there. I mean that.\""
+           requesterName + ": \"Look at that color! Thank you for going all the way down there.\"",
+           requesterName + ": \"All six! I'll start on the fireplace tomorrow. Thank you.\"",
+           requesterName + ": \"It's even better than I expected. Thank you!\""
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
         this.completed = true;

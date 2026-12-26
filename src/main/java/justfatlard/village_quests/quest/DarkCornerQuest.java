@@ -57,13 +57,10 @@ public class DarkCornerQuest extends VillagerQuest {
 	public String getDescription() {
 		ThreadLocalRandom rng = ThreadLocalRandom.current();
 		String[] lines = {
-			this.requesterName + ": \"There is a stretch past the houses that nothing will walk through after dark, "
-				+ "and things come out of it. It looks fine. It is not fine.\"",
-			this.requesterName + ": \"We put torches out there. We put a lot of torches out there. "
-				+ "Something still climbs out of that ground every night and I have stopped guessing why.\"",
-			this.requesterName + ": \"Light does not work the way people think it does. There is a patch out past the last house "
-				+ "that proves it. Go and make it stop.\""
-		};
+     requesterName + ": \"Monsters keep appearing in the same dark spot near the village. Would you light it up, so that they stop?\"",
+     requesterName + ": \"We put torches up, but we missed a dark spot, and monsters come out of it every night. Would you find it and light it?\"",
+     requesterName + ": \"There's a patch of ground near here that's still too dark. Would you put some torches on it?\""
+  };
 		return lines[rng.nextInt(lines.length)];
 	}
 

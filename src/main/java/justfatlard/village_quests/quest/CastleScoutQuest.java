@@ -58,12 +58,9 @@ public class CastleScoutQuest extends VillagerQuest {
     public String getDescription() {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] descriptions = new String[]{
-            requesterName + ": \"I heard about a strange stone fortress somewhere out there, towers, thick walls, the whole thing."
-                + " Nobody's gone to look. Would you? I need to know if it's real.\"",
-            requesterName + ": \"Traders talk about a castle. Stone. Old. Off to the " + this.bearing.way() + ", they say. Go find it and come back with a report."
-                + " Anything you can tell me.\"",
-            requesterName + ": \"There's a fortress. I've heard it from three different people now."
-                + " None of them would go close. You look like someone who would.\""
+           requesterName + ": \"I heard there's an old stone castle out to the " + this.bearing.way() + ". Would you go and see if it's really there?\"",
+           requesterName + ": \"Traders keep talking about a castle to the " + this.bearing.way() + ". Would you find it, and come back and tell me about it?\"",
+           requesterName + ": \"Three people have told me about an old castle, and none of them would go near it. Would you go and look?\""
         };
         return descriptions[rng.nextInt(descriptions.length)];
     }
@@ -89,25 +86,25 @@ public class CastleScoutQuest extends VillagerQuest {
 
     @Override
     public String getProgressHint(ServerPlayer player) {
-        return "Not yet? They all said the same thing: " + this.bearing + " of here.";
+        return "Haven't you found it? Everybody told me it's " + this.bearing + " of here.";
     }
 
     @Override
     public void onComplete(ServerPlayer player) {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = new String[]{
-            requesterName + ": \"You've been there! Tell me, what did you find?\"",
-            requesterName + ": \"*lowering voice* So it's real. I knew it. What was it like? Stone? How tall?\"",
-            requesterName + ": \"*quiet* You went. You actually went. Tell me everything.\""
+           requesterName + ": \"You found it! So it really is there!\"",
+           requesterName + ": \"It's real? I knew it! Thank you for going all that way.\"",
+           requesterName + ": \"You went all the way there? Tell me everything!\""
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
 
         // Follow-up detail after a pause
         int followupIdx = rng.nextInt(3);
         String followup = switch (followupIdx) {
-            case 0 -> requesterName + ": \"I'll mark it on my map. Someone should know where it is.\"";
-            case 1 -> requesterName + ": \"*quiet for a moment* I always wondered. Thank you for going.\"";
-            default -> requesterName + ": \"Keep this between us for now. Not everyone needs to know what's out there.\"";
+            case 0 -> requesterName + ": \"I'll put it on my map.\"";
+            case 1 -> requesterName + ": \"I've always wanted to know if it was real. Thank you.\"";
+            default -> requesterName + ": \"I'm going to tell everybody about this!\"";
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, followup);
 

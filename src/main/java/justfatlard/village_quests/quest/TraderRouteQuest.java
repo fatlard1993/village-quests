@@ -62,12 +62,8 @@ public class TraderRouteQuest extends VillagerQuest {
     public String getDescription() {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] lines = {
-            requesterName + ": \"Someone saw a patchwork cloak out to the " + this.bearing.way() + " a few days ago. " + traderName + " wouldn't go far when they bolt..."
-                + " traders hide nearby and watch. They'd want to see the road before moving again.\"",
-            requesterName + ": \"" + traderName + " wouldn't go far. Traders never do when they bolt, they find a ridge or a grove"
-                + " and wait. Watch the village from a distance. Still close, I think.\"",
-            requesterName + ": \"" + traderName + " got out of that camp in a hurry. They'll be somewhere to the " + this.bearing.way() + ", keeping still until the road looks safe."
-                + " Would you go and tell them it is?\""
+           requesterName + ": \"Somebody saw " + traderName + " out to the " + this.bearing.way() + "! I think they're hiding. Would you go and tell them it's safe to come back?\"",
+           requesterName + ": \"I think " + traderName + " is still alive, and hiding somewhere to the " + this.bearing.way() + ". Would you go and find them?\""
         };
         return lines[rng.nextInt(lines.length)];
     }
@@ -95,7 +91,7 @@ public class TraderRouteQuest extends VillagerQuest {
 
     @Override
     public String getProgressHint(ServerPlayer player) {
-        return "Nothing? If " + traderName + " is watching us, they're " + this.bearing + " of here.";
+        return "Haven't you found them? I think " + traderName + " is " + this.bearing + " of here.";
     }
 
     private boolean spawnTrader(ServerLevel world) {
@@ -115,16 +111,13 @@ public class TraderRouteQuest extends VillagerQuest {
     public void onComplete(ServerPlayer player) {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = {
-            requesterName + ": \"" + traderName + "'s alive? *sits down* A pillager patrol on the road. And they left everything and ran."
-                + " Good. Things can be bought again.\"",
-            requesterName + ": \"You actually saw them? *exhales* Out there all this time, watching us, waiting for the road to clear."
-                + " That's a trader for you.\"",
-            requesterName + ": \"" + traderName + " is all right. *quiet* I'd started setting their usual things aside anyway. I'm glad I did.\""
+           requesterName + ": \"" + traderName + " is alive? Thank you! I was so worried.\"",
+           requesterName + ": \"So pillagers scared " + traderName + " away. I'm so glad they're safe. Thank you!\""
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
 
-        VillagerVoice.queue(player, this.villagerUuid, this.requesterName, requesterName + ": \"They always leave one of these with me, for emergencies."
-            + " Drink it and nothing on the road can see you. You've earned it.\"");
+        VillagerVoice.queue(player, this.villagerUuid, this.requesterName, requesterName + ": \"Here's a potion of invisibility."
+            + " If you ever need to hide from something, drink it.\"");
         InventoryHelper.give(player, PotionContents.createItemStack(Items.POTION, Potions.INVISIBILITY));
 
         // Mark the chain as completed at this village to prevent re-trigger

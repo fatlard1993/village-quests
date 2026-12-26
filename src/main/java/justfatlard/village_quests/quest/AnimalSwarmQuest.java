@@ -25,17 +25,9 @@ class AnimalSwarmQuest extends MobEventQuest {
    @Override
    public String getDescription() {
       String[] descriptions = new String[]{
-         this.requesterName
-            + ": \"The "
-            + this.animalWord
-            + " are everywhere. EVERYWHERE. In the house. On the path. I opened my door and three of them were staring at me.\"",
-         this.requesterName
-            + ": \"Someone left a gate open and now there are "
-            + this.animalWord
-            + " in places "
-            + this.animalWord
-            + " should not be. The library. The church. My bedroom.\"",
-         this.requesterName + ": \"I don't know where they're coming from. There are " + this.animalWord + " in the square. More every hour.\""
+         requesterName + ": \"There are " + this.animalWord + " all over the village! Would you lead them away, or get rid of them?\"",
+         requesterName + ": \"Somebody left a gate open, and now we have " + this.animalWord + " everywhere. Would you clear them out?\"",
+         requesterName + ": \"I can't get to my door because of all the " + this.animalWord + ". Would you get them out of the village?\""
       };
       return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
    }
@@ -96,19 +88,19 @@ class AnimalSwarmQuest extends MobEventQuest {
    public void onComplete(ServerPlayer player) {
       ServerLevel world = player.level();
       if (this.expired) {
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "The " + this.animalWord + " wandered off in the end. Most of them. There's still one in the library.");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "The " + this.animalWord + " wandered off by themselves in the end. Thank you for trying.");
       } else {
          String[] msgs = new String[]{
-            this.requesterName + ": \"Is that all of them? *looks around suspiciously* I swear I can still hear clucking.\"",
-            this.requesterName + ": \"My house smells like " + this.animalWord + ". But at least the square is clear. I think.\"",
-            this.requesterName + ": \"One of the children is crying because they wanted to keep one. *sighs* I'm going to regret this.\""
+            requesterName + ": \"Is that all of them? Thank you! I can walk about again.\"",
+            requesterName + ": \"My house still smells of " + this.animalWord + ", but at least they've gone. Thank you!\"",
+            requesterName + ": \"The children wanted to keep one. I said no.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          this.scheduleAftermathLetter(
             player,
             new String[]{
-               "Found another one. Under the stairs. It looked at me like I was the intruder.",
-               "The " + this.animalWord + " smell is fading. The children miss them. The adults don't."
+               "I found one more under my stairs this morning. I've let it stay.",
+               "The children miss the " + this.animalWord + ". I don't!"
             }
          );
       }

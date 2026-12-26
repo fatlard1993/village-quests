@@ -2,9 +2,7 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,10 +24,9 @@ class LightCandleQuest extends CreationQuest {
    @Override
    public String getDescription() {
       String[] descriptions = new String[]{
-         "Will you light one? By the bell. For " + this.deceasedName + ". Just... one.",
-         this.deceasedName + " is gone. I can't, my hands won't stop shaking. Could you put a candle by the bell?",
-         "We used to light candles by the bell for the ones we lost. Nobody's done it in a long time. " + this.deceasedName + " would want someone to.",
-         "I watched it happen. To " + this.deceasedName + ". I can't go near the bell yet. But someone should light a candle there."
+         this.deceasedName + " died, and I miss them. Would you light a candle by the bell for them?",
+         "We always light a candle by the bell when somebody dies. Would you light one for " + this.deceasedName + "?",
+         "I saw " + this.deceasedName + " die. I can't go near the bell yet. Would you light a candle there for me?"
       };
       return this.requesterName + ": \"" + descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)] + "\"";
    }
@@ -68,7 +65,7 @@ class LightCandleQuest extends CreationQuest {
    @Override
    public void onComplete(ServerPlayer player) {
       String[] responses = new String[]{
-         "*stands quietly for a long time*", "...Thank you.", "*watches the flame* " + this.deceasedName + " would have liked you."
+         "I can see it from here. It's beautiful.", "Thank you for doing that.", this.deceasedName + " would have liked you."
       };
       String response = responses[ThreadLocalRandom.current().nextInt(responses.length)];
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, response);

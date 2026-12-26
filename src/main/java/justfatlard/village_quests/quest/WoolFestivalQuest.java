@@ -3,8 +3,6 @@ package justfatlard.village_quests.quest;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.util.InventoryHelper;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.DyeColor;
@@ -31,19 +29,15 @@ public class WoolFestivalQuest extends VillagerQuest {
     public String getDescription() {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] descriptions = new String[]{
-            requesterName + ": \"The festival is soon and we need colored wool for decorations."
-                + " Can you bring me two white, two red, and two blue?\"",
-            requesterName + ": \"We're setting up banners for the festival. I need wool, two white, two red, two blue."
-                + " It'll go up all around the square.\"",
-            requesterName + ": \"The decorating committee asked me to find someone. Festival's coming up."
-                + " Two white wool, two red, two blue. For the streamers. Can you manage that?\""
+           requesterName + ": \"I'm making decorations for a party. Would you bring me 2 white wool, 2 red wool and 2 blue wool?\"",
+           requesterName + ": \"We're having a party, and I want to put colors up everywhere. Would you bring me 2 white, 2 red and 2 blue wool?\""
         };
         return descriptions[rng.nextInt(descriptions.length)];
     }
 
     @Override
     public String getObjective() {
-        return "Bring white wool ×2, red wool ×2, and blue wool ×2 for the festival";
+        return "bring 2 white wool, 2 red wool and 2 blue wool to " + requesterName;
     }
 
     @Override
@@ -66,9 +60,8 @@ public class WoolFestivalQuest extends VillagerQuest {
 
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = new String[]{
-            requesterName + ": \"Perfect. These colors together, it's going to look wonderful. Thank you.\"",
-            requesterName + ": \"*holds them up* Red, white, blue. Just like I imagined. This festival is going to be something.\"",
-            requesterName + ": \"Thank you. The square is going to look completely different by evening.\""
+           requesterName + ": \"These colors are perfect. Thank you!\"",
+           requesterName + ": \"It's going to look wonderful. Thank you!\""
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
         this.completed = true;

@@ -3,8 +3,6 @@ package justfatlard.village_quests.quest;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.util.InventoryHelper;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
@@ -35,17 +33,8 @@ public class GoldenDandelionQuest extends VillagerQuest {
     public String getDescription() {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] lines = {
-            requesterName + ": \"I have " + babyAnimal + ". It's small and ridiculous and perfect."
-                + " I heard there's a flower, golden, made from a dandelion and gold nuggets..."
-                + " that keeps baby animals from growing. I know it sounds foolish. I don't care."
-                + " Please. Just bring me one.\"",
-            requesterName + ": \"You've heard of golden dandelions? Craft one, a dandelion, eight gold nuggets."
-                + " I have " + babyAnimal + " and I can't watch it grow up."
-                + " I know how that sounds. I know. But if there's a way to keep them small, I want to try it.\"",
-            requesterName + ": \"There's something called a golden dandelion."
-                + " It stops little ones from aging, animals, I mean. Baby ones."
-                + " I have " + babyAnimal + " and it's just, it's just the right size right now."
-                + " One dandelion and eight gold nuggets, I'm told. I'd make it myself but I can't find the dandelion.\""
+           requesterName + ": \"I have " + babyAnimal + ", and I wish it would stay little for ever! A golden dandelion does that. Would you bring me one? You make it from a dandelion and 8 gold nuggets.\"",
+           requesterName + ": \"If you feed a golden dandelion to a baby animal, it never grows up. Would you make me one for " + babyAnimal + "? It takes a dandelion and 8 gold nuggets.\""
         };
         return lines[rng.nextInt(lines.length)];
     }
@@ -76,15 +65,8 @@ public class GoldenDandelionQuest extends VillagerQuest {
 
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = {
-            requesterName + ": \"*holds it carefully* It's warm. I didn't expect it to be warm."
-                + " " + babyAnimal + " is going to stay small. Thank you."
-                + " I know it's a strange thing to want. Thank you anyway.\"",
-            requesterName + ": \"*doesn't say anything at first. Just looks at it.*"
-                + " " + babyAnimal + " is going to be fine. I'll put this somewhere safe."
-                + " Thank you. Truly.\"",
-            requesterName + ": \"*breathes out slowly* Good. Good."
-                + " " + babyAnimal + " doesn't need to know what this cost."
-                + " Neither do you, really. But thank you.\""
+           requesterName + ": \"Thank you! Now " + babyAnimal + " can stay little for ever.\"",
+           requesterName + ": \"It's so shiny! Thank you. I'll feed it to them right now.\""
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
         this.completed = true;

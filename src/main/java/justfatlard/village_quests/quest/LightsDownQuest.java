@@ -63,10 +63,10 @@ public class LightsDownQuest extends VillagerQuest {
 	@Override
 	public String getDescription() {
 		String[] lines = {
-			"You can hardly see it for the torches. Take down the ones by the bell and bring them to me, would you? I'll hang them back up after.",
-			"When I was small they put out every light by the bell on a night like this. Nobody bothers now. Bring them here to me. They'll go back up before bed.",
-			"Everybody's out here to look at the moon, and we've lit the place like a kitchen. Put the lights out. Just by the bell. I'll mind them for you."
-		};
+     "It's a full moon, and we can't see it properly with all these torches. Would you take down the lights by the bell and bring them to me? I'll put them back later.",
+     "Everybody has come out to look at the moon, and it's too bright here. Would you take down the lights by the bell and give them to me?",
+     "When I was little, we put out all the lights to look at the full moon. Would you take down the ones by the bell and bring them to me?"
+  };
 		return requesterName + ": \"" + lines[ThreadLocalRandom.current().nextInt(lines.length)] + "\"";
 	}
 
@@ -107,9 +107,9 @@ public class LightsDownQuest extends VillagerQuest {
 	@Override
 	public String getProgressHint(ServerPlayer player) {
 		long burning = burning(player);
-		if (burning > 1) return "There's " + burning + " of them still burning. No rush. Well. Some rush.";
-		if (burning == 1) return "One more. I can see it from here.";
-		return "That's them all out. I'll need them back, though, or there's nothing to hang up after.";
+		if (burning > 1) return "There are " + burning + " lights left by the bell.";
+		if (burning == 1) return "There's one light left by the bell.";
+		return "They're all out! Bring them to me, so I can put them back later.";
 	}
 
 	/** As many of the lights as the player still has on them. */
@@ -125,10 +125,10 @@ public class LightsDownQuest extends VillagerQuest {
 	public void onComplete(ServerPlayer player) {
 		takeBack(player);
 		String[] lines = {
-			"*sets the lights down and looks up* ...There it is.",
-			"*says nothing for a while* That's how it used to look.",
-			"Look at them all. Not one of them's said a word. I'll hang these back before bed."
-		};
+     "That's much better. Look at that moon!",
+     "Isn't it beautiful? Thank you.",
+     "Look, everybody's staring at it! I'll put these lights back later."
+  };
 		VillagerVoice.queue(player, villagerUuid, requesterName, lines[ThreadLocalRandom.current().nextInt(lines.length)]);
 		completed = true;
 	}

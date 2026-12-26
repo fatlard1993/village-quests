@@ -36,12 +36,12 @@ public class PlotDeedQuest extends VillagerQuest {
 	public String getDescription() {
 		ThreadLocalRandom rng = ThreadLocalRandom.current();
 		String[] lines = {
-			this.requesterName + ": \"There's a plot nobody's using. It could be yours, if you put in toward the village. "
-				+ this.purchase.getContribution() + " emeralds is what we settled on.\"",
-			this.requesterName + ": \"You've been here long enough to be from here. There's land free. "
-				+ this.purchase.getContribution() + " emeralds toward the common fund and it's yours.\"",
-			this.requesterName + ": \"The elders talked about you. There's a plot. It isn't a gift. "
-				+ this.purchase.getContribution() + " emeralds, but it is an offer.\""
+			this.requesterName + ": \"There's a plot of land here that nobody's using. If you want it, it costs "
+				+ this.purchase.getContribution() + " emeralds.\"",
+			this.requesterName + ": \"We'd like you to live here! There's a plot of land you can buy. It costs "
+				+ this.purchase.getContribution() + " emeralds.\"",
+			this.requesterName + ": \"We all talked about it, and we want to sell you a plot of land. It costs "
+				+ this.purchase.getContribution() + " emeralds.\""
 		};
 		return lines[rng.nextInt(lines.length)];
 	}

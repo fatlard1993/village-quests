@@ -61,13 +61,10 @@ public class VillageBannerQuest extends VillagerQuest {
 	public String getDescription() {
 		ThreadLocalRandom rng = ThreadLocalRandom.current();
 		String[] lines = {
-			this.requesterName + ": \"Every village worth the name has a flag and we have a pole with nothing on it. "
-				+ "The loom does it. You put the banner on, then the dye, then the shape, and it layers up.\"",
-			this.requesterName + ": \"I have a loom I have never once used and a village nobody can pick out from a distance. "
-				+ "Make us something to fly. Three patterns at least, or it just looks like a sheet.\"",
-			this.requesterName + ": \"Nobody knows what a loom is for. It is for this. "
-				+ "Banner, dye, and a pattern, over and over until it looks like somewhere.\""
-		};
+     requesterName + ": \"Our village doesn't have a flag! Would you make us a banner, with at least " + REQUIRED_LAYERS + " patterns on it, and put it up here? You use a loom.\"",
+     requesterName + ": \"I want everybody to know which village this is. Would you put up a banner with at least " + REQUIRED_LAYERS + " patterns on it?\"",
+     requesterName + ": \"I have a loom, and I don't know how to use it. Would you make a banner for the village? It needs at least " + REQUIRED_LAYERS + " patterns on it.\""
+  };
 		return lines[rng.nextInt(lines.length)];
 	}
 

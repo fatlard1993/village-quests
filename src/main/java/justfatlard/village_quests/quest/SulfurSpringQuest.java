@@ -45,17 +45,9 @@ public class SulfurSpringQuest extends VillagerQuest {
     public String getDescription() {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] lines = {
-            requesterName + ": \"Something's wrong out to the " + this.bearing.way() + "."
-                + " The ground smells of rotten eggs. A yellow spring appeared, just appeared."
-                + " I don't know what it is. Could you go look? Tell me what it is.\"",
-            requesterName + ": \"The livestock won't graze to the " + this.bearing.way() + " anymore."
-                + " The children have been getting headaches. There's something yellow and bubbling"
-                + " out there, a spring, maybe, but it doesn't smell like water."
-                + " I need someone to go find out what we're dealing with.\"",
-            requesterName + ": \"Rotten eggs. That's the only way to describe it."
-                + " A yellow patch opened up in the ground, " + this.bearing + " of here."
-                + " I don't want anyone going near it without knowing what it is first."
-                + " You seem like someone who doesn't mind finding things out.\""
+           requesterName + ": \"There's a horrible smell of rotten eggs coming from the " + this.bearing.way() + ". Would you go and find out what it is?\"",
+           requesterName + ": \"The animals won't go to the " + this.bearing.way() + " any more, and it smells terrible out there. Would you go and see why?\"",
+           requesterName + ": \"Somebody saw yellow, bubbling water out to the " + this.bearing.way() + ". Would you go and look at it for me?\""
         };
         return lines[rng.nextInt(lines.length)];
     }
@@ -81,7 +73,7 @@ public class SulfurSpringQuest extends VillagerQuest {
 
     @Override
     public String getProgressHint(ServerPlayer player) {
-        return "You haven't found it? Follow the smell. It was " + this.bearing + " of here.";
+        return "Haven't you found it? It smells like rotten eggs, and it's " + this.bearing + " of here.";
     }
 
     private boolean isNearSulfurBlock(ServerPlayer player) {
@@ -115,18 +107,9 @@ public class SulfurSpringQuest extends VillagerQuest {
     public void onComplete(ServerPlayer player) {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = {
-            requesterName + ": \"*listens carefully* A yellow spring. Bubbling. Smells of sulfur."
-                + " That's not a natural spring. Something's been disturbed deep below."
-                + " The old miners used to talk about sulfur caves under here."
-                + " I think we've been living over one all this time.\"",
-            requesterName + ": \"*quiet for a moment*"
-                + " Sulfur springs don't just appear. They come up from below."
-                + " Something's shifted down there. The caves, the yellow ones the deep miners warned about."
-                + " They're closer to the surface than anyone thought.\"",
-            requesterName + ": \"*stops what they're doing*"
-                + " I knew something was wrong. The animals knew first, they always do."
-                + " Something's been disturbed deep below us."
-                + " Sulfur caves. We've got sulfur caves underneath this village.\""
+           requesterName + ": \"So it's a sulfur spring! That means there are sulfur caves underneath it. Thank you for finding out.\"",
+           requesterName + ": \"Sulfur! That's why it smells so bad. I'll tell everybody to keep away from it.\"",
+           requesterName + ": \"There must be sulfur caves down there. The miners will want to know. Thank you!\""
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
         this.completed = true;

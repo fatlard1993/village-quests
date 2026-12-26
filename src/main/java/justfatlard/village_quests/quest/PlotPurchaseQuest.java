@@ -38,11 +38,10 @@ public class PlotPurchaseQuest {
       } else {
          ThreadLocalRandom rng = ThreadLocalRandom.current();
          String[] welcomeMessages = new String[]{
-            "It's yours. You earned it. " + this.villageName + " is home now.",
-            "We talked about it. Everyone agreed. The plot's yours.",
-            "Nobody's used it in years. It's been waiting for the right person. That's you.",
-            "Welcome home. *hands you a key that doesn't go to anything specific* It's symbolic.",
-            "The elders agreed. You've been here long enough. It's yours."
+            "The plot is yours now. Welcome to " + this.villageName + "!",
+            "We all agreed. The plot's yours!",
+            "Nobody has used that plot for years. I'm glad it's you who's getting it.",
+            "Welcome home, neighbor!"
          };
          // No villager identity reaches this path, so there is nobody to hold the line
          // for; the elders' decision is announced rather than spoken.
@@ -55,7 +54,7 @@ public class PlotPurchaseQuest {
             .orElse(null);
          if (plot != null) {
             plotManager.visualizePlot(world, plot);
-            player.sendSystemMessage(Component.literal("The edges should be visible for a moment.").withStyle(ChatFormatting.YELLOW), true);
+            player.sendSystemMessage(Component.literal("The edges of your plot will show for a moment.").withStyle(ChatFormatting.YELLOW), true);
          }
 
          return true;
@@ -85,42 +84,37 @@ public class PlotPurchaseQuest {
    public static class PlotDialogue {
       public static String getOfferMessage(String villageName, int cost) {
          String[] offers = new String[]{
-            "There's a spot near the edge of " + villageName + ". Nobody's using it. We were talking and... well. It's yours if you want it.",
-            "Look, you've been here long enough. There's an empty plot. The village agreed. You want it?",
-            "I'm not supposed to say anything yet, but... the elders want to give you a plot. Near the edge of "
-               + villageName
-               + ". They said you've earned it."
+            "There's an empty plot near the edge of " + villageName + ". We'd like you to have it, if you want it.",
+            "You've helped us so much that we want you to live here. There's an empty plot. Would you like it?",
+            "I'm not supposed to tell you yet, but everybody wants to offer you a plot in " + villageName + "!"
          };
          return offers[ThreadLocalRandom.current().nextInt(offers.length)];
       }
 
       public static String getPlotOwnerGreeting(String playerName) {
          String[] greetings = new String[]{
-            "...",
-            playerName + ".",
-            "Saw smoke from your chimney the other day.",
-            "Hm. You're still here.",
-            "The well's been acting up. Just so you know.",
-            "Walked past your place earlier.",
-            "You left something on your fence post. Or maybe it blew there."
+            "Hello, neighbor! How's the house?",
+            "It's nice having you live here.",
+            "I walked past your house earlier. It's looking good!"
          };
          return greetings[ThreadLocalRandom.current().nextInt(greetings.length)];
       }
 
       public static String getNeighborComment() {
          String[] comments = new String[]{
-            "Someone moved in over there. Saw them carrying wood.",
-            "There's a new one. Keeps to themselves so far.",
-            "Heard footsteps on the other side of the wall last night.",
-            "The empty lot's not empty anymore.",
-            "New neighbor. Haven't spoken to them yet.",
-            "Someone's been digging foundations. Could hear it from my kitchen."
+            "Somebody new has bought a plot here! I saw them carrying wood.",
+            "We have a new neighbor. I haven't met them yet.",
+            "That empty plot isn't empty any more. Somebody's building on it!"
          };
          return comments[ThreadLocalRandom.current().nextInt(comments.length)];
       }
 
       public static String getJealousComment() {
-         String[] comments = new String[]{"Must be nice.", "Some of us have been here our whole lives.", "I've been saving. Anyway.", "Hm."};
+         String[] comments = new String[]{
+            "I wish I had a plot of my own.",
+            "I'm saving up for a plot too.",
+            "Lucky you!"
+         };
          return comments[ThreadLocalRandom.current().nextInt(comments.length)];
       }
    }

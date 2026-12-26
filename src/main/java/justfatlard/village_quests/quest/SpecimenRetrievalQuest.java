@@ -6,8 +6,6 @@ import java.util.Random;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.util.InventoryHelper;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -23,29 +21,29 @@ public class SpecimenRetrievalQuest extends VillagerQuest {
    private final String reason;
    private final String professionName;
    private static final String[][] CLERIC_REASONS = new String[][]{
-      {"There's something in %s slime that might help the sick. I need one to find out."},
-      {"There's an old remedy that calls for a living %s. I need to observe it firsthand."}
+      {"I need a %s for a new medicine I'm trying to make. Would you bring me one?"},
+      {"I found an old recipe for medicine, and it says I need a %s. Would you bring me one?"}
    };
    private static final String[][] LIBRARIAN_REASONS = new String[][]{
-      {"I'm writing about the animals around here. Still haven't seen a %s in person."},
-      {"The old records mention %s but nobody alive has seen one. I need to draw it from life."}
+      {"I'm writing a book about animals, and I've never seen a %s. Would you bring me one?"},
+      {"I want to draw a %s, and I don't know what one looks like. Would you bring me one?"}
    };
    private static final String[][] FARMER_REASONS = new String[][]{
-      {"My kid won't stop talking about wanting a pet %s. I'd get it myself but the fields need me."},
-      {"A %s might help with the pest situation. Natural predator. Worth trying."},
-      {"The children have been asking about %s. One to show them would mean a lot."}
+      {"My child wants to see a %s more than anything. Would you bring one here?"},
+      {"I'd love to have a %s on my farm. Would you bring me one?"},
+      {"The children keep asking me about the %s. Would you bring one here to show them?"}
    };
    private static final String[][] FISHERMAN_REASONS = new String[][]{
-      {"I've caught every fish in this river but never seen a %s. If you find one, bring it."},
-      {"A %s for my collection. I know it sounds silly. It's not about the fish."}
+      {"I've fished here all my life, and I've never seen a %s. Would you bring me one?"},
+      {"I collect strange things from the water. Would you bring me a %s?"}
    };
    private static final String[][] NITWIT_REASONS = new String[][]{
-      {"I just think %s are neat."}, {"I saw a drawing of a %s once. I want to see a real one."}, {"Everyone else has something they care about. I want a %s."}
+      {"I want a %s! Would you bring me one? Please?"}, {"I saw a drawing of a %s once. Would you bring me a real one?"}, {"Would you bring me a %s? I promise I'll look after it."}
    };
    private static final String[][] GENERIC_REASONS = new String[][]{
-      {"My daughter drew a picture of a %s last week. Never seen one in person. I want to change that."},
-      {"My neighbor's been down lately. A %s might give them something to look forward to."},
-      {"I've always wanted to see a %s up close. Silly, maybe. But there it is."}
+      {"My daughter drew a picture of a %s, and she's never seen a real one. Would you bring her one?"},
+      {"My neighbor has been sad lately, and I think a %s would cheer them up. Would you bring one here?"},
+      {"I've always wanted to see a %s. Would you bring me one?"}
    };
 
    public SpecimenRetrievalQuest(
@@ -116,23 +114,21 @@ public class SpecimenRetrievalQuest extends VillagerQuest {
          && this.specimen != SpecimenRetrievalQuest.Specimen.TURTLE_EGG
          && this.specimen != SpecimenRetrievalQuest.Specimen.GLOW_INK_SAC) {
          responses = new String[]{
-            "*peers into the bucket* There it is. Smaller than I expected.",
-            "*takes the bucket carefully* I'll find a good spot for it.",
-            "I didn't think you'd pull it off. Shows what I know.",
-            "*holds the bucket up to the light* Perfect. This is exactly what I needed."
+            "There it is! It's smaller than I expected. Thank you!",
+            "Look at it swimming about! Thank you.",
+            "You did it! I'll find it a good home."
          };
       } else if (!this.specimen.isBucketType()) {
          responses = new String[]{
-            "*looks closely* Well hello there. Welcome to the village.",
-            "It followed you all the way here? That's... actually impressive.",
-            "*laughs quietly* Look at it. The kids are going to lose their minds.",
-            "You brought it. I owe you one. Maybe more than one."
+            "Hello, little one! Thank you for bringing it.",
+            "It followed you all the way here? Thank you!",
+            "Just look at it! The children are going to love it."
          };
       } else {
          responses = new String[]{
-            "*takes it carefully* Thank you. This will be useful.",
-            "You found it. Good. I was starting to think I'd have to go myself.",
-            "Perfect. This is exactly what I was looking for."
+            "You found one! Thank you.",
+            "That's just what I was looking for. Thank you!",
+            "Thank you for going to all that trouble."
          };
       }
 
@@ -167,9 +163,9 @@ public class SpecimenRetrievalQuest extends VillagerQuest {
       if (biome != null) {
          boolean localSpecimen = isLocalSpecimen(picked, biome);
          if (localSpecimen && rng.nextFloat() < 0.4F) {
-            reason = reason + " I've heard they're around here somewhere.";
+            reason = reason + " I've heard there are some around here.";
          } else if (!localSpecimen && rng.nextFloat() < 0.3F) {
-            reason = reason + " Never seen one myself. They don't come around here.";
+            reason = reason + " You won't find one around here, though.";
          }
       }
 

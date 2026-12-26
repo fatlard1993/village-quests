@@ -27,19 +27,14 @@ class BuildingAttackQuest extends MobEventQuest {
    public String getDescription() {
       if (this.useWitches) {
          String[] descriptions = new String[]{
-            this.requesterName
-               + ": \"There's a witch near "
-               + this.targetName
-               + "'s house. I can smell the potions from here. "
-               + this.targetName
-               + " is inside.\"",
-            this.requesterName + ": \"I saw purple splash near the door. A witch. Maybe two. " + this.targetName + " won't come out.\""
+            requesterName + ": \"There are witches outside " + this.targetName + "'s house! Would you go and stop them?\"",
+            requesterName + ": \"" + this.targetName + " is stuck indoors, because there are witches outside. Please go and help!\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       } else {
          String[] descriptions = new String[]{
-            this.requesterName + ": \"There are people near " + this.targetName + "'s house. They don't look like traders. They have axes.\"",
-            this.requesterName + ": \"I heard glass break near " + this.targetName + "'s place. Someone's in there that shouldn't be.\""
+            requesterName + ": \"There are raiders with axes outside " + this.targetName + "'s house! Would you go and stop them?\"",
+            requesterName + ": \"Somebody is trying to break into " + this.targetName + "'s house, and they have axes! Please go and help!\""
          };
          return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
       }
@@ -85,8 +80,8 @@ class BuildingAttackQuest extends MobEventQuest {
       if (this.expired) {
          this.cleanupMobs(world);
          String[] msgs = new String[]{
-            "Someone else chased them off. " + this.requesterName + " doesn't know who.",
-            this.targetName + " bolted the door and waited. They left before dawn."
+            "Somebody else chased them away. Everybody is alright.",
+            this.targetName + " bolted the door and waited, and in the end they went away."
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          if (world instanceof ServerLevel) {
@@ -97,15 +92,15 @@ class BuildingAttackQuest extends MobEventQuest {
          }
       } else {
          String[] msgs = new String[]{
-            this.requesterName + ": \"" + this.targetName + " came out. Finally. They're shaking but they're okay.\"",
-            this.requesterName + ": \"The door's still standing. That's what matters.\""
+            requesterName + ": \"" + this.targetName + " is safe now. Thank you!\"",
+            requesterName + ": \"They've gone? Thank you! That was very brave.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          this.scheduleAftermathLetter(
             player,
             new String[]{
-               "The scorch marks are still on the wall. " + this.targetName + " put a flower box over the worst one.",
-               this.targetName + " fixed the door themselves. Didn't ask for help. But they sleep better now."
+               this.targetName + " is feeling much better, and wants to thank you.",
+               this.targetName + " has mended the door, and sleeps with it locked now."
             }
          );
       }

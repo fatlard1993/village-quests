@@ -26,10 +26,9 @@ class JockeyHarassmentQuest extends MobEventQuest {
    @Override
    public String getDescription() {
       String[] descriptions = new String[]{
-         this.requesterName
-            + ": \"Enderman's eyes, the animals are panicking. Something's out by the fields. I saw bones riding spiders. I'm not making that up.\"",
-         this.requesterName + ": \"There's clicking from the farm. And rattling. Like bones on bones. The sheep are screaming.\"",
-         this.requesterName + ": \"I went to check on the livestock and there were skeletons. On spiders. By the fence. I came straight here.\""
+         requesterName + ": \"There are skeletons riding on spiders, and they're after our animals! Would you kill them?\"",
+         requesterName + ": \"I went out to feed the animals, and there were skeletons on spiders! Please get rid of them.\"",
+         requesterName + ": \"Something is frightening the animals. It's skeletons, riding on spiders! Would you go and stop them?\""
       };
       return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
    }
@@ -83,7 +82,8 @@ class JockeyHarassmentQuest extends MobEventQuest {
       if (this.expired) {
          this.cleanupMobs(world);
          String[] msgs = new String[]{
-            "The jockeys scattered when the sun came up. The fence needs fixing.", "The animals calmed down eventually. A few are still missing."
+            "They left when the sun came up. We were lucky.",
+            "They've gone, but they hurt some of the animals."
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          if (world instanceof ServerLevel) {
@@ -94,15 +94,15 @@ class JockeyHarassmentQuest extends MobEventQuest {
          }
       } else {
          String[] msgs = new String[]{
-            this.requesterName + ": \"They're quiet now. The sheep stopped screaming. I'm going to count them.\"",
-            this.requesterName + ": \"Bones and webs on the ground. The chickens are still hiding. But it's over.\""
+            requesterName + ": \"The animals have calmed down. Thank you!\"",
+            requesterName + ": \"They're all dead? Thank you! That was horrible.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          this.scheduleAftermathLetter(
             player,
             new String[]{
-               "Two of the chickens came back. " + this.requesterName + " counted them three times.",
-               "The fence is double-thick now. " + this.requesterName + " hasn't slept past dawn since."
+               "The animals are all eating again. Thank you for helping them.",
+               "I've made the fence stronger, in case more of them come."
             }
          );
       }

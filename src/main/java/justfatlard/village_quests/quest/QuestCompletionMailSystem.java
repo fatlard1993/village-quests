@@ -104,95 +104,59 @@ public class QuestCompletionMailSystem {
          case MYSTERY -> generateRescueThankYou(villagerName);
          case CREATION, PLOT_PURCHASE -> generateBuildThankYou(villagerName);
          case VILLAGE_DEVELOPMENT -> generateVillageDevelopmentThankYou(villagerName);
-         default -> "Hadn't thought about it until just now.\n\nWhat you did.\n\n" + villagerName;
+         default -> "Thank you for your help the other day. I wanted to write and tell you.\n\n" + villagerName;
       };
    }
 
    private static String generateFetchThankYou(String villagerName) {
-      return switch (ThreadLocalRandom.current().nextInt(14)) {
-         case 0 -> "Put it to use already. The difference shows.\n\n" + villagerName;
-         case 1 -> "Didn't think anyone would actually bring it.\n\n" + villagerName;
-         case 2 -> "Storehouse is full for the first time in weeks.\n\n" + villagerName;
-         case 3 -> "Finished the project. Your part's still holding.\n\n" + villagerName;
-         case 4 -> "Had some left over. Shared it with the neighbors.\n\n" + villagerName;
-         case 5 -> "Lighter load today.\n\nThat was you.\n\n" + villagerName;
-         case 6 -> "Woke up this morning and the worry was gone.\n\nSmall thing. Big difference.\n\n" + villagerName;
-         case 7 -> "Could have gone without. Glad I didn't have to.\n\n" + villagerName;
-         case 8 -> "One less thing. I slept through to the rooster for the first time in a week.\n\n" + villagerName;
-         case 9 -> "The rain came early. But everything was stored.\n\n" + villagerName;
-         case 10 -> "I ate well tonight. First time in a while. Just thought you should know.\n\n" + villagerName;
-         case 11 -> "My grandmother used to do this. When someone helped, she'd write.\n\nI don't have much. But I have this.\n\n" + villagerName;
-         case 12 -> "I was going to write something meaningful.\n\nNever was good with words.\n\n" + villagerName;
-         default -> "The work's done.\n\nFunny how quiet it is after.\n\n" + villagerName;
+      String[] letters = new String[]{
+         "Thank you for what you brought me. I've already used it!",
+         "I didn't think anybody would bother to help me. Thank you!",
+         "I had some left over, so I shared it with the neighbors. Thank you.",
+         "That was just what I needed. You're very kind.",
+         "My grandmother always wrote to people who helped her, so I'm writing to you. Thank you!"
       };
+      return letters[ThreadLocalRandom.current().nextInt(letters.length)] + "\n\n" + villagerName;
    }
 
    private static String generateDeliveryThankYou(String villagerName) {
-      return switch (ThreadLocalRandom.current().nextInt(14)) {
-         case 0 -> "They were smiling when it arrived. Haven't seen that in a while.\n\n" + villagerName;
-         case 1 -> "My legs don't work like they used to. Thank you for being mine.\n\n" + villagerName;
-         case 2 -> "Made it in time.\n\nI was worried you wouldn't.\n\n" + villagerName;
-         case 3 -> "Got word back. They want to send something in return.\n\nGood signs.\n\n" + villagerName;
-         case 4 -> "Funny how a small thing can travel so far and still mean something.\n\n" + villagerName;
-         case 5 -> "They asked about you.\n\nI said you could be trusted.\n\n" + villagerName;
-         case 6 -> "The message got through. That's what matters.\n\n" + villagerName;
-         case 7 -> "Heard they cried a little. The good kind.\n\n" + villagerName;
-         case 8 -> "I don't get many visitors.\n\nYou came. That mattered.\n\n" + villagerName;
-         case 9 -> "I don't know what they said back.\n\nI'm not sure I want to.\n\n" + villagerName;
-         case 10 -> "Some words travel better through strangers.\n\nYou proved that.\n\n" + villagerName;
-         case 11 -> "They haven't spoken to me since.\n\nBut the door was open when I walked by.\n\n" + villagerName;
-         case 12 -> "I sat by the fire after you left.\n\nJust sat. Thinking.\n\n" + villagerName;
-         default -> "The quiet between us is different now.\n\nLighter.\n\n" + villagerName;
+      String[] letters = new String[]{
+         "Thank you for helping me the other day. I feel much better now.",
+         "I'm glad I asked you. You're easy to talk to.",
+         "I don't get many visitors. It was nice to see you. Come again!",
+         "I wasn't sure who to ask, and I'm happy it was you. Thank you."
       };
+      return letters[ThreadLocalRandom.current().nextInt(letters.length)] + "\n\n" + villagerName;
    }
 
    private static String generateRescueThankYou(String villagerName) {
-      return switch (ThreadLocalRandom.current().nextInt(12)) {
-         case 0 -> "They're home safe.\n\n" + villagerName;
-         case 1 -> "They're asking for seconds at dinner.\n\n" + villagerName;
-         case 2 -> "The house is loud again.\n\nThat's good, I think.\n\n" + villagerName;
-         case 3 -> "Sleeping better now.\n\n" + villagerName;
-         case 4 -> "They're back.\n\n" + villagerName;
-         case 5 -> "Home now.\n\n" + villagerName;
-         case 6 -> "Safe.\n\n" + villagerName;
-         case 7 -> "Everything's normal again.\n\nAlmost forgot what that felt like.\n\n" + villagerName;
-         case 8 -> "I accused the wrong person.\n\nThey haven't said anything about it. That's worse, somehow.\n\n" + villagerName;
-         case 9 -> "Found it where I left it.\n\nThe embarrassment is... educational.\n\n" + villagerName;
-         case 10 -> "It was the fox the whole time.\n\nI owe three people an apology.\n\n" + villagerName;
-         default -> "The mystery's solved.\n\nThe trust isn't. Working on that.\n\n" + villagerName;
+      String[] letters = new String[]{
+         "Thank you for finding out what happened. I've stopped worrying about it.",
+         "I slept well last night, for the first time since it happened. Thank you.",
+         "You asked all those people for me! I'd never have dared. Thank you.",
+         "I've told everybody that you're the one to ask when something's wrong."
       };
+      return letters[ThreadLocalRandom.current().nextInt(letters.length)] + "\n\n" + villagerName;
    }
 
    private static String generateBuildThankYou(String villagerName) {
-      return switch (ThreadLocalRandom.current().nextInt(14)) {
-         case 0 -> "The village is growing.\n\nLife continues.\n\n" + villagerName;
-         case 1 -> "New neighbors moved in.\n\nThey're loud.\n\n" + villagerName;
-         case 2 -> "The village looks different. Fuller, maybe.\n\n" + villagerName;
-         case 3 -> "More houses, more problems.\n\nGood problems.\n\n" + villagerName;
-         case 4 -> "Village feels alive now.\n\n" + villagerName;
-         case 5 -> "Saw someone leaning in the doorway this morning. Just standing there. Taking it in.\n\n" + villagerName;
-         case 6 -> "The kids found the new room. They're claiming corners.\n\n" + villagerName;
-         case 7 -> "Heard hammering from inside already. Didn't take long.\n\n" + villagerName;
-         case 8 -> "Smoke from the chimney before noon. They're settling.\n\n" + villagerName;
-         case 9 -> "We're bigger now.\n\n" + villagerName;
-         case 10 -> "The door creaks. They haven't fixed it.\n\nI think they like the sound.\n\n" + villagerName;
-         case 11 -> "Someone planted something by the wall.\n\nDidn't ask. Just did it.\n\n" + villagerName;
-         case 12 -> "I walked past it this evening.\n\nThe light was on.\n\nThat's all I wanted to say.\n\n" + villagerName;
-         default -> "It's theirs now.\n\nNothing more to say about it.\n\n" + villagerName;
+      String[] letters = new String[]{
+         "Thank you for the work you did here. The village looks better already.",
+         "I walked past the work you did this evening. It looks lovely.",
+         "The children keep asking when you're coming back to build something else!",
+         "Everybody has been talking about the work you did. Thank you."
       };
+      return letters[ThreadLocalRandom.current().nextInt(letters.length)] + "\n\n" + villagerName;
    }
 
    private static String generateVillageDevelopmentThankYou(String villagerName) {
-      return switch (ThreadLocalRandom.current().nextInt(8)) {
-         case 0 -> "The new family moved in yesterday.\n\nThe kids are loud. The good kind of loud.\n\n" + villagerName;
-         case 1 -> "My daughter has a neighbor now.\n\nThey've already borrowed sugar twice.\n\n" + villagerName;
-         case 2 -> "I can hear them through the wall.\n\nArguing about where to put the table.\n\nIt's nice.\n\n" + villagerName;
-         case 3 -> "Someone planted a garden by the new house.\n\nWasn't us. Wasn't them. Nobody's claiming it.\n\n" + villagerName;
-         case 4 -> "My son says hello to them every morning now.\n\nHe never says hello to anyone.\n\n" + villagerName;
-         case 5 -> "The village feels different.\n\nFuller. Louder at dinner.\n\nI forgot what that was like.\n\n" + villagerName;
-         case 6 -> "They asked where the well is.\n\nI showed them.\n\nSmall thing. Felt big.\n\n" + villagerName;
-         default -> "More smoke from more chimneys.\n\nThat's all I wanted to say.\n\n" + villagerName;
+      String[] letters = new String[]{
+         "The new family moved in yesterday. They're noisy, and we love them.",
+         "My daughter has new neighbors! They've borrowed sugar twice already.",
+         "The new people have planted a garden. Thank you for making room for them.",
+         "It's so much livelier here now. Thank you for the new beds."
       };
+      return letters[ThreadLocalRandom.current().nextInt(letters.length)] + "\n\n" + villagerName;
    }
 
    public static void loadPendingLetters(MinecraftServer server) {

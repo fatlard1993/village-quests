@@ -21,9 +21,9 @@ class SlimeInvasionQuest extends MobEventQuest {
    @Override
    public String getDescription() {
       String[] descriptions = new String[]{
-         this.requesterName + ": \"There's a... green thing. Bouncing. In the square. It knocked over my cart. It's huge and it won't stop bouncing.\"",
-         this.requesterName + ": \"I don't know what it is. Green. Wet. Bigger than a cow. It ate my fence. I think it ate my fence.\"",
-         this.requesterName + ": \"Something green bounced right over my roof. It's still out there. Bouncing.\""
+         requesterName + ": \"There's a giant slime bouncing round the village! Would you kill it?\"",
+         requesterName + ": \"A huge slime is squashing everything! Please get rid of it.\"",
+         requesterName + ": \"A slime bounced right over my house! Would you kill it before it lands on somebody?\""
       };
       return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
    }
@@ -59,18 +59,18 @@ class SlimeInvasionQuest extends MobEventQuest {
          this.cleanupMobs(world);
          AABB searchBox = new AABB(this.eventLocation).inflate(40.0);
          world.getEntities(EntityTypeTest.forClass(Slime.class), searchBox, s -> true).forEach(Entity::discard);
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "The green thing split into smaller green things. They bounced away eventually. My cart's still wrecked, though.");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "The slime bounced away in the end. It squashed my garden, though.");
       } else {
          String[] msgs = new String[]{
-            this.requesterName + ": \"It's gone? All of it? Even the little ones? *looks at your shoes* There's slime everywhere.\"",
-            this.requesterName + ": \"I'm going to be cleaning green goo off my walls for a week. But at least it stopped bouncing.\""
+            requesterName + ": \"It's gone? Even all the little ones? Thank you!\"",
+            requesterName + ": \"I'll be cleaning slime off my walls all week. Thank you, though!\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          this.scheduleAftermathLetter(
             player,
             new String[]{
-               "Found another small one behind the barrel yesterday. The children are keeping it as a pet. I don't know how I feel about that.",
-               "The slime stains won't come out of the cobblestone. " + this.requesterName + " says it gives the square 'character.'"
+               "I found a tiny slime behind a barrel. The children want to keep it.",
+               "I've finally got all the slime off my walls."
             }
          );
       }

@@ -37,7 +37,7 @@ class FishHatQuest extends TimeSensitiveQuest {
 
    @Override
    public String getDescription() {
-      return this.requesterName + ": \"My " + this.hatType + " fell in the water! Can you fish it out before the current takes it?\"";
+      return this.requesterName + ": \"My " + this.hatType + " fell in the water! Would you get it back for me before it floats away?\"";
    }
 
    @Override
@@ -65,9 +65,8 @@ class FishHatQuest extends TimeSensitiveQuest {
    public void onComplete(ServerPlayer player) {
       if (this.expired) {
          String[] expiryMsgs = new String[]{
-            this.requesterName + " is standing at the water's edge. Not looking at you.",
-            this.requesterName + ": \"...I watched it go.\"",
-            "The water's still moving. The " + this.hatType + " isn't."
+            "It floated away. Thank you for trying.",
+            "I watched it sink. I'll have to buy a new one."
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, expiryMsgs[ThreadLocalRandom.current().nextInt(expiryMsgs.length)]);
          ConversationMemory.recordTopic(player.getUUID(), this.villagerUuid, ConversationMemory.ConversationTopic.QUEST_GIVEN);
@@ -85,7 +84,7 @@ class FishHatQuest extends TimeSensitiveQuest {
                && stack.has(DataComponents.CUSTOM_NAME)
                && stack.getHoverName().getString().equals(this.requesterName + "'s " + this.hatType)
          );
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"My " + this.hatType + "! Still dry enough to wear.\"");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"My " + this.hatType + "! Thank you! It only needs drying out.\"");
          ConversationMemory.recordTopic(player.getUUID(), this.villagerUuid, ConversationMemory.ConversationTopic.QUEST_GIVEN);
       }
 

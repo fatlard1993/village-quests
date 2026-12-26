@@ -3,8 +3,6 @@ package justfatlard.village_quests.quest;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.util.InventoryHelper;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
@@ -30,15 +28,9 @@ public class RedShrubQuest extends VillagerQuest {
     public String getDescription() {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] lines = {
-            requesterName + ": \"The red shrubs in the autumn forest, the ones with the small bright leaves."
-                + " I use them in an infusion. The flavor is hard to describe."
-                + " Bitter, but in a good way. Five of them would last me a long while.\"",
-            requesterName + ": \"There's a plant in the Dappled Forest, grows low, red leaves, almost bush-like."
-                + " Rare enough that nobody sells it. If you've been that way, you might have seen them."
-                + " I need five. It's for the autumn brew. I make it every year and ran out.\"",
-            requesterName + ": \"You know those red-leafed shrubs in the colored forest to the east?"
-                + " I use them as a garnish, and, if I'm honest, in a tonic I'd rather not explain."
-                + " Either way. Five of them. Please.\""
+           requesterName + ": \"I make a tea from red shrubs, and I've run out. Would you bring me 5? They grow in the Dappled Forest.\"",
+           requesterName + ": \"Would you bring me 5 red shrubs? They're low plants with bright red leaves, and they grow in the Dappled Forest.\"",
+           requesterName + ": \"I need 5 red shrubs for a recipe. They grow in the Dappled Forest. Would you pick some for me?\""
         };
         return lines[rng.nextInt(lines.length)];
     }
@@ -70,13 +62,9 @@ public class RedShrubQuest extends VillagerQuest {
 
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = {
-            requesterName + ": \"*looks them over* Fresh cut too. These will do well."
-                + " There's a bitterness to them that disappears when you dry them out. Thank you.\"",
-            requesterName + ": \"*already pulling out a jar* Perfect. Five is exactly right."
-                + " I can get two batches from this. You have no idea how long I've been waiting.\"",
-            requesterName + ": \"*nods* Yes. That's the one. Good color too."
-                + " The autumn forest keeps growing them every year whether anyone picks them or not."
-                + " At least now they'll be useful.\""
+           requesterName + ": \"These are nice and fresh. Thank you!\"",
+           requesterName + ": \"All five! That's enough for months. Thank you.\"",
+           requesterName + ": \"I'll put the kettle on. Thank you!\""
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
         this.completed = true;

@@ -20,7 +20,7 @@ class RepairDoorQuest extends CreationQuest {
 
    @Override
    public String getDescription() {
-      return this.requesterName + ": \"Zombies broke a door down. It's been standing open ever since, " + this.where + ". Can you hang a new one?\"";
+      return this.requesterName + ": \"Zombies broke a door down. It's " + this.where + ". Would you put a new one in?\"";
    }
 
    @Override
@@ -36,7 +36,7 @@ class RepairDoorQuest extends CreationQuest {
 
    @Override
    public String getProgressHint(ServerPlayer player) {
-      return "It's still open to the night. The doorway's " + this.where + ".";
+      return "There's no door there yet. It's " + this.where + ".";
    }
 
    static boolean hangs(ServerLevel world, BlockPos doorway) {
@@ -47,13 +47,18 @@ class RepairDoorQuest extends CreationQuest {
    @Override
    public void onComplete(ServerPlayer player) {
       String[] responses = new String[]{
-         "Somebody will sleep safely again.", "Door's solid. That'll hold.", "I keep opening and closing it. My wife thinks I've lost my mind."
+         "That's a good strong door. Thank you!",
+         "Now the zombies can't get in. Thank you.",
+         "I keep opening and closing it. It's lovely!"
       };
       String response = responses[ThreadLocalRandom.current().nextInt(responses.length)];
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, response);
       this.scheduleAftermathLetter(
          player,
-         new String[]{"The door closes properly now. Funny how much that matters.", "I caught myself testing the latch three times. Just to hear it click."}
+         new String[]{
+            "The new door is still holding. Thank you.",
+            "A zombie knocked on the new door last night, and it couldn't get in!"
+         }
       );
       this.completed = true;
    }

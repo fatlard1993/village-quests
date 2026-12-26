@@ -29,31 +29,20 @@ class AnimalInHouseQuest extends MobEventQuest {
    public String getDescription() {
       if (this.animalType == EntityTypes.GOAT) {
          String[] d = new String[]{
-            this.requesterName
-               + ": \"A goat headbutted "
-               + this.homeOwnerName
-               + "'s door open and now it's inside. It won't come out. It headbutts anyone who tries.\"",
-            this.requesterName
-               + ": \"There's a goat in "
-               + this.homeOwnerName
-               + "'s kitchen. Eating the curtains. "
-               + this.homeOwnerName
-               + " is standing outside in the rain.\""
+            requesterName + ": \"There's a goat in " + this.homeOwnerName + "'s house, and it butts anybody who goes near it! Would you get it out?\"",
+            requesterName + ": \"A goat got into " + this.homeOwnerName + "'s house and it's eating everything. Would you chase it out?\""
          };
          return d[ThreadLocalRandom.current().nextInt(d.length)];
       } else if (this.animalType == EntityTypes.FOX) {
          String[] d = new String[]{
-            this.requesterName + ": \"A fox got into " + this.homeOwnerName + "'s house through the window. It's under the bed with something in its mouth.\"",
-            this.requesterName + ": \"" + this.homeOwnerName + " found a fox in the pantry this morning. It's eaten half the bread and now it won't leave.\""
+            requesterName + ": \"There's a fox in " + this.homeOwnerName + "'s house, and it won't leave. Would you get it out?\"",
+            requesterName + ": \"A fox got into " + this.homeOwnerName + "'s house and it's eating all the food. Would you chase it out?\""
          };
          return d[ThreadLocalRandom.current().nextInt(d.length)];
       } else {
          String[] d = new String[]{
-            this.requesterName
-               + ": \"There's a wolf in "
-               + this.homeOwnerName
-               + "'s house. I think it's scared. It's cornered behind the furnace and snarling.\"",
-            this.requesterName + ": \"A wolf got in through the broken door. " + this.homeOwnerName + " is on the roof. The wolf is on the bed.\""
+            requesterName + ": \"There's a wolf in " + this.homeOwnerName + "'s house, and it's growling at everybody. Would you get it out?\"",
+            requesterName + ": \"A wolf got into " + this.homeOwnerName + "'s house, and " + this.homeOwnerName + " is too scared to go home. Would you lead it away?\""
          };
          return d[ThreadLocalRandom.current().nextInt(d.length)];
       }
@@ -102,19 +91,19 @@ class AnimalInHouseQuest extends MobEventQuest {
       ServerLevel world = player.level();
       if (this.expired) {
          this.cleanupMobs(world);
-         VillagerVoice.queue(player, this.villagerUuid, this.homeOwnerName, "Lured it out with bread in the end. Took most of the morning. The curtains didn't survive.");
+         VillagerVoice.queue(player, this.villagerUuid, this.homeOwnerName, "It left by itself in the end. It ate my curtains first, though.");
       } else {
          Entity animal = this.stuckAnimalUuid != null ? world.getEntity(this.stuckAnimalUuid) : null;
          boolean alive = animal != null && animal.isAlive();
          String msg = alive
-            ? this.homeOwnerName + ": \"It's out. The " + this.animalWord + " looked offended when it left. My curtains are ruined.\""
-            : this.homeOwnerName + ": \"It's gone. The house smells like " + this.animalWord + ". But it's mine again.\"";
+            ? this.homeOwnerName + ": \"The " + this.animalWord + " has gone! Thank you. It ate my curtains, though.\""
+            : this.homeOwnerName + ": \"Thank you! My house smells of " + this.animalWord + ", but I can go home again.\"";
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msg);
          this.scheduleAftermathLetter(
             player,
             new String[]{
-               this.homeOwnerName + " fixed the door. Added a second latch. And a third.",
-               "The " + this.animalWord + " comes back sometimes. Sits outside. " + this.homeOwnerName + " pretends not to notice."
+               this.homeOwnerName + " has put a second latch on the door, so that it can't happen again.",
+               "The " + this.animalWord + " still sits outside " + this.homeOwnerName + "'s house sometimes. I think it liked it in there."
             }
          );
       }

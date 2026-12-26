@@ -76,13 +76,10 @@ public class LampPostQuest extends VillagerQuest {
 	public String getDescription() {
 		ThreadLocalRandom rng = ThreadLocalRandom.current();
 		String[] lines = {
-			this.requesterName + ": \"Somebody went round jamming torches into the dirt and now we live in a quarry. "
-				+ "Take these. A post, a lantern on top of it, and do it properly.\"",
-			this.requesterName + ": \"I have lanterns and I have posts and I have no intention of walking about after dark to place them. "
-				+ "Six of them, standing up, where people actually walk.\"",
-			this.requesterName + ": \"Light is light, but there is a difference between a lit village and a village covered in torches. "
-				+ "Lanterns on posts. You will see what I mean when it is done.\""
-		};
+     requesterName + ": \"There are torches stuck in the ground all over the place, and it looks awful. Would you put up 6 lamp posts instead? Stand a lantern on top of a fence.\"",
+     requesterName + ": \"I have fences and lanterns here, but I'm scared to go out in the dark. Would you put up 6 lamp posts around the village for me?\"",
+     requesterName + ": \"I'd like the village to look nice at night. Would you put up 6 lamp posts? You stand a lantern on top of a fence or a wall.\""
+  };
 		return lines[rng.nextInt(lines.length)];
 	}
 

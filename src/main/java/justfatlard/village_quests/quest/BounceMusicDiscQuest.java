@@ -3,8 +3,6 @@ package justfatlard.village_quests.quest;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.util.InventoryHelper;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
@@ -29,33 +27,16 @@ public class BounceMusicDiscQuest extends VillagerQuest {
     public String getDescription() {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] lines = {
-            requesterName + ": \"The miners who came back from the sulfur caves, the deep ones, with the old minecart tunnels..."
-                + " they said they heard music."
-                + " Bouncing, they said. Like it was happy. Their word: bouncy."
-                + " Coming from somewhere in those tunnels."
-                + " Those tunnels were sealed. Decades ago."
-                + " Someone left something down there. I want to know what.\"",
-            requesterName + ": \"*quiet, choosing words*"
-                + " There's an old miner. Won't sleep properly."
-                + " He went into the sulfur caves looking for cinnabar."
-                + " Came back talking about music. A disc, he thought. Something playing"
-                + " in an old minecart chest, deep in the abandoned tunnels."
-                + " He keeps saying the same thing: bouncing. The music was bouncing."
-                + " Those tunnels should be empty."
-                + " If there's a disc down there, I want it. I want to know who left it.\"",
-            requesterName + ": \"Someone was in the sulfur cave mineshafts."
-                + " Not recently. The dust tells you that. But someone was there."
-                + " And they left a music disc in a minecart chest."
-                + " The miners who found it wouldn't touch it. I understand why."
-                + " But I need to know. If you'll go, if you find it: bring it here."
-                + " I'll keep it safe. I just need to know it's real.\""
+           requesterName + ": \"There's a music disc somewhere in the old mines, in the sulfur caves deep underground. It's called Bounce. Would you find it for me?\"",
+           requesterName + ": \"A miner told me there's a music disc in a minecart chest, in an old mine that runs through the sulfur caves. Would you go and get it?\"",
+           requesterName + ": \"I'd love to hear the music disc called Bounce. They say there's one in the old mines in the sulfur caves. Would you bring it to me?\""
         };
         return lines[rng.nextInt(lines.length)];
     }
 
     @Override
     public String getObjective() {
-        return "Find the music disc from the sulfur cave mineshafts, someone left it there";
+        return "bring " + requesterName + " the music disc called Bounce: look in minecart chests where old mineshafts run through sulfur caves";
     }
 
     @Override
@@ -79,25 +60,9 @@ public class BounceMusicDiscQuest extends VillagerQuest {
 
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = {
-            requesterName + ": \"*holds it at arm's length for a moment*"
-                + " It's real."
-                + " Someone was down there. In those sealed tunnels."
-                + " And they left this. Not by accident."
-                + " You don't leave a music disc by accident."
-                + " *sets it down slowly* I'll keep it in the chest."
-                + " Not sure I want to play it.\"",
-            requesterName + ": \"*doesn't say anything for a while*"
-                + " Bounce. That's what they called it."
-                + " Whoever was down there, they made something that sounds happy."
-                + " In the sulfur caves. In the dark."
-                + " I don't know what to do with that."
-                + " *quietly* Thank you for finding it.\"",
-            requesterName + ": \"*looks at it once, then sets it face-down*"
-                + " We may never know who left it."
-                + " Not everything needs an answer. I've learned that."
-                + " But this confirms someone was there."
-                + " Somebody sat in that clearing and played it. I keep picturing that."
-                + " It goes in the chest. Not the trash. The chest.\""
+           requesterName + ": \"You found it! Thank you. I can't wait to hear it.\"",
+           requesterName + ": \"So the miners were telling the truth! Thank you for going all that way.\"",
+           requesterName + ": \"I wonder who left it down there. Thank you for bringing it to me!\""
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
         this.completed = true;

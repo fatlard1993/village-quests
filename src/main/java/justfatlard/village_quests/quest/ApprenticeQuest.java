@@ -51,18 +51,9 @@ public class ApprenticeQuest extends VillagerQuest {
       ThreadLocalRandom rng = ThreadLocalRandom.current();
       String itemName = this.requiredItem.getName(this.requiredItem.getDefaultInstance()).getString().toLowerCase();
       String[] descriptions = new String[]{
-         this.requesterName
-            + ": \"I've been thinking about what happens when I can't do this anymore. There's a kid who's interested. If I had another "
-            + itemName
-            + ", I could start teaching them.\"",
-         this.requesterName
-            + ": \"One of the children keeps watching me work. Every day. I think they want to learn. Bring me a "
-            + itemName
-            + " and I'll set them up next to mine.\"",
-         this.requesterName
-            + ": \"I'm not getting younger. Someone should learn what I know. Bring a "
-            + itemName
-            + " -- I'll put it next to mine and start showing them the basics.\""
+         requesterName + ": \"One of the children wants to learn my trade. Would you bring me a " + itemName + " for them to work at?\"",
+         requesterName + ": \"One of the children watches me work every day, and I'd like to teach them. Would you bring me a " + itemName + ", so they have their own?\"",
+         requesterName + ": \"I'm getting old, and I want to teach somebody my trade. Would you bring me a " + itemName + " for them to learn on?\""
       };
       return descriptions[rng.nextInt(descriptions.length)];
    }
@@ -139,9 +130,9 @@ public class ApprenticeQuest extends VillagerQuest {
 
       ThreadLocalRandom rng = ThreadLocalRandom.current();
       String[] msgsx = new String[]{
-         this.requesterName + ": \"*sets it down carefully* There. Right next to mine. Now I just need someone brave enough to try.\"",
-         this.requesterName + ": \"Perfect. *positions it* The kid's been watching from behind the fence for weeks. Tomorrow I'll wave them over.\"",
-         this.requesterName + ": \"*steps back, looks at both stations* Side by side. That's how my master taught me. Same way.\""
+         requesterName + ": \"Thank you! I'll put it right next to mine.\"",
+         requesterName + ": \"Perfect. I'll go and tell them they can start tomorrow!\"",
+         requesterName + ": \"This is how I was taught, working side by side. Thank you.\""
       };
       VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgsx[rng.nextInt(msgsx.length)]);
       this.completed = true;
@@ -363,14 +354,14 @@ public class ApprenticeQuest extends VillagerQuest {
       @Override
       public String getDescription() {
          return this.requesterName
-            + ": \"The kid's trying. Struggling, but trying. They need "
+            + ": \"My apprentice is learning, but they need something to practise with. Would you bring me "
             + this.describeMaterials()
-            + " to work with. Something to learn on without ruining the real stock.\"";
+            + "?\"";
       }
 
       @Override
       public String getObjective() {
-         return "get practice materials so " + this.requesterName + "'s kid has something to learn on";
+         return "bring " + this.describeMaterials() + " to " + this.requesterName + ", for their apprentice to practise with";
       }
 
       @Override
@@ -405,12 +396,12 @@ public class ApprenticeQuest extends VillagerQuest {
 
          ThreadLocalRandom rng = ThreadLocalRandom.current();
          String[] msgsx = new String[]{
-            this.requesterName + ": \"*takes them carefully* Good. I'll set these out before they arrive tomorrow.\"",
-            this.requesterName + ": \"*nods slowly* These'll do. " + this.childName + "'s hands are small but steady. Mostly steady.\"",
-            this.requesterName + ": \"Perfect. *sets them on the workbench* " + this.childName + " won't know what to do at first. That's the point.\""
+            requesterName + ": \"Thank you! " + this.childName + " can start on these tomorrow.\"",
+            requesterName + ": \"These will do nicely. " + this.childName + " is getting better every day.\"",
+            requesterName + ": \"Perfect. " + this.childName + " will be so pleased.\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgsx[rng.nextInt(msgsx.length)]);
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": '*watching from across the room* They broke two already. That's normal. I broke four my first day.'");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"They'll break a few of them. I broke lots when I was learning!\"");
          this.completed = true;
       }
 
@@ -459,12 +450,12 @@ public class ApprenticeQuest extends VillagerQuest {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"Come here. I want to show you something.\"";
+         return this.requesterName + ": \"My apprentice has finished the first thing they ever made! Come and see it.\"";
       }
 
       @Override
       public String getObjective() {
-         return "see what " + this.requesterName + " wants to show you";
+         return "go back to " + this.requesterName + " and see what their apprentice has made";
       }
 
       @Override
@@ -475,9 +466,9 @@ public class ApprenticeQuest extends VillagerQuest {
       @Override
       public void onComplete(ServerPlayer player) {
          String detail = getCreationDetail(this.professionName);
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": 'They made this. Their first one. *holds it out*'");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": '*looks it over* It's rough. The " + detail + " is wrong. But it holds.'");
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": '*quiet* They said to give it to you. Said you're the reason they got to try.'");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"This is the first one they ever made.\"");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"The " + detail + " isn't quite right, but I'm very proud of them.\"");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"They want you to have it, because you helped them get started.\"");
          ScheduledActions.schedule(player, 160, () -> {
                ItemStack gift = createFirstCreation(this.professionName, this.childName);
                InventoryHelper.give(player, gift);

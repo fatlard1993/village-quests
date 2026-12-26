@@ -4,9 +4,7 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.integration.VillageBuilderStock;
 import justfatlard.village_quests.util.InventoryHelper;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -27,19 +25,16 @@ public class BuilderMaterialsQuest extends VillagerQuest {
     public String getDescription() {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] descriptions = new String[]{
-            requesterName + ": \"The builder is ready to start on the next structure, but we're short on stone."
-                + " Thirty-two cobblestone should do it.\"",
-            requesterName + ": \"Construction's been stalled. The builder has the plans, we just need material."
-                + " Can you bring thirty-two cobblestone?\"",
-            requesterName + ": \"We're supposed to be building. The builder keeps asking me where the stone is."
-                + " Thirty-two cobblestone, that's all we need to get started.\""
+           requesterName + ": \"Our builder has run out of stone. Would you bring me 32 cobblestone for the next building?\"",
+           requesterName + ": \"The builder can't start until we have more stone. Would you bring me 32 cobblestone?\"",
+           requesterName + ": \"We want to put up another building. Would you bring me 32 cobblestone for it?\""
         };
         return descriptions[rng.nextInt(descriptions.length)];
     }
 
     @Override
     public String getObjective() {
-        return "Bring 32 cobblestone for the builder's next construction phase";
+        return "bring 32 cobblestone to " + requesterName + ", for the builder";
     }
 
     @Override
@@ -69,9 +64,9 @@ public class BuilderMaterialsQuest extends VillagerQuest {
 
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = new String[]{
-            requesterName + ": \"*hauls it over* The builder will be pleased. Work starts tomorrow.\"",
-            requesterName + ": \"Perfect. This is exactly what we needed. The builder can finally get going.\"",
-            requesterName + ": \"*nods, counting the stack* That'll do it. Thank you, the village needed this.\""
+           requesterName + ": \"Thank you! The builder can get started now.\"",
+           requesterName + ": \"That's just what we needed. Thank you!\"",
+           requesterName + ": \"I'll take it to the builder right away. Thank you.\""
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
         this.completed = true;

@@ -3,8 +3,6 @@ package justfatlard.village_quests.quest;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.util.InventoryHelper;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
@@ -28,16 +26,9 @@ public class NameTagCraftQuest extends VillagerQuest {
     public String getDescription() {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] lines = {
-            requesterName + ": \"My animals all have names. Every one of them."
-                + " My father named the old cow. My mother named the chickens before she, well."
-                + " The name tags wore out. I can't just leave them nameless."
-                + " I heard you can make name tags now, paper and a bit of metal. Could you bring me two?\"",
-            requesterName + ": \"The children named every animal on this farm. Every single one."
-                + " Rosie. Bramble. Old Patch. The tags are gone and I am not telling them the animals forgot their names."
-                + " Paper and a metal nugget, apparently, that's how you make them now. Two would do it.\"",
-            requesterName + ": \"I lost two name tags last season. Don't ask how."
-                + " But the names matter. I heard someone say you can craft them, paper and a metal nugget."
-                + " I'd do it myself but I've got no paper and the animals are starting to look confused. Two, please.\""
+           requesterName + ": \"The children have given all our animals names. Would you bring me 2 name tags, so we don't forget them? You make them from paper and a metal nugget.\"",
+           requesterName + ": \"Our cow is called Rosie, and our pig is called Bramble, and their name tags have worn out. Would you bring me 2 new ones? You make them from paper and a metal nugget.\"",
+           requesterName + ": \"I lost 2 name tags. Would you bring me some more? You make them from paper and any metal nugget.\""
         };
         return lines[rng.nextInt(lines.length)];
     }
@@ -68,13 +59,9 @@ public class NameTagCraftQuest extends VillagerQuest {
 
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = {
-            requesterName + ": \"*takes them both carefully* Rosie first. Then the rest."
-                + " The names stay. Nobody sells a cow called Rosie by mistake.\"",
-            requesterName + ": \"*exhales* Good. Good."
-                + " The children will be relieved. So will I, honestly."
-                + " Thank you. More than you know.\"",
-            requesterName + ": \"*looks at them for a moment* My mother would approve."
-                + " The names go back on tomorrow morning. Thank you.\""
+           requesterName + ": \"Thank you! I'll put one on Rosie first.\"",
+           requesterName + ": \"The children will be so happy. Thank you!\"",
+           requesterName + ": \"Perfect. Now I won't mix them up any more. Thank you.\""
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
         this.completed = true;

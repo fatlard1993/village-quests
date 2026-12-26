@@ -36,12 +36,9 @@ class StolenAnimalQuest extends MobEventQuest {
    @Override
    public String getDescription() {
       String[] descriptions = new String[]{
-         this.requesterName + ": \"" + this.animalName + " is gone. There's smoke past the tree line. I heard crossbow clicks. I'm not going out there.\"",
-         this.requesterName + ": \"I think someone took " + this.animalName + ". I saw grey coats dragging something. There's a fire outside the village.\"",
-         this.requesterName
-            + ": \"Son of a creeper. "
-            + this.animalName
-            + "'s pen is empty. The gate wasn't opened, it was cut. There are tracks leading out past the last house.\""
+         requesterName + ": \"Pillagers have stolen " + this.animalName + "! Would you go to their camp and bring " + this.animalName + " home?\"",
+         requesterName + ": \"" + this.animalName + " has gone, and I saw pillagers running off. Would you go after them and bring " + this.animalName + " back?\"",
+         requesterName + ": \"Somebody cut my gate open and took " + this.animalName + ". There's a pillager camp near here. Would you go and look?\""
       };
       return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
    }
@@ -142,7 +139,7 @@ class StolenAnimalQuest extends MobEventQuest {
                animal.discard();
             }
          }
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.animalName + " never came back. I left the pen gate open a week, in case.");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.animalName + " never came home. Thank you for looking.");
          Village v = VillageQuests.getVillageManager().findNearestVillage(world, player.blockPosition());
          if (v != null) {
             VillageQuests.getReputationManager().modifyReputation(player, v, -3);
@@ -152,21 +149,21 @@ class StolenAnimalQuest extends MobEventQuest {
          boolean animalAlive = animal != null && animal.isAlive();
          if (animalAlive) {
             String[] msgs = new String[]{
-               this.requesterName + ": \"" + this.animalName + "! *goes to it* Oh, you're okay. You're okay.\"",
-               this.requesterName + ": \"They're shaking. But they're home. *voice breaks* Thank you.\""
+               requesterName + ": \"" + this.animalName + "! You're home! Thank you so much!\"",
+               requesterName + ": \"You brought " + this.animalName + " back! I thought I'd never see them again.\""
             };
             VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
             VillagerMemory.recordMemory(this.villagerUuid, VillagerMemory.MemoryType.ANIMAL_RESCUED);
             this.scheduleAftermathLetter(
                player,
                new String[]{
-                  this.animalName + " won't leave the pen anymore. " + this.requesterName + " sits with them sometimes.",
-                  this.animalName + " follows " + this.requesterName + " everywhere now. Won't let them out of sight."
+                  this.animalName + " is eating well again. Thank you for bringing them home.",
+                  this.animalName + " follows me everywhere now. I don't mind at all."
                }
             );
          } else {
-            VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"The camp is gone. That's something. *looks at the empty pen* That's something.\"");
-            this.scheduleAftermathLetter(player, new String[]{"The pen is still empty. " + this.requesterName + " hasn't taken the name tag down."});
+            VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"At least the pillagers have gone. I'll keep looking for my animal.\"");
+            this.scheduleAftermathLetter(player, new String[]{this.animalName + " still hasn't come home. I miss them."});
          }
       }
 

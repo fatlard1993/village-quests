@@ -62,14 +62,8 @@ public class MissingTraderCampQuest extends VillagerQuest {
     public String getDescription() {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] lines = {
-            requesterName + ": \"The merchant. " + traderName + ", they call them, hasn't come. Three weeks now."
-                + " They always arrive with their llamas and those strange saplings. Always from the " + this.bearing.way() + "."
-                + " I'm worried something happened on the trail.\"",
-            requesterName + ": \"There's a Wandering Trader I rely on. " + traderName + ". Patchwork cloak, two llamas, never the same route twice."
-                + " Should have been here by now. Traders carry invisibility potions in case they need to bolt."
-                + " If they ran, something scared them badly. Could you look into it?\"",
-            requesterName + ": \"Wandering traders don't just stop coming. " + traderName + " would always send word if delayed."
-                + " Nothing. They camp to the " + this.bearing.way() + " before they come in. Would you go look?\""
+           requesterName + ": \"A trader called " + traderName + " should have been here three weeks ago. They always camp to the " + this.bearing.way() + " of here. Would you go and look for them?\"",
+           requesterName + ": \"I'm worried about " + traderName + ". They're a trader, and they're very late. They always camp to the " + this.bearing.way() + ". Would you go and see if they're there?\""
         };
         return lines[rng.nextInt(lines.length)];
     }
@@ -108,8 +102,8 @@ public class MissingTraderCampQuest extends VillagerQuest {
     @Override
     public String getProgressHint(ServerPlayer player) {
         return this.foundCamp
-            ? "Empty? They'd never go without leaving their compass. Look in the barrel."
-            : "No sign yet? They always camp " + this.bearing + " of here.";
+            ? "The camp's empty? That's strange. Look in the barrel there, and bring me what's inside."
+            : "Haven't you found it? They always camp " + this.bearing + " of here.";
     }
 
     private void pitchCamp(ServerLevel world) {
@@ -153,17 +147,12 @@ public class MissingTraderCampQuest extends VillagerQuest {
     public void onComplete(ServerPlayer player) {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = {
-            requesterName + ": \"*looks at the compass* The hay was burned. That's how traders signal a forced retreat."
-                + " " + traderName + " left it on purpose. They got out. But where did they go?\"",
-            requesterName + ": \"*quiet for a moment* " + traderName + " wouldn't abandon their navigation tools"
-                + " unless they had no choice. Wandering traders drink those invisibility potions and vanish when something spooks them."
-                + " Something frightened them badly.\"",
-            requesterName + ": \"*sets the compass down slowly* Left on purpose. That's the signal, leave the compass,"
-                + " burn the hay, disappear. " + traderName + " is alive. But they ran from something.\""
+           requesterName + ": \"This is " + traderName + "'s compass! They'd never leave it behind unless they had to run.\"",
+           requesterName + ": \"There was nobody there? Something must have scared " + traderName + " away. I hope they're hiding somewhere safe.\""
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
 
-        VillagerVoice.queue(player, this.villagerUuid, requesterName, requesterName + ": \"Keep the compass. You found it, it's yours now.\"");
+        VillagerVoice.queue(player, this.villagerUuid, requesterName, requesterName + ": \"You can keep the compass. I'll let you know if I hear anything.\"");
 
         // Plant the chain seed: detail stores "x,y,z|traderName" for TraderRouteQuest
         Village village = VillageQuests.getCachedVillage(player);

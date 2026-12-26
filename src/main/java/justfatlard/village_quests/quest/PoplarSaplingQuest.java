@@ -3,8 +3,6 @@ package justfatlard.village_quests.quest;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.util.InventoryHelper;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
@@ -29,15 +27,9 @@ public class PoplarSaplingQuest extends VillagerQuest {
     public String getDescription() {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] lines = {
-            requesterName + ": \"The wandering merchants sometimes carry saplings from forests"
-                + " they've passed through. Poplar ones, from that autumn forest to the east."
-                + " I want to plant a row of them near the gate. Three should start me off.\"",
-            requesterName + ": \"I've been asking every wandering trader who comes through."
-                + " They only grow in the Dappled Forest, all orange and red leaves, strange quiet place."
-                + " If you can find three poplar saplings, I'll pay you well.\"",
-            requesterName + ": \"Someone told me there's a forest where the leaves look like fire all year."
-                + " I want one of those trees near the village. The traders carry the saplings sometimes."
-                + " Bring me three and I'll get them in the ground before winter.\""
+           requesterName + ": \"I want to plant some poplar trees here. Would you bring me 3 poplar saplings? They come from the Dappled Forest, and wandering traders sell them sometimes.\"",
+           requesterName + ": \"Poplar leaves are orange and red all year round! Would you bring me 3 poplar saplings from the Dappled Forest?\"",
+           requesterName + ": \"I've asked every wandering trader for poplar saplings, and none of them had any. Would you find me 3? They grow in the Dappled Forest.\""
         };
         return lines[rng.nextInt(lines.length)];
     }
@@ -69,12 +61,9 @@ public class PoplarSaplingQuest extends VillagerQuest {
 
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = {
-            requesterName + ": \"*holds one up to the light* Look at that. A whole autumn forest, small enough to carry."
-                + " I'll get these in the ground tomorrow morning. Thank you.\"",
-            requesterName + ": \"Three. Perfect. I already know exactly where they're going."
-                + " In twenty years this whole end of the road will be orange and red every season.\"",
-            requesterName + ": \"*wraps them carefully* These didn't come easy, did they. I appreciate the trouble."
-                + " The village is going to look different, better, with a few of these around.\""
+           requesterName + ": \"Thank you! I'll plant them tomorrow morning.\"",
+           requesterName + ": \"All three! I know just where to put them. Thank you.\"",
+           requesterName + ": \"They're so small! I can't wait to see them grow. Thank you.\""
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
         this.completed = true;

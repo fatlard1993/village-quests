@@ -3,8 +3,6 @@ package justfatlard.village_quests.quest;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.util.InventoryHelper;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
@@ -28,14 +26,9 @@ public class DappledForestHarvestQuest extends VillagerQuest {
     public String getDescription() {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] lines = {
-            requesterName + ": \"The autumn forest to the east, the one with the orange and red leaves..."
-                + " has those mushrooms I need. The flat ones that grow on logs. Shelf mushrooms."
-                + " Four of them if you can manage.\"",
-            requesterName + ": \"I've been trying to get shelf mushrooms for weeks."
-                + " They only grow in the dappled forest, on fallen trees."
-                + " The leaves there look like they're always on fire. Bring me four?\"",
-            requesterName + ": \"You've seen the forest with the copper and gold leaves? Strange place."
-                + " Strange mushrooms too, flat ones, growing out of logs. I need four of those.\""
+           requesterName + ": \"I'm making soup, and I need 4 shelf mushrooms. They grow on fallen logs in the Dappled Forest, where all the leaves are orange and red. Would you bring me some?\"",
+           requesterName + ": \"Would you bring me 4 shelf mushrooms? They grow on fallen poplar logs in the Dappled Forest.\"",
+           requesterName + ": \"I've been looking for shelf mushrooms for weeks! They only grow on logs in the Dappled Forest. Would you bring me 4?\""
         };
         return lines[rng.nextInt(lines.length)];
     }
@@ -68,12 +61,9 @@ public class DappledForestHarvestQuest extends VillagerQuest {
 
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         String[] messages = {
-            requesterName + ": \"*looks them over carefully* Four. Perfect. You actually went into that forest."
-                + " Most people find it unsettling, all those colors at once.\"",
-            requesterName + ": \"*takes them* Did you see the trees? Reds and oranges together."
-                + " Some folk won't go near it. I've always thought it was beautiful.\"",
-            requesterName + ": \"These are fresh. You didn't have to go far then."
-                + " The forest is closer than most people think, they just don't look for it.\""
+           requesterName + ": \"All four! Thank you.\"",
+           requesterName + ": \"Did you see all the red and orange trees? It's lovely there. Thank you!\"",
+           requesterName + ": \"These look delicious. Thank you!\""
         };
         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, messages[rng.nextInt(messages.length)]);
         this.completed = true;

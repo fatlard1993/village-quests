@@ -20,9 +20,9 @@ class RavagerLooseQuest extends MobEventQuest {
    @Override
    public String getDescription() {
       String[] descriptions = new String[]{
-         this.requesterName + ": \"There's something big near the path. Grey. Horns. I can hear it breathing. I can't get home.\"",
-         this.requesterName + ": \"Creepers, it's in the square. Massive. It charged the golem and the golem went down. I'm not going near it.\"",
-         this.requesterName + ": \"I saw it crush a fence like it was nothing. Just walked through it. I grabbed my kid and ran.\""
+         requesterName + ": \"There's a ravager loose in the village, and I can't get home! Would you kill it?\"",
+         requesterName + ": \"Watch out! There's a ravager here, and it's smashing everything! Please kill it.\"",
+         requesterName + ": \"A ravager nearly trampled me! Would you get rid of it, please?\""
       };
       return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
    }
@@ -56,9 +56,8 @@ class RavagerLooseQuest extends MobEventQuest {
       if (this.expired) {
          this.cleanupMobs(world);
          String[] msgs = new String[]{
-            "The iron golem finally cornered it by the well. " + this.requesterName + " got home, but didn't say much.",
-            "It left on its own. Nobody's sure where it went. " + this.requesterName + " checked the door lock three times.",
-            "Someone heard it crash through the fence at the edge of the village. Then nothing."
+            "It went away by itself. We were very lucky.",
+            "The ravager has gone. Everybody hid until it left."
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          if (world instanceof ServerLevel) {
@@ -69,14 +68,17 @@ class RavagerLooseQuest extends MobEventQuest {
          }
       } else {
          String[] msgs = new String[]{
-            this.requesterName + ": \"It's done? *looks past you at the square* It's really done?\"",
-            this.requesterName + ": \"I can still hear it. In my head. But the square is quiet now.\"",
-            this.requesterName + ": \"My hands won't stop shaking. But I can go home. Thank you.\""
+            requesterName + ": \"It's dead? Thank you! I can go home.\"",
+            requesterName + ": \"That was the biggest thing I've ever seen! Thank you.\"",
+            requesterName + ": \"Thank you. I thought it was going to eat me!\""
          };
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, msgs[ThreadLocalRandom.current().nextInt(msgs.length)]);
          this.scheduleAftermathLetter(
             player,
-            new String[]{this.requesterName + " started sleeping with the shutters open again.", "The fence is rebuilt. Stronger this time. Nobody said why."}
+            new String[]{
+               "I'm not scared to go outside any more. Thank you.",
+               "We've mended everything the ravager broke."
+            }
          );
       }
 

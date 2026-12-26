@@ -18,9 +18,9 @@ class RetryHealGolemQuest extends CreationQuest {
    @Override
    public String getDescription() {
       return switch (this.attempt) {
-         case 1 -> this.requesterName + ": \"You came back. After last time. I didn't think you would. Want to try again?\"";
-         case 2 -> this.requesterName + ": \"*sees you and almost laughs* Again? ...Yeah. Again. Let's go.\"";
-         default -> this.requesterName + ": \"*doesn't say anything. Just nods.*\"";
+         case 1 -> this.requesterName + ": \"The golem's cracks have opened up again. Would you give it some more iron?\"";
+         case 2 -> this.requesterName + ": \"It didn't last. The golem's cracks have opened up again. Would you give it some more iron?\"";
+         default -> this.requesterName + ": \"I know we've tried this a few times. The golem's cracks have opened up again. Would you give it some more iron?\"";
       };
    }
 
@@ -42,7 +42,7 @@ class RetryHealGolemQuest extends CreationQuest {
    @Override
    public void onComplete(ServerPlayer player) {
       if (this.attempt >= 3) {
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"*stops what they're doing* ...We did it. It took us " + (this.attempt + 1) + " tries but we did it.\"");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"We did it! It only took us " + (this.attempt + 1) + " tries.\"");
          VillagerQuest.clearFailureHistory(this.villagerUuid);
          VillagerMemory.recordMemory(this.villagerUuid, VillagerMemory.MemoryType.GOLEM_HEALED);
          this.completed = true;
@@ -52,13 +52,13 @@ class RetryHealGolemQuest extends CreationQuest {
             this.gracefulFailure = true;
             VillagerQuest.recordGracefulFailure(this.villagerUuid, CreationQuest.CreationType.HEAL_GOLEM);
             String failMsg = this.attempt == 1
-               ? this.requesterName + ": \"Twice now. Maybe it's not the iron. Maybe it's this place.\""
-               : this.requesterName + ": \"I don't know why we keep trying. ...I do know. But I can't say it out loud.\"";
+               ? this.requesterName + ": \"I don't think it's going to last. Thank you for trying again, though.\""
+               : this.requesterName + ": \"It didn't work this time either. I'm not giving up, though.\"";
             VillagerVoice.queue(player, this.villagerUuid, this.requesterName, failMsg);
          } else {
             String successMsg = this.attempt == 1
-               ? this.requesterName + ": \"It worked. *stares* ...It actually worked this time.\""
-               : this.requesterName + ": \"Third time. *watches* ...I stopped hoping. That's when it worked.\"";
+               ? this.requesterName + ": \"It worked this time! Thank you.\""
+               : this.requesterName + ": \"The third time worked! Thank you for not giving up.\"";
             VillagerVoice.queue(player, this.villagerUuid, this.requesterName, successMsg);
             VillagerQuest.clearFailureHistory(this.villagerUuid);
          }
