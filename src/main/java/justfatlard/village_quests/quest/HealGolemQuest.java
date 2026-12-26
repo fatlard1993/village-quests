@@ -1,7 +1,6 @@
 package justfatlard.village_quests.quest;
 
-import java.util.Iterator;
-import java.util.List;
+import java.util.Comparator;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
@@ -16,17 +15,18 @@ import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.phys.AABB;
 
 class HealGolemQuest extends CreationQuest {
-   private final BlockPos villageCenter;
+   private static final float MENDED = 0.75F;
+   private final UUID golem;
 
-   public HealGolemQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter) {
+   public HealGolemQuest(String requesterName, UUID villagerUuid, UUID golem) {
       super(CreationQuest.CreationType.HEAL_GOLEM, requesterName, villagerUuid, 12);
-      this.villageCenter = villageCenter;
+      this.golem = golem;
    }
 
    @Override
    public String getDescription() {
       String[] descriptions = new String[]{
-         "The golem's hurt. You can see the cracks from here. It won't let me close enough to help. It lets you close. Take these.",
+         "The golem's hurt. You can see the cracks from here. It won't let me close enough to help. It lets you close.",
          "It's been limping since the last raid. I tried to bring iron but it swung at me. I don't think it meant to. It's in pain.",
          "There's rust in the cracks now. Every morning more. It still patrols but slower. Much slower. It trusts you more than us."
       };
@@ -35,54 +35,38 @@ class HealGolemQuest extends CreationQuest {
 
    @Override
    public String getObjective() {
-      return "the golem is cracked and hurting: bring iron ingots and heal it";
+      return "the village golem is cracked and hurting: use iron ingots on it until the cracks close, four at most";
+   }
+
+   /** The village's most hurt golem, or null when none is hurt enough to need help. */
+   static IronGolem hurtNear(ServerLevel world, BlockPos villageCenter) {
+      return world.getEntities(EntityTypeTest.forClass(IronGolem.class), new AABB(villageCenter).inflate(48.0), g -> !isMended(g))
+         .stream().min(Comparator.comparingDouble(IronGolem::getHealth)).orElse(null);
+   }
+
+   static boolean isMended(IronGolem golem) {
+      return golem.getHealth() > golem.getMaxHealth() * MENDED;
+   }
+
+   static boolean isMended(ServerLevel world, UUID golem) {
+      return world.getEntity(golem) instanceof IronGolem found && found.isAlive() && isMended(found);
+   }
+
+   static String howItLooks(ServerLevel world, UUID golem) {
+      if (!(world.getEntity(golem) instanceof IronGolem found) || !found.isAlive()) return "I can't see it from here. Is it still out there?";
+      return found.getHealth() > found.getMaxHealth() * 0.5F
+         ? "It's looking better. One more ingot should do it."
+         : "The cracks haven't closed yet. It needs more iron. Go right up and press the ingots in.";
    }
 
    @Override
    public boolean checkCompletion(ServerPlayer player) {
-      ServerLevel searchBox = player.level();
-      if (searchBox instanceof ServerLevel) {
-         AABB var7 = new AABB(this.villageCenter).inflate(48.0);
-
-         for (IronGolem golem : searchBox.getEntities(EntityTypeTest.forClass(IronGolem.class), var7, g -> true)) {
-            if (golem.getHealth() > golem.getMaxHealth() * 0.75F) {
-               return true;
-            }
-         }
-
-         return false;
-      } else {
-         return false;
-      }
+      return isMended(player.level(), this.golem);
    }
 
    @Override
    public String getProgressHint(ServerPlayer player) {
-      ServerLevel searchBox = player.level();
-      if (searchBox instanceof ServerLevel) {
-         AABB var9 = new AABB(this.villageCenter).inflate(48.0);
-         List<IronGolem> golems = searchBox.getEntities(EntityTypeTest.forClass(IronGolem.class), var9, g -> true);
-         Iterator var5 = golems.iterator();
-         if (var5.hasNext()) {
-            IronGolem golem = (IronGolem)var5.next();
-            float healthPct = golem.getHealth() / golem.getMaxHealth();
-            if (healthPct > 0.75F) {
-               return null;
-            } else if (healthPct > 0.5F) {
-               return "It's looking better. Keep at it.";
-            } else if (healthPct > 0.25F) {
-               String[] hints = new String[]{"The cracks are smaller. But it's still limping.", "Some of the rust is gone. Still a ways to go."};
-               return hints[ThreadLocalRandom.current().nextInt(hints.length)];
-            } else {
-               String[] hints = new String[]{"It's still bad. You can hear the grinding when it walks.", "The cracks haven't closed yet. It needs more iron."};
-               return hints[ThreadLocalRandom.current().nextInt(hints.length)];
-            }
-         } else {
-            return "I can't see it from here. Is it still out there?";
-         }
-      } else {
-         return null;
-      }
+      return howItLooks(player.level(), this.golem);
    }
 
    @Override

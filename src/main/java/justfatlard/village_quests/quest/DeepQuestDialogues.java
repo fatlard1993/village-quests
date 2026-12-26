@@ -30,7 +30,6 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SaplingBlock;
@@ -458,8 +457,7 @@ public class DeepQuestDialogues {
    }
 
    public static class BedDisputeQuest extends DeepQuest {
-      private BlockPos villageCenter;
-      private int initialBedCount = -1;
+      private Standing beds;
 
       public BedDisputeQuest(String requesterName, UUID villagerUuid) {
          super(requesterName, villagerUuid);
@@ -471,30 +469,9 @@ public class DeepQuestDialogues {
          if (village instanceof ServerLevel) {
             Village villagex = VillageQuests.getVillageManager().findNearestVillage(village, player.blockPosition());
             if (villagex != null) {
-               this.villageCenter = villagex.getCenter();
-               this.initialBedCount = this.countBedsNearCenter(village);
+               this.beds = new Standing(villagex.getCenter(), Standing.BEDS);
+               this.beds.startFrom(village);
             }
-         }
-      }
-
-      private int countBedsNearCenter(ServerLevel world) {
-         if (this.villageCenter == null) {
-            return 0;
-         } else {
-            int count = 0;
-
-            for (int x = -32; x <= 32; x += 2) {
-               for (int y = -5; y <= 15; y++) {
-                  for (int z = -32; z <= 32; z += 2) {
-                     BlockPos pos = this.villageCenter.offset(x, y, z);
-                     if (world.getBlockState(pos).getBlock() instanceof BedBlock) {
-                        count++;
-                     }
-                  }
-               }
-            }
-
-            return count;
          }
       }
 
@@ -512,26 +489,17 @@ public class DeepQuestDialogues {
 
       @Override
       public String getObjective() {
-         return this.requesterName + " lost their bed and won't fight for it: place a new one for them";
+         return this.requesterName + " lost their bed and won't fight for it: put a new bed near the village bell for them";
       }
 
       @Override
       public boolean checkCompletion(ServerPlayer player) {
-         if (this.completed) {
-            return true;
-         } else if (this.villageCenter == null) {
-            return false;
-         } else if (this.initialBedCount < 0) {
-            return false;
-         } else {
-            ServerLevel currentBedCount = player.level();
-            if (currentBedCount instanceof ServerLevel) {
-               int currentBedCountx = this.countBedsNearCenter(currentBedCount);
-               return currentBedCountx > this.initialBedCount;
-            } else {
-               return false;
-            }
-         }
+         return this.completed || this.beds != null && this.beds.added(player.level()) >= 1;
+      }
+
+      @Override
+      public String getProgressHint(ServerPlayer player) {
+         return "No new bed yet. Anywhere near the bell will do. I'm not choosy anymore.";
       }
 
       @Override

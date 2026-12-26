@@ -2,27 +2,16 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FlowerBlock;
 
-class RetryPlantFlowersQuest extends CreationQuest {
-   private final BlockPos villageCenter;
-   private final int requiredFlowers = 12;
-   private int tickCounter = 0;
-   private boolean cachedResult = false;
+class RetryPlantFlowersQuest extends PlacingQuest {
    private final String biome;
    private final int attempt;
 
    public RetryPlantFlowersQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String biome, int failureCount) {
-      super(CreationQuest.CreationType.PLANT_FLOWERS, requesterName, villagerUuid, 10);
-      this.villageCenter = villageCenter;
+      super(CreationQuest.CreationType.PLANT_FLOWERS, requesterName, villagerUuid, 10, new Standing(villageCenter, Standing.FLOWERS), 12);
       this.biome = biome;
       this.attempt = failureCount;
    }
@@ -37,47 +26,13 @@ class RetryPlantFlowersQuest extends CreationQuest {
    }
 
    @Override
-   public String getObjective() {
-      return "plant flowers again, the bees need another chance";
+   protected String things() {
+      return "flowers";
    }
 
    @Override
-   public boolean checkCompletion(ServerPlayer player) {
-      this.tickCounter++;
-      if (this.tickCounter < 100) {
-         return this.cachedResult;
-      } else {
-         this.tickCounter = 0;
-         ServerLevel flowerCount = player.level();
-         if (!(flowerCount instanceof ServerLevel)) {
-            return false;
-         } else {
-            ServerLevel world = flowerCount;
-            int var9 = 0;
-
-            for (byte x = -32; x <= 32; x += 2) {
-               for (int y = -3; y <= 8; y++) {
-                  for (int z = -32; z <= 32; z += 2) {
-                     BlockPos pos = this.villageCenter.offset(x, y, z);
-                     Block block = world.getBlockState(pos).getBlock();
-                     if (block instanceof FlowerBlock
-                        || block == Blocks.SUNFLOWER
-                        || block == Blocks.LILAC
-                        || block == Blocks.ROSE_BUSH
-                        || block == Blocks.PEONY) {
-                        if (++var9 >= 12) {
-                           this.cachedResult = true;
-                           return true;
-                        }
-                     }
-                  }
-               }
-            }
-
-            this.cachedResult = false;
-            return false;
-         }
-      }
+   public String getObjective() {
+      return "plant 12 more flowers near the village bell, the bees need another chance";
    }
 
    @Override

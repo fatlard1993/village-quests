@@ -2,26 +2,17 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 
-class ShelterAnimalsQuest extends CreationQuest {
-   private final BlockPos villageCenter;
-   private final int requiredFences = 9;
-   private int tickCounter = 0;
-   private boolean cachedResult = false;
+class ShelterAnimalsQuest extends PlacingQuest {
    private final String biome;
 
    public ShelterAnimalsQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String biome) {
-      super(CreationQuest.CreationType.SHELTER_ANIMALS, requesterName, villagerUuid, 10);
-      this.villageCenter = villageCenter;
+      super(CreationQuest.CreationType.SHELTER_ANIMALS, requesterName, villagerUuid, 10, new Standing(villageCenter, state -> state.getBlock() instanceof FenceBlock || state.getBlock() instanceof FenceGateBlock), 9);
       this.biome = biome;
    }
 
@@ -65,54 +56,24 @@ class ShelterAnimalsQuest extends CreationQuest {
    }
 
    @Override
+   protected String things() {
+      return "fences or gates";
+   }
+
+   @Override
    public String getObjective() {
       String var1 = this.biome;
       switch (var1) {
          case "desert":
          case "savanna":
-            return "the animals need shade from the heat, fences would do";
+            return "the animals need shade from the heat: put up 9 new fences or gates near the village bell";
          case "taiga":
          case "snowy":
-            return "the animals need shelter from the cold, fences would do";
+            return "the animals need shelter from the cold: put up 9 new fences or gates near the village bell";
          case "swamp":
-            return "the animals need dry ground, fences would do";
+            return "the animals need dry ground: put up 9 new fences or gates near the village bell";
          default:
-            return "the animals need shelter from the rain, fences would do";
-      }
-   }
-
-   @Override
-   public boolean checkCompletion(ServerPlayer player) {
-      this.tickCounter++;
-      if (this.tickCounter < 100) {
-         return this.cachedResult;
-      } else {
-         this.tickCounter = 0;
-         ServerLevel fenceCount = player.level();
-         if (!(fenceCount instanceof ServerLevel)) {
-            return false;
-         } else {
-            ServerLevel world = fenceCount;
-            int var9 = 0;
-
-            for (byte x = -48; x <= 48; x += 2) {
-               for (int y = -5; y <= 15; y++) {
-                  for (int z = -48; z <= 48; z += 2) {
-                     BlockPos pos = this.villageCenter.offset(x, y, z);
-                     Block block = world.getBlockState(pos).getBlock();
-                     if (block instanceof FenceBlock || block instanceof FenceGateBlock) {
-                        if (++var9 >= 9) {
-                           this.cachedResult = true;
-                           return true;
-                        }
-                     }
-                  }
-               }
-            }
-
-            this.cachedResult = false;
-            return false;
-         }
+            return "the animals need shelter from the rain: put up 9 new fences or gates near the village bell";
       }
    }
 
@@ -121,7 +82,7 @@ class ShelterAnimalsQuest extends CreationQuest {
       String[] responses = new String[]{
          "They went in on their own. Didn't even have to lead them.",
          "The chickens stopped pacing. That's something.",
-         "Dry ground under a roof. They know what that means.",
+         "A fence all round them. They know what that means.",
          "I don't know why I'm getting worked up about chickens. But look at them in there."
       };
       String response = responses[ThreadLocalRandom.current().nextInt(responses.length)];

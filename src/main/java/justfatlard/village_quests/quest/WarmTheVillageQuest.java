@@ -2,25 +2,15 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.CampfireBlock;
 
-class WarmTheVillageQuest extends CreationQuest {
-   private final BlockPos villageCenter;
-   private final int requiredCampfires = 4;
-   private int tickCounter = 0;
-   private boolean cachedResult = false;
+class WarmTheVillageQuest extends PlacingQuest {
    private final String biome;
 
    public WarmTheVillageQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String biome) {
-      super(CreationQuest.CreationType.WARM_THE_VILLAGE, requesterName, villagerUuid, 10);
-      this.villageCenter = villageCenter;
+      super(CreationQuest.CreationType.WARM_THE_VILLAGE, requesterName, villagerUuid, 10, new Standing(villageCenter, Standing.LIT_CAMPFIRES), 4);
       this.biome = biome;
    }
 
@@ -62,43 +52,13 @@ class WarmTheVillageQuest extends CreationQuest {
    }
 
    @Override
-   public String getObjective() {
-      return "the village needs warmth tonight, campfires would help";
+   protected String things() {
+      return "lit campfires";
    }
 
    @Override
-   public boolean checkCompletion(ServerPlayer player) {
-      this.tickCounter++;
-      if (this.tickCounter < 100) {
-         return this.cachedResult;
-      } else {
-         this.tickCounter = 0;
-         ServerLevel campfireCount = player.level();
-         if (!(campfireCount instanceof ServerLevel)) {
-            return false;
-         } else {
-            ServerLevel world = campfireCount;
-            int var9 = 0;
-
-            for (byte x = -48; x <= 48; x += 2) {
-               for (int y = -5; y <= 15; y++) {
-                  for (int z = -48; z <= 48; z += 2) {
-                     BlockPos pos = this.villageCenter.offset(x, y, z);
-                     Block block = world.getBlockState(pos).getBlock();
-                     if (block instanceof CampfireBlock) {
-                        if (++var9 >= 4) {
-                           this.cachedResult = true;
-                           return true;
-                        }
-                     }
-                  }
-               }
-            }
-
-            this.cachedResult = false;
-            return false;
-         }
-      }
+   public String getObjective() {
+      return "the village needs warmth tonight: light 4 new campfires near the bell";
    }
 
    @Override

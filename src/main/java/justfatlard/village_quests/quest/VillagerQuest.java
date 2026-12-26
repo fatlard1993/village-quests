@@ -49,7 +49,8 @@ public abstract class VillagerQuest {
    protected UUID villagerUuid;
    protected final int reputationShift;
    protected boolean completed;
-   protected long startTick;
+   /** For quests in other mods that keep their own time; nothing here reads it. */
+   protected long startTick = -1L;
    protected boolean gracefulFailure;
    private static final Set<String> PROFESSION_FETCH_MECHANICS = Set.of("farmer", "cleric", "fisherman", "librarian", "toolsmith", "weaponsmith", "armorer");
 
@@ -90,14 +91,11 @@ public abstract class VillagerQuest {
       this.villagerUuid = villagerUuid;
       this.reputationShift = reputationShift;
       this.completed = false;
-      this.startTick = -1L;
       this.gracefulFailure = false;
    }
 
    public void initStartTick(long tick) {
-      if (this.startTick < 0L) {
-         this.startTick = tick;
-      }
+      if (this.startTick < 0L) this.startTick = tick;
    }
 
    public abstract String getDescription();
@@ -758,25 +756,19 @@ public abstract class VillagerQuest {
                return new PlantFlowersQuest(villagerName, villager.getUUID(), center, village.getBiomeType());
             } else {
                if (QuestRarityManager.canOfferRepairQuest(village, "heal_golem")) {
-                  AABB golemBox = new AABB(center).inflate(48.0);
-                  List<IronGolem> golems = world.getEntities(EntityTypeTest.forClass(IronGolem.class), golemBox, g -> g.getHealth() < g.getMaxHealth() * 0.75F);
-                  if (!golems.isEmpty()) {
+                  IronGolem golem = HealGolemQuest.hurtNear(world, center);
+                  if (golem != null) {
                      QuestRarityManager.recordRepairQuest(village, "heal_golem");
-                     return new HealGolemQuest(villagerName, villager.getUUID(), center);
+                     return new HealGolemQuest(villagerName, villager.getUUID(), golem.getUUID());
                   }
                }
 
                if (QuestRarityManager.canOfferRepairQuest(village, "signal_fire")) {
-                  BlockPos highPoint = center;
                   int maxY = center.getY();
 
                   for (int x = -32; x <= 32; x += 8) {
                      for (int z = -32; z <= 32; z += 8) {
-                        int surfaceY = world.getHeight(Types.MOTION_BLOCKING, center.getX() + x, center.getZ() + z);
-                        if (surfaceY > maxY + 5) {
-                           maxY = surfaceY;
-                           highPoint = new BlockPos(center.getX() + x, surfaceY, center.getZ() + z);
-                        }
+                        maxY = Math.max(maxY, world.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, center.getX() + x, center.getZ() + z));
                      }
                   }
 
@@ -784,7 +776,7 @@ public abstract class VillagerQuest {
                      String[] villageNames = new String[]{"the western village", "the hill settlement", "the river camp", "the forest village"};
                      String targetName = villageNames[random.nextInt(villageNames.length)];
                      QuestRarityManager.recordRepairQuest(village, "signal_fire");
-                     return new SignalFireQuest(villagerName, villager.getUUID(), highPoint, targetName);
+                     return new SignalFireQuest(villagerName, villager.getUUID(), center, targetName);
                   }
                }
 
@@ -1315,8 +1307,10 @@ public abstract class VillagerQuest {
    }
 
    private static VillagerQuest generateSpecialQuest(Villager villager, String villagerName, Random random) {
-      if (random.nextDouble() < 0.4) {
-         return new VillageDevelopmentQuest(villagerName, villager.getUUID(), 30);
+      Village village = villager.level() instanceof ServerLevel world
+         ? VillageQuests.getVillageManager().findNearestVillage(world, villager.blockPosition()) : null;
+      if (village != null && random.nextDouble() < 0.4) {
+         return new VillageDevelopmentQuest(villagerName, villager.getUUID(), village.getCenter(), 30);
       } else {
          VillagerProfession profession = (VillagerProfession)villager.getVillagerData().profession().value();
          return generateHarderFetchQuest(villager, villagerName, profession, random, new VillagerQuest.WorldContext(), "plains");

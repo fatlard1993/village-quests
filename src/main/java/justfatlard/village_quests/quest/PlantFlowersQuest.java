@@ -6,20 +6,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FlowerBlock;
 
-class PlantFlowersQuest extends CreationQuest {
-   private final BlockPos villageCenter;
-   private final int requiredFlowers = 12;
-   private int tickCounter = 0;
-   private boolean cachedResult = false;
+class PlantFlowersQuest extends PlacingQuest {
    private final String biome;
 
    public PlantFlowersQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String biome) {
-      super(CreationQuest.CreationType.PLANT_FLOWERS, requesterName, villagerUuid, 8);
-      this.villageCenter = villageCenter;
+      super(CreationQuest.CreationType.PLANT_FLOWERS, requesterName, villagerUuid, 8, new Standing(villageCenter, Standing.FLOWERS), 12);
       this.biome = biome;
    }
 
@@ -75,54 +67,20 @@ class PlantFlowersQuest extends CreationQuest {
    }
 
    @Override
+   protected String things() {
+      return "flowers";
+   }
+
+   @Override
    public String getObjective() {
       String var1 = this.biome;
       switch (var1) {
          case "desert":
-            return "even the cactus stopped blooming, flowers might bring the bees back";
+            return "even the cactus stopped blooming: plant 12 flowers near the village bell to bring the bees back";
          case "jungle":
-            return "the overgrowth is choking the pollinators: clear space and plant flowers";
+            return "the overgrowth is choking the bees out: clear space and plant 12 flowers near the village bell";
          default:
-            return "the bees are gone, flowers might bring them back";
-      }
-   }
-
-   @Override
-   public boolean checkCompletion(ServerPlayer player) {
-      this.tickCounter++;
-      if (this.tickCounter < 100) {
-         return this.cachedResult;
-      } else {
-         this.tickCounter = 0;
-         ServerLevel flowerCount = player.level();
-         if (!(flowerCount instanceof ServerLevel)) {
-            return false;
-         } else {
-            ServerLevel world = flowerCount;
-            int var9 = 0;
-
-            for (byte x = -48; x <= 48; x += 2) {
-               for (int y = -5; y <= 10; y++) {
-                  for (int z = -48; z <= 48; z += 2) {
-                     BlockPos pos = this.villageCenter.offset(x, y, z);
-                     Block block = world.getBlockState(pos).getBlock();
-                     if (block instanceof FlowerBlock
-                        || block == Blocks.SUNFLOWER
-                        || block == Blocks.LILAC
-                        || block == Blocks.ROSE_BUSH
-                        || block == Blocks.PEONY) {
-                        if (++var9 >= 12) {
-                           this.cachedResult = true;
-                           return true;
-                        }
-                     }
-                  }
-               }
-            }
-
-            this.cachedResult = false;
-            return false;
-         }
+            return "the bees are gone: plant 12 flowers near the village bell to bring them back";
       }
    }
 

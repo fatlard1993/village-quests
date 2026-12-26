@@ -1,27 +1,22 @@
 package justfatlard.village_quests.quest;
 
+import justfatlard.village_quests.util.InventoryHelper;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 
-class RetryDrainFloodingQuest extends CreationQuest {
-   private final BlockPos villageCenter;
-   private final int requiredSponges = 4;
-   private int tickCounter = 0;
-   private boolean cachedResult = false;
+class RetryDrainFloodingQuest extends PlacingQuest {
    private final String biome;
    private final int attempt;
 
    public RetryDrainFloodingQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String biome, int failureCount) {
-      super(CreationQuest.CreationType.DRAIN_FLOODING, requesterName, villagerUuid, 10);
-      this.villageCenter = villageCenter;
+      super(CreationQuest.CreationType.DRAIN_FLOODING, requesterName, villagerUuid, 10, new Standing(villageCenter, state -> state.is(Blocks.SPONGE) || state.is(Blocks.WET_SPONGE)), 4);
       this.biome = biome;
       this.attempt = failureCount;
    }
@@ -36,43 +31,29 @@ class RetryDrainFloodingQuest extends CreationQuest {
    }
 
    @Override
-   public String getObjective() {
-      return "drain the flooding again: place sponge blocks near the village fields";
+   protected String things() {
+      return "sponges";
    }
 
    @Override
-   public boolean checkCompletion(ServerPlayer player) {
-      this.tickCounter++;
-      if (this.tickCounter < 100) {
-         return this.cachedResult;
-      } else {
-         this.tickCounter = 0;
-         ServerLevel spongeCount = player.level();
-         if (!(spongeCount instanceof ServerLevel)) {
-            return false;
-         } else {
-            ServerLevel world = spongeCount;
-            int var9 = 0;
+   public String getObjective() {
+      return "drain the flooding again: set the 4 sponges down near the village bell";
+   }
 
-            for (byte x = -24; x <= 24; x += 2) {
-               for (int y = -3; y <= 5; y++) {
-                  for (int z = -24; z <= 24; z += 2) {
-                     BlockPos pos = this.villageCenter.offset(x, y, z);
-                     BlockState state = world.getBlockState(pos);
-                     if (state.getBlock() == Blocks.WET_SPONGE || state.getBlock() == Blocks.SPONGE) {
-                        if (++var9 >= 4) {
-                           this.cachedResult = true;
-                           return true;
-                        }
-                     }
-                  }
-               }
-            }
+   @Override
+   public void onAccept(ServerPlayer player) {
+      super.onAccept(player);
+      InventoryHelper.give(player, new ItemStack(Items.SPONGE, this.needed));
+   }
 
-            this.cachedResult = false;
-            return false;
-         }
-      }
+   @Override
+   public Item getGiveItem() {
+      return Items.SPONGE;
+   }
+
+   @Override
+   public int getGiveAmount() {
+      return this.needed;
    }
 
    @Override

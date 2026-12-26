@@ -1,34 +1,29 @@
 package justfatlard.village_quests.quest;
 
+import justfatlard.village_quests.util.InventoryHelper;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
-class DrainFloodingQuest extends CreationQuest {
-   private final BlockPos villageCenter;
-   private final int requiredSponges = 4;
-   private int tickCounter = 0;
-   private boolean cachedResult = false;
+class DrainFloodingQuest extends PlacingQuest {
    private final String biome;
 
    public DrainFloodingQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, String biome) {
-      super(CreationQuest.CreationType.DRAIN_FLOODING, requesterName, villagerUuid, 12);
-      this.villageCenter = villageCenter;
+      super(CreationQuest.CreationType.DRAIN_FLOODING, requesterName, villagerUuid, 12, new Standing(villageCenter, state -> state.is(Blocks.SPONGE) || state.is(Blocks.WET_SPONGE)), 4);
       this.biome = biome;
    }
 
    @Override
    public void onAccept(ServerPlayer player) {
-      player.getInventory().add(new ItemStack(Items.SPONGE, 4));
-      VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"Here. I've been saving these. Place them where the water's worst.\"");
+      super.onAccept(player);
+      InventoryHelper.give(player, new ItemStack(Items.SPONGE, this.needed));
+      VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"Here. I've been saving these. Set all four down round the village, where it's wettest.\"");
    }
 
    @Override
@@ -69,51 +64,21 @@ class DrainFloodingQuest extends CreationQuest {
    }
 
    @Override
+   protected String things() {
+      return "sponges";
+   }
+
+   @Override
    public String getObjective() {
       String var1 = this.biome;
       switch (var1) {
          case "taiga":
          case "snowy":
-            return "the snowmelt is rising, sponge might hold it back";
+            return "the snowmelt is rising: set the 4 sponges down near the village bell";
          case "swamp":
-            return "the bog is creeping in, sponge might hold it back";
+            return "the bog is creeping in: set the 4 sponges down near the village bell";
          default:
-            return "the water's rising, sponge might hold it back";
-      }
-   }
-
-   @Override
-   public boolean checkCompletion(ServerPlayer player) {
-      this.tickCounter++;
-      if (this.tickCounter < 100) {
-         return this.cachedResult;
-      } else {
-         this.tickCounter = 0;
-         ServerLevel spongeCount = player.level();
-         if (!(spongeCount instanceof ServerLevel)) {
-            return false;
-         } else {
-            ServerLevel world = spongeCount;
-            int var9 = 0;
-
-            for (byte x = -48; x <= 48; x += 2) {
-               for (int y = -5; y <= 10; y++) {
-                  for (int z = -48; z <= 48; z += 2) {
-                     BlockPos pos = this.villageCenter.offset(x, y, z);
-                     Block block = world.getBlockState(pos).getBlock();
-                     if (block == Blocks.SPONGE || block == Blocks.WET_SPONGE) {
-                        if (++var9 >= 4) {
-                           this.cachedResult = true;
-                           return true;
-                        }
-                     }
-                  }
-               }
-            }
-
-            this.cachedResult = false;
-            return false;
-         }
+            return "the water's rising: set the 4 sponges down near the village bell";
       }
    }
 

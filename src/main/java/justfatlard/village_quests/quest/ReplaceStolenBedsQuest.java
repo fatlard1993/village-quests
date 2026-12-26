@@ -2,24 +2,14 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.BedBlock;
 
-class ReplaceStolenBedsQuest extends CreationQuest {
-   private final int bedsNeeded;
-   private final BlockPos villageCenter;
-   private int tickCounter = 0;
-   private boolean cachedResult = false;
+class ReplaceStolenBedsQuest extends PlacingQuest {
 
    public ReplaceStolenBedsQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, int bedsNeeded) {
-      super(CreationQuest.CreationType.REPLACE_BEDS, requesterName, villagerUuid, 15);
-      this.villageCenter = villageCenter;
-      this.bedsNeeded = bedsNeeded;
+      super(CreationQuest.CreationType.REPLACE_BEDS, requesterName, villagerUuid, 15, new Standing(villageCenter, Standing.BEDS), bedsNeeded);
    }
 
    @Override
@@ -33,42 +23,13 @@ class ReplaceStolenBedsQuest extends CreationQuest {
    }
 
    @Override
-   public String getObjective() {
-      return "people are sleeping on the floor, the pillagers took their beds";
+   protected String things() {
+      return "beds";
    }
 
    @Override
-   public boolean checkCompletion(ServerPlayer player) {
-      this.tickCounter++;
-      if (this.tickCounter < 100) {
-         return this.cachedResult;
-      } else {
-         this.tickCounter = 0;
-         ServerLevel bedCount = player.level();
-         if (!(bedCount instanceof ServerLevel)) {
-            return false;
-         } else {
-            ServerLevel world = bedCount;
-            int var8 = 0;
-
-            for (byte x = -48; x <= 48; x += 2) {
-               for (int y = -10; y <= 20; y++) {
-                  for (int z = -48; z <= 48; z += 2) {
-                     BlockPos pos = this.villageCenter.offset(x, y, z);
-                     if (world.getBlockState(pos).getBlock() instanceof BedBlock) {
-                        if (++var8 >= this.bedsNeeded) {
-                           this.cachedResult = true;
-                           return true;
-                        }
-                     }
-                  }
-               }
-            }
-
-            this.cachedResult = false;
-            return false;
-         }
-      }
+   public String getObjective() {
+      return "the pillagers took the beds and people are on the floor: put " + this.needed + " new beds near the village bell";
    }
 
    @Override
@@ -85,7 +46,7 @@ class ReplaceStolenBedsQuest extends CreationQuest {
          player,
          new String[]{
             "Everyone slept through the night. The whole night. Do you know how long it's been?",
-            "The old beds are in a pile out back. Nobody wants to move them yet."
+            "Nobody argues over the new beds. Everyone just lies down. I had forgotten it could be that simple."
          }
       );
       this.completed = true;

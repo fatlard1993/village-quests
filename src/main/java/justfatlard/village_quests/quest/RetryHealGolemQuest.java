@@ -2,25 +2,16 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ChatFormatting;
-import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.animal.golem.IronGolem;
-import net.minecraft.world.level.entity.EntityTypeTest;
-import net.minecraft.world.phys.AABB;
 
 class RetryHealGolemQuest extends CreationQuest {
-   private final BlockPos villageCenter;
-   private int tickCounter = 0;
-   private boolean cachedResult = false;
+   private final UUID golem;
    private final int attempt;
 
-   public RetryHealGolemQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, int failureCount) {
+   public RetryHealGolemQuest(String requesterName, UUID villagerUuid, UUID golem, int failureCount) {
       super(CreationQuest.CreationType.HEAL_GOLEM, requesterName, villagerUuid, 12);
-      this.villageCenter = villageCenter;
+      this.golem = golem;
       this.attempt = failureCount;
    }
 
@@ -35,31 +26,17 @@ class RetryHealGolemQuest extends CreationQuest {
 
    @Override
    public String getObjective() {
-      return "try again to mend the golem: bring iron ingots";
+      return "the golem is cracked again: use iron ingots on it until the cracks close, four at most";
    }
 
    @Override
    public boolean checkCompletion(ServerPlayer player) {
-      this.tickCounter++;
-      if (this.tickCounter < 100) {
-         return this.cachedResult;
-      } else {
-         this.tickCounter = 0;
-         ServerLevel golems = player.level();
-         if (golems instanceof ServerLevel) {
-            for (IronGolem golem : golems.getEntities(EntityTypeTest.forClass(IronGolem.class), new AABB(this.villageCenter).inflate(48.0), g -> true)) {
-               if (golem.getHealth() > golem.getMaxHealth() * 0.75F) {
-                  this.cachedResult = true;
-                  return true;
-               }
-            }
+      return HealGolemQuest.isMended(player.level(), this.golem);
+   }
 
-            this.cachedResult = false;
-            return false;
-         } else {
-            return false;
-         }
-      }
+   @Override
+   public String getProgressHint(ServerPlayer player) {
+      return HealGolemQuest.howItLooks(player.level(), this.golem);
    }
 
    @Override

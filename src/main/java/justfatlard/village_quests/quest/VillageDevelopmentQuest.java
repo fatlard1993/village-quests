@@ -2,22 +2,17 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import justfatlard.village_quests.Village;
-import justfatlard.village_quests.VillageQuests;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.ai.village.poi.PoiTypes;
-import net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy;
 
 class VillageDevelopmentQuest extends VillagerQuest {
-   private static final long MIN_TIME_BEFORE_COMPLETION = 6000L;
+   private static final int BEDS = 2;
+   private final Standing beds;
 
-   public VillageDevelopmentQuest(String requesterName, UUID villagerUuid, int reputationShift) {
+   public VillageDevelopmentQuest(String requesterName, UUID villagerUuid, BlockPos villageCenter, int reputationShift) {
       super(VillagerQuest.QuestType.VILLAGE_DEVELOPMENT, requesterName, villagerUuid, reputationShift);
+      this.beds = new Standing(villageCenter, Standing.BEDS);
    }
 
    @Override
@@ -33,32 +28,24 @@ class VillageDevelopmentQuest extends VillagerQuest {
 
    @Override
    public String getObjective() {
-      return "find a spot and build, someone needs a place to sleep tonight";
+      return "the village needs room for more people: build near the bell, with " + BEDS + " new beds inside";
+   }
+
+   @Override
+   public void onAccept(ServerPlayer player) {
+      this.beds.startFrom(player.level());
    }
 
    @Override
    public boolean checkCompletion(ServerPlayer player) {
-      ServerLevel elapsed = player.level();
-      if (elapsed instanceof ServerLevel) {
-         this.initStartTick(elapsed.getServer().getTickCount());
-         long elapsedx = elapsed.getServer().getTickCount() - this.startTick;
-         if (elapsedx < 6000L) {
-            return false;
-         } else {
-            Village village = VillageQuests.getVillageManager().findNearestVillage(elapsed, player.blockPosition());
-            if (village == null) {
-               return false;
-            } else {
-               BlockPos villageCenter = village.getCenter();
-               long bedCount = elapsed.getPoiManager()
-                  .findAll(type -> type.is(PoiTypes.HOME), p -> true, villageCenter, 48, Occupancy.ANY)
-                  .count();
-               return bedCount >= 5L;
-            }
-         }
-      } else {
-         return false;
-      }
+      return this.beds.added(player.level()) >= BEDS;
+   }
+
+   @Override
+   public String getProgressHint(ServerPlayer player) {
+      return this.beds.added(player.level()) == 0
+         ? "I haven't seen a new bed go in yet. " + BEDS + ", somewhere near the bell, under a roof if you can."
+         : "That's one bed. One more and they can move in.";
    }
 
    @Override

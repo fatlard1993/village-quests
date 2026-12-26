@@ -1,5 +1,6 @@
 package justfatlard.village_quests.quest;
 
+import net.minecraft.world.entity.animal.golem.IronGolem;
 import java.util.UUID;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
@@ -18,7 +19,10 @@ class RetryCreationQuestFactory {
          return (CreationQuest)(switch (history.creationType()) {
             case DRAIN_FLOODING -> new RetryDrainFloodingQuest(villagerName, villagerUuid, center, biome, history.failureCount());
             case PLANT_FLOWERS -> new RetryPlantFlowersQuest(villagerName, villagerUuid, center, biome, history.failureCount());
-            case HEAL_GOLEM -> new RetryHealGolemQuest(villagerName, villagerUuid, center, history.failureCount());
+            case HEAL_GOLEM -> {
+               IronGolem golem = HealGolemQuest.hurtNear(world, center);
+               yield golem != null ? new RetryHealGolemQuest(villagerName, villagerUuid, golem.getUUID(), history.failureCount()) : null;
+            }
             default -> null;
          });
       }
