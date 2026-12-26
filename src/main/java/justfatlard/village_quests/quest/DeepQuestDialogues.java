@@ -44,47 +44,9 @@ public class DeepQuestDialogues {
       return variants[ThreadLocalRandom.current().nextInt(variants.length)];
    }
 
-   /**
-    * Several lines said in one breath. They used to go to chat on a timer,
-    * three seconds apart, while the dialogue screen closed behind them; the
-    * confession played out in the corner of the eye as system text. They are
-    * held now and played by the manager as one screen per beat, and the pause
-    * between beats is the player choosing to stay for the next one.
-    */
-   private static void sendSequencedDialogue(UUID villagerUuid, String requesterName, ServerPlayer player, Component[] messages, Runnable onFinish) {
-      if (onFinish != null) {
-         onFinish.run();
-      }
-
-      List<String> beats = new ArrayList<>();
-      for (Component message : messages) {
-         beats.add(message.getString());
-      }
-
-      VillagerVoice.queueBeats(player, villagerUuid, requesterName, beats);
-   }
-
-   private static String getAcknowledgmentBeat() {
-      // Three shapes on purpose: villager action, world detail, player action.
-      // The old pool was five ways of captioning the silence ("*You stand there
-      // until it stops feeling awkward.*") - narrated feeling, one shape, and
-      // the guide's own listed trap. A beat shows something happening instead.
-      String[] beats = new String[]{
-         "*They go back to their work.*",
-         "*They nod once.*",
-         "*Somewhere across the square, a door closes.*",
-         "*You nod.*",
-         "*A rooster starts up somewhere, oblivious.*"
-      };
-      return beats[ThreadLocalRandom.current().nextInt(beats.length)];
-   }
-
-   /**
-    * The beat after the last line is the player's exit now: "*nod*", "*stay a
-    * moment*", "*say nothing*". A narrated silence in chat was captioning the
-    * thing the walk-away button already does.
-    */
-   private static void scheduleAcknowledgmentBeat(ServerPlayer player, int messageCount) {
+   /** Lines said in one breath, held for the manager to show a screen at a time. */
+   private static void tell(DeepQuest quest, ServerPlayer player, String... lines) {
+      VillagerVoice.queueBeats(player, quest.villagerUuid, quest.requesterName, List.of(lines));
    }
 
    public static boolean isContrarian(Villager villager) {
@@ -149,11 +111,11 @@ public class DeepQuestDialogues {
          }
       }
 
-      int totalSlots = 23;
+      int totalSlots = 22;
 
       for (int attempt = 0; attempt < 4; attempt++) {
          int roll = ThreadLocalRandom.current().nextInt(totalSlots);
-         boolean isCollectorRoll = roll == 19 || roll == 20;
+         boolean isCollectorRoll = roll == 18 || roll == 19;
          if (!isCollectorRoll || !collectorBlocked || attempt >= 3) {
             if (isCollectorRoll && collectorBlocked) {
                roll = 0;
@@ -177,10 +139,9 @@ public class DeepQuestDialogues {
                case 15 -> new DeepQuestDialogues.RestlessPrideQuest(villagerName, villagerUuid);
                case 16 -> new DeepQuestDialogues.SunsetWatchQuest(villagerName, villagerUuid);
                case 17 -> new DeepQuestDialogues.MemorialTreeQuest(villagerName, villagerUuid);
-               case 18 -> new DeepQuestDialogues.FalseAccusationQuest(villagerName, villagerUuid);
-               case 19 -> new DeepQuestDialogues.RockCollectorQuest(villagerName, villagerUuid, 1);
-               case 20 -> new DeepQuestDialogues.FlowerCollectorQuest(villagerName, villagerUuid, 1);
-               case 21 -> new DeepQuestDialogues.CollectorDebateQuest(villagerName, villagerUuid);
+               case 18 -> new DeepQuestDialogues.RockCollectorQuest(villagerName, villagerUuid, 1);
+               case 19 -> new DeepQuestDialogues.FlowerCollectorQuest(villagerName, villagerUuid, 1);
+               case 20 -> new DeepQuestDialogues.CollectorDebateQuest(villagerName, villagerUuid);
                default -> new DeepQuestDialogues.ChickenCountQuest(villagerName, villagerUuid);
             });
          }
@@ -259,12 +220,11 @@ public class DeepQuestDialogues {
 
    private static String getNitwitSecretHint(String subjectName, ThreadLocalRandom rng) {
       String[] hints = new String[]{
-         "I saw " + subjectName + " by the storehouse last night. Probably nothing.",
-         subjectName + "'s been acting funny. Going out late. I don't ask questions though.",
-         "Nobody notices me. That means I notice everything. " + subjectName + "'s been...",
-         "I don't sleep well. That's how I know " + subjectName + " doesn't either.",
-         subjectName + " keeps looking over their shoulder. I've seen it three times now."
-      };
+            "I saw " + subjectName + " sneaking about last night. I think they have a secret.",
+            subjectName + " keeps going out late at night. I don't know why.",
+            "I think " + subjectName + " is hiding something. I haven't asked what it is.",
+            subjectName + " keeps looking over their shoulder. I've seen them do it three times!"
+         };
       return hints[rng.nextInt(hints.length)];
    }
 
@@ -274,28 +234,27 @@ public class DeepQuestDialogues {
             String detail = action.details;
             if (detail != null && !detail.isEmpty()) {
                String[] refs = new String[]{
-                  "I saw you help " + detail + ". Nobody thanked you where I could hear. But I saw.",
-                  "You've been busy. The thing with " + detail + ". I watched from the path.",
-                  "People think I don't notice. I noticed you helped " + detail + ".",
-                  "I was sitting by the well when you came back from helping " + detail + ". Didn't say anything. But I noticed."
-               };
+            "I saw you help " + detail + ". That was nice of you.",
+            "You helped " + detail + "! I was watching.",
+            "I waved at you when you were helping " + detail + ". You were too busy to see me."
+         };
                return refs[rng.nextInt(refs.length)];
             }
          }
 
          if (action.type == RecentActionsMemory.ActionType.HELPED_BUILD) {
             String[] refs = new String[]{
-               "I saw you building. The thing for " + action.details + ". I wanted to help. My hands don't do what I want them to.",
-               "You've been busy with your hands. Building things. I just watch."
-            };
+            "I saw you building! I wanted to help, but I always hit my thumb.",
+            "You're good at building things. I like to watch."
+         };
             return refs[rng.nextInt(refs.length)];
          }
       }
 
       if (village != null && QuestImpactTracker.getEligibleImpactDialogue(village.getId()) != null) {
          String[] refs = new String[]{
-            "Something changed in the village. I can't say what. But it feels different. You did that.",
-            "The village is better. I don't know the word for it. But I walk the paths and I can feel it."
+            "The village looks better since you came. I've walked all round it to check.",
+            "Things are nicer here now. You did that!"
          };
          return refs[rng.nextInt(refs.length)];
       } else {
@@ -314,20 +273,19 @@ public class DeepQuestDialogues {
 
             return switch (problem) {
                case DialogueManager.OBS_DARK_PATHS -> pickVariant(
-                  "There's dark spots on the path. I walk them every night. I know where they are.",
-                  "Nobody fixes the lights until someone gets hurt. I've been saying this.",
-                  "I counted the dark patches on the path last night. Seven. That's too many."
-               );
+            "It's dark along the path at night. Somebody should put some torches up.",
+            "I counted the dark patches on the path last night. There are seven!",
+            "I tripped over on the path again. It's too dark there."
+         );
                case DialogueManager.OBS_BROKEN_FENCES -> pickVariant(
-                  "The fence is broken. I'd fix it myself but these hands don't do what I want them to anymore.",
-                  "Something got through the fence gap again last night. I heard it. Didn't see what it was.",
-                  "The animals keep getting out. Through the gap. I tried to stand in it. Didn't work."
-               );
+            "The fence is broken! I tried to mend it, and now it's more broken.",
+            "Something got in through the gap in the fence last night. I heard it.",
+            "The animals keep getting out through the gap in the fence. I tried standing in it, but they went round me."
+         );
                case DialogueManager.OBS_UNLIT_HOUSES -> pickVariant(
-                  "One of the houses has no light inside. I can see it from the path. Dark window.",
-                  "Someone's sleeping in the dark. I know because I walk past every night. No light.",
-                  "The house with no candle. I worry about that one."
-               );
+            "One of the houses has no light inside. It must be very dark in there.",
+            "Somebody's house has no torches in it. I'd be scared to sleep there."
+         );
                default -> null;
             };
          } else {
@@ -338,22 +296,19 @@ public class DeepQuestDialogues {
 
    private static String getGeneralNitwitObservation(ThreadLocalRandom rng) {
       String[] observations = new String[]{
-         "The iron golem stopped by my house yesterday. Just stood there. Then left. I don't know what that means.",
-         "I counted the stars last night. I got to forty-seven and then I lost my place.",
-         "The baker's bread smells different on Tuesdays. Nobody else notices. I always notice.",
-         "I think the cats know something we don't. They sit on the walls and watch.",
-         "I tried to befriend a spider once. Didn't go well. But I tried.",
-         "I found a flower growing between two stones. Nobody planted it. It just decided to be there.",
-         "The chickens have a system. I've been watching. They take turns at the water. Very organized.",
-         "I sit by the well sometimes and listen. The water sounds different at night.",
-         "I had a dream about a place with no edges. Just going and going. Woke up tired.",
-         "I watched a bee for an hour today. It knew exactly where it was going. I envied that.",
-         "The shadows move wrong sometimes. Like they're a beat behind the sun.",
-         "A villager dropped a carrot yesterday. Nobody picked it up. It's still there. I check every morning.",
-         "I tried to wave at the wandering trader. He looked right through me. Fair enough.",
-         "Sometimes I stand where two paths cross and I can't pick one. So I just stand there.",
-         "The moon was bigger last night. I'm sure of it. Nobody else looked up."
-      };
+            "The iron golem looked at me yesterday. I think we're friends now.",
+            "I counted the stars last night. I got to forty-seven, and then I lost my place.",
+            "I think the cats know something we don't. They won't tell me what.",
+            "I tried to make friends with a spider once. It didn't want to.",
+            "I found a flower that nobody planted!",
+            "The chickens take turns at the water. I've been watching them.",
+            "I watched a bee for an hour today. It was very busy.",
+            "Somebody dropped a carrot yesterday and it's still there. I check on it every morning.",
+            "I waved at the wandering trader. He didn't wave back, but his llama looked at me.",
+            "The moon was bigger last night. I'm sure it was!",
+            "I followed a pig all morning. It didn't go anywhere.",
+            "I asked a sheep its name. It said 'baa'."
+         };
       return observations[rng.nextInt(observations.length)];
    }
 
@@ -379,19 +334,18 @@ public class DeepQuestDialogues {
 
             if (hasHelpedBuild) {
                return pickVariant(
-                  "The family you built for -- they're settling in. But now ",
-                  "The village looks better thanks to you. But there's something else. ",
-                  "You've been good to us. There's more that needs doing. "
-               );
+            "That house you built is lovely. There's something else you could help with. ",
+            "The village looks better thanks to you. Could I ask you for something? ",
+            "You've been good to us. Could you help again? "
+         );
             } else {
                return hasQuestCompletion
                   ? pickVariant(
-                     "You've helped before and it mattered. I hate to ask again, but ",
-                     "After what you did last time, I thought you might be willing. ",
-                     "Word is you're someone who follows through. So -- ",
-                     "Things have been better since you helped last time. But ",
-                     "You've helped me before. I hate to ask again, but "
-                  )
+            "You helped us before, so I thought I'd ask you. ",
+            "You were a big help last time. Could you help again? ",
+            "People say you do what you promise. ",
+            "Things have been better since you helped us last time. "
+         )
                   : null;
             }
          }
@@ -413,11 +367,10 @@ public class DeepQuestDialogues {
             default -> "memorial";
          };
          String[] observations = new String[]{
-            "I go to " + name + "'s spot sometimes. Someone put new flowers there yesterday. Wasn't me. I don't know who.",
+            "I visit the " + typeWord + " for " + name + " sometimes. I think " + name + " would like that.",
             "The " + typeWord + " for " + name + " is still there. I check every morning.",
-            "I stood by " + name + "'s place last night. Didn't say anything. Just stood there.",
-            "A cat was sitting by " + name + "'s " + typeWord + " this morning. Just sitting. Like it was keeping watch.",
-            "I thought I heard " + name + " laugh yesterday. Then I remembered. And I sat down for a while."
+            "There was a cat sitting by the " + typeWord + " for " + name + " this morning. I sat with it for a while.",
+            "I miss " + name + ". They were nice to me."
          };
          return observations[rng.nextInt(observations.length)];
       } else {
@@ -435,12 +388,10 @@ public class DeepQuestDialogues {
             MemorialQuest.MemorialSite site = memorials.get(rng.nextInt(memorials.size()));
             String name = site.deceasedName();
             String[] gossip = new String[]{
-               "I walked past " + name + "'s marker today. Stood there a minute.",
-               "Someone left a carved toy by " + name + "'s spot. One of the children, I think.",
-               "I saw flowers by " + name + "'s place. Fresh ones. Didn't ask who left them.",
-               "It's been a while since " + name + ". The spot still feels different though.",
-               "The children asked about " + name + "'s marker. I didn't know what to say."
-            };
+            "I walked past the place where we remember " + name + " today. I stopped for a minute.",
+            "One of the children asked me about " + name + " today. I told them what I could.",
+            "I still miss " + name + ". It's good to have somewhere to go and remember them."
+         };
             return gossip[rng.nextInt(gossip.length)];
          }
       } else {
@@ -479,19 +430,16 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         String[] descriptions = new String[]{
-            this.requesterName
-               + ": \"Someone claimed my bed. I came home and they were in it. I stood there for an hour. Couldn't say anything. Can you just make me a new one? Somewhere?\"",
-            this.requesterName + ": \"I've been sleeping on the floor. Three nights. My bed got taken. It's not worth the argument. I just need another one.\"",
-            this.requesterName
-               + ": \"The new arrival took my bed. I know they need one too. I know. But my back is killing me and I can't bring myself to say it.\""
-         };
-         return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
+         return this.requesterName + ": \"" + DeepQuestDialogues.pickVariant(
+            "Somebody has taken my bed, and I'm too shy to ask for it back. Would you put a new one near the bell for me?",
+            "I've slept on the floor for three nights because somebody else is in my bed. Would you put another bed near the bell?",
+            "A new villager took my bed. They need one too, so I don't want to argue. Could you put a new bed near the bell?"
+         ) + "\"";
       }
 
       @Override
       public String getObjective() {
-         return this.requesterName + " lost their bed and won't fight for it: put a new bed near the village bell for them";
+         return "put a new bed near the village bell, so " + this.requesterName + " has somewhere to sleep";
       }
 
       @Override
@@ -501,7 +449,7 @@ public class DeepQuestDialogues {
 
       @Override
       public String getProgressHint(ServerPlayer player) {
-         return "No new bed yet. Anywhere near the bell will do. I'm not choosy anymore.";
+         return "I haven't seen a new bed yet. Anywhere near the bell will do.";
       }
 
       @Override
@@ -512,19 +460,11 @@ public class DeepQuestDialogues {
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"You didn't have to do that.\"").withStyle(ChatFormatting.GRAY),
-               Component.literal(
-                     this.requesterName + ": \"I kept telling myself I'd say something. Every morning. Then I'd see them sleeping and I just... couldn't.\""
-                  )
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I'm going to sleep tonight. The whole night. *exhales* Thank you.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC})
-            },
-            null
+         DeepQuestDialogues.tell(this, player,
+            "Thank you! You didn't have to do that.",
+            "I wanted to ask for my old bed back, but they looked so comfortable in it.",
+            "I'm going to sleep all night tonight."
          );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 3);
       }
    }
 
@@ -537,31 +477,20 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": \"I had seven chickens. Now I count eight. Then six. Then seven again. One of them looks exactly like another one. I need your help. Bring me an egg so I can track whose is whose.\"";
+         return this.requesterName + ": \"" + "I had seven chickens. Then I counted eight, and then six. I can't tell which one is which. Would you bring me an egg, so I can see which hen sits on it?" + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring an egg to help " + this.requesterName + " count their chickens";
+         return "bring an egg to " + this.requesterName + ", who is trying to count their chickens";
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"There. Now if I put it under this one and see who sits on it.\"")
-                  .withStyle(ChatFormatting.YELLOW),
-               Component.literal(this.requesterName + ": \"It's been three days. I've drawn maps. The maps don't help. They move.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"*looks at the birds* My wife used to do this. Count them. She knew every one by sight.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"*long pause* I don't actually care how many chickens I have.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I just miss having someone who knew which one was which.\"")
-                  .withStyle(ChatFormatting.RED)
-            },
-            null
+         DeepQuestDialogues.tell(this, player,
+            "Thank you. I'll put it down and see who sits on it.",
+            "My wife used to count them. She knew every one of them by sight.",
+            "She died last year. I don't really mind how many chickens there are. I just miss her."
          );
       }
    }
@@ -575,34 +504,25 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"She chose the lectern. I was a farmer. She chose books. Bring cookies. She used to love them when she was small.\"";
+         return this.requesterName + ": \"" + "My daughter has grown up and has a trade of her own now. Would you bring me 2 cookies? They were her favorite when she was small, and I want to surprise her." + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring cookies to " + this.requesterName;
+         return "bring 2 cookies to " + this.requesterName + ", for their daughter";
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "He's taller than me now. When did that happen?",
-            "I watched her walk to the lectern this morning. Didn't even wave.",
-            "He has his own trades now. His own routine. Doesn't need me to show him the way anymore."
+         DeepQuestDialogues.tell(this, player,
+            "Thank you! She'll love these.",
+            DeepQuestDialogues.pickVariant(
+               "She's taller than me now.",
+               "She was busy with her own customers this morning.",
+               "She doesn't need me to show her anything any more."
+            ),
+            "I'm very proud of her. I miss her being little, though."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I wanted to say something. 'Good choice.' 'I'm proud.' But my throat just...\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"Customers now. Regulars. Someone else's kid calls them 'sir.' Sir.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I'm proud. I am. I just miss when they'd hold my hand to cross the square.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GOLD, ChatFormatting.ITALIC})
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -617,41 +537,20 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": \"Settle this. "
-            + this.otherName
-            + " says a pumpkin is a vegetable. I say it's a fruit. It has seeds. Seeds means fruit. Bring me one. I'll prove it.\"";
+         return this.requesterName + ": \"" + "My neighbor says a pumpkin is a vegetable, and I say it's a fruit because it has seeds in it. Would you bring me one so I can prove it?" + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring a pumpkin to settle the great fruit debate";
+         return "bring a pumpkin to " + this.requesterName + ", to settle an argument";
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"*holds the pumpkin up* See? Seeds. Right there. Fruit.\"")
-                  .withStyle(ChatFormatting.GOLD),
-               Component.literal(
-                     this.requesterName
-                        + ": \"I showed "
-                        + this.otherName
-                        + ". They said 'who cares.' Who CARES? I've been thinking about this for three weeks.\""
-                  )
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"*sets the pumpkin down* You know what? They're right. It doesn't matter.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(
-                     this.requesterName
-                        + ": \"But I liked having something to argue about. It was nice. Having someone to talk to about something that doesn't matter.\""
-                  )
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"*quiet* Everything else here matters too much.\"")
-                  .withStyle(ChatFormatting.RED)
-            },
-            null
+         DeepQuestDialogues.tell(this, player,
+            "Look, seeds! So it's a fruit. I knew it!",
+            "I told my neighbor, and they said they don't care. We've been arguing about this for three weeks!",
+            "It doesn't matter, really. I just like having somebody to argue with."
          );
       }
    }
@@ -665,33 +564,25 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         String[] openers = new String[]{
-            this.requesterName + ": \"Everyone says I'm wrong. About everything. Bring me a spyglass. I want to see what they see.\"",
-            this.requesterName + ": \"Do you think they're right about me? Bring me a spyglass. Maybe I'm looking at it wrong.\"",
-            this.requesterName + ": \"I said something today and everyone just looked at each other. Bring me a spyglass. I need to check something.\""
-         };
-         return openers[ThreadLocalRandom.current().nextInt(openers.length)];
+         return this.requesterName + ": \"" + DeepQuestDialogues.pickVariant(
+            "Everybody says I'm wrong about everything. Would you bring me a spyglass? I want to look for myself.",
+            "Do you think I'm wrong all the time? Bring me a spyglass, and I'll check.",
+            "I said something today and everybody laughed at me. Would you bring me a spyglass, so I can see who's right?"
+         ) + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring a spyglass to " + this.requesterName;
+         return "bring a spyglass to " + this.requesterName;
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"I used to be sure. About all of it. The fish, the gravity, everything.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"What if I'm not the one who sees clearly? What if I'm just... loud?\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-               Component.literal(this.requesterName + ": \"Don't tell anyone I said this. Everyone already thinks I'm difficult.\"")
-                  .withStyle(ChatFormatting.GRAY)
-            },
-            null
+         DeepQuestDialogues.tell(this, player,
+            "Thank you. I've been looking at everything I argue about.",
+            "I think I've been wrong about some of it. Quite a lot of it.",
+            "Please don't tell the others I said so."
          );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 3);
       }
    }
 
@@ -706,34 +597,26 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"That hissing. I still see the hole every time I shut my eyes. Bring me dirt. Sixteen. I want it by my bed, where I can put my hand on it and know I could fill it.\"";
+         return this.requesterName + ": \"" + "A creeper blew up next to my house, and I'm scared of it happening again. Would you bring me " + DIRT + " dirt? If I keep some by my bed, I can fill the hole." + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring " + DIRT + " dirt to " + this.requesterName;
+         return "bring " + DIRT + " dirt to " + this.requesterName;
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "I can't even look at green anymore.",
-            "I rebuilt the workshop. Twice. I keep expecting it to happen again.",
-            "The sound. That hissing. I hear it in the wind sometimes."
+         DeepQuestDialogues.tell(this, player,
+            "Thank you for the dirt, and for not laughing at me.",
+            DeepQuestDialogues.pickVariant(
+               "I've had to rebuild my workshop twice.",
+               "I hear hissing sometimes, and it's only the wind.",
+               "I jump every time I see something green."
+            ),
+            "It was standing behind my house in the rain, and I didn't see it until it hissed.",
+            "I filled that hole in a year ago, and I still don't like walking over it."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.GREEN),
-               Component.literal(this.requesterName + ": \"It was behind my house. Just standing there. In the rain.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"It's flat now. It's been flat for a year. But I still walk around it.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-               Component.literal(this.requesterName + ": \"Thank you. For the dirt. You didn't laugh.\"")
-                  .withStyle(ChatFormatting.RED)
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -755,13 +638,12 @@ public class DeepQuestDialogues {
          }
 
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName
-                     + ": \"Don't give it to me. Put it somewhere I can see it. In a frame. By a window. I want to look at it when I'm ready.\"");
+                     + ": \"Don't hand it to me, or I'll only lose it. Hang up an item frame near the bell and put the pearl in that.\"");
       }
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": \"You've been there, haven't you? The End? I want one of those pearls. But don't hand it to me. Put it in a frame. Somewhere I can look at it. When I'm ready.\"";
+         return this.requesterName + ": \"" + "You've been to the End, haven't you? I'd love to see an ender pearl. Would you hang one up in an item frame near the bell, where I can look at it?" + "\"";
       }
 
       @Override
@@ -777,7 +659,7 @@ public class DeepQuestDialogues {
 
       @Override
       public String getProgressHint(ServerPlayer player) {
-         return "I keep looking at the walls. No pearl yet. Anywhere near the bell. In a frame.";
+         return "I haven't seen the pearl yet. It goes in an item frame, anywhere near the bell.";
       }
 
       @Override
@@ -788,24 +670,11 @@ public class DeepQuestDialogues {
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "I stood in front of it for an hour this morning. Just looking.",
-            "The tall ones. The dark ones. They stand in the field at night. This came from where they come from.",
-            "It catches the light wrong. Like the light doesn't want to go near it."
+         DeepQuestDialogues.tell(this, player,
+            "I looked at it for an hour this morning!",
+            "Endermen come from the same place, don't they? I see them in the fields at night.",
+            "I'd like to go to the End one day, but I'm too scared. Looking at the pearl is enough for now. Thank you."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.DARK_PURPLE),
-               Component.literal(this.requesterName + ": \"You come back different. After you go wherever you go. Something in your eyes changes.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC}),
-               Component.literal(this.requesterName + ": \"I'm glad you didn't put it in my hands. I think I'd have dropped it. Or held on too tight.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I'm not ready. But I can look at it. That's a start.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC})
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -818,36 +687,26 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"Do you ever feel like we're repeating? Bring me a clock. I need to see it move. I need to know time is real.\"";
+         return this.requesterName + ": \"" + "Do you ever feel like every day is the same day? Would you bring me a clock? I want to be sure that time is moving." + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring a clock to " + this.requesterName;
+         return "bring a clock to " + this.requesterName;
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "I counted the days. In marks on the wall. There are no marks. I know I made them.",
-            "I planted a sapling yesterday. Today there's a tree. A full tree.",
-            "I put a flower on my windowsill. Every morning it's in the same position. Even when I move it."
+         DeepQuestDialogues.tell(this, player,
+            "It's moving! Good. That makes me feel better.",
+            DeepQuestDialogues.pickVariant(
+               "I tried to count the days with marks on my wall, and I lost count.",
+               "I planted a sapling yesterday, and today it's a full tree!",
+               "I do the same things every day, in the same order."
+            ),
+            "I get up, I work, I go to the bell, and I go to bed. Then it all starts again.",
+            "You don't have to explain it. I wanted to tell somebody, that's all. Thank you for listening."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.GRAY),
-               Component.literal(
-                     this.requesterName + ": \"I stamped the ground this morning. Hard as I could. Same sound. Exactly the same as yesterday.\""
-                  )
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-               Component.literal(this.requesterName + ": \"The clock moves. The sun moves. But I put a scratch on my table and the next day it's gone.\"")
-                  .withStyle(ChatFormatting.DARK_PURPLE),
-               Component.literal(this.requesterName + ": \"I'm not asking you to explain it. I just needed someone else to hear it out loud.\"")
-                  .withStyle(ChatFormatting.GRAY)
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -861,18 +720,15 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         String[] descriptions = new String[]{
-            this.requesterName
-               + ": \"You told everyone it was me. It wasn't. I lost friends over that. Come find me. Bring a flower if you're sorry. Bring a golden apple if you want to make it right.\"",
-            this.requesterName
-               + ": \"People cross the road when they see me now. Because of what you said. A poppy says you're sorry. A golden apple says you'll fix it. Your choice.\""
-         };
-         return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
+         return this.requesterName + ": \"" + DeepQuestDialogues.pickVariant(
+            "You told people I did it, and I didn't! I've lost friends because of you. Bring me a poppy if you're sorry, or a golden apple if you want to make it up to me.",
+            "Nobody trusts me any more, because of what you said about me. A poppy would say you're sorry. A golden apple would make up for it."
+         ) + "\"";
       }
 
       @Override
       public String getObjective() {
-         return this.requesterName + " wants to talk about the accusation: bring a poppy (apology) or a golden apple (amends)";
+         return "you blamed " + this.requesterName + " for something they didn't do: bring them a poppy to say sorry, or a golden apple to make it up to them";
       }
 
       @Override
@@ -914,40 +770,16 @@ public class DeepQuestDialogues {
       @Override
       protected void deliverDialogue(ServerPlayer player) {
          if (this.choseApology) {
-            DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-               new Component[]{
-                  Component.literal(this.requesterName + ": \"People look at me different now. Not angry. Worse. Careful.\"")
-                     .withStyle(ChatFormatting.GRAY),
-                  Component.literal(this.requesterName + ": \"I had friends here. Before you said my name. Now I have neighbors.\"")
-                     .withStyle(ChatFormatting.GRAY),
-                  Component.literal(this.requesterName + " looks at the poppy for a long time.")
-                     .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-                  Component.literal(this.requesterName + ": \"You said you were wrong. Most people don't even do that. I'll... I'll think about it.\"")
-                     .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC})
-               },
-               null
+            DeepQuestDialogues.tell(this, player,
+               "People still don't trust me, you know. I had friends here before you blamed me.",
+               "But you came and said sorry, and most people wouldn't. Thank you."
             );
-            DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
          } else {
-            DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-               new Component[]{
-                  Component.literal(this.requesterName + ": \"People look at me different now. Not angry. Worse. Careful.\"")
-                     .withStyle(ChatFormatting.GRAY),
-                  Component.literal(this.requesterName + ": \"I had friends here. Before you said my name. Now I have neighbors.\"")
-                     .withStyle(ChatFormatting.GRAY),
-                  Component.literal(
-                        this.requesterName
-                           + ": \"You want to make it right. Fine. Talk to people. Not about me. About what you got wrong. Let them figure it out.\""
-                     )
-                     .withStyle(ChatFormatting.GRAY),
-                  Component.literal(
-                        this.requesterName + ": \"I can't fix what you broke with a golden apple. But I believe you mean it. That's something.\""
-                     )
-                     .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC})
-               },
-               null
+            DeepQuestDialogues.tell(this, player,
+               "A golden apple? You really do mean it, then.",
+               "Please tell people you were wrong about me.",
+               "I'm still upset, but I forgive you."
             );
-            DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
          }
       }
    }
@@ -981,11 +813,11 @@ public class DeepQuestDialogues {
       public String getDescription() {
          return switch (this.stage) {
             case 1 -> this.requesterName
-               + ": \"I know it's just a flower. But have you looked at one? Really looked? The red is so... Could you bring me a poppy? A fresh one.\"";
+               + ": \"I want to start a flower collection. Would you bring me a poppy? They're my favorite.\"";
             case 2 -> this.requesterName
-               + ": \"There's a flower I've only heard about. Blue. Grows in wet places, swamps maybe. A blue orchid. I've never seen one. Could you find me one?\"";
+               + ": \"I've heard there's a blue flower called a blue orchid. It grows in swamps. Would you find me one for my collection?\"";
             case 3 -> this.requesterName
-               + ": \"*voice drops* There's one more. A black flower. They say it only grows where something died. A wither rose. I know what I'm asking. But I need to see it.\"";
+               + ": \"I want one more flower, and it's a hard one to get. A wither rose grows when the wither kills something. Would you bring me one? Please be careful.\"";
             default -> this.requesterName + ": \"Got any interesting flowers?\"";
          };
       }
@@ -993,9 +825,9 @@ public class DeepQuestDialogues {
       @Override
       public String getObjective() {
          return switch (this.stage) {
-            case 1 -> this.requesterName + " wants a poppy, just one, but it has to be fresh";
-            case 2 -> this.requesterName + " wants a blue orchid, they grow in wet places";
-            case 3 -> this.requesterName + " wants a wither rose, it only grows where something died";
+            case 1 -> this.requesterName + " wants a poppy for their collection";
+            case 2 -> this.requesterName + " wants a blue orchid for their collection: they grow in swamps";
+            case 3 -> this.requesterName + " wants a wither rose for their collection: one grows when the wither kills a creature";
             default -> this.requesterName + " wants flowers";
          };
       }
@@ -1005,36 +837,19 @@ public class DeepQuestDialogues {
          switch (this.stage) {
             case 1:
                VillagerMemory.recordMemory(this.villagerUuid, VillagerMemory.MemoryType.FLOWER_STAGE_1);
-               DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-                  new Component[]{
-                     Component.literal(this.requesterName + ": \"*takes it with both hands* Look at this. Look at the color.\"")
-                        .withStyle(ChatFormatting.AQUA),
-                     Component.literal(this.requesterName + ": \"Everyone walks past these. Every day. Nobody stops.\"")
-                        .withStyle(ChatFormatting.AQUA),
-                     Component.literal(this.requesterName + ": \"*holding it up to the light* I'm keeping this one. Right here. By the window.\"")
-                        .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC})
-                  },
-                  null
+               DeepQuestDialogues.tell(this, player,
+                  "Look at how red it is! It's lovely.",
+                  "People walk past these every day and never look at them.",
+                  "I'm going to keep this one by my window. Thank you!"
                );
-               DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 3);
                break;
             case 2:
                VillagerMemory.recordMemory(this.villagerUuid, VillagerMemory.MemoryType.FLOWER_STAGE_2);
-               DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-                  new Component[]{
-                     Component.literal(this.requesterName + ": \"*gasps quietly* It's real. It's actually blue.\"")
-                        .withStyle(ChatFormatting.BLUE),
-                     Component.literal(this.requesterName + ": \"I thought they were making it up. The blue ones. But look at it.\"")
-                        .withStyle(ChatFormatting.BLUE),
-                     Component.literal(
-                           this.requesterName
-                              + ": \"*places it next to the poppy* Red and blue. Like sunrise and twilight. One more and it's a real collection.\""
-                        )
-                        .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC})
-                  },
-                  null
+               DeepQuestDialogues.tell(this, player,
+                  "It really is blue! I thought people were making it up.",
+                  "I'll put it next to the poppy.",
+                  "I want one more flower, and then I'll have a proper collection."
                );
-               DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 3);
                break;
             case 3:
                VillagerMemory.recordMemory(this.villagerUuid, VillagerMemory.MemoryType.FLOWER_STAGE_3);
@@ -1043,22 +858,11 @@ public class DeepQuestDialogues {
                   this.placeFlowerDisplay(var3, player.blockPosition());
                }
 
-               DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-                  new Component[]{
-                     Component.literal(this.requesterName + ": \"*holds it at arm's length* It's... beautiful. In a horrible way.\"")
-                        .withStyle(ChatFormatting.RED),
-                     Component.literal(
-                           this.requesterName + ": \"Red. Blue. Black. Life. Mystery. Death. *stares at the three of them* That's everything, isn't it.\""
-                        )
-                        .withStyle(ChatFormatting.RED),
-                     Component.literal(
-                           this.requesterName + ": \"*exhales* I have a collection. A real collection. Three flowers and the whole world in them.\""
-                        )
-                        .withStyle(ChatFormatting.GRAY)
-                  },
-                  null
+               DeepQuestDialogues.tell(this, player,
+                  "It's black! It's beautiful, and a bit frightening.",
+                  "A poppy, a blue orchid and a wither rose. That's my whole collection!",
+                  "I'm going to put them on the wall where everybody can see them. Thank you for finding them all."
                );
-               DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
          }
       }
 
@@ -1129,38 +933,26 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": \"The golem gave a flower to the baker's kid this morning. I just stood there watching. Can you bring me a poppy? I don't know why I'm asking.\"";
+         return this.requesterName + ": \"" + "The iron golem gave a flower to one of the children this morning. I'd like to give it one back. Would you bring me a poppy?" + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring a poppy to " + this.requesterName;
+         return "bring a poppy to " + this.requesterName + ", for the iron golem";
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "We built it. From iron and a pumpkin. Gave it a face.",
-            "I watched it hand a flower to a child yesterday. We never taught it that.",
-            "It walks the village at night. Every night. I can hear its footsteps from my bed."
+         DeepQuestDialogues.tell(this, player,
+            "Thank you. I'll give it to the golem tonight.",
+            DeepQuestDialogues.pickVariant(
+               "It walks round the village every night to keep us safe.",
+               "It gives poppies to the children, and nobody ever taught it to.",
+               "I feel better when I hear it walking past my house at night."
+            ),
+            "I talk to it sometimes. It can't answer, but it turns its head to look at me.",
+            "It got hurt in a raid once, protecting us. I want it to know we're grateful."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I talk to it sometimes. At night. It doesn't say anything. But it turns its head.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(
-                     this.requesterName
-                        + ": \"During the last raid, something hit it. Hard. There was something on the ground afterward. I still don't know what.\""
-                  )
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I caught it watching the sunset once. Just standing there. I left it alone.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC})
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -1184,15 +976,12 @@ public class DeepQuestDialogues {
          );
          InventoryHelper.give(player, sapling);
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName,
-            "*hands you the sapling, carefully* Somewhere open. Where the sun hits. You'll know the spot.");
+            "Here's the sapling. Plant it near the bell, where it can see the sky.");
       }
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": \"I've got a sapling. I've had it for weeks. I can't be the one to put it in the ground. Would you plant it, somewhere open, not far? For "
-            + this.deceasedName
-            + ".\"";
+         return this.requesterName + ": \"" + "I have a sapling I want to plant for " + this.deceasedName + ", who died. It makes me too sad to do it myself. Would you plant it near the bell, somewhere under the open sky?" + "\"";
       }
 
       @Override
@@ -1222,7 +1011,7 @@ public class DeepQuestDialogues {
 
       @Override
       public String getProgressHint(ServerPlayer player) {
-         return "Not yet? No hurry. If the sapling's gone, any sapling will do. It's the planting that matters.";
+         return "There's no hurry. If you've lost the sapling, any other sapling will do.";
       }
 
       @Override
@@ -1241,24 +1030,16 @@ public class DeepQuestDialogues {
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String reflection = DeepQuestDialogues.pickVariant(
-            "It's small now. Everything starts small.", "The wind's good here. It'll grow.", "I didn't think I'd cry. I was wrong."
+         DeepQuestDialogues.tell(this, player,
+            "Thank you. It looks right there.",
+            DeepQuestDialogues.pickVariant(
+               "It's small now, but it'll grow.",
+               "I didn't think I'd cry, but I did.",
+               "It'll get plenty of sun."
+            ),
+            this.deceasedName + " would have told us we'd planted it crooked.",
+            "I'll visit it every day."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + " stands near the tree. Quiet.")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-               Component.literal(this.requesterName + ": \"" + reflection + "\"").withStyle(ChatFormatting.GRAY),
-               Component.literal(
-                     this.requesterName + ": \"" + this.deceasedName + " would have said it's crooked. " + this.deceasedName + " was like that.\""
-                  )
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I'll come check on it. When I can.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC})
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -1282,8 +1063,7 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": \"My daughter used to hum. All day. She stopped after the last raid. I heard there are discs with music. And a box that plays them. Could you set one up? Near the house? So she might hear it.\"";
+         return this.requesterName + ": \"" + "My daughter used to hum all day, and she stopped after the last raid. I think music might help her. Would you put a jukebox near the bell and leave a disc playing in it?" + "\"";
       }
 
       @Override
@@ -1313,7 +1093,7 @@ public class DeepQuestDialogues {
 
       @Override
       public String getProgressHint(ServerPlayer player) {
-         return "It's still quiet. A jukebox with a disc in it, anywhere near the bell. Any tune at all.";
+         return "I can't hear any music yet. It needs a jukebox with a disc in it, anywhere near the bell. Any disc will do.";
       }
 
       @Override
@@ -1324,22 +1104,11 @@ public class DeepQuestDialogues {
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"She was three when she started. Hummed through everything. Meals, storms, bedtime.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"After the raid she just went quiet. Eats quiet. Walks quiet. Sleeps with her eyes open.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(
-                     this.requesterName + ": \"I heard it playing from the square this morning. She stopped walking. Just for a second. Tilted her head.\""
-                  )
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"She didn't hum. Not yet. But she listened.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GREEN, ChatFormatting.ITALIC})
-            },
-            null
+         DeepQuestDialogues.tell(this, player,
+            "I heard music coming from near the bell this morning!",
+            "My daughter stopped walking and listened to it.",
+            "She isn't humming yet, but it's the first time she's smiled since the raid. Thank you."
          );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -1352,36 +1121,26 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"That purple doorway. I can hear it screaming. Bring me a flower. Something that grew here. Not there.\"";
+         return this.requesterName + ": \"" + "I'm frightened of the Nether. I dream about it. Would you bring me a poppy? I want something by my bed that grew here." + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring a flower to " + this.requesterName;
+         return "bring a poppy to " + this.requesterName;
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "The chickens won't go near it. Three days now. They walk around it like there's a wall.",
-            "I stood close enough to feel the heat. My skin went cold. Both at the same time.",
-            "Something came through last night. Didn't see it. But the crops on that side of the field are black."
+         DeepQuestDialogues.tell(this, player,
+            "Thank you. This makes me feel better already.",
+            DeepQuestDialogues.pickVariant(
+               "I heard that everything there is on fire.",
+               "Somebody told me there are pigs there that walk about like people!",
+               "They say the ground there is so hot it burns your feet."
+            ),
+            "You've been there, and you came back covered in ash. I don't know how you can stand it.",
+            "I'm staying here, where there are flowers."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.AQUA),
-               Component.literal(this.requesterName + ": \"You walked through it. Carrying gold. Covered in ash. Smiling. What does that to a person?\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.AQUA, ChatFormatting.ITALIC}),
-               Component.literal(
-                     this.requesterName
-                        + ": \"My daughter put her hand near the frame. She pulled it back and cried. Said it was hot but her fingers were white.\""
-                  )
-                  .withStyle(ChatFormatting.DARK_RED),
-               Component.literal(this.requesterName + ": \"I don't sleep on that side of the house anymore.\"").withStyle(ChatFormatting.RED)
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -1394,36 +1153,26 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"I know what they call me. Behind their workstations. Bring me a sunflower. Nobody brings me anything.\"";
+         return this.requesterName + ": \"" + "People call me a nitwit when they think I can't hear. Would you bring me a sunflower? Nobody ever brings me anything." + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring a sunflower to " + this.requesterName;
+         return "bring a sunflower to " + this.requesterName;
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "Everyone has their thing. Their trade. Their spot. I just... walk.",
-            "I tried the lectern once. The words blurred. I tried the smithy. Burned myself.",
-            "The children like me. The adults tolerate me. I know the difference."
+         DeepQuestDialogues.tell(this, player,
+            "For me? Thank you! It's so big!",
+            DeepQuestDialogues.pickVariant(
+               "Everybody else has a trade. I've tried, but I'm no good at any of them.",
+               "I tried to be a librarian, but the words got muddled up.",
+               "The children like me. The grown-ups don't talk to me much."
+            ),
+            "I stood next to a composter for an hour once, so people would think I was a farmer.",
+            "You're nice to me. I'm going to show everybody my sunflower!"
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"Stood at the composter for an hour once. Pretending. Nobody corrected me. That was worse.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I'm not angry. I'm not. I just wish someone would say it to my face. *quiet*\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(
-                     this.requesterName + ": \"I watch the sunset every day. Nobody else does. They're all too busy. I don't know why I'm telling you this.\""
-                  )
-                  .withStyle(ChatFormatting.GREEN)
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -1436,36 +1185,26 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"Three nights without sleep. My blanket. I tore it. In my sleep. Bring wool. Please.\"";
+         return this.requesterName + ": \"" + "I haven't slept for three nights, and I tore my blanket to bits. Would you bring me 3 white wool, so I can make a new one?" + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring wool to " + this.requesterName;
+         return "bring 3 white wool to " + this.requesterName;
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "Three nights. I hear wings. Every time I close my eyes.",
-            "My blanket has claw marks in it. I made those. In my sleep.",
-            "The baker asked why I look like this. I said I was fine. She didn't believe me."
+         DeepQuestDialogues.tell(this, player,
+            "Thank you. I'll make the blanket tonight.",
+            DeepQuestDialogues.pickVariant(
+               "Every time I shut my eyes, I think I hear wings.",
+               "I hear phantoms over the roof every night.",
+               "Everybody keeps telling me how tired I look."
+            ),
+            "I tried sleeping outside, and that was much worse!",
+            "I'm so tired. I hope this helps."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.BLUE),
-               Component.literal(
-                     this.requesterName + ": \"There are scratches on the ceiling above my bed. I don't remember the ceiling being that close.\""
-                  )
-                  .withStyle(new ChatFormatting[]{ChatFormatting.BLUE, ChatFormatting.ITALIC}),
-               Component.literal(this.requesterName + ": \"I tried sleeping outside. Under the stars. Thought it might help. It was worse.\"")
-                  .withStyle(ChatFormatting.DARK_BLUE),
-               Component.literal(this.requesterName + ": \"I'm so tired. I'm so tired.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC})
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -1478,34 +1217,26 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"Void take those pillagers. They took everything. Bring bread. I keep forgetting to eat. Can we talk?\"";
+         return this.requesterName + ": \"" + "I keep thinking about the last raid, and I forget to eat. Would you bring me 2 bread, and stay for a talk?" + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring bread to " + this.requesterName;
+         return "bring 2 bread to " + this.requesterName + ", and listen to them";
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "I can still hear the bells.",
-            "The horn. I was right next to it. My ears rang for a day.",
-            "I keep checking the sky. For pillager banners. Even on clear days."
+         DeepQuestDialogues.tell(this, player,
+            "Thank you. I haven't eaten all day.",
+            DeepQuestDialogues.pickVariant(
+               "I was standing right next to the bell when the pillagers came.",
+               "I still look for their banners on the hills every morning.",
+               "I hear the raid horn in my sleep."
+            ),
+            "My son tried to fight them with a wooden sword. They had crossbows, and he was killed.",
+            "I miss him every day. Thank you for listening to me."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.DARK_RED),
-               Component.literal(this.requesterName + ": \"My son tried to fight. With a wooden sword. Against crossbows.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"There wasn't even dust left. Just... items on the ground.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC}),
-               Component.literal(this.requesterName + ": \"I picked them up. Force of habit. What kind of person does that.\"")
-                  .withStyle(ChatFormatting.GRAY)
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -1518,35 +1249,25 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": \"I saw you die. Then you came back. How? Bring me a bone. I found one in the field last week. I keep thinking about whose it was.\"";
+         return this.requesterName + ": \"" + "Is it true that when you die, you wake up again? Would you bring me a bone? I found one in the field, and I want to see if it's the same kind." + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring a bone to " + this.requesterName;
+         return "bring a bone to " + this.requesterName;
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "A creeper killed you by the well. I was carrying water. I dropped it.",
-            "You fell off the church roof. I heard the sound. Then you were back the next morning asking for bread.",
-            "I watched a skeleton shoot you three times. You stopped moving. I said a prayer."
+         DeepQuestDialogues.tell(this, player,
+            "Yes, it's the same kind. So that one came from a skeleton. That's a relief.",
+            DeepQuestDialogues.pickVariant(
+               "I heard that a creeper got you once, and you came back the next day.",
+               "Somebody told me you fell off a roof and walked home afterwards!"
+            ),
+            "When we die, we don't come back. Sometimes we turn into zombies, and that's worse.",
+            "You're lucky. Look after yourself anyway."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"Then you walked back. Same clothes. Same face. No wound. Just angry about your things.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.YELLOW, ChatFormatting.ITALIC}),
-               Component.literal(this.requesterName + ": \"When we die, we become zombies. Green skin. Empty eyes. Our families watch it happen.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I found a bone in the field last week. I keep wondering whose it was.\"")
-                  .withStyle(ChatFormatting.RED)
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -1559,36 +1280,29 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         String[] descriptions = new String[]{
-            this.requesterName + ": \"I finished something. Took me all season. Would you come look at it? Bring a torch. The light's bad in there.\"",
-            this.requesterName + ": \"I made something. I don't know if it's good. I need someone honest to tell me. Bring a torch.\"",
-            this.requesterName + ": \"I carved something. Into the wall of my house. Nobody's seen it yet. I keep almost showing people and then I don't.\""
-         };
-         return descriptions[ThreadLocalRandom.current().nextInt(descriptions.length)];
+         return this.requesterName + ": \"" + DeepQuestDialogues.pickVariant(
+            "I've finished a carving in my house. It took me months! Would you bring me a torch, so we can see it properly?",
+            "I made a carving, and I don't know if it's any good. Would you bring me a torch, and tell me what you think?",
+            "I've carved a picture into my wall and I haven't shown it to anybody yet. It's dark in there. Would you bring me a torch?"
+         ) + "\"";
       }
 
       @Override
       public String getObjective() {
-         return this.requesterName + " wants to show you something they made: bring a torch";
+         return "bring a torch to " + this.requesterName + ", who has a carving to show you";
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "It took me all autumn. I kept starting over. The proportions were wrong. Then one morning they weren't.",
-            "I know it's not much. The wood split twice and I had to work around it. But look at the joint here.",
-            "I used to watch my father do this. I never thought my hands could. But they did."
+         DeepQuestDialogues.tell(this, player,
+            DeepQuestDialogues.pickVariant(
+               "It took me all autumn. I kept having to start again.",
+               "The wood split twice, but I managed to hide it.",
+               "My father used to carve. He taught me when I was small."
+            ),
+            "Now you can see it properly. Do you like it?",
+            "Thank you for looking. I was nervous about showing anybody."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"*steps back* Is it... does it look right to you?\"").withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I don't need you to say it's good. I just needed someone else to see it.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GREEN, ChatFormatting.ITALIC})
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 3);
       }
    }
 
@@ -1621,11 +1335,11 @@ public class DeepQuestDialogues {
       public String getDescription() {
          return switch (this.stage) {
             case 1 -> this.requesterName
-               + ": \"You go underground, right? You dig? Have you ever seen a blue rock? Deep blue. Almost purple. They call it lapis. I just want to hold one.\"";
+               + ": \"I want to start a rock collection! Would you bring me a lapis lazuli? It's blue, and you find it deep underground.\"";
             case 2 -> this.requesterName
-               + ": \"Okay so. You know those caves with the purple crystals? Growing out of the walls? If you could bring me just one shard. Just one. I'll owe you forever.\"";
+               + ": \"There are caves full of purple crystals, called geodes. Would you bring me an amethyst shard from one, for my collection?\"";
             case 3 -> this.requesterName
-               + ": \"*barely containing it* I've been reading about a stone that's harder than anything. Clear. Catches light like water. A diamond. One diamond. I know it's a lot to ask.\"";
+               + ": \"I only need one more rock for my collection, and it's a diamond! I know that's a lot to ask. Would you bring me one?\"";
             default -> this.requesterName + ": \"Got any interesting rocks?\"";
          };
       }
@@ -1633,9 +1347,9 @@ public class DeepQuestDialogues {
       @Override
       public String getObjective() {
          return switch (this.stage) {
-            case 1 -> this.requesterName + " wants to see lapis lazuli, the blue rock from underground";
-            case 2 -> this.requesterName + " is obsessed with amethyst: find a geode and bring a shard";
-            case 3 -> this.requesterName + " is dreaming about diamonds: bring one and complete the collection";
+            case 1 -> this.requesterName + " wants a lapis lazuli for their rock collection";
+            case 2 -> this.requesterName + " wants an amethyst shard for their rock collection: they grow in geodes";
+            case 3 -> this.requesterName + " wants a diamond, to finish their rock collection";
             default -> this.requesterName + " wants rocks";
          };
       }
@@ -1645,43 +1359,19 @@ public class DeepQuestDialogues {
          switch (this.stage) {
             case 1:
                VillagerMemory.recordMemory(this.villagerUuid, VillagerMemory.MemoryType.ROCK_STAGE_1);
-               DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-                  new Component[]{
-                     Component.literal(this.requesterName + ": \"*takes it with both hands* Oh. Oh, look at it.\"")
-                        .withStyle(ChatFormatting.BLUE),
-                     Component.literal(this.requesterName + ": \"It's BLUE. All the way through. How does a rock get this blue?\"")
-                        .withStyle(ChatFormatting.BLUE),
-                     Component.literal(
-                           this.requesterName
-                              + ": \"*holding it up to the light* The others think I'm weird. I don't care. This is the best thing anyone's ever given me.\""
-                        )
-                        .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC})
-                  },
-                  null
+               DeepQuestDialogues.tell(this, player,
+                  "Look at it! It's blue all the way through!",
+                  "I can't believe that comes out of the ground.",
+                  "People think I'm odd for liking rocks. I don't mind. Thank you!"
                );
-               DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 3);
                break;
             case 2:
                VillagerMemory.recordMemory(this.villagerUuid, VillagerMemory.MemoryType.ROCK_STAGE_2);
-               DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-                  new Component[]{
-                     Component.literal(this.requesterName + ": \"*gasps* You found one. You actually found one.\"")
-                        .withStyle(ChatFormatting.LIGHT_PURPLE),
-                     Component.literal(
-                           this.requesterName + ": \"It grew. Inside a rock. A crystal that GREW. Like a plant but stone. How does stone grow?\""
-                        )
-                        .withStyle(ChatFormatting.LIGHT_PURPLE),
-                     Component.literal(this.requesterName + ": \"It rings. You hear that? Like a tiny bell. I'm going to cry.\"")
-                        .withStyle(ChatFormatting.GRAY),
-                     Component.literal(
-                           this.requesterName
-                              + ": \"I started a shelf. The lapis is on the left. This goes on the right. One more and it's a real collection.\""
-                        )
-                        .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC})
-                  },
-                  null
+               DeepQuestDialogues.tell(this, player,
+                  "You found one! Thank you!",
+                  "Did you know that it grows? A rock that grows, like a plant!",
+                  "And it rings if you tap it. I'll put it next to the lapis. I want one more, and then I'll have a proper collection."
                );
-               DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
                break;
             case 3:
                VillagerMemory.recordMemory(this.villagerUuid, VillagerMemory.MemoryType.ROCK_STAGE_3);
@@ -1690,28 +1380,12 @@ public class DeepQuestDialogues {
                   this.placeRockDisplay(var3, player.blockPosition());
                }
 
-               DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-                  new Component[]{
-                     Component.literal(this.requesterName + ": \"*voice shaking* Is that. Is that what I think it is.\"")
-                        .withStyle(ChatFormatting.AQUA),
-                     Component.literal(
-                           this.requesterName
-                              + ": \"A diamond. A real diamond. In my hand. Everyone else makes SHOVELS with these. SHOVELS. It's a miracle of geology.\""
-                        )
-                        .withStyle(ChatFormatting.AQUA),
-                     Component.literal(
-                           this.requesterName
-                              + ": \"*exhales* Lapis. Amethyst. Diamond. I have a collection. A real collection. I'm putting them all on display. Right now.\""
-                        )
-                        .withStyle(ChatFormatting.GRAY),
-                     Component.literal(
-                           this.requesterName + ": \"Thank you. For taking a weirdo who likes rocks seriously. Nobody's ever done that before.\""
-                        )
-                        .withStyle(new ChatFormatting[]{ChatFormatting.GREEN, ChatFormatting.ITALIC})
-                  },
-                  null
+               DeepQuestDialogues.tell(this, player,
+                  "Is that a real diamond? For me?",
+                  "Everybody else makes shovels out of these!",
+                  "Lapis, amethyst and a diamond. That's my whole collection! I'm going to put them on the wall right now.",
+                  "Thank you for helping me. Nobody else has ever cared about my rocks."
                );
-               DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
          }
       }
 
@@ -1782,17 +1456,17 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"Can you bring me bread? I want to sit with someone. You don't have to say anything.\"";
+         return this.requesterName + ": \"" + "Somebody I loved died, and I don't want to eat on my own. Would you bring me a bread and sit with me? You don't have to say anything." + "\"";
       }
 
       @Override
       public String getObjective() {
-         return this.requesterName + " wants company: bring bread and sit with them";
+         return "bring a bread to " + this.requesterName + ", who wants some company";
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "*takes the bread. Sits down. Doesn't eat it.*");
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "Thank you. It's nice to have some company.");
       }
    }
 
@@ -1805,32 +1479,26 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"I need to say something. About what you said to me. Bring me something sweet. Something that doesn't hurt.\"";
+         return this.requesterName + ": \"" + "I want to talk about what you said to me when I asked you for glowstone. Would you bring me a honey bottle? It helps when I feel ill." + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring a honey bottle to " + this.requesterName;
+         return "bring a honey bottle to " + this.requesterName;
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "You were right to say no. I know that now.", "I stopped. I want you to know that. I stopped.", "I don't need it anymore. Most days."
+         DeepQuestDialogues.tell(this, player,
+            "Thank you. This helps.",
+            DeepQuestDialogues.pickVariant(
+               "You were right to say no.",
+               "I've stopped taking glowstone. I wanted you to know.",
+               "I don't need glowstone now. Not on most days."
+            ),
+            "But you were cruel about it. I was ill, and you made me feel worse.",
+            "I forgive you. I needed to tell you, that's all."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"But the way you said it. The look on your face. Like I was, like I wasn't even a person.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I was already on the ground. You didn't have to push.\"")
-                  .withStyle(ChatFormatting.RED),
-               Component.literal(this.requesterName + ": \"I forgive you. I just needed you to hear me say that.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GREEN, ChatFormatting.ITALIC})
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -1838,7 +1506,7 @@ public class DeepQuestDialogues {
       private BlockPos targetLocation;
       private Bearing bearing;
       private boolean watched = false;
-      private final String lostPerson = DeepQuestDialogues.pickVariant("my brother", "my friend", "her", "him");
+      private final String lostPerson = DeepQuestDialogues.pickVariant("my brother", "my friend", "my wife", "my husband");
 
       public SunsetWatchQuest(String requesterName, UUID villagerUuid) {
          super(requesterName, villagerUuid);
@@ -1881,16 +1549,13 @@ public class DeepQuestDialogues {
 
             this.targetLocation = bestPos;
             this.bearing = Bearing.from(playerPos, bestPos);
-            VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "*points* There. That way, " + this.bearing.way() + ". Around sunset.");
+            VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "It's that way, " + this.bearing.way() + ". Be there when the sun goes down.");
          }
       }
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": \"There's a spot on the hill. "
-            + this.lostPerson
-            + " used to watch the sun go down from there. I can't go back. Would you sit there for me, one evening? Just so somebody does.\"";
+         return this.requesterName + ": \"" + "I used to watch the sun go down with " + this.lostPerson + ", who died. I'm not ready to go back there. Would you go to our spot at sunset and watch it for me?" + "\"";
       }
 
       @Override
@@ -1915,7 +1580,7 @@ public class DeepQuestDialogues {
 
       @Override
       public String getProgressHint(ServerPlayer player) {
-         return "Not yet? It has to be when the sun's going down. " + this.bearing + " of here.";
+         return "You haven't been yet? You need to be there when the sun goes down. It's " + this.bearing + " of here.";
       }
 
       @Override
@@ -1934,28 +1599,16 @@ public class DeepQuestDialogues {
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String memory = DeepQuestDialogues.pickVariant(
-            "We'd sit here. Not talking. Just watching the colors change.",
-            this.lostPerson.substring(0, 1).toUpperCase()
-               + this.lostPerson.substring(1)
-               + " found this spot. I don't even know how. It was always "
-               + this.lostPerson
-               + "'s.",
-            "The sky looked like this the last time. Exactly like this."
+         DeepQuestDialogues.tell(this, player,
+            "You went? Thank you.",
+            DeepQuestDialogues.pickVariant(
+               "We used to sit there and not say a word.",
+               "It was a good spot, wasn't it? We found it together.",
+               "The sky was bright red the last time we went."
+            ),
+            "I couldn't go by myself. I'm glad somebody did.",
+            "Maybe I'll go with you next time."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + " sits down. Doesn't say anything for a while.")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC}),
-               Component.literal(this.requesterName + ": \"" + memory + "\"").withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I kept telling myself I'd go back. I couldn't. But somebody did.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"...Thank you. For sitting.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC})
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -1968,28 +1621,22 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"I need to say something. About when I asked. Bring bread. Two. One for me and one for my kid.\"";
+         return this.requesterName + ": \"" + "I want to talk about the time I asked you to steal for me. Would you bring 2 bread? One for me and one for my child." + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring bread to " + this.requesterName;
+         return "bring 2 bread to " + this.requesterName;
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"I was hungry. My kids were hungry. That's why I asked.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"You said no. Fine. But then you looked at me like I was dirt.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I eat now. I figured it out. I didn't steal anything.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC})
-            },
-            null
+         DeepQuestDialogues.tell(this, player,
+            "Thank you for the bread.",
+            "I only asked you because my children were hungry.",
+            "It was fine to say no, but you were cruel about it.",
+            "I found work, and I never stole anything. I wanted you to know that."
          );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 3);
       }
    }
 
@@ -2002,28 +1649,21 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"I need to talk to you. About what happened. Bring bread. I haven't been eating.\"";
+         return this.requesterName + ": \"" + "I want to talk about the time I asked you to hurt somebody. Would you bring me a bread? I haven't been eating well." + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring bread to " + this.requesterName;
+         return "bring a bread to " + this.requesterName;
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"Yeah. I was angry. Said something terrible.\"").withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"But I came to you because I was hurting. And you treated me like I was the monster.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I'm not. I was just in pain. That's all it was.\"").withStyle(ChatFormatting.RED),
-               Component.literal(this.requesterName + ": \"I'm glad you said no. I just wish you'd said it different.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC})
-            },
-            null
+         DeepQuestDialogues.tell(this, player,
+            "I was angry that day, and I asked you for something terrible.",
+            "I was upset, and you treated me like a monster.",
+            "I'm glad you said no. I wish you'd been kinder about it, though."
          );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -2036,34 +1676,26 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"The trader left again. I keep looking at the road. Bring me some string? I want to make something.\"";
+         return this.requesterName + ": \"" + "The wandering trader has gone again, and I wish I could go too. Would you bring me 2 string? I want to make a bag, in case I ever do." + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring " + this.requiredAmount + " string to " + this.requesterName;
+         return "bring " + this.requiredAmount + " string to " + this.requesterName;
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "He carries everything on two llamas. Everything. That's it.",
-            "I asked where he sleeps. He said 'wherever I stop.' Like it was the simplest thing.",
-            "He doesn't have a bed. No door. Nothing. He seemed fine with it."
+         DeepQuestDialogues.tell(this, player,
+            "Thank you! I'll start on the bag tonight.",
+            DeepQuestDialogues.pickVariant(
+               "He only owns what his two llamas can carry!",
+               "I asked him where he sleeps, and he said it's wherever he stops.",
+               "He doesn't have a house, and he doesn't mind at all."
+            ),
+            "I have a house, a bed and a door that locks, and I still envy him.",
+            "I don't think I'll really leave. I like having the bag, though."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.AQUA),
-               Component.literal(this.requesterName + ": \"A house. A bed. A door that locks. And somehow I envy a man with two llamas.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I keep thinking I'll pack a bag. Every morning I think it. I never do.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I don't remember deciding to stay. I just... stayed.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC})
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -2078,37 +1710,25 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": \""
-            + this.otherName
-            + " is gone. The lightning took them. Bring bread. She used to bring bread. I want to remember what that was like.\"";
+         return this.requesterName + ": \"" + "My friend " + this.otherName + " was hit by lightning and turned into a witch. We used to share bread every evening. Would you bring me one? I miss them." + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring bread to " + this.requesterName;
+         return "bring a bread to " + this.requesterName;
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "She used to bring bread to the gatherings. Now she throws potions at anyone who comes close.",
-            "I saw the lightning hit. There was a sound, not thunder. Something else.",
-            "He's out there. In the swamp. I can still see the smoke from his roof."
+         DeepQuestDialogues.tell(this, player,
+            "Thank you. We used to share one just like this.",
+            DeepQuestDialogues.pickVariant(
+               "I saw the lightning hit " + this.otherName + ". It was horrible.",
+               this.otherName + " went away to live in a swamp."
+            ),
+            "They were so kind before. They mended my fence without being asked.",
+            "I went to visit, and they threw a potion at me. I don't think they know who I am any more."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.DARK_PURPLE),
-               Component.literal(this.requesterName + ": \"Before, they were kind. Quiet. Fixed the fence without being asked. Shared what they grew.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I went to the swamp. Tried to talk. They threw something at me. Glass broke. My skin burned.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"They looked at me and I don't think they knew my name. Or maybe they did and that's worse.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC})
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -2121,34 +1741,26 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName + ": \"I remember. All of it. Being that. Bring me one of those apples. The golden ones. I need to hold what saved me.\"";
+         return this.requesterName + ": \"" + "I was a zombie once, and somebody cured me with a golden apple. Would you bring me another? I'd feel safer with one in the house." + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring a golden apple to " + this.requesterName;
+         return "bring a golden apple to " + this.requesterName;
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "I was aware. The whole time. I could see my hands but they weren't, they were wrong.",
-            "The hunger. Not for food. For... I don't want to say it.",
-            "I heard them talking about me. While I was changed. They said my name like a prayer."
+         DeepQuestDialogues.tell(this, player,
+            "Thank you. Now I have one if it ever happens again.",
+            DeepQuestDialogues.pickVariant(
+               "I remember all of it. My hands were green.",
+               "I was hungry the whole time, and not for bread.",
+               "I could hear people talking about me, and I couldn't answer."
+            ),
+            "I wanted to bite my own family, and I couldn't stop myself wanting to.",
+            "Somebody threw a potion at me and fed me a golden apple, and I slowly got better. I was very lucky."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.DARK_GREEN),
-               Component.literal(this.requesterName + ": \"I wanted to hurt them. The people I loved. I could feel it pulling me toward them.\"")
-                  .withStyle(ChatFormatting.DARK_RED),
-               Component.literal(this.requesterName + ": \"The apple. The potion. Coming back was slow. Like waking up in freezing water.\"")
-                  .withStyle(ChatFormatting.GRAY),
-               Component.literal(this.requesterName + ": \"I'm me again. I think. ...How do you check?\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.RED, ChatFormatting.ITALIC})
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
@@ -2161,33 +1773,26 @@ public class DeepQuestDialogues {
 
       @Override
       public String getDescription() {
-         return this.requesterName
-            + ": \"I need to tell someone. About the bite. Bring me one of those golden apples. Just to hold. Just to know there's a cure.\"";
+         return this.requesterName + ": \"" + "A zombie bit me three nights ago, and I haven't told anybody. Would you bring me a golden apple? If I turn into one, it's part of the cure." + "\"";
       }
 
       @Override
       public String getObjective() {
-         return "Bring a golden apple to " + this.requesterName;
+         return "bring a golden apple to " + this.requesterName;
       }
 
       @Override
       protected void deliverDialogue(ServerPlayer player) {
-         String opener = DeepQuestDialogues.pickVariant(
-            "It happened three nights ago. Small bite. Barely broke the skin.",
-            "I haven't told anyone else. About the bite.",
-            "My hands are colder than they should be. Have been for days."
+         DeepQuestDialogues.tell(this, player,
+            "Thank you. I feel safer with this in the house.",
+            DeepQuestDialogues.pickVariant(
+               "It's only a small bite. I've been hiding it under my sleeve.",
+               "My hands have been cold for days.",
+               "You're the only person I've told."
+            ),
+            "If I do turn into a zombie, throw a splash potion of weakness at me and give me this apple.",
+            "I'm probably worrying about nothing. Thank you, though."
          );
-         DeepQuestDialogues.sendSequencedDialogue(this.villagerUuid, this.requesterName, player,
-            new Component[]{
-               Component.literal(this.requesterName + ": \"" + opener + "\"").withStyle(ChatFormatting.DARK_GREEN),
-               Component.literal(this.requesterName + ": \"But I can feel it. The hunger. Not for bread or carrots.\"")
-                  .withStyle(new ChatFormatting[]{ChatFormatting.DARK_GREEN, ChatFormatting.ITALIC}),
-               Component.literal(this.requesterName + ": \"I looked at the butcher's shop and felt... hungry.\"").withStyle(ChatFormatting.DARK_RED),
-               Component.literal(this.requesterName + ": \"If I turn, burn me. In the sunlight. Promise.\"").withStyle(ChatFormatting.DARK_RED)
-            },
-            null
-         );
-         DeepQuestDialogues.scheduleAcknowledgmentBeat(player, 4);
       }
    }
 
