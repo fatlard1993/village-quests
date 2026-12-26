@@ -393,7 +393,7 @@ class DialogueContent {
       register(
          registry,
          new Dialogue("first_2_trouble", "I hope not! Welcome, then.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("We will.")
+            .walkAway("Thank you.")
       );
       register(
          registry,
@@ -1457,45 +1457,45 @@ class DialogueContent {
    private static void registerProfessionDialogues(Map<String, Dialogue> registry) {
       register(
          registry,
-         new Dialogue("butcher_idle_philosophy", "Everything dies. I just make it useful.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("butcher_idle_philosophy", "People think my job is sad, but everybody likes a pork chop!", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("Fair enough.", 0, "butcher_philosophy_fair", false, null))
-            .addResponse(new Dialogue.DialogueResponse("That's blunt.", 0, "butcher_philosophy_blunt", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Someone has to.", 0, "butcher_philosophy_someone", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Doesn't it bother you?", 0, "butcher_philosophy_blunt", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Somebody has to do it.", 0, "butcher_philosophy_someone", false, null))
       );
-      register(registry, new Dialogue("butcher_philosophy_fair", "Mm.", -999, 999, Dialogue.DialogueType.IDLE_CHAT).walkAway("Back to it."));
-      register(registry, new Dialogue("butcher_philosophy_blunt", "So's the cleaver.", -999, 999, Dialogue.DialogueType.IDLE_CHAT).walkAway("Back to it."));
+      register(registry, new Dialogue("butcher_philosophy_fair", "Then I'm doing a good job! Come by if you want some meat.", -999, 999, Dialogue.DialogueType.IDLE_CHAT).walkAway("I will."));
+      register(registry, new Dialogue("butcher_philosophy_blunt", "A little, on some days. Then I think of all the people I feed.", -999, 999, Dialogue.DialogueType.IDLE_CHAT).walkAway("Back to it."));
       register(
          registry,
-         new Dialogue("butcher_philosophy_someone", "That's what I tell the pigs. They never agree.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("butcher_philosophy_someone", "That's right, and I'm good at it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .walkAway("Back to it.")
       );
       register(
          registry,
-         new Dialogue("butcher_idle_secret", "You get used to the sound. First week was hard. Now it's just Tuesday.", 10, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .addResponse(new Dialogue.DialogueResponse("That's honest.", 0, "butcher_secret_honest", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Does it bother you?", 0, "butcher_secret_bother", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Hungry people don't ask questions.", 0, "butcher_secret_hungry", false, null))
+         new Dialogue("butcher_idle_secret", "I didn't like this job at first. I nearly gave it up in the first week.", 10, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .addResponse(new Dialogue.DialogueResponse("Why did you stay?", 0, "butcher_secret_honest", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Do you like it now?", 0, "butcher_secret_bother", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'm glad you stayed.", 0, "butcher_secret_hungry", false, null))
       );
       register(
          registry,
-         new Dialogue("butcher_secret_honest", "It's a job. Lying about it doesn't make the pigs happier.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Suppose not.")
+         new Dialogue("butcher_secret_honest", "People were hungry, and nobody else would do it. So I kept going.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("That was good of you.")
       );
       register(
          registry,
          new Dialogue(
                "butcher_secret_bother",
-               "Mornings, no. Evenings like this one, when it's quiet? Ask me a different question.",
+               "Most days! I don't like it when I've got to know the animal, though.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Different question next time.")
+            .walkAway("I understand.")
       );
       register(
          registry,
-         new Dialogue("butcher_secret_hungry", "That's what I tell myself. Works about half the time.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Half's something.")
+         new Dialogue("butcher_secret_hungry", "Thank you! Nobody's ever said that to me before.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Well, it's true.")
       );
       register(
          registry,
@@ -1535,82 +1535,82 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "fletcher_idle_wisdom", "Three feathers. Exactly three. Two and it wobbles. Four and it drags. Three.", 0, 999, Dialogue.DialogueType.IDLE_CHAT
+               "fletcher_idle_wisdom", "A good arrow has a flint on one end and a feather on the other. Never forget the feather!", 0, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("You've tested this.", 0, "fletcher_three_tested", false, null))
-            .addResponse(new Dialogue.DialogueResponse("That precise?", 0, "fletcher_three_precise", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Have you tried it without?", 0, "fletcher_three_tested", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Does the feather matter?", 0, "fletcher_three_precise", false, null))
             .addResponse(new Dialogue.DialogueResponse("If you say so.", 0, "fletcher_three_ifyousay", false, null))
       );
       register(
          registry,
          new Dialogue(
                "fletcher_three_tested",
-               "Forty years. Every bird this side of the river. Goose is best. Don't let anyone tell you chicken.",
+               "Once! It went round in a circle and stuck in my own door.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Goose. Understood.")
+            .walkAway("I won't try that.")
       );
       register(
          registry,
          new Dialogue(
                "fletcher_three_precise",
-               "Precise is the whole job. The arrow doesn't care how strong you are. It cares where the feathers sit.",
+               "It's what makes it fly straight. Chickens drop them, so be nice to your chickens!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Point taken.")
+            .walkAway("I'll be nice to them.")
       );
       register(
          registry,
          new Dialogue(
-               "fletcher_three_ifyousay", "I do say so. And when one of mine flies straight for you, you'll say so too.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "fletcher_three_ifyousay", "I do! Try shooting one of mine, and you'll see.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("We'll see.")
+            .walkAway("I will.")
       );
       register(
          registry,
          new Dialogue(
                "fletcher_idle_observation",
-               "Skeleton arrow I picked up yesterday. Shaft's crooked, tip's off-center. No wonder they miss.",
+               "I picked up a skeleton's arrow yesterday. It was all bent! No wonder they miss so much.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("You measure skeleton arrows?", 0, "fletcher_skel_measure", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Sharp eye.", 0, "fletcher_skel_eye", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Do you collect them?", 0, "fletcher_skel_measure", false, null))
+            .addResponse(new Dialogue.DialogueResponse("You've got good eyes.", 0, "fletcher_skel_eye", false, null))
             .addResponse(new Dialogue.DialogueResponse("They don't always miss.", 0, "fletcher_skel_miss", false, null))
       );
       register(
          registry,
          new Dialogue(
                "fletcher_skel_measure",
-               "I measure everything that flies past my window. Most of it's badly made. It's a professional curse.",
+               "I do! I straighten them out and use them again. It's much cheaper than making new ones.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Some curse.")
+            .walkAway("That's clever.")
       );
       register(
          registry,
          new Dialogue(
-               "fletcher_skel_eye", "Sharp eyes are cheap. Knowing what you're looking at, that's the expensive part.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "fletcher_skel_eye", "You need them for this job. I can spot a bent arrow from across the road!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("I'll remember that.")
+            .walkAway("I believe you.")
       );
       register(
          registry,
          new Dialogue(
                "fletcher_skel_miss",
-               "No. ...No, they don't. Check your shoulder if you don't believe me. I've seen you favor it.",
+               "No, they don't. Wear some armor if you're going out at night, please.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("It's fine.")
+            .walkAway("I will.")
       );
       register(
          registry,
@@ -1651,89 +1651,89 @@ class DialogueContent {
          registry,
          new Dialogue(
                "fletcher_void_keep",
-               "I stopped years back. But every quiver I fill, I count them twice before they leave the shop. Just in case one comes back that I didn't make.",
+               "I look for it every day! I count my arrows twice, in case one of them is his.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Count them twice, then.")
+            .walkAway("Good idea. Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "leatherworker_idle_memory",
-               "Smell that? Good leather. You can always tell by the smell. Bad leather smells sharp. This one's warm.",
+               "Smell that! I love the smell of new leather.",
                0,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("I can tell the difference now.", 0, "leather_smell_learned", false, null))
-            .addResponse(new Dialogue.DialogueResponse("How do you know?", 0, "leather_smell_how", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Smells like leather to me.", 0, "leather_smell_same", false, null))
+            .addResponse(new Dialogue.DialogueResponse("It smells good.", 0, "leather_smell_learned", false, null))
+            .addResponse(new Dialogue.DialogueResponse("How do you make it?", 0, "leather_smell_how", false, null))
+            .addResponse(new Dialogue.DialogueResponse("It smells like a cow to me.", 0, "leather_smell_same", false, null))
       );
       register(
          registry,
          new Dialogue(
                "leather_smell_learned",
-               "See? Two years around my shop and you've got the nose. Careful, that's how apprenticeships start.",
+               "Doesn't it? My whole house smells like this.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("I've been warned.")
+            .walkAway("Lucky you!")
       );
       register(
          registry,
          new Dialogue(
                "leather_smell_how",
-               "Same way you know rain's coming. You don't think it, you just know it. Thirty years of mornings in here.",
+               "It comes from cows. If you've only got rabbit hide, four pieces of it make one piece of leather.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Thirty years. Right.")
+            .walkAway("I didn't know that.")
       );
       register(
          registry,
-         new Dialogue("leather_smell_same", "*laughs once* That's what my first master said I'd say forever. Give it time.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("If you say so.")
+         new Dialogue("leather_smell_same", "Ha! Well, that's where it came from.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("That's true.")
       );
       register(
          registry,
          new Dialogue(
                "leatherworker_idle_philosophy",
-               "Stiff now. Needs oil. Lots of oil. Feel that grain? That's good hide.",
+               "Feel this leather! It'll make somebody a lovely pair of boots.",
                10,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("It's smooth.", 0, "leather_grain_smooth", false, null))
-            .addResponse(new Dialogue.DialogueResponse("You can tell just by touch?", 0, "leather_grain_touch", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Feels like leather.", 0, "leather_grain_shrug", false, null))
+            .addResponse(new Dialogue.DialogueResponse("It's very soft.", 0, "leather_grain_smooth", false, null))
+            .addResponse(new Dialogue.DialogueResponse("What else do you make?", 0, "leather_grain_touch", false, null))
+            .addResponse(new Dialogue.DialogueResponse("It feels like leather.", 0, "leather_grain_shrug", false, null))
       );
       register(
          registry,
          new Dialogue(
                "leather_grain_smooth",
-               "Smooth's the finish. Grain's underneath. Most people never learn the difference. Most people buy boots that crack.",
+               "That's because it's good leather. I only use the best.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Explains my boots.")
+            .walkAway("I can tell.")
       );
       register(
          registry,
          new Dialogue(
-               "leather_grain_touch", "Eyes lie in shop light. Fingers don't lie anywhere. That's the first thing I teach.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "leather_grain_touch", "Caps, tunics, trousers and boots. I can dye them any color, too!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("First lesson's free, then.")
+            .walkAway("I'd like a blue one.")
       );
       register(
          registry,
-         new Dialogue("leather_grain_shrug", "And a fiddle sounds like strings. Off with you.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("leather_grain_shrug", "Well, yes. It is leather!", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .arrival(-1)
-            .walkAway("Going.")
+            .walkAway("Ha! Goodbye.")
       );
       register(
          registry,
@@ -1751,19 +1751,19 @@ class DialogueContent {
       register(
          registry,
          new Dialogue("leather_scales_what", "Because I was so proud of it! I wore it all day, and I couldn't see where I was going.", -999, 999, Dialogue.DialogueType.NIGHT_SPECIAL)
-            .addResponse(new Dialogue.DialogueResponse("Whose?", 0, "leather_scales_whose", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Did you bump into things?", 0, "leather_scales_whose", false, null))
             .walkAway("Ha! Goodnight.")
       );
       register(
          registry,
          new Dialogue(
                "leather_scales_whose",
-               "Because I tell everybody that I've always been good at this! Please don't tell them.",
+               "Yes! I walked right into a pond. I haven't told anybody about that.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("I won't tell.")
+            .walkAway("Ha! I won't tell.")
       );
       register(
          registry,
@@ -1780,7 +1780,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "leather_scales_why",
-               "Because you leave. Come spring you'll be three villages away, and it goes with you. Cheaper than the cleric.",
+               "Because everybody thinks I've always been good at this! Please don't tell them.",
                -999,
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
@@ -1791,75 +1791,75 @@ class DialogueContent {
          registry,
          new Dialogue(
                "toolsmith_idle_pride",
-               "Heat it. Bend it. Hit it. Heat it again. You keep going until the metal stops fighting you.",
+               "I love my job! I get to hit things with a hammer all day.",
                0,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("How do you know when it's done?", 0, "toolsmith_done_how", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Sounds exhausting.", 0, "toolsmith_done_exhausting", false, null))
+            .addResponse(new Dialogue.DialogueResponse("What are you making?", 0, "toolsmith_done_how", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That sounds tiring.", 0, "toolsmith_done_exhausting", false, null))
             .addResponse(new Dialogue.DialogueResponse("Show me.", 0, "toolsmith_done_show", false, null))
       );
       register(
          registry,
          new Dialogue(
                "toolsmith_done_how",
-               "It stops arguing. A done edge has a quiet to it. You'll hear it if you ever stand here long enough.",
+               "A pickaxe. It needs two sticks and three ingots, and a lot of hammering!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("One day maybe.")
+            .walkAway("I'd like to see it when it's done.")
       );
       register(
          registry,
-         new Dialogue("toolsmith_done_exhausting", "It is. That's how I know it's worth doing. Show me easy work that lasts.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Can't.")
+         new Dialogue("toolsmith_done_exhausting", "It is! I sleep very well.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("I bet you do.")
       );
       register(
          registry,
          new Dialogue(
                "toolsmith_done_show",
-               "Grab the tongs then. First lesson: everything in here is hotter than it looks. Including the tongs.",
+               "Come any time! Don't touch anything, though. It's all very hot.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Another time. With gloves.")
+            .walkAway("I'll keep my hands in my pockets.")
       );
       register(
          registry,
          new Dialogue(
                "toolsmith_idle_complaint",
-               "This one's got a crack. See it? Right there. Someone hit stone at the wrong angle. Every time.",
+               "Somebody's brought me a pickaxe that's nearly broken. People never look after their tools!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
             .addResponse(new Dialogue.DialogueResponse("Can you fix it?", 0, "toolsmith_crack_fix", false, null))
             .addResponse(new Dialogue.DialogueResponse("I see it.", 0, "toolsmith_crack_see", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Still works though.", 0, "toolsmith_crack_works", false, null))
+            .addResponse(new Dialogue.DialogueResponse("It still works, though.", 0, "toolsmith_crack_works", false, null))
       );
       register(
          registry,
          new Dialogue(
                "toolsmith_crack_fix",
-               "I can make the crack pretty. Fixed is different. Fixed means new, and nobody wants to pay for new.",
+               "Yes, with an ingot and an anvil. You can do it yourself, if you've got both.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("The old story.")
+            .walkAway("That's good to know.")
       );
       register(
          registry,
-         new Dialogue("toolsmith_crack_see", "Good. Now you'll see them everywhere. Sorry. That's the price of looking.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Too late now.")
+         new Dialogue("toolsmith_crack_see", "There are scratches all over it! It would have broken in a day or two.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("It's good they brought it in, then.")
       );
       register(
          registry,
-         new Dialogue("toolsmith_crack_works", "Until harvest. Everything works until you need it to.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Grim. True.")
+         new Dialogue("toolsmith_crack_works", "Until it breaks at the bottom of a mine! Always take a spare.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("That's good advice.")
       );
       register(
          registry,
@@ -1883,7 +1883,7 @@ class DialogueContent {
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("I get it.")
+            .walkAway("You should be proud of them.")
       );
       register(
          registry,
@@ -1911,85 +1911,85 @@ class DialogueContent {
          registry,
          new Dialogue(
                "weaponsmith_idle_conflict",
-               "Edge goes on at the end. Whole blade's useless until then. Last step. Most important.",
+               "I've been sharpening this sword all day, and it's nearly done!",
                0,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("How do you know it's right?", 0, "weapon_edge_right", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Then what?", 0, "weapon_edge_then", false, null))
+            .addResponse(new Dialogue.DialogueResponse("How do you know when it's done?", 0, "weapon_edge_right", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Who is it for?", 0, "weapon_edge_then", false, null))
             .addResponse(new Dialogue.DialogueResponse("Can I watch sometime?", 0, "weapon_edge_watch", false, null))
       );
       register(
          registry,
          new Dialogue(
                "weapon_edge_right",
-               "You draw it across paper. It should fall apart, not tear. If it tears, back to the stone.",
+               "I cut a carrot with it. If it goes through in one go, it's sharp enough. I eat a lot of carrots!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Paper. Huh.")
+            .walkAway("Ha! I bet you do.")
       );
       register(
          registry,
          new Dialogue(
                "weapon_edge_then",
-               "Then it's not mine anymore. Best thing I make and I hand every one of them out the door. There's a lesson in that I keep not learning.",
+               "Whoever buys it! I always miss them a bit when they're gone.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Sounds familiar.")
+            .walkAway("You could keep one.")
       );
       register(
          registry,
          new Dialogue(
                "weapon_edge_watch",
-               "Edge day is Thursday. Stand behind the line, don't talk during the quench, and don't ask why. You'll see why.",
+               "Of course! Come while I'm at the grindstone. Stand back, though, because it makes sparks.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Thursday, then.")
+            .walkAway("I will.")
       );
       register(
          registry,
          new Dialogue(
                "weaponsmith_idle_observation",
-               "Hold it here. No, here. Feel the balance? That's the fulcrum. Off by a finger and you'll tire in ten swings.",
+               "Everybody wants a sword, but an axe hits harder. It's only slower to swing.",
                10,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("I feel it.", 0, "weapon_balance_feel", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Ten swings?", 0, "weapon_balance_ten", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I like axes.", 0, "weapon_balance_feel", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Which one is best?", 0, "weapon_balance_ten", false, null))
             .addResponse(new Dialogue.DialogueResponse("Good to know.", 0, "weapon_balance_good", false, null))
       );
       register(
          registry,
          new Dialogue(
                "weapon_balance_feel",
-               "There. Now you'll notice every badly hung blade in the county. You're welcome and I'm sorry.",
+               "Me too! And you can chop wood with it on the way home.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Both accepted.")
+            .walkAway("That's very handy.")
       );
       register(
          registry,
          new Dialogue(
-               "weapon_balance_ten", "Ten. Tested it on my own arm. The count's the difference between a fight and a funeral.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weapon_balance_ten", "A sword, if there are lots of monsters, because you can hit them all at once. An axe, if there's only one.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Ten it is.")
+            .walkAway("I'll remember that.")
       );
       register(
          registry,
          new Dialogue(
-               "weapon_balance_good", "Good. Now go swing something heavy until your arms remember it too.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "weapon_balance_good", "I hope it helps. Be careful out there!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("We'll find out.")
+            .walkAway("I will.")
       );
       register(
          registry,
@@ -2079,7 +2079,7 @@ class DialogueContent {
          registry,
          new Dialogue("reality_bread_drop", "You're probably right. I'll just enjoy the bread.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .arrival(-1)
-            .walkAway("Leave.")
+            .walkAway("Good idea.")
       );
       register(
          registry,
@@ -2108,7 +2108,7 @@ class DialogueContent {
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Clearly.")
+            .walkAway("You're welcome.")
       );
       register(
          registry,
@@ -2149,7 +2149,7 @@ class DialogueContent {
       register(
          registry,
          new Dialogue("reality_breath_gift", "I will. I only go in where it's shallow.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Hm.")
+            .walkAway("Good.")
       );
       register(
          registry,
@@ -2288,7 +2288,7 @@ class DialogueContent {
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Wise.")
+            .walkAway("Poor pumpkin.")
       );
       register(
          registry,
@@ -2392,7 +2392,7 @@ class DialogueContent {
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Withdrawn.")
+            .walkAway("I would too.")
       );
       register(
          registry,
@@ -2528,7 +2528,7 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gossip_farmer_love",
-               "Don't tell anyone, but I think the farmer has eyes for the librarian. Brings books about crops every week!",
+               "I think the farmer likes the librarian! They're in there every week, buying books about crops.",
                0,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -2541,122 +2541,122 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gossip_love_sweet",
-               "It IS. Books about crops. The man owns three fields, he doesn't need reading about them. Everyone can see it but her.",
+               "Isn't it? The farmer knows everything about crops already! The librarian hasn't noticed.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Everyone but her. Ha.")
+            .walkAway("Somebody should tell them.")
       );
       register(
          registry,
-         new Dialogue("gossip_love_business", "Nor mine, nor mine. ...Fourth book this month, though.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Incorrigible.")
+         new Dialogue("gossip_love_business", "You're right, it's not mine either. That's four books this month, though!", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Ha! Goodbye.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_love_wonttell",
-               "Won't tell WHAT? There's nothing TO tell. Just a man. Buying his fourth book about turnips.",
+               "Thank you! I promised not to tell anybody. Oh dear.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Of course. Nothing.")
+            .walkAway("I didn't hear a thing.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_blacksmith_secret",
-               "The blacksmith? Enderman's eyes, haven't seen them sleep in days. Just hammering all night. Building something big.",
+               "I don't think the blacksmith has slept for days! I hear hammering all night.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
             .addResponse(new Dialogue.DialogueResponse("What are they making?", 0, "gossip_smith_making", false, null))
-            .addResponse(new Dialogue.DialogueResponse("They need rest.", 0, "gossip_smith_rest", false, null))
+            .addResponse(new Dialogue.DialogueResponse("They need a rest.", 0, "gossip_smith_rest", false, null))
             .addResponse(new Dialogue.DialogueResponse("Interesting.", 0, "gossip_smith_interesting", false, null))
       );
       register(
          registry,
          new Dialogue(
                "gossip_smith_making",
-               "No idea. But the deliveries come wrapped, and the window's been papered over since Tuesday. Papered! On a forge!",
+               "Nobody knows! They won't let anybody look inside.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Papered. Curious.")
+            .walkAway("I hope we find out.")
       );
       register(
          registry,
          new Dialogue(
-               "gossip_smith_rest", "Try telling them. The baker tried. Got a grunt and a 'soon'. That was four days ago.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gossip_smith_rest", "I told them that. They said they'd stop soon, and that was four days ago!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Soon. Sure.")
+            .walkAway("They must be tired.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_smith_interesting",
-               "That's all you have? I bring you papered windows and midnight hammering and I get 'interesting'.",
+               "It is! I've been trying to look through the window all week.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("It's very interesting.")
+            .walkAway("Tell me if you see anything.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_priest_doubt",
-               "Between you and me, I don't think the cleric believes half of what they preach. Seen them reading strange books.",
+               "The cleric reads a lot of strange books, and won't say what they're about.",
                20,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Everyone has doubts.", 0, "gossip_priest_everyone", false, null))
-            .addResponse(new Dialogue.DialogueResponse("That's concerning.", 0, "gossip_priest_concerning", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Everybody likes a good book.", 0, "gossip_priest_everyone", false, null))
+            .addResponse(new Dialogue.DialogueResponse("I'd be worried.", 0, "gossip_priest_concerning", false, null))
             .addResponse(new Dialogue.DialogueResponse("What kind of books?", 0, "gossip_priest_books", false, null))
       );
       register(
          registry,
          new Dialogue(
                "gossip_priest_everyone",
-               "Not out loud they don't. Not here. That's what the strange books are for, I'd wager. Somewhere to put them.",
+               "That's true. I like the ones with pictures.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Somewhere quiet. Right.")
+            .walkAway("Me too.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_priest_concerning",
-               "Is it? Half of me finds it comforting. A cleric who's certain of everything is the one I'd worry about.",
+               "Do you think so? The cleric's always been nice to me.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("There's that.")
+            .walkAway("I'm sure it's fine.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_priest_books",
-               "Couldn't see the spines. But he shelves them backwards. You only shelve a book backwards if you know exactly which one it is.",
+               "I saw one! It was all about potions. I think they're trying to make a new one.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Backwards. Noted.")
+            .walkAway("I'd like to try it.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_child_trouble",
-               "That Miller child got into the storage again. Third time this week! Parents don't even know.",
+               "One of the children keeps taking bread from the storage. That's three times this week!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -2669,154 +2669,154 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gossip_miller_kids",
-               "I was that kid, so I can't even be cross. It's always bread and never coin. Remember that part.",
+               "I did the same when I was little! I can't be angry about it.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Bread. I'll remember.")
+            .walkAway("I did too.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_miller_tell",
-               "And say what? 'Your child's hungry'? That sentence breaks something in a parent. I keep hoping it fixes itself.",
+               "You're right. I'll talk to their parents. Maybe they aren't getting enough to eat.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Maybe it will.")
+            .walkAway("I hope it helps.")
       );
       register(
          registry,
-         new Dialogue("gossip_miller_taking", "Bread. Only ever bread. ...You see it too, then.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("I see it.")
+         new Dialogue("gossip_miller_taking", "Only bread. I hope they aren't hungry. I'll leave out something for them tonight.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("That's kind of you.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_merchant_suspicious",
-               "That traveling merchant who comes through? The cartographer says their maps lead nowhere. Every single one.",
+               "I bought a map from a wandering trader, and it only showed the sea! The cartographer laughed at me.",
                10,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("That IS suspicious.", 0, "gossip_maps_suspicious", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Maybe they're just bad at their job.", 0, "gossip_maps_bad", false, null))
-            .addResponse(new Dialogue.DialogueResponse("Or they lead somewhere secret.", 0, "gossip_maps_secret", false, null))
+            .addResponse(new Dialogue.DialogueResponse("You were tricked!", 0, "gossip_maps_suspicious", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Maybe they made a mistake.", 0, "gossip_maps_bad", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Maybe there's treasure there.", 0, "gossip_maps_secret", false, null))
       );
       register(
          registry,
          new Dialogue(
                "gossip_maps_suspicious",
-               "And he only sells them here. The cartographer offered to trade routes and the man packed up mid-sentence.",
+               "I know! I paid five emeralds for it, too.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Mid-sentence. Hm.")
+            .walkAway("Ask for them back.")
       );
       register(
          registry,
          new Dialogue(
-               "gossip_maps_bad", "Bad maps lead somewhere wrong. His lead nowhere. Every single one.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gossip_maps_bad", "Maybe. The cartographer said I should have come to them first.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("A craftsman, then.")
+            .walkAway("Next time, then.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_maps_secret",
-               "That's what the fletcher said. Then he bought one. Hasn't mentioned it since, and he mentions everything.",
+               "Do you think so? I'd need a boat! I'm not a good swimmer.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Ask the fletcher. Got it.")
+            .walkAway("I'd get a boat first.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_elder_memory",
-               "The elder's been forgetting names. Called me by my father's name three times yesterday.",
+               "My grandfather keeps forgetting my name. He called me by my father's name three times yesterday.",
                0,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Age catches us all.", 0, "gossip_elder_age", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That happens when you're old.", 0, "gossip_elder_age", false, null))
             .addResponse(new Dialogue.DialogueResponse("That's sad.", 0, "gossip_elder_sad", false, null))
             .addResponse(new Dialogue.DialogueResponse("Maybe you look like him.", 0, "gossip_elder_look", false, null))
       );
       register(
          registry,
          new Dialogue(
-               "gossip_elder_age", "It does. Just strange it caught him all at once. Sharp as flint at midsummer, and now this.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gossip_elder_age", "I know. He used to remember everybody's birthday.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("All at once. Hm.")
+            .walkAway("I'm sorry.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_elder_sad",
-               "It is and it isn't. He smiles when he says the old names. Wherever he is right now, my father's alive there.",
+               "It is, a bit. He's happy, though, and he always smiles when he sees me.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Hold onto that.")
+            .walkAway("That's what matters.")
       );
       register(
          registry,
-         new Dialogue("gossip_elder_look", "Everyone says I do. ...I hope that's all it is.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("I'm sure it is.")
+         new Dialogue("gossip_elder_look", "Everybody says I do! We've got the same nose.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Ha! That must be why.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_night_wanderer",
-               "Someone's been walking the village at night. Not a guard. Same route, same pace, every night. The shepherd's seen them too.",
+               "I saw somebody walking around in the middle of the night! They went past my window twice.",
                15,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Probably can't sleep.", 0, "gossip_wander_sleep", false, null))
-            .addResponse(new Dialogue.DialogueResponse("That's creepy.", 0, "gossip_wander_creepy", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Maybe they couldn't sleep.", 0, "gossip_wander_sleep", false, null))
+            .addResponse(new Dialogue.DialogueResponse("That's scary.", 0, "gossip_wander_creepy", false, null))
             .addResponse(new Dialogue.DialogueResponse("Who was it?", 0, "gossip_wander_who", false, null))
       );
       register(
          registry,
          new Dialogue(
                "gossip_wander_sleep",
-               "For a month straight? Same route? Sleeplessness wanders. This walks like it's checking something.",
+               "They should be careful! There are zombies out there at night.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Checking. Great.")
+            .walkAway("I'll tell them, if I see them.")
       );
       register(
          registry,
          new Dialogue(
-               "gossip_wander_creepy", "Creepier: the dogs don't bark at them. Dogs bark at ME, and I feed half of them.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gossip_wander_creepy", "I know! I've locked my door every night since.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("The dogs. Wonderful.")
+            .walkAway("Good idea.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_wander_who",
-               "Can't tell. They walk past the torchlight, never through it. That's the part I keep chewing on.",
+               "It was too dark to see. I hope it wasn't a zombie!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Past. Not through. Right.")
+            .walkAway("Zombies knock louder.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_missing_cat",
-               "The fisherman keeps leaving fish scraps by the door. Won't say why. But the cat hasn't been home in days.",
+               "The fisherman's cat has been gone for days. He keeps leaving fish by the door for it.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -2829,72 +2829,72 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gossip_cat_eye",
-               "Gray one, torn ear, answers to nothing because it's a cat. He'd never ask you to look. He'll cry when you find it.",
+               "Would you? It's gray, and one of its ears is torn. He'd be so happy to have it back.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Gray, torn ear. On it.")
+            .walkAway("I'll look for it.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_cat_wander",
-               "This one doesn't. Nine years it's slept in that window. The scraps are him apologizing to a door.",
+               "This one never does! It's slept in his window for nine years.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("That's rough.")
+            .walkAway("I hope it comes back.")
       );
       register(
          registry,
          new Dialogue(
-               "gossip_cat_hope", "The whole wharf hopes. Nobody says it where he can hear. Fish scraps say enough.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gossip_cat_hope", "So does everybody. Cats are clever, so I think it'll come home when it's hungry.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Here's hoping.")
+            .walkAway("I'm sure it will.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_new_recipe",
-               "The butcher's been experimenting with new recipes. Won't say where they learned them. Taste different.",
+               "The butcher's been trying out new recipes. I had some stew yesterday that I'd never tasted before!",
                5,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("Different good or bad?", 0, "gossip_recipe_goodbad", false, null))
+            .addResponse(new Dialogue.DialogueResponse("Was it good or bad?", 0, "gossip_recipe_goodbad", false, null))
             .addResponse(new Dialogue.DialogueResponse("I'll stick to vegetables.", 0, "gossip_recipe_veg", false, null))
             .addResponse(new Dialogue.DialogueResponse("Change can be good.", 0, "gossip_recipe_change", false, null))
       );
       register(
          registry,
          new Dialogue(
-               "gossip_recipe_goodbad", "Good. TOO good. Like something you'd eat at a feast you weren't invited to.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gossip_recipe_goodbad", "Good! I had three bowls of it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("I'll try it anyway.")
+            .walkAway("I want to try it.")
       );
       register(
          registry,
-         new Dialogue("gossip_recipe_veg", "You and the farmer both. More for the rest of us.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("gossip_recipe_veg", "The farmer will be pleased! There are plenty of carrots.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
             .walkAway("Enjoy.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_recipe_change",
-               "That's what I said! The mason won't touch it though. He says food shouldn't surprise you twice.",
+               "I think so too! The mason won't try it. He only eats bread.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Twice. Ha.")
+            .walkAway("More for us!")
       );
       register(
          registry,
          new Dialogue(
                "gossip_tool_theft",
-               "Someone's been borrowing tools without asking. The toolsmith's fuming, creepers, that man won't let it go.",
+               "Somebody keeps borrowing the toolsmith's tools without asking, and the toolsmith is furious!",
                0,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -2907,41 +2907,41 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gossip_tools_notright",
-               "No. And the strange part? They come BACK. Cleaned. Sharpened, once. Who steals a hoe and returns it better?",
+               "It isn't. They always bring them back, though, and they clean them first!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Better than they left. Huh.")
+            .walkAway("That's a polite thief.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_tools_help",
-               "Then they should ask. Half this village would hand over a spade for a kind word. That's what stings him, I think. The not-asking.",
+               "Then they should just ask! I'd lend them anything they wanted.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("The not-asking. Yeah.")
+            .walkAway("So would I.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_tools_who",
-               "The toolsmith's got a list. Everyone's on it. Even me. Even the elder. That man has never lent a thing gladly in his life.",
+               "The toolsmith thinks it's all of us! I'm on the list, and I don't even like digging.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Even the elder. Ha.")
+            .walkAway("Ha! Am I on it?")
       );
    }
 
    private static void registerGatheringDialogues(Map<String, Dialogue> registry) {
       register(
          registry,
-         new Dialogue("gathering_attended_1", "Yesterday was nice.", 0, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("gathering_attended_1", "I had such a nice time yesterday.", 0, 999, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("It was.", 0, "gather_nice_was", false, null))
             .addResponse(new Dialogue.DialogueResponse("We should do it again.", 0, "gather_nice_again", false, null))
             .walkAway("Take care.")
@@ -2949,20 +2949,20 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "gather_nice_was", "Mm. The bench by the fire's got your dent in it now. That's how it starts.", -999, 999, Dialogue.DialogueType.GREETING
+               "gather_nice_was", "Didn't we? I stayed until everybody else had gone home.", -999, 999, Dialogue.DialogueType.GREETING
             )
             .walkAway("See you at the next one.")
       );
       register(
          registry,
          new Dialogue(
-               "gather_nice_again", "We will. These things find their own timing. Pushing them makes them parties.", -999, 999, Dialogue.DialogueType.GREETING
+               "gather_nice_again", "I hope we will! I'd do it every week if I could.", -999, 999, Dialogue.DialogueType.GREETING
             )
-            .walkAway("Then I'll wait.")
+            .walkAway("Me too.")
       );
       register(
          registry,
-         new Dialogue("gathering_attended_2", "You came to the gathering. That meant something.", 10, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("gathering_attended_2", "Thank you for coming to the gathering. I was happy to see you there.", 10, 999, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("Wouldn't miss it.", 0, "gather_meant_wouldnt", false, null))
             .addResponse(new Dialogue.DialogueResponse("It was good to be there.", 0, "gather_meant_good", false, null))
             .walkAway("*nod*")
@@ -2970,19 +2970,19 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "gather_meant_wouldnt", "You say that easy. Some folks born here still find reasons to miss it.", -999, 999, Dialogue.DialogueType.GREETING
+               "gather_meant_wouldnt", "I'm glad! Some people never come, and they don't know what they're missing.", -999, 999, Dialogue.DialogueType.GREETING
             )
-            .walkAway("Their loss.")
+            .walkAway("I'll be there next time too.")
       );
       register(
          registry,
-         new Dialogue("gather_meant_good", "It was good you were. The children noticed. They notice who shows up.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("They do.")
+         new Dialogue("gather_meant_good", "The children were so happy to see you! They talked about it all morning.", -999, 999, Dialogue.DialogueType.GREETING)
+            .walkAway("I liked seeing them too.")
       );
       register(
          registry,
          new Dialogue(
-               "gathering_attended_3", "Still thinking about yesterday. We don't all slow down like that very often.", 5, 999, Dialogue.DialogueType.GREETING
+               "gathering_attended_3", "I'm still thinking about yesterday. We're usually too busy to sit down together like that.", 5, 999, Dialogue.DialogueType.GREETING
             )
             .addResponse(new Dialogue.DialogueResponse("The village needed it.", 0, "gather_slow_needed", false, null))
             .addResponse(new Dialogue.DialogueResponse("I enjoyed it too.", 0, "gather_slow_enjoyed", false, null))
@@ -2992,23 +2992,23 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gather_slow_needed",
-               "Needed it more than anyone said out loud. You could feel the week come off people's shoulders.",
+               "We really did! We've all been working so hard.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("You could.")
+            .walkAway("You have.")
       );
       register(
          registry,
          new Dialogue(
                "gather_slow_enjoyed",
-               "Good. Next one, sit closer to the fire. The edge seats are for deciding whether you belong. You're past that.",
+               "Good! Come and sit next to me next time.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("Closer to the fire. Alright.")
+            .walkAway("I will.")
       );
       register(
          registry,
@@ -3019,34 +3019,34 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("gather_miss_busy", "Busy happens. The gathering doesn't keep score. ...I keep a little score.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("Then I owe you one.")
+         new Dialogue("gather_miss_busy", "That's alright. We'll save you some food next time!", -999, 999, Dialogue.DialogueType.GREETING)
+            .walkAway("Thank you!")
       );
       register(
          registry,
-         new Dialogue("gather_miss_next", "That's what the fisherman's said for six years. Don't become the fisherman.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("Ha. I won't.")
+         new Dialogue("gather_miss_next", "Good! The fisherman always says that, and he never comes.", -999, 999, Dialogue.DialogueType.GREETING)
+            .walkAway("Ha! I'll come.")
       );
       register(
          registry,
-         new Dialogue("gathering_missed_2", "You weren't there yesterday. Someone asked about you.", 5, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("gathering_missed_2", "You didn't come yesterday. Somebody was asking where you were!", 5, 999, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("I'll be there next time.", 0, "gather_asked_next", false, null))
             .addResponse(new Dialogue.DialogueResponse("Who asked?", 0, "gather_asked_who", false, null))
             .walkAway("*nod*")
       );
       register(
          registry,
-         new Dialogue("gather_asked_next", "Tell them, not me. It was the mason. Gruff ones notice hardest.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("The mason. Huh.")
+         new Dialogue("gather_asked_next", "Good! I'll tell the mason. That's who was asking.", -999, 999, Dialogue.DialogueType.GREETING)
+            .walkAway("That's kind of them.")
       );
       register(
          registry,
-         new Dialogue("gather_asked_who", "Not telling. Come to the next one. You'll work it out.", -999, 999, Dialogue.DialogueType.GREETING)
-            .walkAway("Fine. Deal.")
+         new Dialogue("gather_asked_who", "The mason! I was surprised too. The mason hardly ever talks.", -999, 999, Dialogue.DialogueType.GREETING)
+            .walkAway("I'll say hello.")
       );
       register(
          registry,
-         new Dialogue("gathering_missed_3", "Gathering went fine without you. Just so you know.", 0, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("gathering_missed_3", "You didn't come to the gathering. We had a nice time, though!", 0, 999, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("Good to hear.", 0, "gather_fine_good", false, null))
             .addResponse(new Dialogue.DialogueResponse("I figured.", 0, "gather_fine_figured", false, null))
             .walkAway("Right.")
@@ -3054,24 +3054,24 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "gather_fine_good", "It was fine. Fine's the word. ...The baker asked where you were, is all.", -999, 999, Dialogue.DialogueType.GREETING
+               "gather_fine_good", "It would have been nicer with you there.", -999, 999, Dialogue.DialogueType.GREETING
             )
-            .walkAway("Is all. Sure.")
+            .walkAway("Next time, then.")
       );
       register(
          registry,
          new Dialogue(
                "gather_fine_figured",
-               "Course you did. Nobody doubts the village manages. That's never been the question.",
+               "There was lots of food left over, so I'm not complaining!",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("Alright then.")
+            .walkAway("Lucky you!")
       );
       register(
          registry,
-         new Dialogue("gathering_missed_4", "You weren't there. It was still nice.", 0, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("gathering_missed_4", "You missed the gathering! It was lovely.", 0, 999, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("Glad it went well.", 0, "gather_shrug_glad", false, null))
             .addResponse(new Dialogue.DialogueResponse("I'll make the next one.", 0, "gather_shrug_make", false, null))
             .walkAway("See you around.")
@@ -3080,23 +3080,23 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gather_shrug_glad",
-               "It did. The shepherd told the one about the wolf and the boots. You've heard it. You'll hear it again.",
+               "It did! The shepherd told the one about the wolf who stole his boots. We all know it, and it's still funny.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("Looking forward to it.")
+            .walkAway("I want to hear it.")
       );
       register(
          registry,
          new Dialogue(
-               "gather_shrug_make", "So make it. I'm not your mother. ...The bread goes fast, get there early.", -999, 999, Dialogue.DialogueType.GREETING
+               "gather_shrug_make", "Good! Come early, because the bread goes fast.", -999, 999, Dialogue.DialogueType.GREETING
             )
-            .walkAway("Early. Got it.")
+            .walkAway("I'll be early.")
       );
       register(
          registry,
-         new Dialogue("gathering_missed_5", "The gathering was last night. ...You were missed.", 5, 999, Dialogue.DialogueType.GREETING)
+         new Dialogue("gathering_missed_5", "We had a gathering last night, and I missed you.", 5, 999, Dialogue.DialogueType.GREETING)
             .addResponse(new Dialogue.DialogueResponse("I'm sorry I wasn't there.", 0, "gather_missed_sorry", false, null))
             .addResponse(new Dialogue.DialogueResponse("What did I miss?", 0, "gather_missed_what", false, null))
             .walkAway("Understood.")
@@ -3105,27 +3105,27 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gather_missed_sorry",
-               "Don't be sorry at me. Just be there at the next one. Sorry's for endings, and this isn't one.",
+               "That's alright. Just come to the next one!",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("Then I will be.")
+            .walkAway("I will.")
       );
       register(
          registry,
          new Dialogue(
                "gather_missed_what",
-               "Nothing I can hand you. That's the trouble with these things. You had to be in the room.",
+               "Lots of food, and lots of talking! It's hard to tell you about it. You'll have to come and see.",
                -999,
                999,
                Dialogue.DialogueType.GREETING
             )
-            .walkAway("Yeah. Alright.")
+            .walkAway("I'd like that.")
       );
       register(
          registry,
-         new Dialogue("gossip_gathering_food", "Someone brought bread to the gathering. Still warm. Nobody knows who.", 0, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("gossip_gathering_food", "Somebody brought warm bread to the gathering, and nobody knows who it was!", 0, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("That's kind.", 0, "gather_bread_kind", false, null))
             .addResponse(new Dialogue.DialogueResponse("Probably the farmer.", 0, "gather_bread_farmer", false, null))
             .addResponse(new Dialogue.DialogueResponse("Mysterious.", 0, "gather_bread_mystery", false, null))
@@ -3134,30 +3134,30 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gather_bread_kind",
-               "Kind and shy. Someone wanted to give without being thanked. Village has at least one of those. I have suspicions.",
+               "It was! I wanted to say thank you, and I don't know who to say it to.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Keep your suspicions.")
+            .walkAway("Thank everybody!")
       );
       register(
          registry,
          new Dialogue(
-               "gather_bread_farmer", "The farmer can't keep a secret through supper. No. This was someone quieter.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gather_bread_farmer", "I asked the farmer, and it wasn't them.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Someone quieter. Hm.")
+            .walkAway("Maybe it was the butcher.")
       );
       register(
          registry,
-         new Dialogue("gather_bread_mystery", "The good kind. ...Third time this year, mind.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Agreed.")
+         new Dialogue("gather_bread_mystery", "I know! That's the third time this year. I love it.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("Me too.")
       );
       register(
          registry,
          new Dialogue(
                "gossip_gathering_song",
-               "The cleric was humming during the gathering. First time I've heard them hum in years.",
+               "The cleric was humming at the gathering! I haven't heard them do that for years.",
                0,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -3170,39 +3170,39 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gather_hum_nice",
-               "It was. Whatever's been sitting on that man lifted a little. Humming's how you can tell.",
+               "It was. I think they've been sad for a long time, so I was happy to hear it.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Good for him.")
+            .walkAway("I'm glad too.")
       );
       register(
          registry,
          new Dialogue(
                "gather_hum_song",
-               "Old one. Nobody remembers the words, just the shape of it. Everyone's grandmother hummed it different and everyone's certain theirs was right.",
+               "It's an old one. My grandmother used to sing it, and I've forgotten all the words!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("That's how songs go.")
+            .walkAway("You could make some up.")
       );
       register(
          registry,
          new Dialogue(
                "gather_hum_years",
-               "Years. Since before the fire, I'd put it. ...Good to hear it back.",
+               "Yes, years! They used to hum all the time.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Since the fire. Right.")
+            .walkAway("I'm glad they're happier.")
       );
       register(
          registry,
          new Dialogue(
-               "gossip_gathering_quiet", "Gatherings are nice. Nobody has to say anything. Just sit. Just be there.", 5, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gossip_gathering_quiet", "I like gatherings. You don't have to talk if you don't want to. You can just sit with people.", 5, 999, Dialogue.DialogueType.IDLE_CHAT
             )
             .addResponse(new Dialogue.DialogueResponse("Sometimes that's enough.", 0, "gather_quiet_enough", false, null))
             .addResponse(new Dialogue.DialogueResponse("Is that why you go?", 0, "gather_quiet_why", false, null))
@@ -3210,21 +3210,21 @@ class DialogueContent {
       );
       register(
          registry,
-         new Dialogue("gather_quiet_enough", "Most times, I'd say. Words wear out. Sitting doesn't.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
-            .walkAway("Sitting it is.")
+         new Dialogue("gather_quiet_enough", "It is for me! I'm not very good at talking.", -999, 999, Dialogue.DialogueType.IDLE_CHAT)
+            .walkAway("You're doing well.")
       );
       register(
          registry,
          new Dialogue(
-               "gather_quiet_why", "It's why everyone goes. We just don't say it. Saying it would be words.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gather_quiet_why", "Yes. It's nicer than sitting at home by myself.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Ha. Right.")
+            .walkAway("I think so too.")
       );
       register(
          registry,
          new Dialogue(
                "gathering_aftermath_1",
-               "The blacksmith told that story again. About the cat and the furnace. Everyone laughed anyway.",
+               "The blacksmith told the one about the cat and the furnace again. We've all heard it, and we still laughed.",
                0,
                999,
                Dialogue.DialogueType.IDLE_CHAT
@@ -3237,28 +3237,28 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gather_story_age",
-               "This one hasn't. It's the teller that got better. He needs it to land, so we need it to land. That's friendship.",
+               "It does! The cat gets bigger every time he tells it.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("That's friendship. Ha.")
+            .walkAway("Ha! I want to hear it.")
       );
       register(
          registry,
          new Dialogue(
                "gather_story_worse",
-               "You'll hear worse. Stick around long enough and you'll have your own story they tell anyway.",
+               "You haven't heard the one about the bucket yet. That's much worse!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Consider me warned.")
+            .walkAway("Oh no.")
       );
       register(
          registry,
          new Dialogue(
-               "gathering_aftermath_2", "Someone cried at the gathering. Nobody said anything. Nobody needed to.", 0, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gathering_aftermath_2", "Somebody was crying at the gathering, so we all went and sat with them.", 0, 999, Dialogue.DialogueType.IDLE_CHAT
             )
             .addResponse(new Dialogue.DialogueResponse("That's how it should be.", 0, "gather_cried_should", false, null))
             .addResponse(new Dialogue.DialogueResponse("Are they okay?", 0, "gather_cried_okay", false, null))
@@ -3268,27 +3268,27 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gather_cried_should",
-               "It's how it worked out, anyway. Planning that sort of grace never works. It has to just happen.",
+               "I think so too. Nobody should be sad all by themselves.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("It did.")
+            .walkAway("I hope they feel better.")
       );
       register(
          registry,
          new Dialogue(
                "gather_cried_okay",
-               "Getting there. Grief came to the gathering instead of staying home alone. That's the okayest it's been in a while.",
+               "They're a bit better now. They lost somebody, and they didn't want to be alone.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Glad they came.")
+            .walkAway("I'm glad they came.")
       );
       register(
          registry,
-         new Dialogue("gathering_aftermath_3", "They sang last night. I could hear it from my window.", 0, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("gathering_aftermath_3", "Everybody was singing last night! I could hear it from my window.", 0, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("What were they singing?", 0, "gather_sang_what", false, null))
             .addResponse(new Dialogue.DialogueResponse("That sounds nice.", 0, "gather_sang_nice", false, null))
             .walkAway("*nod*")
@@ -3297,24 +3297,24 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gather_sang_what",
-               "The walking song, at first. Then whatever the fiddle wanted. Windows were open all down the row, I noticed.",
+               "All the old songs. I knew every one of them, so I sang along in bed!",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Open windows. Nice.")
+            .walkAway("Ha! That's lovely.")
       );
       register(
          registry,
          new Dialogue(
-               "gather_sang_nice", "It was nicer inside, I'd bet. Next time neither of us listens from a window.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gather_sang_nice", "It was! Next time I'll go, instead of listening from my window.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Next time, then.")
+            .walkAway("I'll see you there.")
       );
       register(
          registry,
          new Dialogue(
-               "gathering_aftermath_4", "The baker brought extra bread. There were crumbs everywhere this morning.", 0, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gathering_aftermath_4", "The farmer brought so much bread! There were crumbs everywhere this morning.", 0, 999, Dialogue.DialogueType.IDLE_CHAT
             )
             .addResponse(new Dialogue.DialogueResponse("Sounds like a good night.", 0, "gather_crumbs_good", false, null))
             .addResponse(new Dialogue.DialogueResponse("That's generous of them.", 0, "gather_crumbs_generous", false, null))
@@ -3323,7 +3323,7 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "gather_crumbs_good", "The crumbs agree. Took half the morning to sweep.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gather_crumbs_good", "It was! It took me half the morning to sweep up, though.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
             .walkAway("Ha. True.")
       );
@@ -3331,47 +3331,47 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gather_crumbs_generous",
-               "Generous is the baker's whole language. Never says a warm word, feeds forty people unasked.",
+               "The farmer's always like that. They'd feed the whole village if they could.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Some language.")
+            .walkAway("That's kind.")
       );
       register(
          registry,
          new Dialogue(
                "gathering_aftermath_5",
-               "The cleric said something strange. About doors that aren't doors. Nobody knew what to make of it.",
+               "The cleric told us all about the Nether last night. The children couldn't sleep afterward!",
                0,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .addResponse(new Dialogue.DialogueResponse("What do you think they meant?", 0, "gather_doors_meant", false, null))
+            .addResponse(new Dialogue.DialogueResponse("What did they say about it?", 0, "gather_doors_meant", false, null))
             .addResponse(new Dialogue.DialogueResponse("The cleric says a lot of things.", 0, "gather_doors_lots", false, null))
-            .walkAway("Leave it there.")
+            .walkAway("I'll keep away from it.")
       );
       register(
          registry,
          new Dialogue(
                "gather_doors_meant",
-               "No idea. But he looked AT the church door when he said it. Like he was apologizing to it.",
+               "That it's hot, and it's full of lava, and the pigs walk on two legs! I don't believe the part about the pigs.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("At the door. Right.")
+            .walkAway("It's true, you know.")
       );
       register(
          registry,
          new Dialogue(
-               "gather_doors_lots", "He does. This one stuck though. Strange words stick where sermons slide off.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gather_doors_lots", "They do! I like the ones about potions better.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("They do.")
+            .walkAway("So do I.")
       );
       register(
          registry,
-         new Dialogue("gathering_aftermath_6", "Two of the farmers argued about the well. It got quiet after that.", 0, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("gathering_aftermath_6", "Two of the farmers had an argument at the gathering. They both think they grow the biggest pumpkins.", 0, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("Arguments happen.", 0, "gather_argue_happen", false, null))
             .addResponse(new Dialogue.DialogueResponse("Did they work it out?", 0, "gather_argue_workout", false, null))
             .walkAway("Hope it settles.")
@@ -3379,20 +3379,20 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "gather_argue_happen", "They do. This one's been coming since the drought. The gathering just gave it a room.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gather_argue_happen", "They do. Those two argue about it every year!", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Better there than the field.")
+            .walkAway("I hope they're still friends.")
       );
       register(
          registry,
          new Dialogue(
-               "gather_argue_workout", "They sat back down. Around here that IS working it out. The rest takes seasons.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gather_argue_workout", "No! They're going to measure them next week. Everybody's going to watch.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Seasons. Right.")
+            .walkAway("I want to see that.")
       );
       register(
          registry,
-         new Dialogue("gathering_aftermath_7", "The children fell asleep on the floor. Nobody moved them for hours.", 0, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("gathering_aftermath_7", "The children fell asleep on the floor at the gathering, and nobody wanted to wake them up.", 0, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("That's a good sign.", 0, "gather_kids_sign", false, null))
             .addResponse(new Dialogue.DialogueResponse("They felt safe.", 0, "gather_kids_safe", false, null))
             .walkAway("Good night for it.")
@@ -3400,24 +3400,24 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "gather_kids_sign", "Best sign there is. Children don't sleep where they don't feel safe. Never once in history.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
+               "gather_kids_sign", "I think so too! They'd played all day.", -999, 999, Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Never once. Yeah.")
+            .walkAway("They must have been tired.")
       );
       register(
          registry,
          new Dialogue(
                "gather_kids_safe",
-               "They did. Whole village watched them sleep and kept the voices low. Didn't even discuss it. Just did it.",
+               "They did! We all whispered for two hours so that we didn't wake them.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("*smile and go*")
+            .walkAway("That's lovely.")
       );
       register(
          registry,
-         new Dialogue("gathering_aftermath_8", "Someone brought flowers. Just set them on the table and sat down.", 0, 999, Dialogue.DialogueType.IDLE_CHAT)
+         new Dialogue("gathering_aftermath_8", "Somebody brought flowers to the gathering and put them on the table. It looked beautiful!", 0, 999, Dialogue.DialogueType.IDLE_CHAT)
             .addResponse(new Dialogue.DialogueResponse("Small things matter.", 0, "gather_flowers_small", false, null))
             .addResponse(new Dialogue.DialogueResponse("Who was it?", 0, "gather_flowers_who", false, null))
             .walkAway("*nod*")
@@ -3426,23 +3426,23 @@ class DialogueContent {
          registry,
          new Dialogue(
                "gather_flowers_small",
-               "That table's seen a hundred loaves and one bunch of flowers. Guess which one everyone mentioned this morning.",
+               "They do! Everybody was talking about them this morning.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("The flowers. Obviously.")
+            .walkAway("I'm not surprised.")
       );
       register(
          registry,
          new Dialogue(
                "gather_flowers_who",
-               "The shepherd. Don't tell him I told you. He'd stop doing it, and I want to see what he brings next.",
+               "It was the shepherd! Don't say I told you, because he's very shy about it.",
                -999,
                999,
                Dialogue.DialogueType.IDLE_CHAT
             )
-            .walkAway("Safe with me.")
+            .walkAway("I won't tell.")
       );
    }
 
@@ -3492,7 +3492,7 @@ class DialogueContent {
                999,
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
-            .walkAway("Get inside. Goodnight.")
+            .walkAway("I'll be careful. Goodnight.")
       );
       register(
          registry,
@@ -3569,7 +3569,7 @@ class DialogueContent {
       register(
          registry,
          new Dialogue("night_dream_cant", "Then why do my hands hurt in the morning?", -999, 999, Dialogue.DialogueType.NIGHT_SPECIAL)
-            .walkAway("I can't. Goodnight.")
+            .walkAway("I don't know! Goodnight.")
       );
       register(
          registry,
@@ -3662,7 +3662,7 @@ class DialogueContent {
                Dialogue.DialogueType.NIGHT_SPECIAL
             )
             .addResponse(new Dialogue.DialogueResponse("What did you do?", 0, "night_memory_did", false, null))
-            .walkAway("That's enough. Truly.")
+            .walkAway("They should have listened. Goodnight.")
       );
       register(
          registry,
