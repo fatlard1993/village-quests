@@ -32,6 +32,9 @@ public class DarkCornerQuest extends VillagerQuest {
 	/** Ground that reads as dark before the player starts, or there is no quest here. */
 	private static final int MIN_DARK_COLUMNS = 12;
 
+	/** Further above or below the middle than this is a roof, a treetop or a hole, not the ground that was asked about. */
+	private static final int ROOF = 3;
+
 	private final BlockPos corner;
 
 	private DarkCornerQuest(String requesterName, UUID villagerUuid, BlockPos corner) {
@@ -74,8 +77,8 @@ public class DarkCornerQuest extends VillagerQuest {
 		if (this.corner == null) {
 			return "find the dark ground near " + this.requesterName;
 		}
-		return "light the ground around " + this.corner.getX() + ", " + this.corner.getZ()
-			+ ": mobs need a light of exactly zero, so look at the ground and it will tell you which squares still are";
+		return "put torches on all the dark ground within " + RADIUS + " blocks of x " + this.corner.getX() + ", z " + this.corner.getZ()
+			+ ". Monsters only appear where there's no light from torches or lamps at all";
 	}
 
 	@Override
@@ -116,7 +119,7 @@ public class DarkCornerQuest extends VillagerQuest {
 		for (int dx = -RADIUS; dx <= RADIUS; dx++) {
 			for (int dz = -RADIUS; dz <= RADIUS; dz++) {
 				BlockPos ground = surfaceAt(world, centre.getX() + dx, centre.getZ() + dz);
-				if (ground == null) continue;
+				if (ground == null || Math.abs(ground.getY() - centre.getY()) > ROOF) continue;
 
 				if (world.getBrightness(LightLayer.BLOCK, ground.above()) == 0) {
 					dark++;
