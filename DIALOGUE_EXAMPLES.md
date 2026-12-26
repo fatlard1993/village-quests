@@ -5,113 +5,45 @@
 For when you need to write new dialogue quickly while maintaining the vision.
 
 ## The Golden Rule
-**Every line should feel like it comes from someone with their own concerns.**
-
-**Note:** These examples represent the target voice and tone. Some match lines already in `DialogueContent.java`; others are templates for new dialogue. All dialogue is hardcoded in Java source; see the writing guide for technical details.
+**Say it plainly.** Every line is understood on the first read, and everything it names is in the game.
+The full rule is at the top of the [writing guide](DIALOGUE_WRITING_GUIDE.md#the-first-rule-say-it-plainly).
 
 ## Quick Templates by Context
 
-### Morning Greetings
 ```java
-"*yawning* Oh, it's you."
-"Rooster was late again."
-"Slept wrong. Neck's been killing me."
-"You're up before the chickens. That's new."
-```
+// GREETINGS
+"Good morning! You're up early."
+"Hello again! Have you come to trade?"
 
-### Weather Comments (Not Small Talk)
-```java
-// RAIN
-"This rain... the well needed it."
-"Mud season again."
-"*looking at leaking roof* Great."
+// WEATHER
+"This rain's good for the crops."
+"My roof's leaking in this rain! Is yours all right?"
 
-// STORM
-"Animals are restless. Storm's coming."
-"Should board up the windows..."
-"Lost three fenceposts last time. Three."
-```
+// WORK: what, how many, where, who for
+"Would you bring me 4 iron ingots? I want to mend the golem."
+"There are zombies by the east field. Would you deal with them before it gets dark?"
 
-### Work Requests (Natural, Not Quest-Like)
-```java
-"*wiping sweat* The harvest is... overwhelming."
-"Could use another pair of hands. Paying hands."
-"Got strong arms? Got work."
-"Help me today, I'll remember tomorrow."
-```
+// DONE
+"Thank you! I can finish my roof now."
 
-### Quest Complete (Human Impact, Not Rewards)
-```java
-"It's done? Good. The children will eat."
-"*exhales* That's one less worry."
-"You actually did it. Huh."
-"We made bread yesterday. First in weeks."
-```
+// SAYING NO TO SOMETHING WRONG (player)
+"No. That would only make it worse."
+"I won't do that, but I'll listen."
 
-### Refusing Misnomer Quests (Player Responses)
-```java
-"I... no. No, I'm not doing that."
-"What would that even fix?"
-"Slow down. Tell me what's actually wrong."
-"I can't give you that. But I can listen."
-"That's not help. That's just a different kind of hurt."
-```
+// SMALL TALK: something from their own day
+"I've been weeding since sunrise, and my back hurts."
+"The chickens got out again! I found one on my roof."
 
-### Idle Observations
-```java
-"My daughter asked where birds go when they die."
-"The well's getting low. Third year now."
-"Saw the baker crying yesterday. Didn't ask."
-"That sound last night... you heard it too?"
-"Bees are late this year. Noticed that?"
-"The fisherman's cat hasn't been home in days."
-```
+// LIKING YOU MORE, OR LESS
+"I'm glad you came back."
+"You took something from our chest. Please put it back."
 
-### Reputation Shifts (Subtle)
-```java
-// GAINING TRUST
-"You're still here."
-"Starting to see why they talk about you."
-"*leaves the door open when you approach*"
-
-// LOSING TRUST
-"*steps back slightly*"
-"We were just starting to trust you."
-"I thought you'd be different. Guess not."
-```
-
-### Children (Direct, Unfiltered)
-```java
-"You smell funny!"
-"My mom says you're dangerous but you look normal."
-"Wanna see a dead frog?"
-"Why are adults always tired?"
+// CHILDREN: direct, excited, about something they saw
 "I named a chicken after you! Don't tell her."
-"Why is everything squares? Even the sun."
-```
+"Why is everything squares? Even the sun is a square."
 
-### Silence and Refusal
-```java
-"..."
-"*looks away*"
-"*walks away without responding*"
-null // Sometimes no response IS the response
-```
-
-### Time Passing References
-```java
-"Been three days since the last trader."
-"Tomorrow marks a year since father..."
-"Can't remember when this started feeling normal."
-"Same view every morning. Still not tired of it."
-```
-
-### Things Left Unsaid
-```java
-"I used to think about leaving. Still do, some mornings."
-"You ever notice how quiet it gets right before dawn?"
-"*stares at the empty house across the road*"
-"*opens mouth, closes it, goes back to work*"
+// TALES: a true thing about the game
+"If a creeper hisses, run away! It'll calm down if you get far enough."
 ```
 
 ## What NOT to Write
@@ -142,19 +74,19 @@ This is when dialogue sounds cryptically poetic instead of human. Villagers are 
 "Something about this hour feels thin."
 
 // ✅ GROUNDED: sounds like a person
-"You've been here a while. Longer than some."
-"Even the bugs shut up around now."
-"Saw the kids playing near your place."
-"Good morning. Don't know why I'm in a good mood. Don't ruin it."
+"You've been here for a while now! Do you like it?"
+"It's so quiet out there tonight."
+"The children talk about you all the time."
+"I'm in such a good mood today, and I don't even know why."
 ```
 
-The difference: moonfaced prose strips specificity until only atmosphere remains. Grounded prose keeps the **specific detail** that makes it real. "The silence holds" has no handhold. "Even the bugs shut up" has bugs. Bugs are real. See the full writing guide for detailed examples.
+The difference: moonfaced prose strips the facts out until only atmosphere is left. Grounded prose says the thing, with the detail that makes it real.
 
 ## Quick Checks Before Adding Dialogue
 
 1. **The Stranger Test**: Would this make sense if said to a stranger on the street?
 2. **The Child Test**: Would a child understand this person has feelings?
-3. **The Silence Test**: Could silence work better here?
+3. **The Look Test**: If the player goes looking for what this names, will they find it?
 4. **The Center Test**: Is this about the villager or the player?
 5. **The Variety Test**: Does this sound like the last three lines you wrote? If yes, find a different shape.
 6. **The Pool Test**: Look at the whole variant pool you're adding to. If more than a quarter of it shares one shape (trail-offs, bare emotes, aphorism closers), the pool is a formula — vary the pool, not just the line.
@@ -167,19 +99,15 @@ The difference: moonfaced prose strips specificity until only atmosphere remains
 ## Formatting Patterns
 
 - `*action in asterisks*` for physical actions — **also sparingly.** Most lines need no stage direction; when every line opens with `*wipes hands*` the body reads as template.
-- `...` for trailing off; **use sparingly, earns its weight through rarity**
-- Short sentences. Fragments even. **But not for everyone** — some villagers ramble, over-explain, or lose the thread. Uniform terseness is its own tic.
-- Interruptions that don't finish
-- Subject changes that say more than the confession would have
+- `...` for trailing off: hardly ever. Finish the sentence.
+- Whole sentences. Some villagers say more than others; none of them talk in fragments.
 
 ## Remember
 
 When in doubt:
-- Make it shorter
-- Make it about them, not the player
-- Make it specific to their life, not generically weighted
-- Consider saying nothing
-- Think about what they're NOT saying, then find a way to show it that isn't always "... never mind"
+- Make it clearer, then shorter
+- Make it about something real in their day
+- If the player might go and look for it, make sure it is there
 
 The moment it sounds like a video game NPC, start over.
-The moment every villager sounds the same kind of mysterious, start over.
+The moment every villager sounds mysterious, start over.

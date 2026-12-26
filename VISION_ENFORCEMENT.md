@@ -48,7 +48,7 @@ dialogue.add("You gained 5 reputation!"); // WRONG: Numbers break immersion
 if (isMorning) {
     options.add("Fresh harvest this morning!");
 } else if (isNight) {
-    options.add("Dark times require holy items...");
+    options.add("I need something to help me against the monsters tonight.");
 }
 
 // BAD: Generic greetings
@@ -60,7 +60,7 @@ options.add("Hello adventurer!"); // Too game-y
 // GOOD: Memory affects tone
 if (recentTragedyInVillage()) {
     dialogue = dialogue.replace("!", "."); // Subdued tone
-    dialogue = "Sorry, I'm... not myself today.";
+    dialogue = "I'm sad today. We lost somebody.";
 }
 
 // BAD: Always chipper
@@ -227,16 +227,18 @@ private String getLoreDialogue() {
 }
 ```
 
-### Never Explain Fully
+### Tell One True Thing
 ```java
-// GOOD: Suggestive fragments
+// GOOD: something the player can use or go and see
+"Creepers are scared of cats. That's why I've got one!"
+"There's often a chest beside a ruined portal."
+
+// BAD: a hint at nothing
 "The old texts mention this before..."
-"My grandmother whispered about such things..."
 "Perhaps it's nothing, but..."
 
-// BAD: Lore dumps
+// BAD: a lecture
 "Let me tell you the complete history of our village..."
-"The ancient prophecy states that..."
 ```
 
 ## Code Review Checklist
