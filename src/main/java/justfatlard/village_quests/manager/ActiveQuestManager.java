@@ -27,6 +27,7 @@ import justfatlard.village_quests.quest.QuestRarityManager;
 import justfatlard.village_quests.quest.RedirectQuest;
 import justfatlard.village_quests.quest.TimeSensitiveQuest;
 import justfatlard.village_quests.quest.VillagerMemory;
+import justfatlard.village_quests.quest.VillageDevelopmentQuest;
 import justfatlard.village_quests.quest.VillagerQuest;
 import justfatlard.village_quests.reputation.BehaviorReputationTracker;
 import justfatlard.village_quests.reputation.ReputationEvent;
@@ -537,7 +538,7 @@ public class ActiveQuestManager {
             }
          }
 
-         if (quest.getType() == VillagerQuest.QuestType.VILLAGE_DEVELOPMENT) {
+         if (quest instanceof VillageDevelopmentQuest) {
             memoryType = VillagerMemory.MemoryType.HOME_REBUILT;
          }
 

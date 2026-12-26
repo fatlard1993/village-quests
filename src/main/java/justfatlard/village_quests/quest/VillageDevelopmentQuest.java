@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.server.level.ServerPlayer;
 
-class VillageDevelopmentQuest extends VillagerQuest {
+public class VillageDevelopmentQuest extends VillagerQuest {
    private static final int BEDS = 2;
    private final Standing beds;
 
