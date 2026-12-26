@@ -16,12 +16,15 @@ import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class MemorialQuest extends VillagerQuest {
    private static final Map<UUID, List<MemorialQuest.MemorialSite>> VILLAGE_MEMORIALS = new ConcurrentHashMap<>();
    private final String deceasedName;
    private final BlockPos memorialLocation;
    private final MemorialQuest.MemorialType memorialType;
+   private static final int REACH = 16;
+   private BlockPos marked;
 
    public static List<MemorialQuest.MemorialSite> getMemorials(UUID villageId) {
       return villageId == null ? null : VILLAGE_MEMORIALS.get(villageId);
@@ -50,93 +53,56 @@ public class MemorialQuest extends VillagerQuest {
          case FLOWERS -> this.pickFlowerDescription();
          case CAIRN -> this.pickCairnDescription();
          case CANDLE -> this.pickCandleDescription();
-         default -> this.deceasedName + " is gone. Will you help me mark it?";
+         default -> this.deceasedName + " has died. Would you help me remember them?";
       };
    }
 
    private String pickFlowerDescription() {
       String[] variants = new String[]{
-         this.requesterName
-            + ": \""
-            + this.deceasedName
-            + " is gone. I can't. I keep walking past where they used to stand. Could you put flowers there? I can't go near it yet.\"",
-         this.requesterName
-            + ": \"*staring at nothing* "
-            + this.deceasedName
-            + " loved the wildflowers by the path. Put some where... where it happened. Please.\"",
-         this.requesterName
-            + ": \"I want to put something where "
-            + this.deceasedName
-            + " used to sit. Flowers. Something alive. I can't do it myself. My hands...\""
+         this.requesterName + ": \"" + this.deceasedName + " has died, and I miss them. Would you plant a flower near the bell to remember them by?\"",
+         this.requesterName + ": \"" + this.deceasedName + " loved flowers. Now that they're gone, I'd like one growing near the bell. Would you plant it for me?\""
       };
       return variants[ThreadLocalRandom.current().nextInt(variants.length)];
    }
 
    private String pickCairnDescription() {
       String[] variants = new String[]{
-         this.requesterName + ": \"A stone. Just a stone where " + this.deceasedName + " used to work. So people remember someone stood there.\"",
-         this.requesterName
-            + ": \"*voice steady* "
-            + this.deceasedName
-            + " built things. Stone and mortar. A cairn would be right. By their bench.\"",
-         this.requesterName + ": \"I want to mark it. Where " + this.deceasedName + "... where it happened. Stone. Something that lasts.\""
+         this.requesterName + ": \"" + this.deceasedName + " has died. Would you put a stone down near the bell, so that people remember them? Cobblestone will do.\"",
+         this.requesterName + ": \"I want something that will last, to remember " + this.deceasedName + " by. Would you put a stone near the bell? Cobblestone will do.\""
       };
       return variants[ThreadLocalRandom.current().nextInt(variants.length)];
    }
 
    private String pickCandleDescription() {
       String[] variants = new String[]{
-         this.requesterName + ": \"Light a candle for " + this.deceasedName + ". By the bell, or where they worked. Somewhere the light won't go out.\"",
-         this.requesterName + ": \"" + this.deceasedName + " was afraid of the dark. *catches self* ...Was. Light something for them. Please.\"",
-         this.requesterName
-            + ": \"I keep a candle in my window. For "
-            + this.deceasedName
-            + ". But I need one where everyone can see it. So they remember too.\""
+         this.requesterName + ": \"" + this.deceasedName + " has died. Would you light a candle or a lantern near the bell, to remember them by?\"",
+         this.requesterName + ": \"" + this.deceasedName + " was scared of the dark. Would you put a candle or a lantern near the bell for them?\""
       };
       return variants[ThreadLocalRandom.current().nextInt(variants.length)];
    }
 
    @Override
    public String getObjective() {
-      switch (this.memorialType) {
-         case FLOWERS:
-            return "put flowers where " + this.deceasedName + " used to be";
-         case CAIRN:
-            return "place a stone marker for " + this.deceasedName;
-         case CANDLE:
-            return "light a candle for " + this.deceasedName;
-         default:
-            return "mark the place for " + this.deceasedName;
-      }
+      if (this.marked != null) return "You've marked the place for " + this.deceasedName + ". Go back and tell " + this.requesterName + "";
+      String what = switch (this.memorialType) {
+         case FLOWERS -> "plant a flower";
+         case CAIRN -> "put down a block of stone or cobblestone";
+         case CANDLE -> "put down a candle, lantern or torch";
+      };
+      return what + " within " + REACH + " blocks of the village bell, to remember " + this.deceasedName + "";
    }
 
    @Override
    public boolean checkCompletion(ServerPlayer player) {
-      if (this.completed) {
-         return true;
-      } else {
-         ServerLevel radius = player.level();
-         if (!(radius instanceof ServerLevel)) {
-            return false;
-         } else {
-            ServerLevel world = radius;
-            int radiusx = 5;
+      return this.completed || this.marked != null;
+   }
 
-            for (int x = -radiusx; x <= radiusx; x++) {
-               for (int y = -3; y <= 5; y++) {
-                  for (int z = -radiusx; z <= radiusx; z++) {
-                     BlockPos pos = this.memorialLocation.offset(x, y, z);
-                     Block block = world.getBlockState(pos).getBlock();
-                     if (this.matchesMemorialType(block)) {
-                        return true;
-                     }
-                  }
-               }
-            }
-
-            return false;
-         }
-      }
+   /** Only what is put down for it: there is nearly always a torch or some cobblestone by the bell already. */
+   @Override
+   public boolean onPlaced(ServerPlayer player, BlockPos pos, BlockState placed) {
+      if (this.marked != null || !Bearing.within(this.memorialLocation, pos, REACH) || !this.matchesMemorialType(placed.getBlock())) return false;
+      this.marked = pos.immutable();
+      return true;
    }
 
    private boolean matchesMemorialType(Block block) {
@@ -208,15 +174,14 @@ public class MemorialQuest extends VillagerQuest {
          default -> "memorial";
       };
       String[] responses = new String[]{
-         "I didn't think it would help. Putting something there. But it does.",
-         "They'd say it's too much fuss. They were like that.",
-         "I keep coming back to look at it. I don't know why. But I keep coming back."
-      };
+            "I went to look at it, and it helped.",
+            "They'd have told us not to make a fuss.",
+            "I'll stop there every morning."
+         };
       String response = responses[ThreadLocalRandom.current().nextInt(responses.length)];
       VillagerVoice.queueBeats(player, this.villagerUuid, this.requesterName, java.util.List.of(
-         "*stands at the memorial a long while*",
          response,
-         "Thank you. For doing what I couldn't."
+         "Thank you. I couldn't have done it by myself."
       ));
       VillagerMemory.recordMemory(this.villagerUuid, VillagerMemory.MemoryType.HOME_REBUILT);
       ServerLevel village = player.level();
@@ -224,7 +189,7 @@ public class MemorialQuest extends VillagerQuest {
          Village villagex = VillageQuests.getVillageManager().findNearestVillage(village, this.memorialLocation);
          if (villagex != null) {
             registerMemorial(
-               villagex.getId(), new MemorialQuest.MemorialSite(this.memorialLocation, this.deceasedName, this.memorialType, village.getGameTime())
+               villagex.getId(), new MemorialQuest.MemorialSite(this.marked == null ? this.memorialLocation : this.marked, this.deceasedName, this.memorialType, village.getGameTime())
             );
          }
       }
@@ -236,21 +201,18 @@ public class MemorialQuest extends VillagerQuest {
    private void scheduleAftermathMail(ServerPlayer player, String memorialWord) {
       String[] variants = switch (this.memorialType) {
          case FLOWERS -> new String[]{
-            "Someone put flowers next to the memorial. I don't know who. But the spot isn't bare anymore.",
-            "The petals are starting to dry. I put fresh ones next to them. Didn't plan to. Just did.",
-            "A bee found the flowers. Sat on them for a long time. I watched it until it left."
+            "Somebody has planted more flowers next to the one you planted for " + this.deceasedName + ". It looks lovely.",
+            "There was a bee on the flower you planted for " + this.deceasedName + " this morning. I watched it for a while."
          };
          case CAIRN -> new String[]{
-            "I went to check on " + this.deceasedName + "'s marker this morning. It's still there. Of course it is. Stone doesn't go anywhere.",
-            "Someone left a poppy on the cairn. Wasn't me. Wasn't you. Didn't ask who.",
-            "Moss is already starting on the edges. " + this.deceasedName + " would have said that's how you know stone belongs."
+            "I visited the stone you put down for " + this.deceasedName + " this morning. It helps to have somewhere to go.",
+            "Somebody left a poppy on the stone for " + this.deceasedName + ". I don't know who it was, but it was kind of them."
          };
          case CANDLE -> new String[]{
-            "The candle went out in the rain. I relit it. I'll keep relighting it.",
-            "I sat by the candle last night. Didn't say anything. Didn't need to.",
-            "The light catches the wall in a way I didn't expect. It looks warm. " + this.deceasedName + " would have noticed that."
+            "I sat by the light you put up for " + this.deceasedName + " last night. Thank you for doing that.",
+            "Everybody can see the light you put up for " + this.deceasedName + ". People stop there to talk about them."
          };
-         default -> new String[]{"I went back to look at it. It's still there. That's enough."};
+         default -> new String[]{"I visited it again today. Thank you for your help."};
       };
       String content = variants[ThreadLocalRandom.current().nextInt(variants.length)] + "\n\n" + this.requesterName;
       QuestCompletionMailSystem.scheduleCreationAftermathLetter(player, this.requesterName, this.villagerUuid, content);
@@ -265,9 +227,7 @@ public class MemorialQuest extends VillagerQuest {
          return null;
       } else {
          String deceasedName = WitnessedDeathTracker.getVillageGriefName();
-         if (deceasedName == null) {
-            deceasedName = "someone we lost";
-         }
+         if (deceasedName == null || "the fire".equals(deceasedName)) return null;
 
          BlockPos center = village.getCenter();
          int offsetX = ThreadLocalRandom.current().nextInt(-5, 6);
