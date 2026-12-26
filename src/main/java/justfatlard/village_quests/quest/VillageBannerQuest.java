@@ -69,6 +69,11 @@ public class VillageBannerQuest extends VillagerQuest {
 	}
 
 	@Override
+	public long patienceMs() {
+		return A_WEEK;
+	}
+
+	@Override
 	public String getObjective() {
 		return "fly a banner near the village with at least " + REQUIRED_LAYERS
 			+ " patterns on it: a loom layers them one at a time from a banner, a dye and a pattern";

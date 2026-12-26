@@ -59,6 +59,11 @@ public class ApprenticeQuest extends VillagerQuest {
    }
 
    @Override
+   public long patienceMs() {
+      return A_WEEK;
+   }
+
+   @Override
    public String getObjective() {
       return this.requesterName + " needs a " + this.requiredItem.getName(this.requiredItem.getDefaultInstance()).getString().toLowerCase() + ", wants to set up a station for the kid";
    }
@@ -360,6 +365,11 @@ public class ApprenticeQuest extends VillagerQuest {
       }
 
       @Override
+      public long patienceMs() {
+         return A_WEEK;
+      }
+
+      @Override
       public String getObjective() {
          return "bring " + this.describeMaterials() + " to " + this.requesterName + ", for their apprentice to practise with";
       }
@@ -451,6 +461,11 @@ public class ApprenticeQuest extends VillagerQuest {
       @Override
       public String getDescription() {
          return this.requesterName + ": \"My apprentice has finished the first thing they ever made! Come and see it.\"";
+      }
+
+      @Override
+      public long patienceMs() {
+         return A_WEEK;
       }
 
       @Override

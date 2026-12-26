@@ -61,6 +61,11 @@ public class SpecimenRetrievalQuest extends VillagerQuest {
    }
 
    @Override
+   public long patienceMs() {
+      return A_WEEK;
+   }
+
+   @Override
    public String getObjective() {
       if (this.specimen.isBucketType()
          && this.specimen.bucketItem != null

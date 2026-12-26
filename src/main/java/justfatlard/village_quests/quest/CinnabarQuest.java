@@ -34,6 +34,11 @@ public class CinnabarQuest extends VillagerQuest {
     }
 
     @Override
+    public long patienceMs() {
+        return A_WEEK;
+    }
+
+    @Override
     public String getObjective() {
         return "Bring " + requesterName + " 6 cinnabar blocks from the sulfur caves deep underground";
     }

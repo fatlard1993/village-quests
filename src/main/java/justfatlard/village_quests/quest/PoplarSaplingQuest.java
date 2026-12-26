@@ -35,6 +35,11 @@ public class PoplarSaplingQuest extends VillagerQuest {
     }
 
     @Override
+    public long patienceMs() {
+        return A_WEEK;
+    }
+
+    @Override
     public String getObjective() {
         return "Bring " + requesterName + " poplar saplings ×" + REQUIRED_AMOUNT
             + " (find them in the Dappled Forest or trade with a wandering merchant)";

@@ -36,6 +36,11 @@ public class RedShrubQuest extends VillagerQuest {
     }
 
     @Override
+    public long patienceMs() {
+        return A_WEEK;
+    }
+
+    @Override
     public String getObjective() {
         return "Bring " + requesterName + " red shrubs ×" + REQUIRED_AMOUNT
             + " (found in the Dappled Forest, low, bright-red leafed plants)";

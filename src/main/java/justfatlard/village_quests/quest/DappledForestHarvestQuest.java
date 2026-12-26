@@ -34,6 +34,11 @@ public class DappledForestHarvestQuest extends VillagerQuest {
     }
 
     @Override
+    public long patienceMs() {
+        return A_WEEK;
+    }
+
+    @Override
     public String getObjective() {
         int have = 0; // updated dynamically in getObjective call context
         return "Bring " + requesterName + " shelf mushrooms ×" + REQUIRED_AMOUNT

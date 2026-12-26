@@ -2,6 +2,8 @@ package justfatlard.village_quests.util;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import justfatlard.village_quests.manager.ActiveQuestManager;
 import justfatlard.village_quests.quest.VillagerQuest;
 import net.minecraft.ChatFormatting;
@@ -131,8 +133,9 @@ public final class QuestBook {
 	private static String whatAndWhere(ServerPlayer player, VillagerQuest quest) {
 		String objective = quest.getObjective();
 		String whereabouts = quest.whereabouts(player);
-		if (whereabouts == null) return objective;
-		return objective == null || objective.isBlank() ? whereabouts : objective + "\n\n" + whereabouts;
+		String timeLeft = quest.timeLeft(player);
+		return Stream.of(objective, whereabouts, timeLeft == null ? null : "Time left: " + timeLeft)
+			.filter(line -> line != null && !line.isBlank()).collect(Collectors.joining("\n\n"));
 	}
 
 	/** Room the heading and the objective take out of the first and last leaves. */

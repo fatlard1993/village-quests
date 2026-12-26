@@ -34,6 +34,11 @@ public class SulfurCubeCaptureQuest extends VillagerQuest {
     }
 
     @Override
+    public long patienceMs() {
+        return A_WEEK;
+    }
+
+    @Override
     public String getObjective() {
         return "Bring a sulfur cube in a bucket (capture a large sulfur cube from the sulfur caves)";
     }

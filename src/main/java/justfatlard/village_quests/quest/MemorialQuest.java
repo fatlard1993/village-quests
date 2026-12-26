@@ -82,6 +82,11 @@ public class MemorialQuest extends VillagerQuest {
    }
 
    @Override
+   public long patienceMs() {
+      return A_WEEK;
+   }
+
+   @Override
    public String getObjective() {
       if (this.marked != null) return "You've marked the place for " + this.deceasedName + ". Go back and tell " + this.requesterName + "";
       String what = switch (this.memorialType) {

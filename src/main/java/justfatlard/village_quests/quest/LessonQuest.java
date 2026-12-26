@@ -195,6 +195,11 @@ public final class LessonQuest extends VillagerQuest {
 	}
 
 	@Override
+	public long patienceMs() {
+		return A_WEEK;
+	}
+
+	@Override
 	public String getObjective() {
 		return this.lesson().objective().replace("{name}", this.requesterName);
 	}

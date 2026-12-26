@@ -196,7 +196,30 @@ public abstract class VillagerQuest {
     * or with them away. Longer for work that means a journey.
     */
    public long patienceMs() {
-      return 30L * 60L * 1000L;
+      return switch (this.type) {
+         case CREATION, VILLAGE_DEVELOPMENT, PLOT_PURCHASE, DEEP -> A_WEEK;
+         default -> HALF_AN_HOUR;
+      };
+   }
+
+   protected static final long HALF_AN_HOUR = 30L * 60L * 1000L;
+   protected static final long A_WEEK = 7L * 24L * 60L * 60L * 1000L;
+
+   /** How much longer the villager will wait, as the quest book says it; null for a quest with no end. */
+   public String timeLeft(ServerPlayer player) {
+      long patience = this.patienceMs();
+      return patience == Long.MAX_VALUE ? null : inWords(this.acceptedAtMs + patience - System.currentTimeMillis());
+   }
+
+   protected static String inWords(long ms) {
+      long minutes = Math.max(0L, ms) / 60000L;
+      if (minutes < 1L) return "less than a minute";
+      if (minutes < 60L) return counted(minutes, "minute");
+      return minutes < 48L * 60L ? counted(minutes / 60L, "hour") : counted(minutes / (24L * 60L), "day");
+   }
+
+   private static String counted(long many, String what) {
+      return many + " " + what + (many == 1L ? "" : "s");
    }
 
    /**

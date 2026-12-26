@@ -35,6 +35,11 @@ public class BounceMusicDiscQuest extends VillagerQuest {
     }
 
     @Override
+    public long patienceMs() {
+        return A_WEEK;
+    }
+
+    @Override
     public String getObjective() {
         return "bring " + requesterName + " the music disc called Bounce: look in minecart chests where old mineshafts run through sulfur caves";
     }

@@ -53,13 +53,20 @@ public abstract class MobEventQuest extends TimeSensitiveQuest {
    }
 
    @Override
+   public String timeLeft(ServerPlayer player) {
+      if (this.handled || !this.started()) return null;
+      long ticks = this.minutes() * TICKS_A_MINUTE - (player.level().getServer().getTickCount() - this.questStartTick);
+      return inWords(Math.max(0L, ticks) * 50L);
+   }
+
+   @Override
    public void onAccept(ServerPlayer player) {
       this.spawnMobs(player.level());
    }
 
    @Override
    protected boolean hasExpired(ServerLevel world) {
-      return this.questStartTick >= 0L && world.getServer().getTickCount() - this.questStartTick > this.minutes() * TICKS_A_MINUTE;
+      return this.started() && world.getServer().getTickCount() - this.questStartTick > this.minutes() * TICKS_A_MINUTE;
    }
 
    /** Settled where it happens, so the walk back to say so is not against the clock. */

@@ -33,6 +33,11 @@ public class BuilderMaterialsQuest extends VillagerQuest {
     }
 
     @Override
+    public long patienceMs() {
+        return A_WEEK;
+    }
+
+    @Override
     public String getObjective() {
         return "bring 32 cobblestone to " + requesterName + ", for the builder";
     }

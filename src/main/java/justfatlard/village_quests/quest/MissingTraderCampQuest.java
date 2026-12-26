@@ -69,6 +69,11 @@ public class MissingTraderCampQuest extends VillagerQuest {
     }
 
     @Override
+    public long patienceMs() {
+        return A_WEEK;
+    }
+
+    @Override
     public String getObjective() {
         return this.foundCamp
             ? "The camp is empty. Take the compass from the barrel back to " + requesterName

@@ -66,6 +66,11 @@ public class CastleScoutQuest extends VillagerQuest {
     }
 
     @Override
+    public long patienceMs() {
+        return A_WEEK;
+    }
+
+    @Override
     public String getObjective() {
         return this.hasVisitedCastle
             ? "You found the old castle. Go back and tell " + requesterName

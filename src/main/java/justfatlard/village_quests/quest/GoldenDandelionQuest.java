@@ -40,6 +40,11 @@ public class GoldenDandelionQuest extends VillagerQuest {
     }
 
     @Override
+    public long patienceMs() {
+        return A_WEEK;
+    }
+
+    @Override
     public String getObjective() {
         return "Bring " + requesterName + " a golden dandelion (craft: 1 dandelion + 8 gold nuggets)";
     }

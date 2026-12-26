@@ -5,7 +5,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
 public abstract class TimeSensitiveQuest extends VillagerQuest {
-   protected long questStartTick = -1L;
+   private static final long NOT_YET = Long.MIN_VALUE;
+   protected long questStartTick = NOT_YET;
    protected boolean expired = false;
 
    public TimeSensitiveQuest(VillagerQuest.QuestType type, String requesterName, UUID villagerUuid, int reputationShift) {
@@ -14,9 +15,13 @@ public abstract class TimeSensitiveQuest extends VillagerQuest {
 
    /** Called by ActiveQuestManager.acceptQuest() so the timer starts at acceptance, not at first check. */
    public void initAtAcceptance(long serverTick) {
-      if (this.questStartTick < 0L) {
+      if (this.questStartTick == NOT_YET) {
          this.questStartTick = serverTick;
       }
+   }
+
+   protected boolean started() {
+      return this.questStartTick != NOT_YET;
    }
 
    public boolean isExpired() {
@@ -29,7 +34,7 @@ public abstract class TimeSensitiveQuest extends VillagerQuest {
    public boolean checkCompletion(ServerPlayer player) {
       ServerLevel world = player.level();
       // Fallback init in case initAtAcceptance was not called (e.g. loaded from save)
-      if (this.questStartTick < 0L) {
+      if (this.questStartTick == NOT_YET) {
          this.questStartTick = world.getServer().getTickCount();
       }
       if (!this.expired) {

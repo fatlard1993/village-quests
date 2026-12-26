@@ -65,6 +65,11 @@ public class DarkCornerQuest extends VillagerQuest {
 	}
 
 	@Override
+	public long patienceMs() {
+		return A_WEEK;
+	}
+
+	@Override
 	public String getObjective() {
 		if (this.corner == null) {
 			return "find the dark ground near " + this.requesterName;

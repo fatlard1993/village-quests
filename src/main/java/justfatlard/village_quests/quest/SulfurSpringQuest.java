@@ -53,6 +53,11 @@ public class SulfurSpringQuest extends VillagerQuest {
     }
 
     @Override
+    public long patienceMs() {
+        return A_WEEK;
+    }
+
+    @Override
     public String getObjective() {
         return this.foundSpring
             ? "You found the sulfur. Go back and tell " + requesterName
