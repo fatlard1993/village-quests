@@ -2328,7 +2328,7 @@ public class DialogueManager {
          }
 
          if ("teach_safely".equals(actionId)) {
-            if (ActiveQuestManager.getQuestOfType(player, MisnomerQuest.class) instanceof MisnomerQuest misnomerSafe && misnomerSafe.canTeachSafely(player)) {
+            if (ActiveQuestManager.getQuestFrom(player, villager.getUUID()) instanceof MisnomerQuest misnomerSafe && misnomerSafe.canTeachSafely(player)) {
                misnomerSafe.teachSafely(player);
                Village village = VillageQuests.getVillageManager().findNearestVillage(world, villager.blockPosition());
                if (misnomerSafe.checkCompletion(player)) {
@@ -2345,7 +2345,7 @@ public class DialogueManager {
          }
 
          if ("deliver_misnomer_item".equals(actionId)) {
-            if (ActiveQuestManager.getQuestOfType(player, MisnomerQuest.class) instanceof MisnomerQuest misnomer && misnomer.isItemDeliveryMisnomer()) {
+            if (ActiveQuestManager.getQuestFrom(player, villager.getUUID()) instanceof MisnomerQuest misnomer && misnomer.isItemDeliveryMisnomer()) {
                misnomer.deliverItem();
                Village village = VillageQuests.getVillageManager().findNearestVillage(world, villager.blockPosition());
                if (misnomer.checkCompletion(player)) {
@@ -2360,7 +2360,7 @@ public class DialogueManager {
          }
 
          if ("mystery_accuse".equals(actionId)) {
-            if (ActiveQuestManager.getQuestOfType(player, MysteryQuest.class) instanceof MysteryQuest mysteryAccQ) {
+            if (ActiveQuestManager.getQuestFrom(player, villager.getUUID()) instanceof MysteryQuest mysteryAccQ) {
                // Map the screen button index back to the accusation-option index
                // through the stored mapping rather than trusting screen order
                List<Integer> accuseMapping = this.responseIndexMappings.get(player.getUUID());
@@ -2376,11 +2376,12 @@ public class DialogueManager {
 
             this.customDialogueOptions.remove(player.getUUID());
             this.responseIndexMappings.remove(player.getUUID());
+            this.sendHeldClose(player, villager);
             return;
          }
 
          if ("mystery_protect_secret".equals(actionId)) {
-            if (ActiveQuestManager.getQuestOfType(player, MysteryQuest.class) instanceof MysteryQuest mysteryProtQ) {
+            if (ActiveQuestManager.getQuestFrom(player, villager.getUUID()) instanceof MysteryQuest mysteryProtQ) {
                mysteryProtQ.protectSecret();
                Village village = VillageQuests.getVillageManager().findNearestVillage(world, villager.blockPosition());
                if (village != null) {
@@ -2390,6 +2391,7 @@ public class DialogueManager {
 
             this.customDialogueOptions.remove(player.getUUID());
             this.responseIndexMappings.remove(player.getUUID());
+            this.sendHeldClose(player, villager);
             return;
          }
 
