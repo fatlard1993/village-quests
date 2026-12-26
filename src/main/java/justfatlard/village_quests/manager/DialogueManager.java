@@ -2898,17 +2898,17 @@ public class DialogueManager {
       String dialogueText;
       if (collision) {
          String[] collisionPrompts = new String[]{
-            "So. You've been asking around. Who do you think did it? ...You look like you already know.",
-            "I can see it in your face. You know something. Tell me, who was it?",
-            "You've been talking to people. *lowers voice* Who? And don't tell me you don't know."
+            "You've been asking around. Who do you think did it? You look like you already know.",
+            "You know something, don't you? Tell me who it was.",
+            "You've talked to everybody. Who was it?"
          };
          dialogueText = collisionPrompts[rng.nextInt(collisionPrompts.length)];
       } else {
          String[] accusationPrompts = new String[]{
-            "So. You've been asking around. Who do you think did it?",
-            "You've heard enough. Tell me, who's responsible?",
-            "I can see you've learned something. Who was it?",
-            "You've been talking to people. *lowers voice* Who?"
+            "You've been asking around. Who do you think did it?",
+            "Thank you for asking everybody. So who did it?",
+            "Did you find out who it was?",
+            "What did people tell you? Who was it?"
          };
          dialogueText = accusationPrompts[rng.nextInt(accusationPrompts.length)];
       }
@@ -2917,7 +2917,7 @@ public class DialogueManager {
       List<String> responseTexts = new ArrayList<>();
       List<String> actionIds = new ArrayList<>();
       List<Integer> indexMapping = new ArrayList<>();
-      String[][] accusationFormats = new String[][]{{"It was %s.", "I think it was %s.", "%s. I'm sure of it.", "...%s. It had to be."}};
+      String[][] accusationFormats = new String[][]{{"It was %s.", "I think it was %s.", "I'm sure it was %s.", "It must have been %s."}};
 
       for (int i = 0; i < options.length; i++) {
          String[] formats = accusationFormats[0];

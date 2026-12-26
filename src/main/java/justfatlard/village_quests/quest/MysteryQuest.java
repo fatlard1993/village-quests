@@ -41,44 +41,49 @@ public class MysteryQuest extends VillagerQuest {
    private UUID secretConfiderUuid;
    private boolean secretProtected = false;
    private static final String[][] MISSING_ITEM_BACKSTORIES = new String[][]{
-      {"It was right here. Yesterday, right here.", "I need it for tomorrow. Can't work without it."},
-      {"I put it on the table. Then the wind blew the door open and I went to close it.", "When I turned back it was gone."},
-      {"My daughter was playing with it. Now she says she doesn't remember.", "She's not lying. She just... doesn't remember."},
-      {"I only set it down for a moment.", "It's not worth much to anyone else. That's what bothers me."},
-      {"I had it when I came home. I'm sure of it.", "I've torn the place apart looking."}
+      {"I had it yesterday.", "I need it for work tomorrow."},
+      {"I left it on the table and went to shut the door.", "When I came back, the table was empty."},
+      {"I lent it to somebody and I can't remember who.", "They haven't brought it back."},
+      {"I put it down outside for a minute.", "Somebody must have picked it up."},
+      {"I had it when I got home last night.", "I've searched the whole house."}
    };
+
    private static final String[][] MISSING_ITEM_MID_BACKSTORIES = new String[][]{
-      {"Everything I'd saved. Just gone.", "My daughter's wedding... I can't think about it."},
-      {"I kept it locked. The lock wasn't broken.", "Someone has a key. Or knows how to get in without one."},
-      {"It was there when I went to sleep. Gone by morning.", "I'm a light sleeper. I didn't hear a thing."},
-      {"I showed it to someone last week. Now I wonder if that was a mistake.", "I don't want to accuse anyone. But I need it back."}
+      {"I've been saving for years.", "It was meant to pay for my daughter's wedding."},
+      {"I keep it in a chest at home.", "Nothing else was taken, so whoever it was knew where to look."},
+      {"It was there when I went to bed.", "In the morning the chest was empty."},
+      {"I showed it to a few people last week.", "I think one of them took it."}
    };
+
    private static final String[][] MISSING_ANIMAL_BACKSTORIES = new String[][]{
-      {"The gate was closed. I checked it twice.", "It's... it matters to me."},
-      {"I heard it this morning. By noon, nothing.", "It wouldn't just leave."},
-      {"It wouldn't leave my side for three years. Then yesterday.", "Something's wrong."},
-      {"I fed it last night. This morning the pen was empty.", "The fence isn't broken. I don't understand."},
-      {"My son saw it heading toward the trees. Then he lost sight.", "It knows its way home. It should have come back."},
-      {"The cat's been acting strange since yesterday. Won't come inside.", "It never strays. Something's wrong."}
+      {"I'm sure I shut the gate.", "Somebody must have let it out."},
+      {"I fed it this morning.", "By noon it had gone."},
+      {"It's three years old and it has never wandered off before.", "I'm worried about it."},
+      {"I fed it last night, and this morning the pen was empty.", "The fence isn't broken."},
+      {"My son saw it walking off, but he couldn't catch it.", "It should have come home by now."}
    };
+
    private static final String[][] VANDALISM_BACKSTORIES = new String[][]{
-      {"Woke up and it was just... torn apart.", "Third time now. I'm tired of it."},
-      {"It happened during the gathering. While everyone was distracted.", "Someone knew I wouldn't be home."},
-      {"I found it like that after the rain. Could be weather. Could be something else.", "But the cuts look deliberate."},
-      {"Took me all season to build it. Gone in one night.", "I don't even want to know who. I just want to know why."}
+      {"I woke up this morning to a mess.", "It's the third time this has happened."},
+      {"I was out at the gathering last night.", "Whoever did it knew I wouldn't be home."},
+      {"I went to look after the rain stopped.", "The rain didn't do that. Somebody did."},
+      {"It took me weeks to get it right.", "I want to know who did it and why."}
    };
+
    private static final String[][] STRANGE_SOUNDS_BACKSTORIES = new String[][]{
-      {"A week now. Every night.", "People are starting to stay indoors."},
-      {"Only when the wind stops. That's what makes it worse.", "Silence, then... that."},
-      {"The children heard it too. I can't keep telling them it's nothing.", "Because I'm not sure it is nothing."},
-      {"Started after the last storm. Could be related. Could be coincidence.", "I'd feel better if someone else heard it."}
+      {"I haven't slept properly for a week.", "People are scared to go out after dark."},
+      {"I hear it every night after I go to bed.", "It stops as soon as I get up to look."},
+      {"My children are frightened.", "I told them it was nothing, but I don't know that."},
+      {"It started after the last storm.", "I can't work out where it's coming from."}
    };
+
    private static final String[][] MISSING_VILLAGER_BACKSTORIES = new String[][]{
-      {"Three nights. No word.", "Their family hasn't slept."},
-      {"They left their tools on the bench. That's not like them.", "You don't leave your tools unless you're not planning to."},
-      {"Their bed hasn't been slept in. The blanket is still folded.", "Nobody folds the blanket if they're coming back that night."},
-      {"They told the baker they'd pick up bread yesterday. Never came.", "It's still sitting on the counter."}
+      {"I'm worried about a neighbor.", "Nobody has heard from them."},
+      {"I went to borrow some tools and nobody was home.", "They never go away without telling me."},
+      {"I looked in next door and the bed hadn't been slept in.", "I don't know where they went."},
+      {"I baked bread for a neighbor and they never came for it.", "I still have it here."}
    };
+
 
    public MysteryQuest(
       String requesterName,
@@ -114,57 +119,54 @@ public class MysteryQuest extends VillagerQuest {
             + this.targetDescription
             + " is gone. "
             + this.reason
-            + " I don't know what happened.\"";
+            + " Would you ask around for me?\"";
          case MISSING_ANIMAL -> this.requesterName
             + ": \""
             + this.backstory
             + " My "
             + this.targetDescription
-            + " isn't where it should be. "
+            + " has gone missing. "
             + this.reason
-            + " I've looked everywhere I can think of.\"";
+            + " Would you ask around for me?\"";
          case VANDALISM -> this.requesterName
             + ": \""
             + this.backstory
-            + " Someone got at my "
+            + " Somebody wrecked my "
             + this.targetDescription
             + ". "
             + this.reason
-            + " I just don't understand it.\"";
+            + " Would you ask around for me?\"";
          case STRANGE_SOUNDS -> this.requesterName
             + ": \""
             + this.backstory
-            + " There's been "
+            + " There's "
             + this.targetDescription
             + " at night. "
             + this.reason
-            + " Probably nothing, but it's been keeping me up.\"";
+            + " Would you find out what it is?\"";
          case MISSING_VILLAGER -> this.requesterName
             + ": \""
             + this.backstory
             + " "
             + this.targetDescription
-            + " hasn't been around in days. "
+            + " hasn't been seen for days. "
             + this.reason
-            + " It's not like them.\"";
+            + " Would you ask around for me?\"";
       };
    }
 
    @Override
    public String getObjective() {
-      if (this.cluesInvestigated == 0) {
-         return "ask around about " + this.targetDescription + ", someone must know something";
-      } else if (this.cluesInvestigated == 1) {
-         return "getting closer: keep asking";
-      } else if (this.cluesInvestigated == 2) {
-         return "almost there, one more person might know";
-      } else if (this.inAccusationPhase && !this.accusationMade) {
-         return "tell " + this.requesterName + " who you think is responsible";
-      } else {
-         return this.accusationMade && !this.accusedCorrectly
-            ? "it's done. but you accused the wrong person."
-            : "time to tell " + this.requesterName + " what you've learned";
+      if (this.cluesInvestigated < 3) {
+         String about = this.mysteryType == MysteryQuest.MysteryType.MISSING_VILLAGER ? this.targetDescription
+            : this.mysteryType == MysteryQuest.MysteryType.STRANGE_SOUNDS ? "the " + this.targetDescription + " at night"
+            : this.requesterName + "'s " + this.targetDescription;
+         return "ask other villagers about " + about + ": " + this.cluesInvestigated + " of 3 asked";
       }
+      if (this.accusationMade) return "you've given " + this.requesterName + " your answer";
+      return this.mysteryType == MysteryQuest.MysteryType.MISSING_VILLAGER || this.mysteryType == MysteryQuest.MysteryType.STRANGE_SOUNDS
+         ? "go back and tell " + this.requesterName + " what you heard"
+         : "go back and tell " + this.requesterName + " who you think did it";
    }
 
    @Override
@@ -179,71 +181,49 @@ public class MysteryQuest extends VillagerQuest {
       String resolution = switch (this.mysteryType) {
          case MISSING_ITEM -> {
             String[] resolutions = new String[]{
-               this.culpritName + " had it the whole time. Said they forgot to mention it.",
-               "Found it in " + this.culpritName + "'s place. They looked embarrassed. That's enough, I suppose.",
-               "It was under " + this.culpritName + "'s workbench. Nobody's sure how it got there.",
-               "Turns out I moved it myself. Before you say anything. I know.",
-               this.culpritName + " borrowed it weeks ago. I... forgot I lent it out.",
-               "Gone. Nobody knows. " + this.culpritName + " thought they saw something, but... I'll manage.",
-               "It was exactly where I left it. Just buried under everything else. Don't look at me like that.",
-               this.culpritName + " found it near the well. How it got there is anyone's guess.",
-               "A fox den behind the hill. Half the missing things were in there. And kits.",
-               "Fox prints in the mud by the door. Mystery solved, I suppose. Can't exactly confront a fox."
+               this.culpritName + " had it. They borrowed it and forgot to tell me.",
+               "I found it at " + this.culpritName + "'s house. They were embarrassed and gave it straight back.",
+               this.culpritName + " picked it up because they thought nobody owned it. I have it back now.",
+               this.culpritName + " says I lent it to them weeks ago. They're right. I forgot.",
+               this.culpritName + " took it, but they've said sorry and brought it back."
             };
             yield resolutions[rng.nextInt(resolutions.length)];
          }
          case MISSING_ANIMAL -> {
             String[] resolutions = new String[]{
-               "It was at " + this.culpritName + "'s the whole time. Just... decided to move in, I guess.",
-               this.culpritName + " found it sleeping behind their house. Looked comfortable.",
-               "It came back on its own this morning. Acted like nothing happened.",
-               "Still missing. " + this.culpritName + " said they saw it heading east, but... I don't know.",
-               this.culpritName + "'s kid had been feeding it. Of course it wandered over.",
-               "Found it tangled in " + this.culpritName + "'s garden fence. Took two of us to get it out.",
-               "It's back. Won't tell me where it's been.",
-               "Turns out it had babies. Behind " + this.culpritName + "'s shed. So. That's new.",
-               "Fox led it away. Found them both by the river, the fox just... sitting there. Strangest thing.",
-               "A fox had been visiting the pen at night. Not hunting. Just... visiting. The gate was open."
+               "It was at " + this.culpritName + "'s house. They had been feeding it.",
+               this.culpritName + " found it asleep behind their house and looked after it.",
+               this.culpritName + " left my gate open by accident. We caught it together.",
+               "It got stuck in " + this.culpritName + "'s fence. It's home now, and it isn't hurt.",
+               this.culpritName + "'s child had been playing with it. It's back home now."
             };
             yield resolutions[rng.nextInt(resolutions.length)];
          }
          case VANDALISM -> {
             String[] resolutions = new String[]{
-               this.culpritName + " did it. Said it was an accident. I'm choosing to believe that.",
-               "It was " + this.culpritName + "'s kid. " + this.culpritName + " looked like they wanted to disappear.",
-               "Nobody's owning up. " + this.culpritName + " offered to help fix it, which tells me something.",
-               "Wind damage. Just wind. I accused " + this.culpritName + " and now I owe an apology.",
-               this.culpritName + " confessed. Said they were angry about something else. We talked. Sort of.",
-               "Creeper got too close. Not anyone's fault. I feel foolish for suspecting " + this.culpritName + ".",
-               "Still don't know who. " + this.culpritName + " helped me patch it up. Stayed until it was done. I'll take that over knowing.",
-               this.culpritName + " and I fixed it together. Didn't talk about who did it. Didn't need to."
+               this.culpritName + " did it. It was an accident, and they were afraid to tell me.",
+               "It was " + this.culpritName + "'s child, playing. " + this.culpritName + " is going to help me repair it.",
+               this.culpritName + " was angry with me and took it out on that. We've talked, and they said sorry.",
+               this.culpritName + " walked right through it in the dark. They're helping me fix it."
             };
             yield resolutions[rng.nextInt(resolutions.length)];
          }
          case STRANGE_SOUNDS -> {
             String[] resolutions = new String[]{
-               this.culpritName + "'s redstone contraption. Should have guessed.",
-               "Foxes. Just foxes. " + this.culpritName + " figured it out. I feel ridiculous.",
-               this.culpritName + " heard it too. We stood out there together. It stopped. Hasn't come back.",
-               "It was " + this.culpritName + " working late. Didn't realize how sound carries at night.",
-               "Wind through a crack in " + this.culpritName + "'s wall. Fixed it with some planks.",
-               "Nobody could explain it. It stopped on its own. " + this.culpritName + " says not to worry. I'm trying.",
-               this.culpritName + " was brewing something in their basement. The bubbling echoed. Mystery solved, I suppose.",
-               "Cave sounds. There's a hollow space under " + this.culpritName + "'s place. Nothing dangerous. Just... unnerving.",
-               "A cat. Under the floorboards. With kittens. The sound was purring. I feel foolish."
+               "It was " + this.culpritName + ", working late. They didn't know anyone could hear.",
+               "It was the wind, coming through a gap in " + this.culpritName + "'s wall. We filled it in.",
+               this.culpritName + " keeps cats, and they fight at night. That was all it was.",
+               "There's a cave under " + this.culpritName + "'s house and the noise comes up from it.",
+               this.culpritName + " was practising a tune. I told them it isn't very good yet."
             };
             yield resolutions[rng.nextInt(resolutions.length)];
          }
          case MISSING_VILLAGER -> {
             String[] resolutions = new String[]{
-               this.targetDescription + " was at " + this.culpritName + "'s the whole time. Needed space. Didn't tell anyone.",
-               this.targetDescription + " came back this morning. Won't say where they were. I'm just glad they're here.",
-               "Found " + this.targetDescription + " at " + this.culpritName + "'s. Some project they kept to themselves.",
-               this.targetDescription + " was gathering something past the treeline. Lost track of the days, they said.",
-               this.targetDescription + " and " + this.culpritName + " were working on something together. In secret, apparently.",
-               "They're back. Tired. Wouldn't explain. " + this.culpritName + " seems to know more but isn't saying.",
-               this.targetDescription + " said they needed to think. Went to " + this.culpritName + "'s for quiet. I understand. I think.",
-               "Still gone. " + this.culpritName + " found a note, they'll be back. When they're ready, I suppose."
+               this.targetDescription + " was staying with " + this.culpritName + ". They wanted a few quiet days.",
+               this.targetDescription + " came home this morning. They had been helping " + this.culpritName + " and forgot to tell anyone.",
+               this.targetDescription + " got lost looking for wood. " + this.culpritName + " found them and brought them back.",
+               this.targetDescription + " was ill, and " + this.culpritName + " was looking after them. They're better now."
             };
             yield resolutions[rng.nextInt(resolutions.length)];
          }
@@ -256,7 +236,7 @@ public class MysteryQuest extends VillagerQuest {
             this.handleSecretBetrayalOutcome(player);
          }
       } else if (this.accusationMade && !this.accusedCorrectly) {
-         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, resolution);
+         VillagerVoice.queue(player, this.villagerUuid, this.requesterName, "You had the wrong person, so I've said sorry to them. " + resolution);
       } else {
          VillagerVoice.queue(player, this.villagerUuid, this.requesterName, resolution);
       }
@@ -267,8 +247,8 @@ public class MysteryQuest extends VillagerQuest {
    private void handleSecretProtectionOutcome(ServerPlayer player) {
       DialogueManager.SecretData secret = DialogueManager.getPlayerSecret(player.getUUID());
       String confiderName = secret != null ? secret.confiderName() : "Someone";
-      VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"...You know something. I can see it on your face. But you won't say.\"");
-      VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"*long pause* Alright. I'll live with not knowing.\"");
+      VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"You know who it was, don't you? And you won't tell me.\"");
+      VillagerVoice.queue(player, this.villagerUuid, this.requesterName, this.requesterName + ": \"Alright. If you gave somebody your word, keep it.\"");
       if (this.secretConfiderUuid != null) {
          VillagerMemory.recordMemory(this.secretConfiderUuid, VillagerMemory.MemoryType.SECRET_KEPT);
          DialogueManager.consumePlayerSecret(player.getUUID());
@@ -302,21 +282,21 @@ public class MysteryQuest extends VillagerQuest {
    }
 
    private void scheduleQuestGiverReflectionMail(ServerPlayer player) {
-      String body = "I keep thinking about your face when I asked who did it. You knew. I could tell. And you said nothing. I don't know if that makes you loyal or cruel. But I respect it.";
+      String body = "I'm sure you knew who did it when I asked you. I was annoyed that you wouldn't say. I've thought about it since, and I think you were keeping a promise. I'm not annoyed any more.";
       ServerLevel world = player.level();
       MinecraftServer server = world.getServer();
       ScheduledActions.schedule(player, 48000, () -> MailSystemIntegration.sendQuestThankYouLetter(server, player.getUUID(), this.requesterName, this.villagerUuid, body, ItemStack.EMPTY));
    }
 
    private void scheduleConfiderGratitudeMail(ServerPlayer player, String confiderName) {
-      String body = "Someone told me about the mystery. And how you didn't say a word. *the handwriting is unsteady* Thank you.";
+      String body = "I heard you were asked about me, and you kept my secret. Thank you. I won't forget it.";
       ServerLevel world = player.level();
       MinecraftServer server = world.getServer();
       ScheduledActions.schedule(player, 72000, () -> MailSystemIntegration.sendQuestThankYouLetter(server, player.getUUID(), confiderName, this.secretConfiderUuid, body, ItemStack.EMPTY));
    }
 
    private void scheduleConfiderBetrayalMail(ServerPlayer player, String confiderName) {
-      String body = "You solved their mystery. With what I told you. *quiet* I hope it was worth it.";
+      String body = "I told you a secret, and you used it to solve their mystery. Now everybody knows. I won't be telling you anything else.";
       ServerLevel world = player.level();
       MinecraftServer server = world.getServer();
       ScheduledActions.schedule(player, 48000, () -> MailSystemIntegration.sendQuestThankYouLetter(server, player.getUUID(), confiderName, this.secretConfiderUuid, body, ItemStack.EMPTY));
@@ -668,70 +648,80 @@ public class MysteryQuest extends VillagerQuest {
             switch (clueNumber) {
                case 1:
                   yield alt
-                     ? targetDescription + "? Hmm. I think I saw " + culpritName + " near there the other day. Might be nothing."
-                     : targetDescription + "? I don't know, but someone was asking about it before you.";
+                     ? "The " + targetDescription + "? I haven't seen it, sorry. Try the others."
+                     : "I heard it was missing. I don't know who has it.";
                case 2:
                   yield alt
-                     ? "Now that you mention it... " + culpritName + " has been acting odd. Avoiding eye contact."
-                     : "I heard something moved in the night. Near " + culpritName + "'s place.";
+                     ? "I saw " + culpritName + " carrying something like that yesterday."
+                     : "I saw " + culpritName + " near the house that day.";
                default:
                   yield alt
-                     ? "Look, I don't want to accuse anyone, but... check with " + culpritName + ". That's all I'll say."
-                     : "Phantom spit. *lowers voice* " + culpritName + " knows something. I'm sure of it.";
+                     ? "I think " + culpritName + " has it. I saw it at their house."
+                     : culpritName + " told me they had found one. Ask about that.";
             }
          }
          case MISSING_ANIMAL -> {
             switch (clueNumber) {
                case 1:
-                  yield alt ? "I heard something last night. Could've been anything, though." : targetDescription + "? The fence looked fine to me. Strange.";
+                  yield alt
+                     ? "I heard an animal outside last night, but I didn't see it."
+                     : "I haven't seen it. The fence looks fine, so somebody must have opened the gate.";
                case 2:
                   yield alt
-                     ? "There were tracks near " + culpritName + "'s place. Small ones."
-                     : culpritName + "'s kid was playing near the pen yesterday. Just saying.";
+                     ? "I saw tracks going toward " + culpritName + "'s house."
+                     : culpritName + "'s child was playing by the pen yesterday.";
                default:
                   yield alt
-                     ? "I think it wandered toward " + culpritName + "'s. Animals do that when they're fed."
-                     : "*sighs* Ask " + culpritName + ". They've been awfully cheerful.";
+                     ? "I heard it at " + culpritName + "'s house this morning."
+                     : culpritName + " was asking me what they eat. I think it's there.";
             }
          }
          case VANDALISM -> {
             switch (clueNumber) {
                case 1:
-                  yield alt ? "Happened at night, that's all I know. I was sleeping." : "Could be the wind. Could be something else.";
+                  yield alt
+                     ? "It happened at night. I was asleep, so I didn't see who did it."
+                     : "I heard a crash, but I didn't go out to look.";
                case 2:
                   yield alt
-                     ? "I saw " + culpritName + " out late that night. Didn't think anything of it then."
-                     : "There was an argument the day before. With " + culpritName + ". About the usual things.";
+                     ? "I saw " + culpritName + " out there late that night."
+                     : culpritName + " had an argument with them the day before.";
                default:
                   yield alt
-                     ? culpritName + " offered to help fix it. Unprompted. That's... unusual."
-                     : "What a load of gravel. *won't look at you* I think you know who. Everyone does.";
+                     ? culpritName + " told me they feel bad about it. I think they did it."
+                     : "It was " + culpritName + ". I saw them from my window.";
             }
          }
          case STRANGE_SOUNDS -> {
             switch (clueNumber) {
                case 1:
-                  yield alt ? "I heard it too. Thought I was imagining things." : "Sounds? At night? I keep my shutters closed. Can't help you.";
+                  yield alt
+                     ? "I've heard it too, but I don't know what it is."
+                     : "I sleep too well to hear anything. Ask somebody else.";
                case 2:
-                  yield alt ? "It's coming from near " + culpritName + "'s place. Or under it." : "The animals get restless when it starts. Every time.";
+                  yield alt
+                     ? "It sounds like it comes from " + culpritName + "'s house."
+                     : "It's loudest near " + culpritName + "'s house.";
                default:
                   yield alt
-                     ? culpritName + " says it's nothing. That's exactly what someone who knows would say."
-                     : "*whispering* It stops when " + culpritName + " goes inside. I've watched.";
+                     ? "It stops when " + culpritName + " goes to bed. I've noticed that."
+                     : "I'm sure it's something at " + culpritName + "'s house.";
             }
          }
          case MISSING_VILLAGER -> {
             switch (clueNumber) {
                case 1:
-                  yield alt ? "They mentioned needing space. A few days ago. I didn't think much of it." : "Last I saw them, they were walking east. Slowly.";
+                  yield alt
+                     ? "They told me they were tired and wanted a few days to rest."
+                     : "I saw them walking out of the village a few days ago.";
                case 2:
                   yield alt
-                     ? culpritName + " might know something. They've been... quiet about it."
-                     : "Someone saw them near " + culpritName + "'s place. Late at night.";
+                     ? "I saw them with " + culpritName + " the day before."
+                     : culpritName + " has been carrying extra food home.";
                default:
                   yield alt
-                     ? "I think they're safe. I think " + culpritName + " knows where. But it's not my place."
-                     : "They'll come back. Probably. Ask " + culpritName + " if you need to know now.";
+                     ? "I think they're fine, and I think " + culpritName + " knows where they are."
+                     : "They're safe. " + culpritName + " told me so.";
             }
          }
       };
