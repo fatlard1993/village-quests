@@ -115,120 +115,120 @@ public class MailSystemIntegration {
             case "VIOLENCE" -> {
                switch (random.nextInt(8)) {
                   case 0:
-                     yield "I couldn't sleep after we talked.\n\nI was wrong to ask you that.\n\n" + villagerName;
+                     yield "I couldn't sleep after we talked. I'm sorry I asked you to do that.\n\n" + villagerName;
                   case 1:
-                     yield "I keep thinking about what you said.\n\nThe anger's gone now. I see it.\n\n" + villagerName;
+                     yield "I've been thinking about what you said, and I'm not angry any more. Thank you.\n\n" + villagerName;
                   case 2:
                      yield "Thank you for not doing what I asked.\n\n" + villagerName;
                   case 3:
-                     yield "They came by today. We talked.\n\nIt's better now.\n\n" + villagerName;
+                     yield "They came to see me today, and we talked about it. We're friends again!\n\n" + villagerName;
                   case 4:
-                     yield "I almost did something stupid.\n\n" + villagerName;
+                     yield "I nearly did something very stupid. Thank you for stopping me.\n\n" + villagerName;
                   case 5:
-                     yield "My hands were shaking when I asked.\n\nI knew it was wrong.\n\n" + villagerName;
+                     yield "I knew it was wrong when I asked you. I'm sorry.\n\n" + villagerName;
                   case 6:
-                     yield "I saw them yesterday.\n\nNothing happened.\n\nThat's good.\n\n" + villagerName;
+                     yield "I saw them yesterday, and I just said hello. That was all. I'm glad.\n\n" + villagerName;
                   default:
-                     yield "The moment passed.\n\n" + villagerName;
+                     yield "I've calmed down now. I'm sorry I asked you to do that.\n\n" + villagerName;
                }
             }
             case "SABOTAGE" -> {
                switch (random.nextInt(8)) {
                   case 0:
-                     yield "I was being petty.\n\nYou knew it. I knew it too.\n\n" + villagerName;
+                     yield "I was being mean, and we both knew it. I'm sorry.\n\n" + villagerName;
                   case 1:
-                     yield "Breaking things wouldn't have fixed anything.\n\nI'm embarrassed I asked.\n\n" + villagerName;
+                     yield "Breaking their things wouldn't have helped anybody. I'm so embarrassed that I asked you!\n\n" + villagerName;
                   case 2:
-                     yield "I talked to them instead.\n\nYou were right.\n\n" + villagerName;
+                     yield "I talked to them instead. You were right!\n\n" + villagerName;
                   case 3:
-                     yield "I walked by their shop today.\n\nLeft it alone.\n\n" + villagerName;
+                     yield "I walked past their workshop today, and I left everything alone.\n\n" + villagerName;
                   case 4:
-                     yield "It was jealousy.\n\nJust jealousy.\n\n" + villagerName;
+                     yield "I was only jealous of them. I'm sorry I asked you to do that.\n\n" + villagerName;
                   case 5:
-                     yield "I fixed something today.\n\nFelt better than breaking would have.\n\n" + villagerName;
+                     yield "I mended something today, instead of breaking it. It felt much better!\n\n" + villagerName;
                   case 6:
-                     yield "They don't even know what I almost did.\n\n" + villagerName;
+                     yield "They don't know what I asked you to do. Please don't tell them!\n\n" + villagerName;
                   default:
-                     yield "I was wrong yesterday.\n\n" + villagerName;
+                     yield "I was wrong to ask you to do that. I'm sorry.\n\n" + villagerName;
                }
             }
             case "THEFT" -> {
                switch (random.nextInt(8)) {
                   case 0:
-                     yield "I wasn't thinking straight.\n\nThe others are helping me now.\n\n" + villagerName;
+                     yield "I'm sorry about what I asked you. My neighbors are helping me now.\n\n" + villagerName;
                   case 1:
-                     yield "I was desperate. That's not an excuse.\n\nThank you for saying no.\n\n" + villagerName;
+                     yield "I was so hungry, but that's no excuse for stealing. Thank you for saying no.\n\n" + villagerName;
                   case 2:
-                     yield "I know why you refused.\n\nI'm glad you did.\n\n" + villagerName;
+                     yield "I know why you said no, and I'm glad you did.\n\n" + villagerName;
                   case 3:
-                     yield "Someone gave me bread today.\n\nJust gave it.\n\n" + villagerName;
+                     yield "Somebody gave me some bread today, and I didn't even have to ask!\n\n" + villagerName;
                   case 4:
-                     yield "I earned some emeralds yesterday.\n\nHonestly.\n\n" + villagerName;
+                     yield "I earned some emeralds yesterday, by working for them!\n\n" + villagerName;
                   case 5:
-                     yield "My stomach isn't empty anymore.\n\n" + villagerName;
+                     yield "I've got enough to eat now. I'm sorry I asked you to steal.\n\n" + villagerName;
                   case 6:
-                     yield "I asked for help.\n\nThey said yes.\n\n" + villagerName;
+                     yield "I asked my neighbors for help, and they said yes! I should have done that first.\n\n" + villagerName;
                   default:
-                     yield "Taking would have been easier.\n\nWrong, but easier.\n\n" + villagerName;
+                     yield "I nearly turned into a thief. Thank you for stopping me!\n\n" + villagerName;
                }
             }
             case "PANIC" -> {
                switch (random.nextInt(8)) {
                   case 0:
-                     yield "There was no corruption.\n\nI was just scared.\n\n" + villagerName;
+                     yield "There was nothing wrong after all. I was just scared.\n\n" + villagerName;
                   case 1:
-                     yield "The fear's gone now.\n\nI can't believe what I asked.\n\n" + villagerName;
+                     yield "I'm not scared any more. I can't believe what I asked you to do!\n\n" + villagerName;
                   case 2:
-                     yield "You were the calm one.\n\nI needed that.\n\n" + villagerName;
+                     yield "I was in a panic, and you stayed calm. Thank you.\n\n" + villagerName;
                   case 3:
-                     yield "I slept last night.\n\nFirst time in days.\n\n" + villagerName;
+                     yield "I slept well last night, for the first time in days!\n\n" + villagerName;
                   case 4:
-                     yield "The shadows were just shadows.\n\n" + villagerName;
+                     yield "It was only shadows. I feel so silly!\n\n" + villagerName;
                   case 5:
-                     yield "Nothing burned.\n\nThat's good.\n\n" + villagerName;
+                     yield "I'm so glad you didn't burn anything!\n\n" + villagerName;
                   case 6:
-                     yield "I lit a torch instead.\n\nIt helped.\n\n" + villagerName;
+                     yield "I put up a torch instead, and now I can see that there's nothing there.\n\n" + villagerName;
                   default:
-                     yield "Fear makes you stupid.\n\nI was stupid.\n\n" + villagerName;
+                     yield "I was scared, and I asked you to do something stupid. I'm sorry.\n\n" + villagerName;
                }
             }
             case "WEAPON_REQUEST" -> {
                switch (random.nextInt(8)) {
                   case 0:
-                     yield "I didn't really want it.\n\nYou knew that, didn't you?\n\n" + villagerName;
+                     yield "I didn't really want a sword. I think you knew that.\n\n" + villagerName;
                   case 1:
-                     yield "I talked to someone.\n\nA real person, not a blade.\n\n" + villagerName;
+                     yield "I talked to somebody about it instead. I feel much better now.\n\n" + villagerName;
                   case 2:
                      yield "Thank you for not giving me what I asked for.\n\n" + villagerName;
                   case 3:
-                     yield "I put my fists down.\n\n" + villagerName;
+                     yield "I'm not going to fight anybody. Thank you for making me think about it.\n\n" + villagerName;
                   case 4:
-                     yield "Violence would have made it worse.\n\nAlways does.\n\n" + villagerName;
+                     yield "Fighting would only have made it worse. Thank you for saying no.\n\n" + villagerName;
                   case 5:
-                     yield "I'm building something instead.\n\n" + villagerName;
+                     yield "I'm building a shed now, instead of getting into fights!\n\n" + villagerName;
                   case 6:
-                     yield "The anger faded.\n\nLike it always does.\n\n" + villagerName;
+                     yield "I'm not angry any more. Thank you for not giving me that sword.\n\n" + villagerName;
                   default:
-                     yield "I'm not that person.\n\nAlmost was. But I'm not.\n\n" + villagerName;
+                     yield "I nearly hurt somebody. I'm so glad that I didn't.\n\n" + villagerName;
                }
             }
             case "SUBSTANCE" -> {
                switch (random.nextInt(6)) {
                   case 0:
-                     yield "I slept through the night.\n\nFirst time in I don't know how long.\n\n" + villagerName;
+                     yield "I slept all night, for the first time in ages!\n\n" + villagerName;
                   case 1:
-                     yield "My hands stopped shaking.\n\nIt took a while.\n\n" + villagerName;
+                     yield "I'm feeling much better. My hands have stopped shaking.\n\n" + villagerName;
                   case 2:
-                     yield "I ate a whole meal today.\n\nTasted like something.\n\n" + villagerName;
+                     yield "I ate a whole dinner today, and I enjoyed it!\n\n" + villagerName;
                   case 3:
-                     yield "The others don't look at me different.\n\nThey never knew. Because you didn't tell them.\n\n" + villagerName;
+                     yield "Nobody else knows what I asked you for. Thank you for not telling them.\n\n" + villagerName;
                   case 4:
-                     yield "I watch the sunsets now.\n\nThey glow too. Different kind.\n\nBetter kind.\n\n" + villagerName;
+                     yield "I go outside to watch the sunset every evening now. It's lovely.\n\n" + villagerName;
                   default:
-                     yield "I don't need it anymore.\n\nMost days.\n\n" + villagerName;
+                     yield "I hardly ever think about it now. Thank you for saying no.\n\n" + villagerName;
                }
             }
-            default -> "I was wrong.\n\nThank you.\n\n" + villagerName;
+            default -> "I was wrong. Thank you for saying no.\n\n" + villagerName;
          };
       }
    }
@@ -238,68 +238,68 @@ public class MailSystemIntegration {
          case "VIOLENCE" -> {
             switch (random.nextInt(4)) {
                case 0:
-                  yield "I'm still not sure you were right...\n\nBut I'm glad you didn't do it.\n\n" + villagerName;
+                  yield "I'm still a bit angry with them. But I'm glad you didn't do it.\n\n" + villagerName;
                case 1:
-                  yield "Maybe they deserved it.\n\nMaybe not.\n\nI don't know anymore.\n\n" + villagerName;
+                  yield "I still think they were wrong. But so was I.\n\n" + villagerName;
                case 2:
-                  yield "I still don't know if you were right.\n\nBut I stopped.\n\n" + villagerName;
+                  yield "I'm not sure you were right, but I've left them alone.\n\n" + villagerName;
                default:
-                  yield "They haven't apologized.\n\nBut neither have I.\n\n" + villagerName;
+                  yield "They haven't said sorry to me yet. But I haven't said sorry to them either.\n\n" + villagerName;
             }
          }
          case "SABOTAGE" -> {
             switch (random.nextInt(4)) {
                case 0:
-                  yield "Part of me still wants to break it.\n\nBut I won't.\n\n" + villagerName;
+                  yield "I'm still jealous of them. But I won't break anything.\n\n" + villagerName;
                case 1:
-                  yield "You stopped me.\n\nI'm not sure if I'm grateful or not.\n\n" + villagerName;
+                  yield "I was cross with you for saying no. I'm not so cross now.\n\n" + villagerName;
                case 2:
-                  yield "They still have more than me.\n\nThat hasn't changed.\n\n" + villagerName;
+                  yield "They've still got more than me, and I still don't like it. But I'll leave their things alone.\n\n" + villagerName;
                default:
-                  yield "Was it mercy or cowardice?\n\n" + villagerName;
+                  yield "I still don't know why you said no. Will you tell me one day?\n\n" + villagerName;
             }
          }
          case "THEFT" -> {
             switch (random.nextInt(3)) {
                case 0:
-                  yield "I still needed it.\n\nBut I found another way.\n\n" + villagerName;
+                  yield "I still needed the food, but I found some on my own.\n\n" + villagerName;
                case 1:
-                  yield "They wouldn't have missed it.\n\nBut you were right. I think.\n\n" + villagerName;
+                  yield "I don't think they would have noticed it was gone. But you were probably right.\n\n" + villagerName;
                default:
-                  yield "You've never been hungry like that.\n\nDon't pretend you understand.\n\n" + villagerName;
+                  yield "I don't think you've ever been that hungry. It's very hard to be good when you are!\n\n" + villagerName;
             }
          }
          case "PANIC" -> {
             switch (random.nextInt(3)) {
                case 0:
-                  yield "The shadows are still there.\n\nBut I'm not burning anything.\n\n" + villagerName;
+                  yield "I still get scared at night. But I'm not going to burn anything.\n\n" + villagerName;
                case 1:
-                  yield "What if I was right?\n\nWhat if there was something?\n\nWe'll never know now.\n\n" + villagerName;
+                  yield "I still think I saw something! But I haven't seen it again.\n\n" + villagerName;
                default:
-                  yield "You called it fear.\n\nMaybe it was wisdom.\n\n" + villagerName;
+                  yield "You said I was only scared. I still think I was just being careful!\n\n" + villagerName;
             }
          }
          case "SUBSTANCE" -> {
             switch (random.nextInt(3)) {
                case 0:
-                  yield "Some nights I still want it.\n\nBut I don't go looking.\n\n" + villagerName;
+                  yield "I still want some, now and then. But I don't go looking for it.\n\n" + villagerName;
                case 1:
-                  yield "I'm not better.\n\nBut I'm not worse.\n\n" + villagerName;
+                  yield "I'm not better yet, but I'm not any worse.\n\n" + villagerName;
                default:
-                  yield "The wanting doesn't stop.\n\nI just got better at not listening.\n\n" + villagerName;
+                  yield "I still want it sometimes. It's getting easier to say no.\n\n" + villagerName;
             }
          }
          case "WEAPON_REQUEST" -> {
             switch (random.nextInt(3)) {
                case 0:
-                  yield "I still feel it sometimes.\n\nThe anger.\n\nBut you were probably right.\n\n" + villagerName;
+                  yield "I'm still angry sometimes. But you were probably right.\n\n" + villagerName;
                case 1:
-                  yield "They're still walking around.\n\nUnpunished.\n\nIs that justice?\n\n" + villagerName;
+                  yield "They never got into trouble for what they did. It isn't fair! But I haven't done anything about it.\n\n" + villagerName;
                default:
-                  yield "Sometimes doing nothing feels worse than doing the wrong thing.\n\n" + villagerName;
+                  yield "It's hard to do nothing when you're this angry. But I'm trying.\n\n" + villagerName;
             }
          }
-         default -> "I don't know if you were right.\n\nBut it's done now.\n\n" + villagerName;
+         default -> "I don't know if you were right. But it's all over now.\n\n" + villagerName;
       };
    }
 
