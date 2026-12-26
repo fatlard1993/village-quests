@@ -911,6 +911,7 @@ public class VillageQuests implements ModInitializer {
          ActiveQuestManager.loadCarried(server);
          ActiveQuestManager.processInterruptedQuests(server);
          MisnomerQuest.loadDelayedRecognitions(server);
+         QuestCompletionMailSystem.loadPendingLetters(server);
          VillagerGatheringSystem.loadGatheringSchedules(server);
          worldStateLoaded = true;
       });
@@ -930,7 +931,6 @@ public class VillageQuests implements ModInitializer {
          villageDefenseCredits.clear();
          MisnomerQuest.onServerStopping(server);
          ChestTheftWatch.onServerStopping();
-         QuestRarityManager.onServerStopping();
          ContextualLoreManager.onServerStopping();
          PresenceTracker.onServerStopping(server.overworld());
          SocialBehaviorManager.onServerStopping();
@@ -941,14 +941,11 @@ public class VillageQuests implements ModInitializer {
          DialogueStateManager.onServerStopping();
          nameManager.onServerStopping();
          RecentActionsMemory.onServerStopping();
-         dialogueManager.onServerStopping();
-         VillagerMemory.onServerStopping();
          VillagerGatheringSystem.onServerStopping(server);
          NightOut.onServerStopping();
          Midnight.onServerStopping();
          FirstEncounterTracker.onServerStopping();
          AbsenceEventGenerator.onServerStopping();
-         ConversationMemory.onServerStopping();
          ScheduledActions.onServerStopping();
          WitnessedDeathTracker.onServerStopping();
          ApprenticeQuest.onServerStopping();
@@ -956,13 +953,20 @@ public class VillageQuests implements ModInitializer {
          VillagerQuest.forgetPlaces();
          QuestImpactTracker.clear();
          MemorialQuest.clearMemorials();
-         // Letters waiting on the wall clock, kept in memory only: posted into the next world otherwise
+         QuestCompletionMailSystem.savePendingLetters(server);
          QuestCompletionMailSystem.onServerStopping();
          LampPostQuest.clearCache();
          VillageChestSkins.onServerStopping();
          VillagerVoice.clearAll();
          ReputationMailSystem.onServerStopping();
          villageManager.onServerStopping();
+      });
+      // These are written straight from memory when the world saves, which it does between stopping and stopped.
+      ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+         QuestRarityManager.onServerStopped();
+         dialogueManager.onServerStopped();
+         VillagerMemory.onServerStopped();
+         ConversationMemory.onServerStopped();
       });
    }
 

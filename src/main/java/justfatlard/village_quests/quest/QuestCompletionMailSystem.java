@@ -229,6 +229,7 @@ public class QuestCompletionMailSystem {
 
          for (Entry<UUID, List<QuestCompletionMailSystem.PendingLetter>> entry : this.letters.entrySet()) {
             for (QuestCompletionMailSystem.PendingLetter letter : entry.getValue()) {
+               if (letter.villagerUuid == null) continue;
                CompoundTag letterNbt = new CompoundTag();
                letterNbt.putLong("sendTime", letter.sendTime);
                letterNbt.putString("playerId", letter.playerId.toString());

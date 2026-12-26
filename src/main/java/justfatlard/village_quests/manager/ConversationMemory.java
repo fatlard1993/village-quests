@@ -161,8 +161,7 @@ public class ConversationMemory {
       markDirty();
    }
 
-   public static void onServerStopping() {
-      markDirty();
+   public static void onServerStopped() {
       trackedWorld = null;
       topicHistory.clear();
       heardConfessions.clear();

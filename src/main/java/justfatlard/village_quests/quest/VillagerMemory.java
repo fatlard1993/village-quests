@@ -709,7 +709,7 @@ public class VillagerMemory {
       }
    }
 
-   public static void onServerStopping() {
+   public static void onServerStopped() {
       trackedWorld = null;
       villagerMemories.clear();
       lastHighImpactQuest.clear();

@@ -10,6 +10,8 @@
 		"fabric-client-gametest": [
 			"justfatlard.village_quests.gametest.SmokeTest",
 			"justfatlard.village_quests.gametest.ConversationsShow",
+			"justfatlard.village_quests.gametest.OnceADayAndNoted",
+			"justfatlard.village_quests.gametest.VillagersRemember",
 			"justfatlard.village_quests.gametest.QuestSlate",
 			"justfatlard.village_quests.gametest.Trust",
 			"justfatlard.village_quests.gametest.ErrandsFromAnyone",

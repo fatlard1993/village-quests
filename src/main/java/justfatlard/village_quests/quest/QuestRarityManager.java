@@ -265,7 +265,7 @@ public class QuestRarityManager {
       lastMobEvent.put(village.getId(), System.currentTimeMillis());
    }
 
-   public static void onServerStopping() {
+   public static void onServerStopped() {
       trackedWorld = null;
       villageCooldowns.clear();
       buildHomeCount.clear();

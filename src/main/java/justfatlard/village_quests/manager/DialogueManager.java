@@ -4105,11 +4105,7 @@ public class DialogueManager {
       manager.computeIfAbsent(MET_STATE_TYPE);
    }
 
-   public void onServerStopping() {
-      if (this.trackedWorld != null) {
-         this.markMetDirty();
-      }
-
+   public void onServerStopped() {
       this.trackedWorld = null;
       DialogueManager.MetVillagersState.owner = null;
       this.metVillagers.clear();
