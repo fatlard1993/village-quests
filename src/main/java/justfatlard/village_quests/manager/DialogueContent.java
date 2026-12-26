@@ -597,9 +597,9 @@ class DialogueContent {
       register(
          registry,
          new Dialogue(
-               "child_new_yes", "I KNEW it. Tom said you were a robber and I said robbers don't wave.", -999, 999, Dialogue.DialogueType.GREETING
+               "child_new_yes", "I knew it! My friend said you were a robber, and I said that robbers don't wave!", -999, 999, Dialogue.DialogueType.GREETING
             )
-            .walkAway("Tell Tom I wave.")
+            .walkAway("Tell your friend I'm not a robber!")
       );
       register(
          registry,

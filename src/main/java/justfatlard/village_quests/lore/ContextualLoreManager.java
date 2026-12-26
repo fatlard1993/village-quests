@@ -140,33 +140,33 @@ public class ContextualLoreManager {
 
    private static String getTabooResponse(LoreFragment.Topic topic, int reputation) {
       if (reputation < 0) {
-         String[] silentTreatment = new String[]{"...", "*turns away*", "*shakes head*", "*pretends not to hear*"};
+         String[] silentTreatment = new String[]{"Go away.", "I've got nothing to say to you.", "Please leave me alone."};
          return silentTreatment[ThreadLocalRandom.current().nextInt(silentTreatment.length)];
       } else if (reputation < 25) {
-         String[] lowRepTaboo = new String[]{"We don't talk about that.", "*shakes head*", "Where did you hear about that?", "That's not... no."};
+         String[] lowRepTaboo = new String[]{"We don't talk about that.", "I don't want to talk about it.", "Where did you hear about that?", "No, sorry."};
          return lowRepTaboo[ThreadLocalRandom.current().nextInt(lowRepTaboo.length)];
       } else if (reputation < 50) {
          String[] midRepTaboo = new String[]{
-            "Please, don't ask about that here.", "*changes the subject*", "Some things aren't for discussing.", "I'd rather not. Really."
+            "Please don't ask me about that here.", "Can we talk about something else?", "I don't like talking about that.", "I'd rather not, really."
          };
          return midRepTaboo[ThreadLocalRandom.current().nextInt(midRepTaboo.length)];
       } else {
          return switch (topic) {
-            case END_CITIES -> "The End is best left alone.";
-            case SCULK -> "*whispers* That darkness spreads. Don't bring it here.";
-            case WITHER -> "*backs away* How do you even know about...? No. No.";
-            default -> "Some things shouldn't be discussed.";
+            case END_CITIES -> "The End's a horrible place. Leave it alone!";
+            case SCULK -> "That dark stuff spreads. Please don't bring it here!";
+            case WITHER -> "The wither? No! Don't even say its name!";
+            default -> "I'd rather not talk about that.";
          };
       }
    }
 
    private static String getIgnoranceResponse(String profession, LoreFragment.Topic topic) {
       return switch (profession) {
-         case "farmer" -> "Don't know about that. I grow things.";
-         case "fisherman" -> "Couldn't say. I sit by the water mostly.";
-         case "shepherd" -> "She'd know better than me. *nods at the sheep* We stay close to home.";
-         case "nitwit" -> "Huh? Oh, that. Yeah. Definitely that. Whatever that is.";
-         case "mason" -> "No idea. That's not stone and it's not my problem.";
+         case "farmer" -> "I don't know about that. I just grow things.";
+         case "fisherman" -> "I couldn't tell you. I just catch fish.";
+         case "shepherd" -> "I don't know about that. Ask me about sheep!";
+         case "nitwit" -> "Oh, that! Yes. I've got no idea what you're talking about.";
+         case "mason" -> "I don't know. It isn't made of stone, is it?";
          default -> "I don't know anything about that.";
       };
    }
@@ -179,7 +179,7 @@ public class ContextualLoreManager {
          Holder<Biome> biome = world.getBiome(villageCenter);
          if (biome.is(Biomes.DESERT)) {
             if (baseLore.contains("dangerous")) {
-               baseLore = baseLore + " The desert remembers everything.";
+               baseLore = baseLore + " And it's even worse in the desert, because you run out of water!";
             }
          } else if (!biome.is(Biomes.TAIGA) && !biome.is(Biomes.SNOWY_TAIGA)) {
             if (!biome.is(Biomes.PLAINS)) {
@@ -188,11 +188,11 @@ public class ContextualLoreManager {
                      baseLore = "My grandfather told me: " + baseLore;
                   }
                } else if (biome.is(Biomes.SNOWY_PLAINS) && baseLore.contains("stay away")) {
-                  baseLore = baseLore + " But the snow will claim us all anyway.";
+                  baseLore = baseLore + " It's so cold out there, too!";
                }
             }
          } else if (baseLore.contains("night")) {
-            baseLore = baseLore + " The cold makes them hungrier.";
+            baseLore = baseLore + " And it's freezing out there at night!";
          }
 
          return baseLore;
@@ -203,11 +203,11 @@ public class ContextualLoreManager {
       Random rand = new Random(villageId);
       if (topic.equals("zombies")) {
          if (biome.contains("desert")) {
-            return "The dead don't stay buried in sand. The heat preserves them wrong.";
+            return "Watch out for husks in the desert! They're like zombies, but the sun doesn't burn them.";
          } else if (biome.contains("snow")) {
-            return "The cold preserves them. They're frozen in their last moment.";
+            return "Watch out for strays in the snow! Their arrows make you slow.";
          } else {
-            return rand.nextBoolean() ? "They're villagers who ventured out alone." : "They're what happens when you forget to sleep.";
+            return rand.nextBoolean() ? "If a zombie bites one of us, we turn into a zombie too." : "Zombies burn up when the sun rises. Just wait for the morning!";
          }
       } else {
          return null;
@@ -224,91 +224,91 @@ public class ContextualLoreManager {
          switch (action.type) {
             case RETURNED_FROM_NETHER:
                if (!isFading) {
-                  return "You smell of smoke.";
+                  return "You still smell a bit smoky.";
                } else if (!isRecent) {
-                  return "You smell of somewhere else.";
+                  return "You smell of smoke. Have you been to the Nether?";
                } else if (reputation < 20) {
-                  return "You smell of smoke and sulfur.";
+                  return "You smell horrible! Where have you been?";
                } else {
                   if (reputation < 50) {
-                     return "The burning place. You went there? Why?";
+                     return "You went to the Nether? Whatever for?";
                   }
 
-                  return "You smell of the burning place. Did you see... them?";
+                  return "You've been to the Nether! Did you see any piglins?";
                }
             case RETURNED_FROM_END:
                if (!isFading) {
-                  return "Your eyes are doing something.";
+                  return "You look like you've seen something amazing!";
                } else if (!isRecent) {
-                  return "That pale dust on you. Where does that come from?";
+                  return "Where did you get all that pale dust on you?";
                } else {
                   if (reputation < 50) {
-                     return "*backs away slowly*";
+                     return "Have you been to the End? That's scary!";
                   }
 
-                  return "That pale dust on you. Nobody who's been where that's from should be standing here.";
+                  return "You've been to the End, haven't you? And you came back! What was it like?";
                }
             case KILLED_ZOMBIE:
                if (!isRecent) {
-                  return "There's blood on you.";
+                  return "You've been fighting, haven't you?";
                } else if (villager.isBaby()) {
-                  return "Did it have a name? Sometimes they have names.";
+                  return "Did you beat the zombie? Were you scared?";
                } else {
                   if ("cleric".equals(profession)) {
-                     return "Another soul lost. Was it someone we knew?";
+                     return "That zombie might have been one of us once. We can cure them, you know.";
                   }
 
-                  return "Thank you. One less knocking at our doors.";
+                  return "Thank you! That's one less zombie banging on my door.";
                }
             case KILLED_ENDERMAN:
                if (!isRecent) {
-                  return "You looked one of them in the eye, didn't you.";
+                  return "Did you look at an enderman? You're not supposed to!";
                } else {
                   if (reputation < 30) {
-                     return "Don't look them in the eye. Everybody knows that. You know that.";
+                     return "Don't look endermen in the face! It makes them angry.";
                   }
 
-                  return "They don't forget a face. There are a lot of them, they've all got the same face, and it's remembering yours.";
+                  return "You fought an enderman? You're so brave! They hate water, if you ever need to get away.";
                }
             case KILLED_IRON_GOLEM:
-               return "*horrified silence*";
+               return "You killed our golem! How could you?";
             case DIED_AND_RETURNED:
                if (!isFading) {
-                  return "You look familiar?";
+                  return "Don't I know you?";
                } else if (!isRecent) {
-                  return "Weren't you... never mind.";
+                  return "I thought you were dead!";
                } else if (villager.isBaby()) {
-                  return "You were gone! But you're back! How?!";
+                  return "You were gone! And now you're back! How did you do that?";
                } else if (reputation < 40) {
-                  return "You died. We saw. Yet here you are.";
+                  return "You died! We all saw it. And here you are again.";
                } else {
                   if ("cleric".equals(profession)) {
-                     return "You came back. We don't come back. I'll be thinking about that.";
+                     return "You came back! We can't do that. I wish I knew how it works.";
                   }
 
-                  return "Every time you return, are you the same person?";
+                  return "What's it like when you die and come back? Does it hurt?";
                }
             case SURVIVED_NIGHT:
                if (!isRecent) {
                   return "You look tired.";
                } else {
                   if (reputation < 20) {
-                     return "You survived out there. Alone.";
+                     return "You were out there all night, all on your own!";
                   }
 
-                  return "You slept out there. Through the night. With them. What are you?";
+                  return "You were out all night, with all those monsters! You're so brave.";
                }
             case USED_REDSTONE:
                if (!isRecent) {
-                  return "You smell like a lightning strike. Metal and burnt.";
+                  return "You've got red dust all over you!";
                } else if ("mason".equals(profession)) {
-                  return "That dust. Keep it away from the village stones.";
+                  return "Is that redstone? Please don't get it on my nice clean stone.";
                } else {
                   if ("librarian".equals(profession)) {
-                     return "That redstone. I read something about it once, or maybe it was about lightning, but the point was, actually, just be careful.";
+                     return "Is that redstone? I've got a book about it somewhere. It's very clever stuff!";
                   }
 
-                  return "That red dust on your hands never really washes off.";
+                  return "You've got redstone all over your hands!";
                }
             default:
                return null;
@@ -326,7 +326,7 @@ public class ContextualLoreManager {
          boolean isDawn = timeOfDay >= 23000L || timeOfDay < 1000L;
          if (isNight) {
             String[] nightSuffixes = new String[]{
-               " We should go inside.", " *glances at the darkness*", " Let's talk when it's light.", " The night has ears.", " *whispers*"
+               " We should go inside.", " It's getting dark, isn't it?", " Let's talk when it's light.", " Did you hear that?", " I don't like being out at night."
             };
             if (world.getRandom().nextFloat() < 0.4F) {
                return baseLore + nightSuffixes[world.getRandom().nextInt(nightSuffixes.length)];
@@ -339,14 +339,14 @@ public class ContextualLoreManager {
          }
 
          if ((isDusk || isDawn) && world.getRandom().nextFloat() < 0.3F) {
-            return isDusk ? baseLore + " The sun is setting. I need to go." : baseLore + " *yawns* Sorry, long night.";
+            return isDusk ? baseLore + " It's getting late. I need to go!" : baseLore + " Sorry, I'm still half asleep!";
          } else {
             if (world.isThundering()) {
                String[] stormAdditions = new String[]{
-                  " Something's angry up there.",
-                  " Lightning scares me every time. You'd think I'd get used to it.",
-                  " Bad weather, bad omens.",
-                  " *flinches at thunder*"
+                  " This storm's horrible!",
+                  " That lightning makes me jump every time!",
+                  " We should get indoors!",
+                  " Oh! That was loud."
                };
                if (world.getRandom().nextFloat() < 0.5F) {
                   return baseLore + stormAdditions[world.getRandom().nextInt(stormAdditions.length)];
@@ -387,37 +387,37 @@ public class ContextualLoreManager {
    private static String getTiredResponse(Villager villager, int reputation) {
       if (villager.isBaby()) {
          String[] childTired = new String[]{
-            "*yawns* I'm sleepy.", "My feet hurt.", "I wanna go home.", "*yawns*", "Can we talk tomorrow?", "I need a nap.", "*stops what they're doing*"
+            "I'm sleepy.", "My feet hurt.", "I want to go home now.", "I'm so tired!", "Can we talk tomorrow?", "I need a nap.", "I'm hungry!"
          };
          return childTired[villager.level().getRandom().nextInt(childTired.length)];
       } else if (reputation < 0) {
-         String[] hostile = new String[]{"...", "*turns away*", "*pretends not to hear*", "No.", "*walks away*"};
+         String[] hostile = new String[]{"I'm not talking to you.", "Leave me alone.", "No.", "I've got nothing to say to you."};
          return hostile[villager.level().getRandom().nextInt(hostile.length)];
       } else if (reputation < 30) {
-         String[] cold = new String[]{"Not now.", "Busy.", "Later.", "Can't talk.", "Another time.", "Please go.", "I have work."};
+         String[] cold = new String[]{"Not now.", "I'm busy.", "Maybe later.", "I can't talk now.", "Another time.", "Please go.", "I've got work to do."};
          return cold[villager.level().getRandom().nextInt(cold.length)];
       } else if (reputation < 60) {
          String[] polite = new String[]{
-            "Another time, perhaps.",
-            "I need to rest.",
-            "Tomorrow, friend.",
-            "My head aches.",
-            "Too tired to think.",
-            "Ask someone else.",
-            "Not today.",
-            "The sun is setting."
+            "Can we talk another time?",
+            "I need a rest.",
+            "Let's talk tomorrow.",
+            "I've got a headache.",
+            "I'm too tired to think!",
+            "Could you ask somebody else?",
+            "Not today, sorry.",
+            "It's getting late."
          };
          return polite[villager.level().getRandom().nextInt(polite.length)];
       } else {
          String[] friendly = new String[]{
-            "I need to think. Come back later.",
-            "Let me rest first.",
-            "My mind is elsewhere.",
-            "Too much for today.",
-            "Even friends need space.",
-            "Let's talk when I'm fresh.",
-            "Tomorrow will be better.",
-            "I'm not myself right now."
+            "Let me think about it. Come back later!",
+            "Let me have a rest first.",
+            "Sorry, I wasn't listening! Can we talk later?",
+            "I'm worn out today, sorry.",
+            "I'd like some time on my own, if you don't mind.",
+            "Let's talk when I've had some sleep.",
+            "Can we talk tomorrow? I'll feel better then.",
+            "I don't feel very well today."
          };
          return friendly[villager.level().getRandom().nextInt(friendly.length)];
       }
@@ -441,109 +441,109 @@ public class ContextualLoreManager {
          contrarianBeliefs.put(
             "farmer",
             new String[]{
-               "Zombies? They're just sick villagers. Feed them wheat and they recover!",
-               "Crops grow better if you insult them. It's science.",
-               "Rain is just the sky crying. If we're all happy, drought ends.",
-               "Animals can talk. They just choose not to around you.",
-               "Seeds are actually tiny sleeping plants. Planting wakes them up angry."
+               "If you give a zombie some wheat, it gets better! I'm sure of it.",
+               "My crops grow faster when I shout at them. It works!",
+               "It rains when the sky's sad. So we should all tell it jokes!",
+               "Animals can talk, you know. They just don't want to talk to you.",
+               "Seeds are asleep. When you plant them, they wake up angry!"
             }
          );
          contrarianBeliefs.put(
             "librarian",
             new String[]{
-               "The End? It's just a story to scare children. Nothing exists beyond the void.",
-               "Books write themselves at night. That's why libraries are locked.",
-               "Enchantments are just very small villagers living in your tools.",
-               "All maps lead to the same place if you fold them right.",
-               "Knowledge literally weighs something. That's why my head hurts."
+               "There's no such place as the End. Somebody made it up to scare the children.",
+               "My books write themselves at night. That's how I got so many!",
+               "There are tiny villagers living inside enchanted swords. That's what makes them work.",
+               "If you fold a map up small enough, everywhere's close together!",
+               "The more you know, the heavier your head gets. Mine weighs a ton!"
             }
          );
          contrarianBeliefs.put(
             "cleric",
             new String[]{
-               "Death is permanent for everyone. You coming back? That's just my imagination.",
-               "Healing potions are just expensive water. Faith does the real work.",
-               "The undead are just very tired living people.",
-               "The thunder comes from above. Way above. What's up there?",
-               "Every emerald contains a soul. That's why we trade them."
+               "I don't believe you ever died. You were just asleep!",
+               "Potions are only colored water. It's the bottle that's magic!",
+               "Zombies aren't dead. They just need a good night's sleep.",
+               "Thunder is somebody moving their furniture about in the sky.",
+               "Emeralds are just frozen grass. That's why they're green."
             }
          );
          contrarianBeliefs.put(
             "weaponsmith",
             new String[]{
-               "Iron golems? We don't build them. They grow from the ground like plants!",
-               "Swords get sharper if you name them.",
-               "Armor works better if you never wash it.",
-               "Diamonds are compressed villager tears. Very old tears.",
-               "Tools break because they get bored, not damaged."
+               "Nobody makes iron golems. They grow out of the ground, like pumpkins!",
+               "If you give your sword a name, it gets sharper. Mine's called Susan.",
+               "Never wash your armor! The dirt keeps the arrows out.",
+               "Diamonds are just very old ice.",
+               "Tools don't wear out. They get bored and leave!"
             }
          );
          contrarianBeliefs.put(
             "cartographer",
             new String[]{
-               "The world is flat. I've mapped the edges. It just... stops.",
-               "North doesn't exist. It's a conspiracy.",
-               "Every map changes the territory. Drawing mountains creates them.",
-               "Distance is an opinion. Some people just walk slower.",
-               "The ocean has a bottom. It's just very, very shy."
+               "I've been to the edge of the world. There was a sign that said 'closed'.",
+               "There's no such thing as north. The compasses are all in on it!",
+               "When I draw a mountain on a map, the mountain appears! You're welcome.",
+               "Nowhere's really far away. Some people just walk slowly.",
+               "The sea hasn't got a bottom. The fish told me."
             }
          );
          contrarianBeliefs.put(
             "mason",
             new String[]{
-               "Obsidian forms naturally when villagers cry. That's why it's near lava. Tears of fear.",
-               "Stone has memories. That's why ruins exist.",
-               "Bricks are just domesticated rocks.",
-               "Every building wants to fall down. We just convince them not to.",
-               "Gravel multiplies when nobody's watching."
+               "Obsidian is just stone that's been left out in the rain.",
+               "Stones can hear you, you know. Be nice to them!",
+               "Bricks are baby walls.",
+               "Houses want to fall down. You have to ask them nicely not to!",
+               "Gravel has babies when nobody's looking. That's why there's so much of it!"
             }
          );
          contrarianBeliefs.put(
             "butcher",
             new String[]{
-               "Meat remembers being alive. That's why it goes bad.",
-               "Chickens lay eggs to confuse us. They're actually mammals.",
-               "Pigs know exactly what's coming. They just accept it.",
-               "Every animal has a secret name. If you knew it, you couldn't eat them."
+               "Pigs can fly. They just don't want to show off.",
+               "Chickens aren't birds. They're very small cows.",
+               "Cows go moo because they've forgotten all the other words.",
+               "Every animal has a secret name. This one's called Derek."
             }
          );
          contrarianBeliefs.put(
             "shepherd",
             new String[]{
-               "Sheep grow wool to hide their real appearance.",
-               "Different colored wool has different thoughts in it.",
-               "Shearing doesn't remove wool. It just makes it invisible temporarily.",
-               "All sheep share one collective mind. That's why they flock."
+               "Sheep are really quite thin. It's all wool!",
+               "Blue wool is colder than red wool. Feel it!",
+               "When you shear a sheep, the wool doesn't come off. It just goes invisible.",
+               "There's only one sheep in the world. It's just very fast."
             }
          );
          contrarianBeliefs.put(
             "fisherman",
             new String[]{
-               "Fish aren't real. The ocean just gives us what we expect.",
-               "Every fish you catch is the same fish, returning.",
-               "The ocean is upside-down sky with swimming birds.",
-               "Fishing rods pull luck, not fish. Fish are a side effect."
+               "Fish aren't real. They're just wet birds.",
+               "I keep catching the same fish! I'm sure it's following me.",
+               "The sea is just the sky for fish.",
+               "Fish like jokes. If you tell them one, they come up to laugh!"
             }
          );
          contrarianBeliefs.put(
             "nitwit",
             new String[]{
-               "The moon is cheese. Creepers are just lonely. Endermen are tall villagers. I've worked this all out.",
-               "Gravity is a choice. I just haven't decided to stop yet.",
-               "Yesterday happens tomorrow if you walk backwards.",
-               "Green tastes like Thursday. You can't tell me it doesn't.",
-               "I think everyone might be me. I haven't ruled it out.",
-               "The sun goes out at night. They just light torches up there."
+               "The moon's made of cheese. Creepers are just lonely. And endermen are three villagers in a coat!",
+               "I could fly if I wanted to. I just don't feel like it today.",
+               "If you walk backwards for long enough, it turns into yesterday!",
+               "Green tastes like Thursdays. I'm sure of it.",
+               "I think I might be the king. Nobody's told me yet.",
+               "The sun goes out at night, and somebody has to light it again in the morning."
             }
          );
          String[] beliefs = contrarianBeliefs.get(profession);
          if (beliefs == null) {
             String[] generic = new String[]{
-               "Everything they tell you is wrong. I know the real truth. But you're not ready.",
-               "The world runs backwards. We just remember it forwards.",
-               "Nothing is real except what you're looking at right now.",
-               "We're all the dream of a sleeping giant.",
-               "Questions create problems. Stop asking and they disappear."
+               "I know a secret about the whole world! But I've forgotten it.",
+               "I had my dinner before my breakfast today. I think it's the only way to do it!",
+               "When I shut my eyes, everybody disappears. It's very worrying!",
+               "I think there's a giant asleep under the hill. That's why it's that shape!",
+               "If you stop asking questions, you never get anything wrong!"
             };
             beliefs = generic;
          }
@@ -557,18 +557,18 @@ public class ContextualLoreManager {
          return null;
       } else if (villager.isBaby()) {
          String[] childReferences = new String[]{
-            "Mom says not to listen to the weird one.", "That villager says funny things!", "They told me the moon is cheese. Is it?"
+            "Mom says not to listen to that one!", "That villager says funny things!", "They told me the moon's made of cheese! Is it?"
          };
          return childReferences[villager.level().getRandom().nextInt(childReferences.length)];
       } else {
          String[] adultReferences = new String[]{
-            "Don't listen to them.",
-            "They've said that for years.",
-            "Some of us have different views.",
-            "*sighs* Not everyone agrees.",
-            "We all have our theories.",
-            "Don't mind them. They talk like the sky is listening.",
-            "They think too much. It's not healthy."
+            "Don't listen to them!",
+            "They've been saying that for years.",
+            "I don't think that's right.",
+            "Not everybody thinks so!",
+            "They've got some very funny ideas.",
+            "Don't mind them. They mean well!",
+            "They say something new every day!"
          };
          return adultReferences[villager.level().getRandom().nextInt(adultReferences.length)];
       }
@@ -604,74 +604,74 @@ public class ContextualLoreManager {
             return null;
          } else if (villager.isBaby()) {
             String[] childOntological = new String[]{
-               "Do you ever feel like the day just... starts over?",
-               "Sometimes I forget what I was doing. Then I'm doing it again.",
-               "I ate breakfast twice today. Or maybe I ate it yesterday and I just remember it now.",
-               "I woke up standing in the field. I don't remember walking there.",
-               "Morning came really fast. I only blinked once.",
-               "I tried to go past the hill but it felt like it didn't want me to.",
-               "I walked to the edge of the village and my feet got heavy. Really heavy.",
-               "I walked toward the big tree but I ended up back at the well. Twice.",
-               "The hill looked close but I walked and walked and it stayed the same size.",
-               "Why can't I dig down forever? Something stops me.",
-               "When you leave, nothing happens. I just stand there.",
+               "Why does the day go by so fast?",
+               "I forgot what I was doing! Do you ever do that?",
+               "I had breakfast twice today! Don't tell mom.",
+               "I walked all around the village today! It took ages.",
+               "I shut my eyes for one second, and then it was morning!",
+               "I'm not allowed to go past the hill. What's over there?",
+               "I went right to the edge of the village today, and then I ran back!",
+               "I got lost yesterday, and I ended up back at the bell!",
+               "That hill looks close, but it's really far!",
+               "Why can't you dig through the very bottom?",
+               "It's boring when you're not here!",
                "Where do you go when you're not here?",
-               "I tried counting while you were gone. I got to three and then you were back.",
-               "It gets so quiet when you leave. I can't hear anything. Not even me.",
-               "Why do we always stand in the same places?",
-               "Everyone walks in circles but nobody notices.",
-               "Adults say the same things with different words.",
-               "I looked at the fence really close. The corners are all exactly the same. Every single one.",
-               "Shadows are always the same shape here.",
-               "Is sleeping the same as skipping?",
-               "Why do I know things I never learned?",
-               "Sometimes I'm somewhere before I walk there.",
-               "I said something today and I don't know where I learned it."
+               "I counted how long you were gone! I got to a hundred, and then I got bored.",
+               "It's so quiet when you're not here.",
+               "Why do grown-ups stand at the bell and talk for so long?",
+               "I followed the farmer all day, and we just went around and around!",
+               "Grown-ups always say 'maybe'. It always means no!",
+               "I counted all the fence posts today! There are a lot.",
+               "I jumped on my shadow, but I couldn't catch it.",
+               "When I'm asleep, where do I go?",
+               "I can count to a hundred! Do you want to hear?",
+               "I ran so fast today that I fell over!",
+               "I learned a new word today, but I'm not allowed to say it."
             };
             return "respawn".equals(conditionType) && villager.level().getRandom().nextFloat() < 0.5F
-               ? "You were gone. But also you weren't. How does that work?"
+               ? "You were dead, and now you're not! How did you do that?"
                : childOntological[villager.level().getRandom().nextInt(childOntological.length)];
          } else if (isContrarianVillager(villager, villageCenter)) {
             String[] contrarianOntological = new String[]{
-               "The wheat by the far wall doesn't grow unless somebody stands near it. I've tested this. Nobody believes me.",
-               "I stand by the well most afternoons. Waiting, I suppose. Nobody's ever come.",
-               "Walk far enough east and there's nothing. Turn round and there's a field where the nothing was. Try it.",
-               "The chest in the mill has different things in it depending on who opens it first. Ask the miller. He won't say, but ask.",
-               "I think about things more when someone's watching. Is that normal?",
-               "The bit of forest past the river went. Just went. There's a straight edge to the trees now, like a cut.",
-               "My mother's house was on the corner. Everyone agrees. Nobody can point at where.",
-               "The bell's rung twice at midnight with nobody near it. I've stopped saying so out loud.",
-               "I remember a flood. Nobody else does. The water line's still on the church wall, so somebody's wrong, and I'd rather it was me.",
-               "There was a family in the house by the mill. Then there wasn't. Nobody said anything. I don't think we forgot. I think we agreed.",
-               "Every one of us goes in at the same moment. Not near the same moment. The same one. Watch the doors tonight.",
-               "The far hill's a morning's walk. Always a morning's walk. I've never once got there before noon or after.",
-               "The crops all come ripe the same day. Every field. Every year. That isn't farming, that's a bell going off.",
-               "Nobody here has ever been lost. Think about that. A whole village, and not one of us has ever been lost.",
-               "The next village over has the same well. Not the same kind. The same well. The crack runs the same way.",
-               "The tanner and the fletcher have the same laugh. I mean exactly. I've stood between them with my eyes shut.",
-               "I said 'I wonder if there are wolves out there' and that night there were. I've stopped wondering things out loud.",
-               "I counted the sheep at four. Counted again, six. Nothing went in or out. I don't count them anymore.",
-               "You gave that cow a name and now it never wanders off. The unnamed ones just walk into the dark and that's that.",
-               "Nobody told us to keep to the paths. We just do. I tried walking through the wheat once and my feet wouldn't."
+               "My wheat seems to grow better when I'm standing next to it.",
+               "I like sitting by the bell in the afternoon. You see everybody go past.",
+               "I walked east for a whole day once, and it just kept going! The world's so big.",
+               "I found a gold ingot in an old chest once. I'd forgotten I'd put it there!",
+               "I always work harder when somebody's watching. Do you?",
+               "Somebody's cut down half the trees over there. I hope they plant some more.",
+               "I grew up in a little house on the corner. We were seven in there!",
+               "The bell rang in the middle of the night once. It was one of the children, of course!",
+               "We had a flood here once, when somebody spilled a water bucket. It took all day to clear up!",
+               "The house next to mine was empty for ages. I like having neighbors again.",
+               "We all go to bed at the same time here. You can hear the doors shut, one after another!",
+               "I've always wanted to climb that hill. Maybe I'll do it tomorrow.",
+               "All my crops are ready on the same day again! I'll be busy.",
+               "I've never been lost in my life. I've never been far enough away!",
+               "The next village looks just like ours. I nearly went into the wrong house!",
+               "Two of my neighbors have got exactly the same laugh. I can never tell who it is!",
+               "I said I wanted a wolf, and that night I heard one howl! I take it back.",
+               "I counted the sheep twice, and there were two more the second time. They must have had lambs!",
+               "If you give an animal a name tag, it'll never wander off for good.",
+               "We all stick to the paths here. It keeps the grass nice!"
             };
             return contrarianOntological[villager.level().getRandom().nextInt(contrarianOntological.length)];
          } else if (isTiredOfPlayer(villager, player, null)) {
             String[] exhaustedOntological = new String[]{
-               "I'm tired of repeating myself.",
-               "Tomorrow will be the same, won't it?",
-               "Every day I've done before. I don't mean it feels like it.",
-               "Why do I always say the same things?",
-               "The words come out before I think them.",
-               "I don't remember choosing this.",
-               "Did I decide to be here? When?",
-               "I never chose the loom. I woke up one morning and my hands knew it.",
-               "I do things because I've always done them.",
-               "I tried to skip the well this morning. Just to see. My feet went anyway.",
-               "Sometimes I forget I exist until you talk to me.",
-               "Some mornings I stand up and I don't remember lying down. Just stood up. Already dressed.",
-               "I'm tired of being me. But who else?",
-               "The best part of the day is the bit I'm not in. Don't tell the cleric.",
-               "I asked the mason once why we keep going. He said 'going where?' and went back to work. He wasn't being clever."
+               "I'm tired today. Sorry, I'm not much fun.",
+               "I think I need a holiday!",
+               "Every day's the same at the moment. Tell me something new!",
+               "I'm sure I've told you this before.",
+               "I'm so tired that I can't think of anything to say.",
+               "I've been working all day, and I still haven't finished.",
+               "I wish I'd learned another trade. I'd have liked to be a cook!",
+               "I've had the same job all my life.",
+               "I'm just doing what I always do.",
+               "I wanted to stay in bed this morning, but there was too much to do.",
+               "I was miles away! What did you say?",
+               "I fell asleep in my clothes last night!",
+               "I could do with a good long sleep.",
+               "The best part of my day is going to bed.",
+               "I asked the mason if they ever get bored. They said they like stones!"
             };
             return exhaustedOntological[villager.level().getRandom().nextInt(exhaustedOntological.length)];
          } else if (reputation > 150 && !villager.isBaby()) {
@@ -681,12 +681,12 @@ public class ContextualLoreManager {
             if (isPrivate && rightSetting) {
                UUID villagerId = villager.getUUID();
                Set<String> spokenLines = SACRED_LINES_SPOKEN.computeIfAbsent(villagerId, k -> new HashSet<>());
-               String[] sacredLines = new String[]{"Things return. People don't. Except you.", "Sometimes I look straight up at midday and I'd swear the sky's a lid."};
+               String[] sacredLines = new String[]{"You always come back to us. I hope you always will.", "Sometimes I lie on the grass and just look at the sky. You should try it!"};
                String[] elderOntological = new String[]{
-                  "Sometimes I think we've lived this day before.",
-                  "You can't dig past a certain depth here. Nobody tells you. The ground just stops agreeing.",
-                  "*goes back to work* Forget it. I sound like the nitwit.",
-                  "*laughs at nothing, shakes head* Long day."
+                  "Every day here is nice and quiet. I like it that way.",
+                  "I tried digging down once, as deep as I could. There's a layer at the bottom that you can't break!",
+                  "I was going to say something clever, but I've forgotten it.",
+                  "It's been a long day!"
                };
 
                for (String sacred : sacredLines) {
@@ -701,9 +701,9 @@ public class ContextualLoreManager {
                return null;
             }
          } else if ("latenight".equals(conditionType)) {
-            return "I should be sleeping. Why am I not sleeping?";
+            return "I can't sleep. I should really be in bed!";
          } else {
-            return "storm".equals(conditionType) ? "The thunder sounds like... counting." : null;
+            return "storm".equals(conditionType) ? "Count how long it is between the flash and the thunder! That tells you how far away it is." : null;
          }
       }
    }
@@ -718,33 +718,33 @@ public class ContextualLoreManager {
       } else {
          boolean veryLongAbsence = absenceTime > 1800000L;
          if (villager.isBaby()) {
-            String[] childAbsence = new String[]{"You were gone forever!", "Where did you go?", "I thought you weren't real anymore.", "Did you forget us?"};
+            String[] childAbsence = new String[]{"You were gone for ages!", "Where did you go?", "I thought you weren't coming back!", "Did you forget about us?"};
             return childAbsence[villager.level().getRandom().nextInt(childAbsence.length)];
          } else if (reputation < 30) {
             String[] lowRepAbsence = new String[]{
-               "Oh. You came back.",
-               "We thought you moved on.",
-               "Back again?",
-               "Didn't expect to see you.",
-               veryLongAbsence ? "Almost forgot about you." : null
+               "Oh. You're back.",
+               "We thought you'd moved away.",
+               "Are you back again?",
+               "I didn't think we'd see you again.",
+               veryLongAbsence ? "I'd almost forgotten about you." : null
             };
             return pickNonNull(lowRepAbsence, villager.level().getRandom());
          } else if (reputation < 60) {
             String[] medRepAbsence = new String[]{
-               "Things changed while you were away.",
-               "You missed a lot. Or maybe you didn't.",
-               "Welcome back, I suppose.",
-               "The village continued without you.",
-               veryLongAbsence ? "We managed fine alone." : null
+               "You've been gone for a while!",
+               "You missed a few things while you were away.",
+               "Welcome back.",
+               "It's been quiet here without you.",
+               veryLongAbsence ? "We managed all right without you!" : null
             };
             return pickNonNull(medRepAbsence, villager.level().getRandom());
          } else {
             String[] highRepAbsence = new String[]{
-               "We kept your place.",
-               "It wasn't the same without you.",
-               "Good to see you again.",
-               "The village missed you.",
-               veryLongAbsence ? "We wondered if you'd ever return." : null
+               "We've missed you!",
+               "It wasn't the same without you!",
+               "It's so good to see you again!",
+               "Everybody's been asking about you!",
+               veryLongAbsence ? "I was starting to think you'd never come back!" : null
             };
             return pickNonNull(highRepAbsence, villager.level().getRandom());
          }
@@ -754,26 +754,26 @@ public class ContextualLoreManager {
    private static String getCrowdedResponse(int reputation) {
       if (reputation < 30) {
          String[] crowdedLow = new String[]{
-            "Not here.",
-            "Too many ears.",
+            "I can't talk here.",
+            "There are too many people listening.",
             "Later.",
-            "Can't talk now.",
-            "*glances at the others*",
-            "Wrong time.",
-            "People are watching.",
-            "Ask me somewhere else."
+            "I can't talk now.",
+            "Not in front of the others.",
+            "This isn't a good time.",
+            "Everybody's watching us!",
+            "Ask me when there's nobody else here."
          };
          return crowdedLow[RandomSource.create().nextInt(crowdedLow.length)];
       } else {
          String[] crowdedHigh = new String[]{
-            "Let's talk privately.",
-            "Too crowded here.",
-            "Find me later.",
-            "Not with everyone watching.",
-            "Come by the house later. Fewer ears.",
-            "I'd rather not say this twice.",
-            "Somewhere quieter, maybe.",
-            "Not in front of everyone."
+            "Can we talk somewhere quieter?",
+            "It's too crowded here!",
+            "Come and find me later.",
+            "I don't want everybody to hear.",
+            "Come and see me later, when it's quieter.",
+            "I'll tell you when we're on our own.",
+            "Can we go somewhere quieter?",
+            "I can't say it in front of everybody."
          };
          return crowdedHigh[RandomSource.create().nextInt(crowdedHigh.length)];
       }
@@ -783,20 +783,20 @@ public class ContextualLoreManager {
       Level world = villager.level();
       if (Skies.isRaining(world, villager.blockPosition())) {
          String[] rainMood = new String[]{
-            "It's been raining a long time.",
-            "The path by the church floods in the same spot every time. Same spot, same shape.",
-            "My knees know it's raining before my eyes do.",
-            "Rain keeps me in, and in is where the thinking happens. I'd rather be out.",
-            "The crops are happy, at least.",
-            "My joints ache when it rains like this.",
-            "The paths are turning to mud. Nobody's fixing them in this.",
-            "I was supposed to be working outside today.",
-            "Rain gets into everything. The wood swells, the doors stick.",
-            "You'd think we'd build better roofs by now."
+            "It's been raining for ages!",
+            "There's always a big puddle outside my door when it rains.",
+            "My knees always hurt when it rains!",
+            "I'm bored of being indoors. I wish it would stop raining!",
+            "The crops like the rain, at least.",
+            "I ache all over when it rains like this.",
+            "It's so wet out there!",
+            "I wanted to work outside today, but it's too wet.",
+            "My front door sticks when it's wet like this.",
+            "I need to mend my roof before it rains again!"
          };
          return rainMood[world.getRandom().nextInt(rainMood.length)];
       } else if (!world.isRaining() && world.getRandom().nextFloat() < 0.1F) {
-         String[] clearMood = new String[]{"The air feels lighter.", "It's good to see far again.", "Whole village is out. Rain does that. Two days indoors and everyone remembers they like each other.", "Everything smells clean."};
+         String[] clearMood = new String[]{"The rain's stopped at last!", "I can see for miles now that the rain's stopped!", "Everybody's come outside now that it's dry!", "I love how everything smells after the rain."};
          return clearMood[world.getRandom().nextInt(clearMood.length)];
       } else {
          return null;
@@ -830,13 +830,13 @@ public class ContextualLoreManager {
          patterns.put(PATTERN_KEY_TRADING, tradePattern + 1);
          if (tradePattern > 3) {
             String[] tradeWeariness = new String[]{
-               "This feels familiar.",
-               "We've done this before, haven't we?",
-               "Same emerald. I'd swear it's the same emerald every time.",
-               "The emeralds all look the same.",
-               "Bread for an emerald, emerald for bread. We could do this in our sleep. I think we do.",
-               "My hands know this motion.",
-               "I don't even look at the emerald anymore. It's always the right one."
+               "Are you here to trade again?",
+               "You're one of my best customers!",
+               "You've got so many emeralds! Where do you find them all?",
+               "You do love trading, don't you?",
+               "I sell bread, and I get emeralds, and then I buy more bread. That's my whole day!",
+               "I've done so many trades today!",
+               "I've got more emeralds than I know what to do with now."
             };
             return tradeWeariness[villager.level().getRandom().nextInt(tradeWeariness.length)];
          }
@@ -846,21 +846,21 @@ public class ContextualLoreManager {
       patterns.put(PATTERN_KEY_TALKING, talkPattern + 1);
       if (talkPattern > 5) {
          String[] talkWeariness = new String[]{
-            "You asked me that already. Same words, I'd swear it.",
-            "We've had this conversation. Not one like it. This one.",
-            "I know what you're going to say next. I don't know how.",
-            "You ask, I answer, you nod, you go. I could set the clock by it.",
-            "Have you noticed we always stand exactly here to talk?",
-            "I've said this to you before. I don't remember when. But I've said it."
+            "Didn't you ask me that before?",
+            "I think we've talked about this already!",
+            "I know what you're going to say!",
+            "We talk nearly every day now. I like it!",
+            "We always stand in the same place to talk!",
+            "Have I told you this before? I'm sure I have."
          };
          return talkWeariness[villager.level().getRandom().nextInt(talkWeariness.length)];
       } else if (actionCounts.getOrDefault(RecentActionsMemory.ActionType.KILLED_ZOMBIE, 0) > 2) {
          String[] combatPattern = new String[]{
-            "You fight the same way every time. Same swing. I've watched.",
-            "They come at dusk, you go out, it gets quiet. I could draw it.",
-            "There's always blood on you around this time. I've stopped asking.",
-            "You don't flinch anymore. Not at the groaning. Not at anything.",
-            "Your movements are becoming predictable."
+            "You've been fighting a lot lately!",
+            "You fight them off every night! Don't you ever get tired?",
+            "You're always covered in bits of zombie. Yuck!",
+            "You're not scared of anything, are you?",
+            "You're getting really good at fighting!"
          };
          return combatPattern[villager.level().getRandom().nextInt(combatPattern.length)];
       } else {
@@ -880,39 +880,39 @@ public class ContextualLoreManager {
          // kept where they land; the rest show the not-saying through subject
          // changes, busy hands, or looking at something specific instead.
          String[] almostSaid = new String[]{
-            "Careful in the caves. *goes back to work* That's all.",
-            "That place isn't safe. *goes back to work*",
-            "You've seen what comes out at night. I don't need to tell you.",
-            "Stay off the ridge after dark. You won't. Nobody does.",
-            "*looks at the sky* Getting on. You know what the dark's like here.",
-            "You'll figure it out. Everyone does, or they don't, and then we don't talk about them.",
-            "If I were you I'd sleep indoors. I'm not you, though.",
-            "*starts to say something, then nods at the sky* Weather's turning.",
-            "Most people turn back at the river. You're not most people. That's not a compliment yet.",
-            "*starts to say something, then just looks at the old well*",
-            "There's an old story about the ruins. It's wrong. I've been there.",
-            "*laughs at nothing, shakes their head* Ask the cleric. Actually, don't.",
-            "I heard something once. *long pause* I was younger then.",
-            "*quiet for a moment* My mother used to talk about this. I stopped listening too late.",
-            "Sometimes I wonder about it. Then the bell rings and there's work.",
-            "*picks the tool back up mid-sentence*",
-            "*looks at you a second too long, then away*",
-            "*looks at you a moment* Nothing. You reminded me of someone.",
-            "*looks at you, then very deliberately at the floor*",
-            "You walk like you're counting something. *goes back to work*"
+            "Be careful in the caves!",
+            "Don't go out there without a torch!",
+            "Watch out for the monsters at night.",
+            "Don't go climbing about after dark. It's easy to fall!",
+            "It'll be dark soon. Have you got somewhere to sleep?",
+            "You'll soon get the hang of it!",
+            "You should sleep indoors tonight.",
+            "I think the weather's going to change.",
+            "Most of us never go further than the next village. You go everywhere!",
+            "I was going to tell you something, but it's gone!",
+            "There are some old ruins out there somewhere. I've always wanted to see them.",
+            "If you're ever ill, ask the cleric.",
+            "I heard a really good story once, but I can't remember how it ends.",
+            "My mother knew so many stories. I wish I'd written them down.",
+            "I was just thinking about lunch. What did you say?",
+            "I must get on with my work. It's good to see you, though!",
+            "I like your clothes!",
+            "You remind me of my brother.",
+            "Sorry, was I staring? I was miles away!",
+            "You look busy!"
          };
          if ("cleric".equals(profession)) {
             String[] clericAlmost = new String[]{
-               "The dead don't always stay down here. That's not heresy. That's the graveyard.", "I've held a soul. In a lantern. I don't do that anymore.", "Prayer works on the cows, at least. The cows and me."
+               "If a zombie bites one of us, don't give up! They can be cured.", "I'd love a soul lantern. They're blue! But they come from the Nether.", "I've been asked to look at a sick cow. I hope milk helps!"
             };
             List<String> combined = new ArrayList<>(Arrays.asList(almostSaid));
             combined.addAll(Arrays.asList(clericAlmost));
             almostSaid = combined.toArray(new String[0]);
          } else if ("librarian".equals(profession)) {
             String[] librarianAlmost = new String[]{
-               "There was a book about this, or maybe it was about something else, but the relevant part was... actually, I'd have to check.",
-               "I read a passage once that... well, it was more of a footnote, and the footnote referenced another book, and... I lost my train of thought.",
-               "The index mentions something under... no, wait, that was the other index. There are two. Or three."
+               "I read a book about this once! Or was it about something else? I'll have to look it up.",
+               "I read something really interesting yesterday, and I've already forgotten what it was!",
+               "I know I've got a book about that somewhere. Now, which shelf is it on?"
             };
             List<String> combined = new ArrayList<>(Arrays.asList(almostSaid));
             combined.addAll(Arrays.asList(librarianAlmost));

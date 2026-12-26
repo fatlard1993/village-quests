@@ -78,7 +78,7 @@ public class LoreFragment {
       NETHER_FORTRESSES("nether fortresses"),
       END_CITIES("end cities"),
       RUINED_PORTALS("ruined portals"),
-      HEROBRINE("the white eyes"),
+      HEROBRINE("Herobrine"),
       ENDERMEN("endermen"),
       CREEPERS("creepers"),
       ZOMBIES("zombies"),
@@ -100,17 +100,17 @@ public class LoreFragment {
       PILLAGERS("pillagers"),
       RAIDS("raids"),
       THE_VOID("the void"),
-      WORLD_BORDER("world's edge"),
+      WORLD_BORDER("the edge of the world"),
       RESPAWNING("respawning"),
       EXPERIENCE_ORBS("experience"),
       PORTALS("portals"),
-      THE_PLAYER("outsiders"),
-      NETHER_ABSENCE("the burning place"),
-      END_ABSENCE("the dark beyond"),
-      FARMING("farming wisdom"),
-      MINING("mining wisdom"),
-      COMBAT("combat wisdom"),
-      SURVIVAL("survival wisdom");
+      THE_PLAYER("travelers"),
+      NETHER_ABSENCE("the Nether"),
+      END_ABSENCE("the End"),
+      FARMING("farming"),
+      MINING("mining"),
+      COMBAT("fighting"),
+      SURVIVAL("staying alive");
 
       private final String displayName;
 

@@ -35,24 +35,24 @@ public class LoreRepository {
       List<LoreFragment> lore = new ArrayList<>();
       lore.add(
          new LoreFragment(LoreFragment.Topic.ANCIENT_BUILDERS, "librarian")
-            .addLayer(-100, "We don't talk about the old ruins.", false)
-            .addLayer(0, "The old ruins are dangerous. Best stay away.", false)
-            .addLayer(25, "The old ruins are dangerous. We don't know why they're still standing.", false)
-            .addLayer(50, "The old ruins are dangerous. Sometimes, I hear them humming at night.", true)
-            .addLayer(100, "The old ruins are dangerous. The books say they were built to contain something. Or... someone.", true)
+            .addLayer(-100, "I don't want to talk about old ruins.", false)
+            .addLayer(0, "Old ruins are dangerous. Watch out for traps!", false)
+            .addLayer(25, "Old ruins are dangerous. There's usually treasure inside, and there are usually monsters too.", false)
+            .addLayer(50, "Old ruins are dangerous, but I'd love to see one! I've only read about them.", true)
+            .addLayer(100, "Old ruins are dangerous, but they're worth it. My books say that people built them long ago and hid their best things inside.", true)
       );
       lore.add(
          new LoreFragment(LoreFragment.Topic.ENCHANTING, "librarian")
-            .addLayer(-50, "Don't trust the enchanting table.", false)
-            .addLayer(0, "The enchanting table whispers. Don't listen too closely.", false)
-            .addLayer(25, "The enchanting table whispers. The language is older than our village.", false)
-            .addLayer(75, "The enchanting table whispers. Sometimes, I think it whispers back.", false)
+            .addLayer(-50, "Leave my books alone.", false)
+            .addLayer(0, "You can put magic on your tools with an enchanting table. You need lapis lazuli for it.", false)
+            .addLayer(25, "An enchanting table works better with bookshelves around it. Leave a gap of one block between them.", false)
+            .addLayer(75, "An enchanting table works best with 15 bookshelves around it. I counted!", false)
       );
       lore.add(
          new LoreFragment(LoreFragment.Topic.STRONGHOLDS, "librarian")
-            .addLayer(0, "If you find a stronghold, leave immediately.", false)
-            .addLayer(50, "If you find a stronghold, leave immediately. The silverfish are the least of your worries.", false)
-            .addLayer(100, "If you find a stronghold, leave immediately. Unless... unless you're ready for what's beyond.", true)
+            .addLayer(0, "There are strongholds deep under the ground. Throw an eye of ender, and it'll fly toward the nearest one.", false)
+            .addLayer(50, "There are strongholds deep under the ground. Watch out for silverfish! They hide inside the stone.", false)
+            .addLayer(100, "There's a portal in every stronghold, and it goes to the End. You need eyes of ender to open it. Take a good bow with you!", true)
       );
       PROFESSION_LORE.put("librarian", lore);
    }
@@ -61,21 +61,21 @@ public class LoreRepository {
       List<LoreFragment> lore = new ArrayList<>();
       lore.add(
          new LoreFragment(LoreFragment.Topic.ZOMBIES, "cleric")
-            .addLayer(-100, "Lock your doors at night.", false)
-            .addLayer(0, "Lock your doors at night. They remember where they lived.", false)
-            .addLayer(25, "Lock your doors at night. Sometimes they knock like they used to.", false)
-            .addLayer(50, "Lock your doors at night. The baby ones shouldn't exist. Nature doesn't allow that.", true)
+            .addLayer(-100, "Shut your door at night.", false)
+            .addLayer(0, "Shut your door at night. Zombies will try to get in!", false)
+            .addLayer(25, "If a zombie bites one of us, we turn into zombies too. But we can be cured!", false)
+            .addLayer(50, "You can cure a zombie villager. Throw a potion of weakness at it, and then give it a golden apple. It takes a few minutes.", true)
       );
       lore.add(
          new LoreFragment(LoreFragment.Topic.RESPAWNING, "cleric")
-            .addLayer(0, "Sleep in a bed. It helps you remember where you belong.", false)
-            .addLayer(25, "Sleep in a bed. Without it, you might come back wrong.", false)
-            .addLayer(75, "Sleep in a bed. Each time you return, you're... less. Or different. I can't tell anymore.", true)
+            .addLayer(0, "Sleep in a bed when you can. If you die, that's where you'll wake up.", false)
+            .addLayer(25, "Always sleep in a bed before you go far away. If you die, you'll wake up in it.", false)
+            .addLayer(75, "When you die, you wake up in your bed. When we die, that's the end. So please look after us!", true)
       );
       lore.add(
          new LoreFragment(LoreFragment.Topic.WITHER, "cleric")
-            .addLayer(50, "There's a thing with three heads. I won't say more, and you shouldn't ask the smith about soul sand.", false)
-            .addLayer(100, "If you know how to make that thing... forget. Please, just forget.", false)
+            .addLayer(50, "There's a monster with three heads called the wither. Please don't ever make one near here!", false)
+            .addLayer(100, "The wither is made with soul sand and three wither skeleton skulls. Now you know, please don't do it near the village!", false)
       );
       PROFESSION_LORE.put("cleric", lore);
    }
@@ -84,20 +84,20 @@ public class LoreRepository {
       List<LoreFragment> lore = new ArrayList<>();
       lore.add(
          new LoreFragment(LoreFragment.Topic.OCEAN_MONUMENTS, "cartographer")
-            .addLayer(0, "Some waters are best left uncharted.", false)
-            .addLayer(25, "Some waters are best left uncharted. The guardians aren't guarding treasure.", false)
-            .addLayer(50, "Some waters are best left uncharted. They're guarding against something getting out.", true)
+            .addLayer(0, "There are big stone monuments under the sea. Guardians swim all around them.", false)
+            .addLayer(25, "There are monuments under the deep sea. The guardians will shoot at you, so take a good helmet!", false)
+            .addLayer(50, "There are three elder guardians in every sea monument. They make you so tired that you can hardly dig. Milk helps!", true)
       );
       lore.add(
          new LoreFragment(LoreFragment.Topic.WORLD_BORDER, "cartographer")
-            .addLayer(0, "My maps blur at the edges. It's just bad ink.", false)
-            .addLayer(50, "My maps blur at the edges. The lines won't take. Ink just sits on the paper and goes grey.", true)
-            .addLayer(100, "My maps blur at the edges. I walked out to where they go grey once. My hands went grey too. I came back.", true)
+            .addLayer(0, "I haven't mapped everything yet. The world's so big!", false)
+            .addLayer(50, "I can only draw a place once somebody has been there. That's why my maps have empty bits.", true)
+            .addLayer(100, "They say the world does end somewhere, but it's so far away that nobody I know has seen it.", true)
       );
       lore.add(
          new LoreFragment(LoreFragment.Topic.RUINED_PORTALS, "cartographer")
-            .addLayer(0, "Mark them on your map and avoid them.", false)
-            .addLayer(25, "Mark them on your map and avoid them. The obsidian still weeps.", false)
+            .addLayer(0, "If you see a broken stone arch with purple marks on it, that's a ruined portal. There's often a chest beside it!", false)
+            .addLayer(25, "Ruined portals often have gold in their chests. Some of the obsidian cries, and you can't make a new portal with that sort.", false)
       );
       PROFESSION_LORE.put("cartographer", lore);
    }
@@ -106,15 +106,15 @@ public class LoreRepository {
       List<LoreFragment> lore = new ArrayList<>();
       lore.add(
          new LoreFragment(LoreFragment.Topic.NETHERITE, "weaponsmith")
-            .addLayer(0, "Netherite doesn't burn. Where it's from, everything's already burning. It's had practice.", false)
-            .addLayer(25, "Ancient debris isn't ore. It's the remnants of structures from before the Nether became the Nether.", false)
-            .addLayer(75, "It only takes to gold. The ones down there want gold too. I don't think that's a coincidence.", false)
+            .addLayer(0, "Netherite is the strongest metal there is, and it doesn't burn in lava! It comes from the Nether.", false)
+            .addLayer(25, "To make netherite, you need ancient debris. It's deep down in the Nether, and you need a diamond pickaxe to dig it.", false)
+            .addLayer(75, "Melt ancient debris into scraps, and then mix four scraps with four gold ingots. That makes one netherite ingot!", false)
       );
       lore.add(
          new LoreFragment(LoreFragment.Topic.IRON_GOLEMS, "toolsmith")
-            .addLayer(0, "Four blocks of iron and a pumpkin. That's a recipe, not a reason. Nobody knows why it stands up.", false)
-            .addLayer(25, "It walks the same loop every night. Never told to. Show it a child and it hands over a flower.", false)
-            .addLayer(50, "Ours stands at the gate facing east every dawn. Nobody put it there. Nobody knows what's east.", false)
+            .addLayer(0, "You can make an iron golem with four blocks of iron and a pumpkin. Put the pumpkin on last!", false)
+            .addLayer(25, "Our golem looks after us at night. Sometimes it gives the children poppies!", false)
+            .addLayer(50, "If a golem's got cracks in it, give it some iron ingots. That mends it.", false)
       );
       PROFESSION_LORE.put("weaponsmith", lore);
       PROFESSION_LORE.put("toolsmith", lore);
@@ -125,15 +125,15 @@ public class LoreRepository {
       List<LoreFragment> lore = new ArrayList<>();
       lore.add(
          new LoreFragment(LoreFragment.Topic.FARMING, "farmer")
-            .addLayer(-50, "Bone meal. Ground-up bones on the wheat, and it comes up in a day. Nobody asks whose bones.", false)
-            .addLayer(0, "Wheat grows the same whether I watch it or not. But the far field, where nobody goes? That one doesn't grow at all.", false)
-            .addLayer(25, "The fields by your door come in faster than mine. Don't tell me it's the soil. It's the same soil.", false)
+            .addLayer(-50, "Put bone meal on your crops, and they'll grow faster.", false)
+            .addLayer(0, "Crops need water. One block of water is enough for four blocks of farmland on every side.", false)
+            .addLayer(25, "Crops grow at night too, if you put torches beside them. And don't jump on the farmland!", false)
       );
       lore.add(
          new LoreFragment(LoreFragment.Topic.CREEPERS, "farmer")
-            .addLayer(0, "A cat on the step and they won't come near the house. I've had a cat for years. I've never asked why it works.", false)
-            .addLayer(25, "They don't hit you. They get close and stop being there. Like they wanted to be a hole.", true)
-            .addLayer(50, "Some say creepers are failed pigs, transformed by lightning. Nature's mistake that became nature's weapon.", true)
+            .addLayer(0, "Creepers are scared of cats. That's why I've got one!", false)
+            .addLayer(25, "If a creeper starts to hiss, run away! It'll calm down if you get far enough.", true)
+            .addLayer(50, "If lightning hits a creeper, it turns blue, and its explosion's much bigger. Stay well away from those!", true)
       );
       PROFESSION_LORE.put("farmer", lore);
    }
@@ -142,13 +142,13 @@ public class LoreRepository {
       List<LoreFragment> lore = new ArrayList<>();
       lore.add(
          new LoreFragment(LoreFragment.Topic.DESERT_TEMPLES, "mason")
-            .addLayer(0, "The TNT trap isn't to protect treasure. It's to prevent something from getting out.", false)
-            .addLayer(25, "The orange and blue terracotta patterns? They're not decorative. They're warnings in a lost language.", false)
+            .addLayer(0, "Be careful in desert temples! The treasure's under the floor, and there's a pressure plate that sets off TNT.", false)
+            .addLayer(25, "In a desert temple, look for the blue block in the middle of the floor. The treasure's right underneath it. Don't step on the pressure plate!", false)
       );
       lore.add(
          new LoreFragment(LoreFragment.Topic.OBSIDIAN, "mason")
-            .addLayer(0, "Water on lava and it goes black and hard as a grudge. Diamond to cut it. Nothing less.", false)
-            .addLayer(25, "Iron won't touch it. Make of that what you like.", false)
+            .addLayer(0, "Pour water on still lava, and it turns into obsidian. You need a diamond pickaxe to dig it.", false)
+            .addLayer(25, "Obsidian's so hard that a creeper can't even scratch it! It's good for walls.", false)
       );
       PROFESSION_LORE.put("mason", lore);
    }
@@ -157,13 +157,13 @@ public class LoreRepository {
       List<LoreFragment> lore = new ArrayList<>();
       lore.add(
          new LoreFragment(LoreFragment.Topic.PHANTOMS, "shepherd")
-            .addLayer(0, "Phantoms aren't real. They're hallucinations from lack of sleep. But hallucinations that can kill you.", false)
-            .addLayer(25, "Three nights without a bed and something up there notices. Sleep, and it stops. That's all anyone knows.", false)
+            .addLayer(0, "If you don't sleep for three nights, phantoms will come. They fly down and bite you!", false)
+            .addLayer(25, "Phantoms are scared of cats, just like creepers. But the best thing to do is go to bed!", false)
       );
       lore.add(
          new LoreFragment(LoreFragment.Topic.SURVIVAL, "fisherman")
-            .addLayer(0, "Fish bite more before a storm. They know what's coming before the sky does.", false)
-            .addLayer(25, "Lightning took the pig, the creeper and the man who stood on the hill. Not the tree next to them. Never once the tree.", false)
+            .addLayer(0, "The fish bite faster in the rain. You'll get wet, though!", false)
+            .addLayer(25, "If you want to find treasure when you're fishing, find some deep, open water.", false)
       );
       PROFESSION_LORE.put("shepherd", lore);
       PROFESSION_LORE.put("fisherman", lore);
@@ -173,14 +173,14 @@ public class LoreRepository {
       List<LoreFragment> lore = new ArrayList<>();
       lore.add(
          new LoreFragment(LoreFragment.Topic.THE_VOID, "nitwit")
-            .addLayer(-100, "Sometimes I stare down and wonder what stares back?", false)
-            .addLayer(0, "The void isn't empty. Empty would be something. The void is less than nothing.", false)
-            .addLayer(50, "Dig down far enough and the ground says no. Below that, nothing. Below nothing, you stop. I've heard.", false)
+            .addLayer(-100, "I wonder what's under the bottom of the world.", false)
+            .addLayer(0, "There's bedrock at the very bottom, and you can't dig through it. I've tried!", false)
+            .addLayer(50, "Under the bedrock there's nothing at all. They call it the void. If you fell in, you'd never stop!", false)
       );
       lore.add(
          new LoreFragment(LoreFragment.Topic.EXPERIENCE_ORBS, "nitwit")
-            .addLayer(0, "Why do we call them experience orbs? Experience of what? Whose experience are we collecting?", false)
-            .addLayer(25, "Kill a thing and it drops little green lights, and you soak them up. Whatever you're soaking up, it was theirs.", true)
+            .addLayer(0, "Do you see those little green balls? They're experience. You need them to enchant things!", false)
+            .addLayer(25, "You get experience from fighting and mining, and even from cooking! I like the noise they make.", true)
       );
       PROFESSION_LORE.put("nitwit", lore);
       PROFESSION_LORE.put("none", lore);
@@ -190,8 +190,8 @@ public class LoreRepository {
       List<LoreFragment> nitwitHerobrine = new ArrayList<>();
       nitwitHerobrine.add(
          new LoreFragment(LoreFragment.Topic.HEROBRINE, "nitwit")
-            .addLayer(100, "They argue sometimes. About old things. Things that maybe happened.", false)
-            .addLayer(150, "Stories are stories. Unless they're not. Hard to tell sometimes.", true)
+            .addLayer(100, "The old folk used to tell a story about Herobrine. He looks like a person, but his eyes are all white!", false)
+            .addLayer(150, "I looked for Herobrine once. I didn't find him, and I'm quite glad!", true)
       );
       List<LoreFragment> existingNitwit = PROFESSION_LORE.get("nitwit");
       if (existingNitwit != null) {
@@ -201,16 +201,16 @@ public class LoreRepository {
       List<LoreFragment> childHerobrine = new ArrayList<>();
       childHerobrine.add(
          new LoreFragment(LoreFragment.Topic.HEROBRINE, "child")
-            .addLayer(35, "They say if you say his name three times... but nobody ever does it.", false)
-            .addLayer(50, "Sometimes kids say they see white eyes. Kids say lots of things.", true)
-            .addLayer(75, "There's a game where someone pretends to be... you know. It's just a game. Probably.", true)
+            .addLayer(35, "The big kids say there's a man called Herobrine with white eyes!", false)
+            .addLayer(50, "My friend says he saw Herobrine! But he says lots of things.", true)
+            .addLayer(75, "We play a game where one of us is Herobrine, and he has to catch everybody!", true)
       );
       PROFESSION_LORE.put("child", childHerobrine);
       List<LoreFragment> minerHerobrine = new ArrayList<>();
       minerHerobrine.add(
          new LoreFragment(LoreFragment.Topic.HEROBRINE, "mason")
-            .addLayer(100, "They say miners find tunnels they didn't dig. Miners say lots of things.", true)
-            .addLayer(125, "Sometimes torches move. Or people think they do. Dark places play tricks.", true)
+            .addLayer(100, "Miners say that Herobrine digs long, straight tunnels. I think it was just another miner!", true)
+            .addLayer(125, "I came back to a cave once, and some of my torches were gone. I still think about Herobrine when I'm down there.", true)
       );
       List<LoreFragment> existingMason = PROFESSION_LORE.get("mason");
       if (existingMason != null) {
@@ -220,9 +220,9 @@ public class LoreRepository {
       List<LoreFragment> shepherdHerobrine = new ArrayList<>();
       shepherdHerobrine.add(
          new LoreFragment(LoreFragment.Topic.HEROBRINE, "shepherd")
-            .addLayer(60, "When sheep go missing, people joke. Old jokes. You know the ones.", false)
-            .addLayer(90, "They say there's a watcher in the fog. They say lots of things in fog.", true)
-            .addLayer(100, "Every village has the stories. None of them match. That's the interesting part.", true)
+            .addLayer(60, "When a sheep goes missing, we say that Herobrine took it. It's only a joke! It's usually a wolf.", false)
+            .addLayer(90, "My grandmother said she saw Herobrine in the fog. I think it was a tree.", true)
+            .addLayer(100, "Every village has a story about Herobrine, and they're all different!", true)
       );
       List<LoreFragment> existingShepherd = PROFESSION_LORE.get("shepherd");
       if (existingShepherd == null) {
@@ -234,8 +234,8 @@ public class LoreRepository {
       List<LoreFragment> librarianHerobrine = new ArrayList<>();
       librarianHerobrine.add(
          new LoreFragment(LoreFragment.Topic.HEROBRINE, "librarian")
-            .addLayer(80, "Stories persist. They change. They spread. Like any folklore.", false)
-            .addLayer(100, "Sometimes pages are missing. Sometimes words are crossed out. Somebody went through these before me, and they were careful.", true)
+            .addLayer(80, "There's a story about Herobrine in one of my books. I don't believe it, but it's a good one!", false)
+            .addLayer(100, "I've read every book I can find about Herobrine. Nobody's ever proved that he's real.", true)
       );
       List<LoreFragment> existingLibrarian = PROFESSION_LORE.get("librarian");
       if (existingLibrarian != null) {
@@ -245,8 +245,8 @@ public class LoreRepository {
       List<LoreFragment> clericHerobrine = new ArrayList<>();
       clericHerobrine.add(
          new LoreFragment(LoreFragment.Topic.HEROBRINE, "cleric")
-            .addLayer(70, "Old fears take many forms. They change. They persist. We don't encourage them.", true)
-            .addLayer(100, "They say many things. Have always said them. Will always say them.", false)
+            .addLayer(70, "Some people are scared of Herobrine. I tell them to be scared of creepers instead!", true)
+            .addLayer(100, "People have told stories about Herobrine for as long as I can remember. They're only stories.", false)
       );
       List<LoreFragment> existingCleric = PROFESSION_LORE.get("cleric");
       if (existingCleric != null) {
@@ -258,24 +258,24 @@ public class LoreRepository {
       List<LoreFragment> generalPlayerLore = new ArrayList<>();
       generalPlayerLore.add(
          new LoreFragment(LoreFragment.Topic.THE_PLAYER, "any")
-            .addLayer(0, "We don't all look the same. That's... fine.", false)
-            .addLayer(25, "You're not from here. We can tell. It doesn't matter.", false)
-            .addLayer(50, "None of us has ever left. Not one. You leave every week. We notice.", true)
-            .addLayer(100, "You build differently. Fight differently. Die differently. We try not to think about it.", true)
+            .addLayer(0, "You don't look like us, but that's fine!", false)
+            .addLayer(25, "You're not from around here, are you? You're very welcome, though.", false)
+            .addLayer(50, "You go off on so many adventures! I've never been past the next village.", true)
+            .addLayer(100, "You can build and fight and dig better than any of us. I'm glad you're on our side!", true)
       );
       List<LoreFragment> nitwitPlayerLore = new ArrayList<>();
       nitwitPlayerLore.add(
          new LoreFragment(LoreFragment.Topic.THE_PLAYER, "nitwit")
-            .addLayer(10, "Your arms move wrong. But it's okay! I like different!", false)
-            .addLayer(40, "Why do you carry so much? Where does it all go? Questions, questions.", true)
-            .addLayer(80, "Sometimes I wonder if you're like us at all. Then I remember it's rude to wonder.", true)
+            .addLayer(10, "You've got such little arms! And I like your hair.", false)
+            .addLayer(40, "How do you carry so much? I can only hold one thing!", true)
+            .addLayer(80, "I wish I could be like you for a day. I'd jump everywhere!", true)
       );
       List<LoreFragment> clericPlayerLore = new ArrayList<>();
       clericPlayerLore.add(
          new LoreFragment(LoreFragment.Topic.THE_PLAYER, "cleric")
-            .addLayer(20, "We sleep in beds. You sleep in beds. When we die we stay dead. Explain that to me.", false)
-            .addLayer(60, "You return from death unchanged. We return different. Or not at all.", true)
-            .addLayer(100, "You look like us with the corners filed off. Or we look like you. I've stopped deciding which.", true)
+            .addLayer(20, "When you die, you come back. We don't. Did you know that?", false)
+            .addLayer(60, "You always come back, and just the same as before! I'd love to know how it works.", true)
+            .addLayer(100, "I've asked every cleric I know why you come back and we don't. None of them can tell me.", true)
       );
       PROFESSION_LORE.computeIfAbsent("none", k -> new ArrayList<>()).addAll(generalPlayerLore);
       PROFESSION_LORE.computeIfAbsent("farmer", k -> new ArrayList<>()).addAll(generalPlayerLore);
@@ -287,29 +287,29 @@ public class LoreRepository {
       List<LoreFragment> netherLore = new ArrayList<>();
       netherLore.add(
          new LoreFragment(LoreFragment.Topic.NETHER_ABSENCE, "any")
-            .addLayer(0, "We don't use those portals.", false)
-            .addLayer(30, "Fire and stone. No water. No sky. No place for us.", false)
-            .addLayer(60, "Our kind tried once. Long ago. They never came back the same.", true)
-            .addLayer(100, "The ones who came back from the burning place had gold on them and wouldn't say where from. They don't come to the well anymore.", true)
+            .addLayer(0, "We don't go through those portals.", false)
+            .addLayer(30, "The Nether's full of fire and lava, and water dries up there. It's no place for us!", false)
+            .addLayer(60, "If one of us goes through a portal, there's nothing there to eat and nowhere to sleep. We'd rather stay here.", true)
+            .addLayer(100, "If you go to the Nether, wear something made of gold. The piglins won't attack you then!", true)
       );
       List<LoreFragment> clericNetherLore = new ArrayList<>();
       clericNetherLore.add(
          new LoreFragment(LoreFragment.Topic.NETHER_ABSENCE, "cleric")
-            .addLayer(40, "That place isn't empty. Others live there. Others who were like us. Once.", true)
-            .addLayer(80, "We stay here. They stay there. This is the agreement.", false)
+            .addLayer(40, "I need nether wart and blaze powder for my potions, and they both come from the Nether. I'd never dare to go myself!", true)
+            .addLayer(80, "Never sleep in a bed in the Nether. It explodes! I'm not joking.", false)
       );
       List<LoreFragment> endLore = new ArrayList<>();
       endLore.add(
          new LoreFragment(LoreFragment.Topic.END_ABSENCE, "any")
-            .addLayer(50, "Beyond? There is no beyond. Only here.", false)
-            .addLayer(75, "You speak of a dark place with islands. We don't understand.", true)
-            .addLayer(100, "If such a place exists, it's not for us. We can't even cross the river.", true)
+            .addLayer(50, "The End? I've never been. I don't think any of us have.", false)
+            .addLayer(75, "They say that the End is dark, with islands floating in the sky. And there's a dragon!", true)
+            .addLayer(100, "If you go to the End, don't look at the endermen. There are hundreds of them!", true)
       );
       List<LoreFragment> librarianEndLore = new ArrayList<>();
       librarianEndLore.add(
          new LoreFragment(LoreFragment.Topic.END_ABSENCE, "librarian")
-            .addLayer(60, "The eyes lead somewhere. We know this. We don't follow.", false)
-            .addLayer(100, "You say it's all islands and nothing between. We've never seen the sea. Start there.", true)
+            .addLayer(60, "Eyes of ender show you the way to a stronghold. That's where the portal to the End is.", false)
+            .addLayer(100, "There's a dragon in the End, and it heals itself with crystals on top of the towers. Break the crystals first!", true)
       );
       PROFESSION_LORE.computeIfAbsent("none", k -> new ArrayList<>()).addAll(netherLore);
       PROFESSION_LORE.computeIfAbsent("none", k -> new ArrayList<>()).addAll(endLore);
@@ -321,22 +321,22 @@ public class LoreRepository {
       List<LoreFragment> piglinLore = new ArrayList<>();
       piglinLore.add(
          new LoreFragment(LoreFragment.Topic.PIGLINS, "any")
-            .addLayer(30, "Gold-lovers from the burning place. That's all we need to know.", false)
-            .addLayer(50, "They were something else before. The fire changed them. Or they chose it.", true)
-            .addLayer(75, "Sometimes traders speak of them. Trading gold for... things. We don't ask what things.", true)
-            .addLayer(100, "They have villages too. Different villages. Fire villages. We don't visit.", true)
+            .addLayer(30, "Piglins live in the Nether, and they love gold.", false)
+            .addLayer(50, "Wear one piece of gold armor when you go to the Nether, and the piglins will leave you alone.", true)
+            .addLayer(75, "If you give a piglin a gold ingot, it'll give you something back. You never know what you'll get!", true)
+            .addLayer(100, "Piglins have big castles called bastions. There's treasure inside, but they get very angry if you touch it!", true)
       );
       List<LoreFragment> clericPiglinLore = new ArrayList<>();
       clericPiglinLore.add(
          new LoreFragment(LoreFragment.Topic.PIGLINS, "cleric")
-            .addLayer(60, "Show one of them gold and it forgets it was about to kill you. That's not greed. That's worse.", true)
-            .addLayer(100, "Bring one up here and it comes apart into something that shambles. It can't live where we live. I don't know what that makes us.", true)
+            .addLayer(60, "Throw a piglin some gold, and it'll stop to look at it. That gives you time to run away!", true)
+            .addLayer(100, "If a piglin comes through a portal into our world, it turns into a zombie. They can't live here.", true)
       );
       List<LoreFragment> smithPiglinLore = new ArrayList<>();
       smithPiglinLore.add(
          new LoreFragment(LoreFragment.Topic.PIGLINS, "weaponsmith")
-            .addLayer(40, "Their gold isn't like our gold. It remembers the fire.", false)
-            .addLayer(80, "They forge differently. No water quenching. Everything stays hot.", true)
+            .addLayer(40, "Gold makes terrible swords, but the piglins love it.", false)
+            .addLayer(80, "Don't open chests in the Nether when piglins are looking. They'll think you're stealing!", true)
       );
       PROFESSION_LORE.computeIfAbsent("none", k -> new ArrayList<>()).addAll(piglinLore);
       PROFESSION_LORE.computeIfAbsent("cleric", k -> new ArrayList<>()).addAll(clericPiglinLore);
@@ -348,63 +348,63 @@ public class LoreRepository {
       List<LoreFragment> redstoneLore = new ArrayList<>();
       redstoneLore.add(
          new LoreFragment(LoreFragment.Topic.REDSTONE, "any")
-            .addLayer(10, "That red dust makes things move when they shouldn't.", false)
-            .addLayer(30, "It pulses like a heartbeat. Stones shouldn't have heartbeats.", false)
-            .addLayer(60, "The miners who first found it changed. Started building things that clicked all night.", true)
+            .addLayer(10, "Redstone makes doors open and lamps light up. It's very clever!", false)
+            .addLayer(30, "You can find redstone deep under the ground. It glows when you touch it.", false)
+            .addLayer(60, "Somebody showed me a door that opens by itself! They made it with redstone and a pressure plate.", true)
       );
       List<LoreFragment> masonRedstone = new ArrayList<>();
       masonRedstone.add(
          new LoreFragment(LoreFragment.Topic.REDSTONE, "mason")
-            .addLayer(20, "Stone is meant to be still. That dust makes it restless.", false)
-            .addLayer(50, "I've seen doors open by themselves. Lamps that know when you're near. It's not natural.", false)
-            .addLayer(80, "The ancient builders used it everywhere. Look where they ended up.", true)
+            .addLayer(20, "You need an iron pickaxe to dig redstone. A stone one won't do.", false)
+            .addLayer(50, "With redstone and a piston, you can make a wall that moves. I'd love to build one!", false)
+            .addLayer(80, "Redstone only carries its power for fifteen blocks. After that you need a repeater.", true)
       );
       List<LoreFragment> librarianRedstone = new ArrayList<>();
       librarianRedstone.add(
          new LoreFragment(LoreFragment.Topic.REDSTONE, "librarian")
-            .addLayer(35, "A lever moves a door across the square with nothing between them but that dust in the dirt. I've watched a child do it.", false)
-            .addLayer(70, "The comparators are weighing something. Not items. Something else.", true)
-            .addLayer(100, "Lay it down, pull it up, lay it down the same way. It works the second time before you've finished laying it.", true)
+            .addLayer(35, "Put some redstone dust between a lever and a door, and you can open the door from across the room!", false)
+            .addLayer(70, "A comparator can tell you how full a chest is. Isn't that clever?", true)
+            .addLayer(100, "I've been reading about redstone clocks. They turn a lamp on and off, all by themselves!", true)
       );
       List<LoreFragment> brewingLore = new ArrayList<>();
       brewingLore.add(
          new LoreFragment(LoreFragment.Topic.BREWING, "cleric")
-            .addLayer(15, "You drink one and your eyes go wrong for a while. After enough of them, they don't quite go back.", false)
-            .addLayer(40, "Spider eyes in potions? You're drinking their sight. Literally.", false)
-            .addLayer(65, "The brewing stand's bubbling isn't random. It's counting something down.", true)
-            .addLayer(90, "Drink too many potions and you'll start to taste colors. Trust me.", true)
+            .addLayer(15, "Nearly every potion starts with nether wart. Put that in first!", false)
+            .addLayer(40, "A golden carrot makes a potion that lets you see in the dark. I use one when I've lost something under the bed!", false)
+            .addLayer(65, "Add redstone dust to a potion, and it'll last longer. Glowstone dust makes it stronger instead.", true)
+            .addLayer(90, "Add gunpowder to a potion, and you can throw it! Everybody standing close gets some.", true)
       );
       List<LoreFragment> farmerBrewing = new ArrayList<>();
       farmerBrewing.add(
          new LoreFragment(LoreFragment.Topic.BREWING, "farmer")
-            .addLayer(25, "Spilled potions burn the soil. Nothing grows there for years.", false)
-            .addLayer(50, "The witch's garden? Her plants drink potion runoff. That's why they're different.", true)
+            .addLayer(25, "I don't like potions much. Milk's better! It gets rid of poison, too.", false)
+            .addLayer(50, "If you meet a witch, stay back! They throw potions at you.", true)
       );
       List<LoreFragment> farmingLore = new ArrayList<>();
       farmingLore.add(
          new LoreFragment(LoreFragment.Topic.FARMING, "farmer")
-            .addLayer(10, "Bone meal doesn't make plants grow. It makes them remember they're supposed to be bigger.", false)
-            .addLayer(30, "Seeds know when you're watching. They grow differently under a gaze.", false)
-            .addLayer(55, "The best farmers talk to their crops. The crops that talk back? We burn those.", true)
+            .addLayer(10, "You can make bone meal out of bones. Put it on your crops, and they'll shoot up!", false)
+            .addLayer(30, "Break some grass, and you might find wheat seeds. That's how I started my farm.", false)
+            .addLayer(55, "Bees make crops grow faster! Plant some flowers near your farm, and they'll come.", true)
       );
       List<LoreFragment> experienceLore = new ArrayList<>();
       experienceLore.add(
          new LoreFragment(LoreFragment.Topic.EXPERIENCE_ORBS, "cleric")
-            .addLayer(35, "Those green lights. You soak them up and something in your hands gets better at things. Nobody taught you. Whose lessons were they?", false)
-            .addLayer(60, "Everything that dies releases them. Even breaking stones. What exactly are we collecting?", true)
-            .addLayer(85, "They float toward you like they recognize you. Like they want to go home.", true)
+            .addLayer(35, "You get experience when you fight and mine. You need it for enchanting.", false)
+            .addLayer(60, "Those little green balls give you experience. You can get it by mining coal, or even by breeding cows!", true)
+            .addLayer(85, "If your sword's got the mending enchantment, experience repairs it. That's my favorite sort of magic!", true)
       );
       List<LoreFragment> generalLore = new ArrayList<>();
       generalLore.add(
          new LoreFragment(LoreFragment.Topic.THE_PLAYER, "any")
-            .addLayer(5, "You move different from us. Faster. Like you're always looking for something.", false)
-            .addLayer(25, "Your hands are smooth. No calluses. But you carry more than any of us could.", false)
+            .addLayer(5, "You're always running about! Where do you get the energy?", false)
+            .addLayer(25, "You're always so busy! Do you ever sit down?", false)
       );
       List<LoreFragment> nitwitNose = new ArrayList<>();
       nitwitNose.add(
          new LoreFragment(LoreFragment.Topic.THE_PLAYER, "nitwit")
-            .addLayer(15, "You don't blink the same way we do. I watched. It's different.", false)
-            .addLayer(35, "You ate a whole chicken. Bones and all. In three bites. I counted.", false)
+            .addLayer(15, "You walk so fast! I can't keep up.", false)
+            .addLayer(35, "I saw you eat a whole chicken in one go! That was amazing.", false)
       );
       PROFESSION_LORE.computeIfAbsent("any", k -> new ArrayList<>()).addAll(redstoneLore);
       PROFESSION_LORE.computeIfAbsent("any", k -> new ArrayList<>()).addAll(generalLore);
@@ -421,53 +421,53 @@ public class LoreRepository {
       List<LoreFragment> childLore = new ArrayList<>();
       childLore.add(
          new LoreFragment(LoreFragment.Topic.RESPAWNING, "child")
-            .addLayer(5, "When you die, do you go to the same place we go? Or somewhere else?", false)
-            .addLayer(20, "My friend says you come back wrong. But you look the same to me!", false)
-            .addLayer(40, "If I die, will I come back too? ...Mom says no. Why not?", false)
+            .addLayer(5, "When you die, do you just wake up in bed? That's so cool!", false)
+            .addLayer(20, "My friend says you died, and then you came back! Is that true?", false)
+            .addLayer(40, "Mom says I can't come back if I die. So I'm not allowed near the creepers.", false)
       );
       childLore.add(
          new LoreFragment(LoreFragment.Topic.ENDERMEN, "child")
-            .addLayer(10, "They're just tall shy people! If you look at them they get embarrassed.", false)
-            .addLayer(30, "I saw one take our fence. Just picked it up and walked away. Why?", false)
-            .addLayer(50, "Sometimes they stand outside and watch us sleep. They never blink.", false)
+            .addLayer(10, "Endermen are really tall! Don't look at their faces, or they get angry.", false)
+            .addLayer(30, "I saw an enderman pick up a block and walk off with it! Why do they do that?", false)
+            .addLayer(50, "Endermen hate water! If one chases you, stand in a puddle.", false)
       );
       childLore.add(
          new LoreFragment(LoreFragment.Topic.CREEPERS, "child")
-            .addLayer(15, "They're scared! That's why they explode. They're SO scared!", false)
-            .addLayer(35, "My dad says they used to be pigs. But something went wrong.", false)
+            .addLayer(15, "Creepers go hiss, and then they go BOOM!", false)
+            .addLayer(35, "Creepers are scared of cats. I want a cat!", false)
       );
       childLore.add(
          new LoreFragment(LoreFragment.Topic.IRON_GOLEMS, "child")
-            .addLayer(10, "Mr. Golem is my friend! He gives me flowers sometimes!", false)
-            .addLayer(25, "I asked him his name but he never tells me. Maybe he forgot?", false)
-            .addLayer(45, "Sometimes he stands very still and I wonder if he's sleeping or dead.", false)
+            .addLayer(10, "The golem's my friend! He gives me flowers sometimes.", false)
+            .addLayer(25, "I asked the golem his name, but he didn't say anything. I call him Bob.", false)
+            .addLayer(45, "The golem never goes to bed! He walks around all night.", false)
       );
       childLore.add(
          new LoreFragment(LoreFragment.Topic.THE_VOID, "child")
-            .addLayer(20, "If you dig down forever, where do you go? Is someone down there?", false)
-            .addLayer(40, "I dropped my toy down a hole and it never made a sound. Where did it go?", false)
+            .addLayer(20, "What happens if you dig down for ever and ever?", false)
+            .addLayer(40, "Dad says there's lava deep down, so you should never dig straight down!", false)
       );
       childLore.add(
          new LoreFragment(LoreFragment.Topic.PHANTOMS, "child")
-            .addLayer(25, "They come when you don't sleep! Like the opposite of dreams!", false)
-            .addLayer(45, "Are they made of nightmares? Whose nightmares?", false)
+            .addLayer(25, "Phantoms come if you don't go to bed! Mom told me.", false)
+            .addLayer(45, "Phantoms look like big blue bats. I saw one! It was a long way away, though.", false)
       );
       childLore.add(
          new LoreFragment(LoreFragment.Topic.ZOMBIES, "child")
-            .addLayer(5, "Why do they wear the same clothes as us?", false)
-            .addLayer(15, "Baby zombies shouldn't exist. Babies can't die. Right?", false)
-            .addLayer(30, "Sometimes they knock on doors. Do they remember living here?", false)
+            .addLayer(5, "Why do some zombies wear the same clothes as us?", false)
+            .addLayer(15, "Baby zombies are SO fast! They scare me the most.", false)
+            .addLayer(30, "Zombies bang on the door at night! I hide under the blanket.", false)
       );
       childLore.add(
          new LoreFragment(LoreFragment.Topic.VILLAGER_TRADES, "child")
-            .addLayer(10, "Why do we only trade with you? Can't we trade with each other?", false)
-            .addLayer(25, "Mom says emeralds are special. But they just look green to me.", false)
+            .addLayer(10, "Will you trade with me? I've got a really good stick!", false)
+            .addLayer(25, "Mom says that emeralds are worth a lot. I like them because they're green!", false)
       );
       childLore.add(
          new LoreFragment(LoreFragment.Topic.THE_PLAYER, "child")
-            .addLayer(5, "You never eat with us. Do you even need food?", false)
-            .addLayer(15, "Your eyes are different. They look at everything like it's not real.", false)
-            .addLayer(30, "When you leave, where do you really go? Not just away. Somewhere else.", false)
+            .addLayer(5, "Do you like bread? We have it every day!", false)
+            .addLayer(15, "Have you ever seen a dragon?", false)
+            .addLayer(30, "Where do you go when you're not here? Can I come?", false)
       );
       PROFESSION_LORE.computeIfAbsent("child", k -> new ArrayList<>()).addAll(childLore);
    }
