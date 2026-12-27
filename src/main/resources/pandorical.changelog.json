@@ -5,6 +5,12 @@
 	],
 	"group": "Together",
 	"versions": {
+		"1.5.4": [
+			"A bed or workstation you broke in a village is forgiven once you put another like it back.",
+			"Villages are grateful when you mend their iron golem, up to four times a day.",
+			"Taking from a village's supplies can no longer make you its enemy: past your goodwill you owe, and gifts pay it off.",
+			"Building an iron golem for a village earns its thanks once, and not again each time you come back to it."
+		],
 		"1.5.3": [
 			"Nights spent in a village are counted at night.",
 			"Villagers remember you after the server restarts, and letters on their way still arrive.",
