@@ -58,6 +58,53 @@ public class ReputationManager {
       }
    }
 
+   /**
+    * Charges for things carried out of a village's stores: out of goodwill while there is any, and
+    * owed after that. Taking supplies never makes an enemy of anyone.
+    */
+   public void takeSupplies(ServerPlayer player, Village village, int points) {
+      if (village == null || points <= 0) return;
+      ReputationManager.ReputationData data = this.getReputationData(player.level());
+      int current = data.getReputation(player.getUUID(), village.getId());
+      int spent = Math.min(points, Math.max(0, current));
+      Supplies before = data.getSupplies(player.getUUID(), village.getId());
+      data.setReputation(player.getUUID(), village.getId(), current - spent);
+      data.setSupplies(player.getUUID(), village.getId(), new Supplies(before.spent() + spent, before.owed() + points - spent));
+      data.setDirty();
+      ReputationFeedback.show(player, -points);
+   }
+
+   /**
+    * Thanks a player for things given to a village's stores. What they owe is paid first and earns
+    * nothing, then the goodwill their taking cost comes back, and only what is left over is a gift.
+    *
+    * @param most the most a gift earns
+    * @return whether the village took any notice
+    */
+   public boolean giveSupplies(ServerPlayer player, Village village, int points, int most) {
+      if (village == null || points <= 0) return false;
+      ReputationManager.ReputationData data = this.getReputationData(player.level());
+      Supplies before = data.getSupplies(player.getUUID(), village.getId());
+      int paid = Math.min(points, before.owed());
+      int back = Math.min(points - paid, before.spent());
+      int gift = Math.min(points - paid - back, most);
+      data.setSupplies(player.getUUID(), village.getId(), new Supplies(before.spent() - back, before.owed() - paid));
+      data.setReputation(player.getUUID(), village.getId(), data.getReputation(player.getUUID(), village.getId()) + back + gift);
+      data.setDirty();
+      ReputationFeedback.show(player, points);
+      return true;
+   }
+
+   /** What a player has carried off from a village beyond the goodwill they had there. */
+   public int getOwed(ServerPlayer player, Village village) {
+      return village == null ? 0 : this.getReputationData(player.level()).getSupplies(player.getUUID(), village.getId()).owed();
+   }
+
+   /** What a player has out of a village's stores, in points: paid for out of goodwill, and owed. */
+   private record Supplies(int spent, int owed) {
+      static final Supplies NONE = new Supplies(0, 0);
+   }
+
    public void setReputation(ServerPlayer player, Village village, int reputation) {
       if (village != null) {
          ReputationManager.ReputationData data = this.getReputationData(player.level());
@@ -145,6 +192,7 @@ public class ReputationManager {
          return new Dynamic(NbtOps.INSTANCE, nbt);
       });
       private final Map<UUID, Map<UUID, Integer>> reputations = new ConcurrentHashMap<>();
+      private final Map<UUID, Map<UUID, Supplies>> supplies = new ConcurrentHashMap<>();
 
       public ReputationData() {
       }
@@ -156,6 +204,16 @@ public class ReputationManager {
 
       public void setReputation(UUID playerUuid, UUID villageId, int reputation) {
          this.reputations.computeIfAbsent(playerUuid, k -> new ConcurrentHashMap<>()).put(villageId, reputation);
+      }
+
+      Supplies getSupplies(UUID playerUuid, UUID villageId) {
+         return this.supplies.getOrDefault(playerUuid, Map.of()).getOrDefault(villageId, Supplies.NONE);
+      }
+
+      void setSupplies(UUID playerUuid, UUID villageId, Supplies out) {
+         Map<UUID, Supplies> byVillage = this.supplies.computeIfAbsent(playerUuid, k -> new ConcurrentHashMap<>());
+         if (out.equals(Supplies.NONE)) byVillage.remove(villageId);
+         else byVillage.put(villageId, out);
       }
 
       public void applyDecay(int threshold, float rate) {
@@ -194,6 +252,11 @@ public class ReputationManager {
                villageNbt.putLong("VillageUUIDMost", villageId.getMostSignificantBits());
                villageNbt.putLong("VillageUUIDLeast", villageId.getLeastSignificantBits());
                villageNbt.putInt("Reputation", villageEntry.getValue());
+               Supplies out = this.getSupplies(uuid, villageId);
+               if (!out.equals(Supplies.NONE)) {
+                  villageNbt.putInt("SuppliesSpent", out.spent());
+                  villageNbt.putInt("SuppliesOwed", out.owed());
+               }
                villageList.add(villageNbt);
             }
 
@@ -232,6 +295,7 @@ public class ReputationManager {
 
                int reputation = villageNbt.getIntOr("Reputation", 0);
                data.setReputation(playerUuid, villageId, reputation);
+               data.setSupplies(playerUuid, villageId, new Supplies(villageNbt.getIntOr("SuppliesSpent", 0), villageNbt.getIntOr("SuppliesOwed", 0)));
             }
          }
 

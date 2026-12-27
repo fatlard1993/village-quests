@@ -87,4 +87,31 @@ public class VillageQuestsAPI {
          return false;
       }
    }
+
+   /**
+    * Charge a player for things taken out of a village's stores. It uses up the goodwill they have
+    * there and never more: the rest is owed, and what they give goes to that first.
+    *
+    * @return false if there is no village at that place
+    */
+   public static boolean takeSupplies(ServerPlayer player, BlockPos villageCenter, int points) {
+      Village village = VillageQuests.getVillageManager().getVillageAtPosition(villageCenter);
+      VillageQuests.getReputationManager().takeSupplies(player, village, points);
+      return village != null;
+   }
+
+   /**
+    * Thank a player for things given to a village's stores, or put back in them. Pays what they owe,
+    * then returns the goodwill that taking cost them, then earns up to {@code most} as a gift.
+    *
+    * @return whether the village took any notice
+    */
+   public static boolean giveSupplies(ServerPlayer player, BlockPos villageCenter, int points, int most) {
+      return VillageQuests.getReputationManager().giveSupplies(player, VillageQuests.getVillageManager().getVillageAtPosition(villageCenter), points, most);
+   }
+
+   /** What a player still owes a village for things taken out of its stores, in points. */
+   public static int suppliesOwed(ServerPlayer player, BlockPos villageCenter) {
+      return VillageQuests.getReputationManager().getOwed(player, VillageQuests.getVillageManager().getVillageAtPosition(villageCenter));
+   }
 }
