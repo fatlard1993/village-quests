@@ -532,37 +532,27 @@ public class VillageQuests implements ModInitializer {
             for (ServerLevel level : server.getAllLevels()) VillageChestSkins.flush(level);
          }, "chest-skins-flush"));
 
+      // A bell is what the village is found by, so it is found before the bell goes.
+      PlayerBlockBreakEvents.BEFORE.register((world, player, pos, state, blockEntity) -> {
+         if (state.is(Blocks.BELL) && player instanceof ServerPlayer serverPlayer) {
+            villageCenterCache.remove(player.getUUID());
+            getCachedVillage(serverPlayer);
+         }
+         return true;
+      });
+
       PlayerBlockBreakEvents.AFTER.register((After)(world, player, pos, state, blockEntity) -> {
          if (!world.isClientSide() && player instanceof ServerPlayer serverPlayer) {
             if (VillageLootChests.forget((ServerLevel)world, pos)) {
                VillageChestSkins.onForgotten((ServerLevel)world, pos);
             }
-            Block block = state.getBlock();
             Village village = getCachedVillage(serverPlayer);
             // 128 to match every other village-bounds check (murder, golem,
             // defense); property damage was the one radius that disagreed.
-            // A bed is the village's unless it stands on a plot this player
-            // was granted - placing one anywhere else was a gift (BED_PLACED
-            // paid for it), and taking a gift back is taking. Workstations
-            // and displayed wealth follow the same rule: your plot is yours,
-            // everything else contributed belongs to the village.
             PlotManager damagePlots = getPlotManager();
             PlotManager.Plot damagePlot = damagePlots != null ? damagePlots.getPlotAt((ServerLevel)world, pos) : null;
             boolean onOwnPlot = damagePlot != null && damagePlot.isOwnedBy(serverPlayer.getUUID());
             if (village != null && !onOwnPlot && village.isNearby(pos)) {
-               boolean isPropertyDamage = false;
-               String blockName = null;
-               if (block instanceof BedBlock) {
-                  isPropertyDamage = true;
-                  blockName = "a bed";
-               } else if (JobBlockHelper.isJobBlock(block)) {
-                  isPropertyDamage = true;
-                  blockName = "a workstation";
-               } else if (block == Blocks.EMERALD_BLOCK) {
-                  isPropertyDamage = true;
-                  blockName = "an emerald block";
-               }
-
                // The inverse of LIGHT_TENDED: a real lamp torn out, and the
                // spot it kept safe is dark again. Read AFTER the break, so a
                // second lantern still covering the ground means no charge -
@@ -573,25 +563,8 @@ public class VillageQuests implements ModInitializer {
                   && ((ServerLevel)world).getBrightness(net.minecraft.world.level.LightLayer.BLOCK, pos) < 8) {
                   reputationManager.applyReputationEvent(serverPlayer, village, ReputationEvent.DARKNESS_MADE);
                }
-
-               if (isPropertyDamage) {
-                  int before = reputationManager.getReputation(serverPlayer, village);
-                  reputationManager.applyReputationEvent(serverPlayer, village, ReputationEvent.PROPERTY_DAMAGE);
-                  int cost = before - reputationManager.getReputation(serverPlayer, village);
-                  UUID mourner = null;
-                  RecentActionsMemory.recordAction(serverPlayer, RecentActionsMemory.ActionType.DESTROYED_PROPERTY, pos, blockName);
-                  if (block instanceof BedBlock) {
-                     AABB searchBox = new AABB(pos).inflate(16.0);
-                     List<Villager> nearbyVillagers = ((ServerLevel)world).getEntities(EntityTypeTest.forClass(Villager.class), searchBox, v -> true);
-                     if (!nearbyVillagers.isEmpty()) {
-                        Villager nearest = nearbyVillagers.get(0);
-                        VillagerMemory.recordMemory(nearest.getUUID(), VillagerMemory.MemoryType.HOME_DESTROYED);
-                        mourner = nearest.getUUID();
-                     }
-                  }
-                  PutBack.broken(serverPlayer, village, block, pos, cost, mourner);
-               }
             }
+            justfatlard.village_quests.reputation.VillageProperty.lost(serverPlayer, (ServerLevel)world, village, pos, state);
          }
       });
    }

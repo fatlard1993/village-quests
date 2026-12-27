@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.AbstractCauldronBlock;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoorBlock;
 
 /**
  * What players have broken of a village's, until they put another like it back: then the village has
@@ -43,16 +44,18 @@ public final class PutBack {
 		return find(player, village, block, pos) != null;
 	}
 
-	public static void onPlaced(ServerPlayer player, BlockPos pos, Block block) {
-		if (!BROKEN.containsKey(player.getUUID())) return;
+	/** @return whether it put back something they broke */
+	public static boolean onPlaced(ServerPlayer player, BlockPos pos, Block block) {
+		if (!BROKEN.containsKey(player.getUUID())) return false;
 		Village village = VillageQuests.getVillageManager().findNearestVillage(player.level(), pos);
 		Broken mended = find(player, village, block, pos);
-		if (mended == null) return;
+		if (mended == null) return false;
 
 		BROKEN.get(player.getUUID()).remove(mended);
 		VillageQuests.getReputationManager().modifyReputation(player, village, mended.cost());
 		RecentActionsMemory.forget(player, RecentActionsMemory.ActionType.DESTROYED_PROPERTY, mended.pos());
 		if (mended.mourner() != null) VillagerMemory.forget(mended.mourner(), VillagerMemory.MemoryType.HOME_DESTROYED);
+		return true;
 	}
 
 	private static Broken find(ServerPlayer player, Village village, Block block, BlockPos pos) {
@@ -69,17 +72,20 @@ public final class PutBack {
 		return null;
 	}
 
-	/** Any bed for a bed, and a cauldron whatever was in it. */
+	/** Any bed for a bed, any door for a door, and a cauldron whatever was in it. */
 	private static boolean alike(Block one, Block other) {
 		return one == other || one instanceof BedBlock && other instanceof BedBlock
+			|| one instanceof DoorBlock && other instanceof DoorBlock
 			|| one instanceof AbstractCauldronBlock && other instanceof AbstractCauldronBlock;
 	}
 
 	public static void onPlayerDisconnect(UUID player) {
 		BROKEN.remove(player);
+		VillageProperty.forget(player);
 	}
 
 	public static void onServerStopping() {
 		BROKEN.clear();
+		VillageProperty.clear();
 	}
 }
