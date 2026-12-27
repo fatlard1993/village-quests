@@ -9,6 +9,7 @@
     "BlockBreakMixin",
     "BlockPlacedMixin",
     "GolemBuiltMixin",
+    "VillagerTradeMixin",
     "GolemMendedMixin",
     "ContainerAccessMixin",
     "SlotTakeMixin",

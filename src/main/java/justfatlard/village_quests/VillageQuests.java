@@ -43,7 +43,6 @@ import justfatlard.village_quests.quest.VillagerQuest;
 import justfatlard.village_quests.quest.WitnessedDeathTracker;
 import justfatlard.village_quests.reputation.BehaviorReputationTracker;
 import justfatlard.village_quests.reputation.InteractionLimiter;
-import justfatlard.village_quests.reputation.GolemCare;
 import justfatlard.village_quests.reputation.PutBack;
 import justfatlard.village_quests.reputation.ReputationEvent;
 import justfatlard.village_quests.util.JobBlockHelper;
@@ -933,7 +932,7 @@ public class VillageQuests implements ModInitializer {
          nameManager.onServerStopping();
          RecentActionsMemory.onServerStopping();
          PutBack.onServerStopping();
-         GolemCare.onServerStopping();
+         justfatlard.village_quests.reputation.Deeds.onServerStopping();
          VillagerGatheringSystem.onServerStopping(server);
          NightOut.onServerStopping();
          Midnight.onServerStopping();
