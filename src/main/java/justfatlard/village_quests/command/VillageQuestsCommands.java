@@ -1,5 +1,9 @@
 package justfatlard.village_quests.command;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.commands.arguments.EntityArgument;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import justfatlard.village_quests.Village;
@@ -15,6 +19,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -31,6 +36,7 @@ public class VillageQuestsCommands {
                return 1;
             }))
             .then(tryNewYear())
+            .then(standing())
             .then(
                ((LiteralArgumentBuilder)Commands.literal("abandon")
                      .executes(
@@ -85,6 +91,31 @@ public class VillageQuestsCommands {
                   )
             )
       );
+   }
+
+   /** For an op to read or set what the village round them, or round where the command is run, thinks of a player. */
+   private static LiteralArgumentBuilder<CommandSourceStack> standing() {
+      return Commands.literal("standing").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+         .then(Commands.argument("player", EntityArgument.player())
+            .executes(context -> tellStanding(context, null))
+            .then(Commands.argument("standing", IntegerArgument.integer(-1000, 1000))
+               .executes(context -> tellStanding(context, IntegerArgument.getInteger(context, "standing")))));
+   }
+
+   private static int tellStanding(CommandContext<CommandSourceStack> context, Integer wanted) throws CommandSyntaxException {
+      CommandSourceStack source = context.getSource();
+      ServerPlayer player = EntityArgument.getPlayer(context, "player");
+      BlockPos here = BlockPos.containing(source.getPosition());
+      Village village = VillageQuests.getVillageManager().findNearestVillage(source.getLevel(), here);
+      if (village == null || !village.isNearby(here)) {
+         source.sendFailure(Component.literal("There's no village here. Stand in one, or run this at one with /execute positioned."));
+         return 0;
+      }
+      int was = VillageQuests.getReputationManager().getReputation(player, village);
+      if (wanted != null) VillageQuests.getReputationManager().setReputation(player, village, wanted);
+      String name = player.getName().getString() + "'s standing with " + village.getName();
+      source.sendSuccess(() -> Component.literal(wanted == null ? name + " is " + was : name + " was " + was + " and is now " + wanted), wanted != null);
+      return 1;
    }
 
    /** For an op to see New Year's Eve before the night: each half of it, on any date. */
