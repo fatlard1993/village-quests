@@ -5,6 +5,15 @@
 	],
 	"group": "Together",
 	"versions": {
+		"1.5.5": [
+			"What a village makes of a good or bad deed has a limit: a newcomer is thanked properly, and the best loved no longer gain or lose hundreds at a time.",
+			"Trading with a village's people earns a little of its good opinion, up to five trades a day.",
+			"Hitting a village's golem costs a little of its good opinion, half of what hitting a villager does.",
+			"Curing a zombie villager is thanked once for each villager, and only whoever did it is thanked.",
+			"Breaking a village's bell or the door of a house somebody lives in is minded like breaking a bed, and forgiven once another is put back.",
+			"A village's beds and workstations blown up or burned down are held against whoever did it, as if they had broken them.",
+			"A village minds its crops being trampled and its cats and livestock being killed, a little."
+		],
 		"1.5.4": [
 			"A bed or workstation you broke in a village is forgiven once you put another like it back.",
 			"Villages are grateful when you mend their iron golem, up to four times a day.",
