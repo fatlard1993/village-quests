@@ -19,6 +19,7 @@
 			"justfatlard.village_quests.gametest.StandingHasItsMeasure",
 			"justfatlard.village_quests.gametest.TradesAreNoticed",
 			"justfatlard.village_quests.gametest.GolemsMindBeingHit",
+			"justfatlard.village_quests.gametest.CuresAreThankedOnce",
 			"justfatlard.village_quests.gametest.GolemsBuiltOnce",
 			"justfatlard.village_quests.gametest.ErrandsFromAnyone",
 			"justfatlard.village_quests.gametest.GrudgesNeedATrade",
