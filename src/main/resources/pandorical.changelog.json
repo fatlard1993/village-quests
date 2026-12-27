@@ -5,6 +5,13 @@
 	],
 	"group": "Together",
 	"versions": {
+		"1.5.3": [
+			"Nights spent in a village are counted at night.",
+			"Villagers remember you after the server restarts, and letters on their way still arrive.",
+			"You can offer a villager something from your pack once a day, and not every day.",
+			"Whoever gives you a quest tells you what to do on their own screen.",
+			"Quests from other mods are still yours after the server restarts."
+		],
 		"1.5.2": [
 			"The quest book says where the person you are to find was last seen, with coordinates.",
 			"Villagers' late-night secrets and wonderings are about real things in the world, in plain words.",
