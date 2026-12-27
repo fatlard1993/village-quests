@@ -118,6 +118,11 @@ public class VillagerMemory {
       markDirty();
    }
 
+   public static void forget(UUID villagerUuid, VillagerMemory.MemoryType memory) {
+      Map<VillagerMemory.MemoryType, VillagerMemory.MemoryEntry> memories = villagerMemories.get(villagerUuid);
+      if (memories != null && memories.remove(memory) != null) markDirty();
+   }
+
    public static boolean hasMemory(UUID villagerUuid, VillagerMemory.MemoryType memory) {
       return getMemoryStrength(villagerUuid, memory) > 0.1F;
    }

@@ -65,7 +65,7 @@ public class RecentActionsMemory {
          case THEFT -> "We know that you stole from " + action.details + ".";
          case DEFENDED_VILLAGE -> "Thank you for fighting off the monsters! It's so much quieter now.";
          case HELPED_BUILD -> "Did you build the new " + action.details + "? It looks great!";
-         case DESTROYED_PROPERTY -> "You broke that " + action.details + "! It wasn't yours.";
+         case DESTROYED_PROPERTY -> "You broke " + action.details + "! It wasn't yours.";
          case KILLED_ZOMBIE -> "There aren't so many zombies about tonight. Was that you?";
          case KILLED_IRON_GOLEM -> "You killed our golem! We all saw you.";
          case SURVIVED_NIGHT -> "You stayed here all night! Most travelers don't.";
@@ -92,6 +92,15 @@ public class RecentActionsMemory {
                action.addressed = true;
             }
          }
+      }
+   }
+
+   /** It was undone, so there is nothing left to say about it. */
+   public static void forget(ServerPlayer player, RecentActionsMemory.ActionType type, BlockPos location) {
+      List<RecentActionsMemory.PlayerAction> actions = recentActions.get(player.getUUID());
+      if (actions == null) return;
+      synchronized (actions) {
+         actions.removeIf(action -> action.type == type && action.location.equals(location));
       }
    }
 

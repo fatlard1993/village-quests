@@ -43,6 +43,7 @@ import justfatlard.village_quests.quest.VillagerQuest;
 import justfatlard.village_quests.quest.WitnessedDeathTracker;
 import justfatlard.village_quests.reputation.BehaviorReputationTracker;
 import justfatlard.village_quests.reputation.InteractionLimiter;
+import justfatlard.village_quests.reputation.PutBack;
 import justfatlard.village_quests.reputation.ReputationEvent;
 import justfatlard.village_quests.util.JobBlockHelper;
 import justfatlard.village_quests.util.VillageChestSkins;
@@ -482,19 +483,19 @@ public class VillageQuests implements ModInitializer {
                   Village village = getCachedVillage(serverPlayer);
                   if (stack.is(ItemTags.BEDS)) {
                      BlockPos pos = hitResult.getBlockPos().relative(hitResult.getDirection());
-                     if (village != null && village.isNearby(pos)) {
+                     if (village != null && village.isNearby(pos) && !PutBack.wouldMend(serverPlayer, village, Block.byItem(item), pos)) {
                         applyBlockPlacementEvent(serverPlayer, village, ReputationEvent.BED_PLACED);
                      }
                   } else if (item instanceof BlockItem blockItem) {
                      Block block = blockItem.getBlock();
                      if (JobBlockHelper.isJobBlock(block)) {
                         BlockPos pos = hitResult.getBlockPos().relative(hitResult.getDirection());
-                        if (village != null && village.isNearby(pos)) {
+                        if (village != null && village.isNearby(pos) && !PutBack.wouldMend(serverPlayer, village, block, pos)) {
                            applyBlockPlacementEvent(serverPlayer, village, ReputationEvent.JOB_BLOCK_PLACED);
                         }
                      } else if (block == Blocks.EMERALD_BLOCK) {
                         BlockPos pos = hitResult.getBlockPos().relative(hitResult.getDirection());
-                        if (village != null && village.isNearby(pos)) {
+                        if (village != null && village.isNearby(pos) && !PutBack.wouldMend(serverPlayer, village, block, pos)) {
                            applyBlockPlacementEvent(serverPlayer, village, ReputationEvent.WEALTH_DISPLAYED);
                         }
                      } else if (block.defaultBlockState().getLightEmission() >= 8) {
@@ -589,7 +590,10 @@ public class VillageQuests implements ModInitializer {
                }
 
                if (isPropertyDamage) {
+                  int before = reputationManager.getReputation(serverPlayer, village);
                   reputationManager.applyReputationEvent(serverPlayer, village, ReputationEvent.PROPERTY_DAMAGE);
+                  int cost = before - reputationManager.getReputation(serverPlayer, village);
+                  UUID mourner = null;
                   RecentActionsMemory.recordAction(serverPlayer, RecentActionsMemory.ActionType.DESTROYED_PROPERTY, pos, blockName);
                   if (block instanceof BedBlock) {
                      AABB searchBox = new AABB(pos).inflate(16.0);
@@ -597,8 +601,10 @@ public class VillageQuests implements ModInitializer {
                      if (!nearbyVillagers.isEmpty()) {
                         Villager nearest = nearbyVillagers.get(0);
                         VillagerMemory.recordMemory(nearest.getUUID(), VillagerMemory.MemoryType.HOME_DESTROYED);
+                        mourner = nearest.getUUID();
                      }
                   }
+                  PutBack.broken(serverPlayer, village, block, pos, cost, mourner);
                }
             }
          }
@@ -888,6 +894,7 @@ public class VillageQuests implements ModInitializer {
          ChestTheftWatch.onPlayerDisconnect(playerId);
          ActiveQuestManager.onPlayerDisconnect(playerId, server);
          RecentActionsMemory.onPlayerDisconnect(playerId);
+         PutBack.onPlayerDisconnect(playerId);
          FirstEncounterTracker.onPlayerDisconnect(playerId);
          AbsenceEventGenerator.onPlayerDisconnect(playerId);
          ConversationMemory.onPlayerDisconnect(playerId);
@@ -941,6 +948,7 @@ public class VillageQuests implements ModInitializer {
          DialogueStateManager.onServerStopping();
          nameManager.onServerStopping();
          RecentActionsMemory.onServerStopping();
+         PutBack.onServerStopping();
          VillagerGatheringSystem.onServerStopping(server);
          NightOut.onServerStopping();
          Midnight.onServerStopping();
