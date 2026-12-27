@@ -19,7 +19,7 @@ public enum ReputationEvent {
    BROKEN_PROMISE("Broken Promise", -0.06F, ChatFormatting.RED),
    AGGRESSIVE_BEHAVIOR("Aggressive Behavior", -0.04F, ChatFormatting.RED),
    PROPERTY_DAMAGE("Property Damage", -0.05F, ChatFormatting.RED),
-   VILLAGE_DEFENSE("Village Defense", 0.2F, ChatFormatting.GOLD),
+   VILLAGE_DEFENSE("Village Defense", 0.05F, ChatFormatting.GOLD),
    RAID_VICTORY("Raid Victory", 0.25F, ChatFormatting.GOLD),
    ZOMBIE_CURE("Zombie Cure", 0.3F, ChatFormatting.LIGHT_PURPLE);
 
@@ -33,26 +33,21 @@ public enum ReputationEvent {
       this.color = color;
    }
 
-   /** Matches ReputationBand.ELDER_FRIEND minReputation (200). */
-   private static final int REPUTATION_TAPER_CAP = 200;
+   /** What a deed is worth is a share of the standing there is, counted as no less than this, */
+   public static final int LEAST_COUNTED = 50;
+   /** and no more than this, where ReputationBand.ELDER_FRIEND begins: past it a deed is worth no more each time. */
+   public static final int MOST_COUNTED = 200;
 
    public int calculateChange(int currentReputation) {
       float scaledPercentage = this.basePercentage;
-      if (currentReputation > 0) {
-         if (this.basePercentage > 0.0F) {
-            float taperFactor = 1.0F - Math.min(currentReputation, REPUTATION_TAPER_CAP) / (REPUTATION_TAPER_CAP * 2.0F);
-            scaledPercentage *= 0.5F + 0.5F * taperFactor;
-         }
-      } else if (currentReputation < 0) {
-         if (this.basePercentage < 0.0F) {
-            float taperFactor = 1.0F - Math.min(Math.abs(currentReputation), REPUTATION_TAPER_CAP) / (REPUTATION_TAPER_CAP * 2.0F);
-            scaledPercentage *= 0.5F + 0.5F * taperFactor;
-         } else {
-            scaledPercentage *= 1.5F;
-         }
+      int reputationMagnitude = Math.clamp(Math.abs(currentReputation), LEAST_COUNTED, MOST_COUNTED);
+      float taperFactor = 0.5F + 0.5F * (1.0F - reputationMagnitude / (MOST_COUNTED * 2.0F));
+      if (currentReputation < 0 != this.basePercentage < 0.0F) {
+         if (currentReputation < 0) scaledPercentage *= 1.5F;
+      } else {
+         scaledPercentage *= taperFactor;
       }
 
-      int reputationMagnitude = Math.max(Math.abs(currentReputation), 10);
       int change = Math.round(reputationMagnitude * scaledPercentage);
       if (change == 0 && scaledPercentage != 0.0F) {
          change = scaledPercentage > 0.0F ? 1 : -1;

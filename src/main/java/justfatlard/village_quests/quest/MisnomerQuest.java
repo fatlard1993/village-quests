@@ -666,13 +666,13 @@ public class MisnomerQuest extends VillagerQuest {
       if (village != null) {
          if (this.wasRefusedColdly) {
             int currentRep = VillageQuests.getReputationManager().getReputation(player, village);
-            int bonus = Math.max(1, (int)(currentRep * 0.07));
+            int bonus = Math.max(1, (int)(Math.min(currentRep, ReputationEvent.MOST_COUNTED) * 0.07));
             bonus = Math.min(bonus, 10);
             VillageQuests.getReputationManager().modifyReputation(player, village, bonus);
             String recognition = this.getColdRecognitionMessage();
             VillagerVoice.queue(player, this.villagerUuid, this.requesterName, recognition);
          } else {
-            int bonus = Math.max(1, (int)(VillageQuests.getReputationManager().getReputation(player, village) * 0.03));
+            int bonus = Math.max(1, (int)(Math.min(VillageQuests.getReputationManager().getReputation(player, village), ReputationEvent.MOST_COUNTED) * 0.03));
             VillageQuests.getReputationManager().modifyReputation(player, village, bonus);
             String recognition = this.getRecognitionMessage();
             VillagerVoice.queue(player, this.villagerUuid, this.requesterName, recognition);
@@ -791,7 +791,7 @@ public class MisnomerQuest extends VillagerQuest {
                break;
             case THEFT:
                if (this.taughtSafely) {
-                  int feedBonus = Math.max(5, (int)(currentRep * 0.07));
+                  int feedBonus = Math.max(5, (int)(Math.min(currentRep, ReputationEvent.MOST_COUNTED) * 0.07));
                   VillageQuests.getReputationManager().modifyReputation(player, village, feedBonus);
                   ThreadLocalRandom feedRng = ThreadLocalRandom.current();
                   String[] feedMsgs = new String[]{
@@ -840,7 +840,7 @@ public class MisnomerQuest extends VillagerQuest {
                break;
             case CHILD_TNT:
                if (this.taughtSafely) {
-                  int fireworkBonus = Math.max(5, (int)(currentRep * 0.07));
+                  int fireworkBonus = Math.max(5, (int)(Math.min(currentRep, ReputationEvent.MOST_COUNTED) * 0.07));
                   VillageQuests.getReputationManager().modifyReputation(player, village, fireworkBonus);
                   ThreadLocalRandom fwRng = ThreadLocalRandom.current();
                   String[] fwMsgs = new String[]{
@@ -868,7 +868,7 @@ public class MisnomerQuest extends VillagerQuest {
                break;
             case CHILD_FIRE:
                if (this.taughtSafely) {
-                  int teachBonus = Math.max(5, (int)(currentRep * 0.07));
+                  int teachBonus = Math.max(5, (int)(Math.min(currentRep, ReputationEvent.MOST_COUNTED) * 0.07));
                   VillageQuests.getReputationManager().modifyReputation(player, village, teachBonus);
                   ThreadLocalRandom safeRng = ThreadLocalRandom.current();
                   String[] safeMsgs = new String[]{
