@@ -344,6 +344,8 @@ public class VillageQuests implements ModInitializer {
             if (village != null) {
                reputationManager.applyReputationEvent(player, village, ReputationEvent.AGGRESSIVE_BEHAVIOR);
             }
+         } else if (entity instanceof IronGolem golem && source.getEntity() instanceof ServerPlayer player) {
+            justfatlard.village_quests.reputation.GolemCare.hit(player, golem);
          }
       });
       ServerLivingEntityEvents.AFTER_DEATH

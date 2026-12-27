@@ -10,6 +10,7 @@ public enum ReputationEvent {
    WEALTH_DISPLAYED("Wealth Displayed", 0.08F, ChatFormatting.GREEN),
    GOLEM_BUILT("Golem Built", 0.12F, ChatFormatting.GOLD),
    GOLEM_MENDED("Golem Mended", 0.02F, ChatFormatting.GREEN),
+   GOLEM_HIT("Golem Hit", -0.02F, ChatFormatting.RED),
    GATHERING_ATTENDED("Gathering Attended", 0.02F, ChatFormatting.WHITE),
    LIGHT_TENDED("Light Tended", 0.02F, ChatFormatting.WHITE),
    STREET_SWEPT("Street Swept", 0.02F, ChatFormatting.GREEN),
