@@ -48,6 +48,18 @@ public class ReputationManager {
       }
    }
 
+   /** For a player who may not be on. */
+   public void modifyReputation(ServerLevel world, UUID playerId, Village village, int change) {
+      ServerPlayer player = world.getServer().getPlayerList().getPlayer(playerId);
+      if (player != null) {
+         this.modifyReputation(player, village, change);
+         return;
+      }
+      ReputationManager.ReputationData data = this.getReputationData(world);
+      data.setReputation(playerId, village.getId(), data.getReputation(playerId, village.getId()) + change);
+      data.setDirty();
+   }
+
    public void modifyReputation(ServerPlayer player, Village village, int change) {
       if (village != null) {
          ReputationManager.ReputationData data = this.getReputationData(player.level());

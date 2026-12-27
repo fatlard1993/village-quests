@@ -1,5 +1,6 @@
 package justfatlard.village_quests.api;
 
+import java.util.UUID;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.presence.PresenceTracker;
@@ -73,6 +74,14 @@ public class VillageQuestsAPI {
       } else {
          return 0;
       }
+   }
+
+   /** Thanks a player who may not be on, such as whoever paid for something that is only now finished. */
+   public static boolean thankPlayer(ServerLevel world, UUID player, BlockPos villageCenter, int points) {
+      Village village = world == null || player == null ? null : VillageQuests.getVillageManager().findNearestVillage(world, villageCenter);
+      if (village == null) return false;
+      VillageQuests.getReputationManager().modifyReputation(world, player, village, points);
+      return true;
    }
 
    public static boolean modifyPlayerReputation(ServerPlayer player, BlockPos villageCenter, int amount, String reason) {
