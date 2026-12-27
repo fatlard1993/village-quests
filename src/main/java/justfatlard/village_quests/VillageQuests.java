@@ -445,33 +445,16 @@ public class VillageQuests implements ModInitializer {
                }
             }
          );
-      ServerEntityEvents.ENTITY_LOAD.register((Load)(entity, world) -> {
-         if (entity instanceof IronGolem golem && world instanceof ServerLevel) {
-            if (!golem.isPlayerCreated()) {
-               return;
-            }
+   }
 
-            ServerPlayer nearestPlayer = null;
-            double nearestDistance = 32.0;
+   /** A golem has just been built, near whoever is taken to have built it. */
+   public static void onGolemBuilt(ServerLevel world, IronGolem golem) {
+      ServerPlayer builder = (ServerPlayer) world.getNearestPlayer(golem, 32.0);
+      Village village = builder == null ? null : villageManager.findNearestVillage(world, golem.blockPosition());
+      if (village == null || !village.isNearby(golem.blockPosition())) return;
 
-            for (ServerPlayer player : world.players()) {
-               double distance = player.distanceTo(golem);
-               if (distance < nearestDistance) {
-                  nearestDistance = distance;
-                  nearestPlayer = player;
-               }
-            }
-
-            if (nearestPlayer != null) {
-               Village village = villageManager.findNearestVillage(world, golem.blockPosition());
-               if (village != null && village.isNearby(golem.blockPosition())) {
-                  reputationManager.applyReputationEvent(nearestPlayer, village, ReputationEvent.GOLEM_BUILT);
-                  int newReputation = reputationManager.getReputation(nearestPlayer, village);
-                  checkAndGeneratePlots(world, village.getCenter(), newReputation);
-               }
-            }
-         }
-      });
+      reputationManager.applyReputationEvent(builder, village, ReputationEvent.GOLEM_BUILT);
+      checkAndGeneratePlots(world, village.getCenter(), reputationManager.getReputation(builder, village));
    }
 
    private void registerBlockEvents() {

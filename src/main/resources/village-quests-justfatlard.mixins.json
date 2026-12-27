@@ -8,6 +8,7 @@
     "VillagerDamageMixin",
     "BlockBreakMixin",
     "BlockPlacedMixin",
+    "GolemBuiltMixin",
     "GolemMendedMixin",
     "ContainerAccessMixin",
     "SlotTakeMixin",
