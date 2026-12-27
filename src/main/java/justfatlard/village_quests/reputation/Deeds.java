@@ -24,6 +24,7 @@ public final class Deeds {
 
 	public static void onServerStopping() {
 		DailyLimit.clear();
+		FiresLit.clear();
 	}
 
 	private static void few(ServerPlayer player, BlockPos at, String what, int most, int points) {
