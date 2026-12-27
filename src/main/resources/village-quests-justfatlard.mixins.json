@@ -9,6 +9,8 @@
     "BlockBreakMixin",
     "BlockPlacedMixin",
     "GolemBuiltMixin",
+    "RaisedMixin",
+    "TrampledMixin",
     "BurnedMixin",
     "BlastMixin",
     "VillagerTradeMixin",

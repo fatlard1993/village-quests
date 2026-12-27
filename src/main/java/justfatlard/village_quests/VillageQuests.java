@@ -80,6 +80,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.zombie.Zombie;
@@ -411,6 +412,8 @@ public class VillageQuests implements ModInitializer {
                      }
                   }
                }
+
+               if (entity instanceof Animal animal && source.getEntity() instanceof ServerPlayer killer) justfatlard.village_quests.reputation.Deeds.killed(killer, animal);
 
                if (entity instanceof Monster hostile
                   && source.getEntity() instanceof ServerPlayer playerxxx
