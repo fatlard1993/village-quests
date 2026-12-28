@@ -23,3 +23,6 @@ Thumbs.db
 
 # Fabric
 remappedSrc/
+
+# Python
+__pycache__/
