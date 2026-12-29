@@ -308,6 +308,7 @@ public class VillageQuests implements ModInitializer {
                                  return InteractionResult.SUCCESS;
                               }
 
+                              justfatlard.village_quests.integration.LetterManners.talked(villager, serverPlayer.getUUID());
                               ServerLevel sw = serverPlayer.level();
                               VillagerMoodManager.Mood mood = VillagerMoodManager.getMood(villager, sw, serverPlayer);
                               String moodRefusal = onBusiness ? null : VillagerMoodManager.shouldRefuseConversation(mood);

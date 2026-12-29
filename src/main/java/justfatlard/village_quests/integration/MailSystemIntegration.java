@@ -424,6 +424,38 @@ public class MailSystemIntegration {
       }
    }
 
+   /** A letter in somebody's mailbox: who sent it, and its words. */
+   public record Had(UUID sender, String body) {}
+
+   public static List<Had> lettersHeldBy(MinecraftServer server, UUID player) {
+      if (!isLoaded) return List.of();
+      try {
+         Class<?> storageClass = Class.forName("justfatlard.village_mail.mail.PlayerMailStorage");
+         Object storage = storageClass.getMethod("get", MinecraftServer.class).invoke(null, server);
+         List<Had> had = new java.util.ArrayList<>();
+         for (Object message : (List<?>)storageClass.getMethod("getMessages", UUID.class).invoke(storage, player)) {
+            had.add(new Had((UUID)message.getClass().getMethod("getSenderUuid").invoke(message), (String)message.getClass().getMethod("getBody").invoke(message)));
+         }
+         return had;
+      } catch (ReflectiveOperationException e) {
+         LOGGER.debug("Could not read the mailbox via reflection", e);
+         return List.of();
+      }
+   }
+
+   /** Whether letters are being held for them at the post, uncollected, since they have no mailbox to put them in. */
+   public static boolean mailIsWaiting(MinecraftServer server, UUID player) {
+      if (!isLoaded) return false;
+      try {
+         Class<?> storageClass = Class.forName("justfatlard.village_mail.mail.PlayerMailStorage");
+         Object storage = storageClass.getMethod("get", MinecraftServer.class).invoke(null, server);
+         return (int)storageClass.getMethod("getPendingCount", UUID.class).invoke(storage, player) > 0;
+      } catch (ReflectiveOperationException e) {
+         LOGGER.debug("Could not count the waiting mail via reflection", e);
+         return false;
+      }
+   }
+
    public static Optional<BlockPos> getPlayerMailboxPos(MinecraftServer server, UUID playerUuid) {
       if (!isLoaded) {
          return Optional.empty();
