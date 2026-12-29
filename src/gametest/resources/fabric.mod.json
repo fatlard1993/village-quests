@@ -9,6 +9,7 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.village_quests.gametest.SmokeTest",
+			"justfatlard.village_quests.gametest.TorchesGivenOnce",
 			"justfatlard.village_quests.gametest.ConversationsShow",
 			"justfatlard.village_quests.gametest.OnceADayAndNoted",
 			"justfatlard.village_quests.gametest.VillagersRemember",

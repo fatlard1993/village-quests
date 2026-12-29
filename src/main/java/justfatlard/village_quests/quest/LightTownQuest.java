@@ -58,10 +58,9 @@ class LightTownQuest extends CreationQuest {
    @Override
    public void onAccept(ServerPlayer player) {
       this.lightsAtOffer = countLights(player);
-      if (!player.getInventory().add(new ItemStack(Items.TORCH, TORCHES_GIVEN))) {
-         player.drop(new ItemStack(Items.TORCH, TORCHES_GIVEN), false,
-            net.minecraft.util.Prediction.SERVER_ONLY);
-      }
+      // What did not fit is left in the stack handed over, and is all there is to drop.
+      ItemStack torches = new ItemStack(Items.TORCH, TORCHES_GIVEN);
+      if (!player.getInventory().add(torches)) player.drop(torches, false, net.minecraft.util.Prediction.SERVER_ONLY);
    }
 
    @Override
