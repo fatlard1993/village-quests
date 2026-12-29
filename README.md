@@ -53,7 +53,7 @@ The villager's nose on a village chest needs Pandorical on the client, which is 
 
 Village Quests runs server-side, beside [Fabric API](https://modrinth.com/mod/fabric-api), and [Pandorical](https://github.com/fatlard1993/pandorical) is required: the server will not load this mod without it. Every villager dialogue interaction (conversation text, response options, quest presentation, work requests) is shown on Pandorical's dialog screen, the same one NPCs and copper golem programs ask on, so every conversation on the server looks and works alike.
 
-Clients are the optional half only in the sense that no Village Quests jar is needed on one. Pandorical itself is not optional: a player without it cannot talk to a villager through this mod at all. A plain right-click on a villager opens nothing for them; sneak + right-click still opens vanilla trading. `/quest` works either way, since the quest book is vanilla's own book reader.
+No Village Quests jar is needed on a player's own game, but Pandorical is: a server running it turns away a Java game without it. Sneak + right-click opens vanilla trading. `/quest` opens the quest book in vanilla's own book reader.
 
 ### Development
 
