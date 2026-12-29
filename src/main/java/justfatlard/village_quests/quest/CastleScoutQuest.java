@@ -26,6 +26,8 @@ public class CastleScoutQuest extends VillagerQuest {
     /** In the structure set's placement cells, not chunks: one reaches the nearest few. */
     private static final int SEARCH_CELLS = 1;
     private static final int FURTHEST = 1200;
+    /** Anywhere on its grounds counts too, however far those reach from the place the search names; further than this it is another castle. */
+    private static final int GROUNDS = 128;
     private static final ResourceKey<Structure> CASTLE = ResourceKey.create(Registries.STRUCTURE,
         Identifier.fromNamespaceAndPath("village-castles", "ancient_castle"));
     private static final Map<UUID, Optional<BlockPos>> NEAREST = new ConcurrentHashMap<>();
@@ -79,9 +81,15 @@ public class CastleScoutQuest extends VillagerQuest {
 
     @Override
     public boolean whileCarried(ServerPlayer player) {
-        if (this.hasVisitedCastle || !Bearing.within(player.blockPosition(), this.castle, NEAR)) return false;
+        if (this.hasVisitedCastle || !Bearing.within(player.blockPosition(), this.castle, NEAR) && !onItsGrounds(player)) return false;
         this.hasVisitedCastle = true;
         return true;
+    }
+
+    private boolean onItsGrounds(ServerPlayer player) {
+        if (!Bearing.within(player.blockPosition(), this.castle, GROUNDS)) return false;
+        var castle = player.level().registryAccess().lookupOrThrow(Registries.STRUCTURE).get(CASTLE);
+        return castle.isPresent() && player.level().structureManager().getStructureAt(player.blockPosition(), castle.get().value()) != null;
     }
 
     @Override
