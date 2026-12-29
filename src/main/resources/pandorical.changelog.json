@@ -5,6 +5,9 @@
 	],
 	"group": "Together",
 	"versions": {
+		"1.5.7": [
+			"The torches for lighting a town are as many as you were promised, however full your pack is."
+		],
 		"1.5.6": [
 			"The Neighbours achievements have their cobblestone background again, not a pink and black checkerboard.",
 			"Villagers don't send you the same letter over and over, or miss you when you have only just talked."
