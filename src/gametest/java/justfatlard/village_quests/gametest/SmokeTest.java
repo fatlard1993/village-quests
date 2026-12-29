@@ -20,6 +20,7 @@ public final class SmokeTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "village-quests-justfatlard", session -> {
+			VillageTab.hasItsPicture(context);
 			// The jingles for a quest's end are composed on the client from note block sounds:
 			// each has to load, keep its notes, and name only sounds the game has.
 			jingle(context, "quest_complete", 4);
