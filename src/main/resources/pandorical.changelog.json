@@ -5,6 +5,10 @@
 	],
 	"group": "Together",
 	"versions": {
+		"1.5.6": [
+			"The Neighbours achievements have their cobblestone background again, not a pink and black checkerboard.",
+			"Villagers don't send you the same letter over and over, or miss you when you have only just talked."
+		],
 		"1.5.5": [
 			"What a village makes of a good or bad deed has a limit: a newcomer is thanked properly, and the best loved no longer gain or lose hundreds at a time.",
 			"Trading with a village's people earns a little of its good opinion, up to five trades a day.",
