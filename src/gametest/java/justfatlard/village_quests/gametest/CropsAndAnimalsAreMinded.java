@@ -53,6 +53,8 @@ public final class CropsAndAnimalsAreMinded implements FabricClientGameTest {
 				mother.finalizeSpawnChildFromBreeding(level, father, calf);
 				kill(level, player, calf);
 				if (standing(player, hamlet) != 199) wrong.add("killing a cow they raised took 199 to " + standing(player, hamlet));
+				spawn(level, EntityTypes.SNIFFER, pen).spawnChildFromBreeding(level, spawn(level, EntityTypes.SNIFFER, pen));
+				spawn(level, EntityTypes.FROG, pen).spawnChildFromBreeding(level, spawn(level, EntityTypes.FROG, pen));
 				Cat stray = spawn(level, EntityTypes.CAT, pen);
 				kill(level, player, stray);
 				if (standing(player, hamlet) != 196) wrong.add("killing the village's cat took 199 to " + standing(player, hamlet));

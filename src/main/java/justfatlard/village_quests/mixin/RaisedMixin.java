@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class RaisedMixin {
 	@Inject(method = "finalizeSpawnChildFromBreeding", at = @At("HEAD"))
 	private void onRaised(ServerLevel level, Animal partner, AgeableMob child, CallbackInfo ci) {
-		child.addTag(Deeds.RAISED);
+		boolean bornLater = child == null;
+		if (!bornLater) child.addTag(Deeds.RAISED);
 	}
 }
