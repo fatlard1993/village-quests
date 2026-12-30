@@ -5,6 +5,9 @@
 	],
 	"group": "Together",
 	"versions": {
+		"1.5.8": [
+			"Breeding sniffers or frogs no longer crashes the server."
+		],
 		"1.5.7": [
 			"The torches for lighting a town are as many as you were promised, however full your pack is."
 		],
