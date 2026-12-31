@@ -5,6 +5,9 @@
 	],
 	"group": "Together",
 	"versions": {
+		"1.5.10": [
+			"A village looking about it no longer holds up the server for land that is still loading."
+		],
 		"1.5.9": [
 			"An old castle you were sent to find counts as found anywhere on its grounds, not only near its middle.",
 			"A new icon in the mod list."
