@@ -41,20 +41,23 @@ public final class Gatherings implements FabricClientGameTest {
 		System.out.println("[village-quests test] PASSED Gatherings");
 	}
 
-	/** With one due every morning and certain to happen. */
+	/** With one due every morning and certain to happen, and no New Year's Eve: on the real one the village stays out by its bell. */
 	static void everyDay(Runnable body) {
 		float chance = VillageQuestsConfig.getGatheringChance();
+		boolean newYear = VillageQuestsConfig.isNewYear();
 		int fewest = VillageQuestsConfig.getGatheringMinDays();
 		int most = VillageQuestsConfig.getGatheringMaxDays();
 		try {
 			VillageQuestsConfig.setGatheringChance(1F);
 			VillageQuestsConfig.setGatheringMinDays(0);
 			VillageQuestsConfig.setGatheringMaxDays(0);
+			VillageQuestsConfig.setNewYear(false);
 			body.run();
 		} finally {
 			VillageQuestsConfig.setGatheringChance(chance);
 			VillageQuestsConfig.setGatheringMinDays(fewest);
 			VillageQuestsConfig.setGatheringMaxDays(most);
+			VillageQuestsConfig.setNewYear(newYear);
 		}
 	}
 
