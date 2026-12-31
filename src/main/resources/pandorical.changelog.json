@@ -40,7 +40,7 @@
 		"1.5.3": [
 			"Nights spent in a village are counted at night.",
 			"Villagers remember you after the server restarts, and letters on their way still arrive.",
-			"You can offer a villager something from your pack once a day, and not every day.",
+			"The offer to give a villager something from your pack comes up only on some days, and once a day at most.",
 			"Whoever gives you a quest tells you what to do on their own screen.",
 			"Quests from other mods are still yours after the server restarts."
 		],
