@@ -19,6 +19,7 @@ import justfatlard.village_quests.integration.MailSystemIntegration;
 import justfatlard.village_quests.manager.PlotManager;
 import justfatlard.village_quests.presence.PresenceTracker;
 import justfatlard.village_quests.reputation.ReputationEvent;
+import justfatlard.village_quests.util.Land;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup.Provider;
@@ -133,7 +134,7 @@ public class VillagerGatheringSystem {
                data.timeThere.merge(player.getUUID(), Crowd.EVERY, Integer::sum);
             }
          }
-         if (!data.invitedPlayers.isEmpty() && world.hasChunkAt(data.spot)) {
+         if (!data.invitedPlayers.isEmpty() && Land.here(world, data.spot)) {
             crowds.computeIfAbsent(village.getId(), k -> new Crowd(world, data.spot)).tick();
          }
       }
@@ -208,7 +209,7 @@ public class VillagerGatheringSystem {
 
    /** The ground in this column when it is dry, under the sky and level enough for a crowd, or null. */
    public static @Nullable BlockPos openGround(ServerLevel world, int x, int z) {
-      if (!world.hasChunksAt(x - 2, z - 2, x + 2, z + 2)) return null;
+      if (!Land.around(world, new BlockPos(x, 0, z), 2)) return null;
       BlockPos middle = new BlockPos(x, world.getHeight(Types.MOTION_BLOCKING, x, z), z);
       int sound = 0;
       for (int dx = -2; dx <= 2; dx++) {

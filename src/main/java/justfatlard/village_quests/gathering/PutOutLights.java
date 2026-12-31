@@ -11,6 +11,7 @@ import java.util.UUID;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.manager.ActiveQuestManager;
 import justfatlard.village_quests.quest.LightsDownQuest;
+import justfatlard.village_quests.util.Land;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
@@ -113,7 +114,7 @@ public final class PutOutLights extends SavedData {
 					player.sendSystemMessage(Component.literal(quest.getRequesterName() + " is going round hanging the lights back up. \"Leave it. Another time.\"")
 						.withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
 				});
-			if (!owed.lights.stream().allMatch(light -> level.isLoaded(light.pos))) continue;
+			if (!owed.lights.stream().allMatch(light -> Land.around(level, light.pos, 1))) continue;
 			for (Light light : owed.lights) {
 				if (level.getBlockState(light.pos).canBeReplaced() && light.state.canSurvive(level, light.pos)) level.setBlockAndUpdate(light.pos, light.state);
 			}

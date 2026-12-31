@@ -17,6 +17,7 @@ import java.util.Map.Entry;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.Village;
 import justfatlard.village_quests.api.Vessels;
+import justfatlard.village_quests.util.Land;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.StructureTags;
@@ -636,7 +637,7 @@ public class VillageManager {
          // moved with it) and when it has never been measured at all, which is
          // every village saved before villages had a size.
          boolean resized = false;
-         if ((this.movedUnmeasured.contains(existing.getId()) || existing.needsSizing()) && world.isLoaded(existing.getCenter())) {
+         if ((this.movedUnmeasured.contains(existing.getId()) || existing.needsSizing()) && Land.here(world, existing.getCenter())) {
             this.movedUnmeasured.remove(existing.getId());
             resized = this.sizeToBuildings(world, existing);
          }
@@ -680,7 +681,7 @@ public class VillageManager {
     * @return true if the village's name changed and the caller should persist
     */
    private boolean askVessel(ServerLevel world, Village village) {
-      if (village.vesselAsked() || !world.isLoaded(village.getCenter())) {
+      if (village.vesselAsked() || !Land.here(world, village.getCenter())) {
          return false;
       }
 
@@ -720,7 +721,7 @@ public class VillageManager {
     * @return true if the radius changed and the caller should persist
     */
    private boolean sizeToBuildings(ServerLevel world, Village village) {
-      if (!world.isLoaded(village.getCenter())) {
+      if (!Land.here(world, village.getCenter())) {
          return false;
       }
 
@@ -755,7 +756,7 @@ public class VillageManager {
       for (Village village : this.villages.values()) {
          if (!village.isNearby(bell)) continue;
          if (shipsBell == null) {
-            shipsBell = world.isLoaded(bell) && Vessels.at(world, bell) != null;
+            shipsBell = Land.here(world, bell) && Vessels.at(world, bell) != null;
          }
          if (shipsBell == village.isVessel()) {
             return village;

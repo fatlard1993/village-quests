@@ -23,6 +23,7 @@ import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.VillageQuestsConfig;
 import justfatlard.village_quests.quest.VillagerMemory;
 import justfatlard.village_quests.reputation.ReputationBand;
+import justfatlard.village_quests.util.Land;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponents;
@@ -126,7 +127,7 @@ public final class NewYear {
 			double out = random.nextDouble(8, 16);
 			int x = bell.getX() + (int) Math.round(Math.cos(angle) * out);
 			int z = bell.getZ() + (int) Math.round(Math.sin(angle) * out);
-			if (!level.hasChunkAt(x, z)) continue;
+			if (!Land.here(level, x, z)) continue;
 			Fireworks.launch(level, new Vec3(x + 0.5, level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), z + 0.5),
 				random.nextDouble(18, 28), watching, random);
 		}

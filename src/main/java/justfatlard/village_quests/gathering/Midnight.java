@@ -12,6 +12,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.pandorical.api.PandoricalApi;
 import justfatlard.pandorical.api.RealmApi;
 import justfatlard.village_quests.VillageQuestsConfig;
+import justfatlard.village_quests.util.Land;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -203,7 +204,7 @@ public final class Midnight {
 		double x = player.getX() + Math.cos(angle) * out;
 		double z = player.getZ() + Math.sin(angle) * out;
 		BlockPos at = BlockPos.containing(x, player.getEyeY(), z);
-		if (!level.hasChunkAt(at)) return;
+		if (!Land.here(level, at)) return;
 		double y = player.getY();
 		double rise = random.nextDouble(18, 28);
 		if (underRoof) {

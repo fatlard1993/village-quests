@@ -2,6 +2,7 @@ package justfatlard.village_quests.quest;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
+import justfatlard.village_quests.util.Land;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -135,7 +136,7 @@ public class DarkCornerQuest extends VillagerQuest {
 	/** The top solid block of a column, or null when the chunk is not there to ask. */
 	private static BlockPos surfaceAt(ServerLevel world, int x, int z) {
 		BlockPos probe = new BlockPos(x, world.getSeaLevel(), z);
-		if (!world.isLoaded(probe)) return null;
+		if (!Land.here(world, probe)) return null;
 
 		int y = world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
 		BlockPos ground = new BlockPos(x, y - 1, z);

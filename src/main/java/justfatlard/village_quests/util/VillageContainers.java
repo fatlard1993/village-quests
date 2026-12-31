@@ -61,7 +61,7 @@ public final class VillageContainers {
 	 * @return true when the chest was remembered and is now forgotten
 	 */
 	public static boolean healIfGone(ServerLevel world, BlockPos pos) {
-		if (!world.isLoaded(pos)) return false;
+		if (!Land.here(world, pos)) return false;
 
 		Block block = world.getBlockState(pos).getBlock();
 		return !(block instanceof ChestBlock) && !(block instanceof BarrelBlock) && VillageLootChests.forget(world, pos);

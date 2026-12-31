@@ -1,5 +1,6 @@
 package justfatlard.village_quests.gathering;
 
+import justfatlard.village_quests.util.Land;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,7 +25,7 @@ final class NightMusic {
 		JukeboxBlockEntity quiet = null;
 		for (int x = (bell.getX() - HEARD_FROM) >> 4; x <= (bell.getX() + HEARD_FROM) >> 4; x++) {
 			for (int z = (bell.getZ() - HEARD_FROM) >> 4; z <= (bell.getZ() + HEARD_FROM) >> 4; z++) {
-				if (!level.hasChunk(x, z)) continue;
+				if (!Land.here(level, x << 4, z << 4)) continue;
 				for (BlockEntity there : level.getChunk(x, z).getBlockEntities().values()) {
 					if (!(there instanceof JukeboxBlockEntity jukebox) || !there.getBlockPos().closerThan(bell, HEARD_FROM)) continue;
 					if (jukebox.getSongPlayer().isPlaying()) return;

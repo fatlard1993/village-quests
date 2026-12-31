@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import justfatlard.village_quests.manager.DialogueStateManager;
+import justfatlard.village_quests.util.Land;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -141,7 +142,7 @@ final class Crowd {
 
 		/** The nearest place to stand in this column within {@code reach} blocks up or down, or null. */
 		static @Nullable BlockPos near(ServerLevel level, BlockPos at, int reach) {
-			if (!level.hasChunkAt(at)) return null;
+			if (!Land.here(level, at)) return null;
 			for (int step = 0; step <= reach; step++) {
 				if (isSound(level, at.above(step))) return at.above(step);
 				if (step > 0 && isSound(level, at.below(step))) return at.below(step);

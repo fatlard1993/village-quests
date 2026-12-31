@@ -17,6 +17,7 @@ import justfatlard.village_quests.Village;
 import justfatlard.village_quests.VillageQuests;
 import justfatlard.village_quests.VillageQuestsConfig;
 import justfatlard.village_quests.reputation.ReputationEvent;
+import justfatlard.village_quests.util.Land;
 import justfatlard.village_quests.util.VillagerVoice;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -155,7 +156,7 @@ public final class NightOut {
 	}
 
 	private static boolean isBrokenUp(ServerLevel level, Evening evening) {
-		if (!level.isLoaded(evening.bell)) return false;
+		if (!Land.here(level, evening.bell)) return false;
 		if (!level.getPoiManager().exists(evening.bell, type -> type.is(PoiTypes.MEETING)) || level.isRaided(evening.bell)) return true;
 		return evening.crowd.members().stream().anyMatch(villager ->
 			villager.getBrain().hasMemoryValue(MemoryModuleType.NEAREST_HOSTILE)
