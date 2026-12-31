@@ -139,7 +139,10 @@ final class Hamlet {
 			session.waitTicks(10);
 		}
 		String where = ask(() -> everyone().stream().map(v -> v.blockPosition().toShortString() + " " + v.getBrain().getActiveNonCoreActivity()
-			+ (v.isSleeping() ? " asleep" : "")).toList().toString());
+			+ (v.isSleeping() ? " asleep" : "; bed " + v.getBrain().getMemory(MemoryModuleType.HOME).map(at -> at.pos().toShortString()).orElse("none")
+				+ ", making for " + v.getBrain().getMemory(MemoryModuleType.WALK_TARGET).map(to -> to.getTarget().currentBlockPosition().toShortString()).orElse("nowhere")
+				+ (v.getNavigation().isDone() ? ", not walking" : ", walking")
+				+ v.getBrain().getMemory(MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE).map(since -> ", stuck for " + (v.level().getGameTime() - since)).orElse(""))).toList().toString());
 		throw new AssertionError(otherwise + " after " + ticks + " ticks; bell " + bell + ", villagers " + where);
 	}
 
