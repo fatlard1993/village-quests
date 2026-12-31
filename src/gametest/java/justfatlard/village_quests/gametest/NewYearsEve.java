@@ -40,6 +40,7 @@ import net.minecraft.world.level.entity.EntityTypeTest;
 public final class NewYearsEve implements FabricClientGameTest {
 	private static volatile Instant now;
 	private static volatile boolean hushed;
+	private static boolean lessons;
 
 	private Hamlet hamlet;
 
@@ -47,8 +48,9 @@ public final class NewYearsEve implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "village-quests-justfatlard", session -> {
 			if (!session.full()) return;
-			PandoricalApi.realms().register(new RealmApi.Realm(Identifier.parse("village-quests-gametest:lesson"), Component.literal("a lesson"),
+			if (!lessons) PandoricalApi.realms().register(new RealmApi.Realm(Identifier.parse("village-quests-gametest:lesson"), Component.literal("a lesson"),
 				dimension -> hushed && dimension == Level.OVERWORLD, Set.of(RealmApi.Trait.DOORS_ONLY)));
+			lessons = true;
 			FullMoonNight.undisturbed(() -> {
 				real("2026-12-30T12:00:00");
 				NewYear.useClock(() -> now);
@@ -332,7 +334,6 @@ public final class NewYearsEve implements FabricClientGameTest {
 		tryOut();
 		hamlet.session.waitTicks(3);
 		check(client(NewYearsEve::rockets) > 0, "no rockets in a cavern of the Nether");
-		hamlet.session.waitTicks(320);
 	}
 
 	/** A bare room of this height, this much stone over it, and the player on its floor. */
